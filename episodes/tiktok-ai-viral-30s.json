@@ -1,0 +1,291 @@
+{
+  "title": "ความลับ AI ที่บริษัทเทคไม่เคยบอกคุณ!",
+  "subtitle": "เบื้องหลัง AI Agent ปี 2026 ที่คน 90% ยังไม่รู้",
+  "slug": "tiktok-ai-secret-9x16",
+  "format": "9:16",
+  "fps": 30,
+  "voice": "th-TH-NiwatNeural",
+  "theme": {
+    "primaryColor": "#06B6D4",
+    "accentColor": "#FACC15",
+    "inkColor": "#0F172A",
+    "bgmTrack": "suspense"
+  },
+  "hudConfig": {
+    "enabled": true,
+    "dayLabel": "STEP",
+    "metricLabel": "AI IQ",
+    "currencySymbol": "x",
+    "initialDay": 1,
+    "initialValue": 1
+  },
+  "thumbnail": {
+    "headline": "ความลับ AI ที่คุณไม่รู้?!",
+    "badge": "TIKTOK AI 2026",
+    "expression": "shock",
+    "prop": "ai_orb",
+    "background": "abstract"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "จุดเปลี่ยนโลก AI",
+      "scenes": [
+        {
+          "id": "ch1-s1",
+          "narration": "หยุดเลื่อนก่อน! รู้ไหมตอนนี้ AI แอบวางแผนทำงานเองได้ โดยที่คนเก้าสิบเปอร์เซ็นต์ยังไม่รู้ตัว!",
+          "delivery": "hook_intense",
+          "background": "lab",
+          "timeOfDay": "night",
+          "camera": "zoom_in",
+          "characters": [
+            {
+              "id": "neo",
+              "name": "นีโอ",
+              "role": "main",
+              "archetype": "tech_host",
+              "voiceProfile": "young_male_tech",
+              "position": "center",
+              "flip": false,
+              "expression": "shock",
+              "pose": "point",
+              "prop": "ai_orb",
+              "shirtColor": "#1E293B",
+              "accentColor": "#06B6D4",
+              "hairColor": "#111827",
+              "speaking": true
+            }
+          ],
+          "callout": {
+            "text": "หยุดเลื่อนก่อน!",
+            "style": "shout",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 1,
+            "value": 5,
+            "delta": 4
+          },
+          "sfx": "glitch",
+          "buildSfx": "riser",
+          "bgmMode": "normal",
+          "fx": "speed_lines",
+          "audioPath": "",
+          "durationInFrames": 120
+        },
+        {
+          "id": "ch1-s2",
+          "narration": "เฮ้ยนีโอ! คนส่วนใหญ่ยังคิดว่า AI เป็นแค่แชตบอทถามตอบธรรมดาอยู่เลยนะ!",
+          "delivery": "playful_quip",
+          "background": "room",
+          "timeOfDay": "night",
+          "camera": "medium",
+          "characters": [
+            {
+              "id": "neo",
+              "name": "นีโอ",
+              "role": "main",
+              "archetype": "tech_host",
+              "voiceProfile": "young_male_tech",
+              "position": "left",
+              "flip": false,
+              "expression": "worried",
+              "pose": "idle",
+              "prop": "phone",
+              "shirtColor": "#1E293B",
+              "accentColor": "#06B6D4",
+              "hairColor": "#111827",
+              "speaking": false
+            },
+            {
+              "id": "b1t",
+              "name": "บิท (AI Bot)",
+              "role": "npc",
+              "archetype": "ai_bot",
+              "voiceProfile": "playful_ai",
+              "position": "right",
+              "flip": true,
+              "expression": "happy",
+              "pose": "point",
+              "prop": "chip",
+              "accentColor": "#22D3EE",
+              "speaking": true
+            }
+          ],
+          "callout": {
+            "text": "ไม่ใช่แค่แชตบอท!",
+            "style": "badge",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 2,
+            "value": 15,
+            "delta": 10
+          },
+          "sfx": "boom",
+          "buildSfx": "none",
+          "bgmMode": "normal",
+          "fx": "shake",
+          "audioPath": "",
+          "durationInFrames": 120
+        },
+        {
+          "id": "ch1-s3",
+          "narration": "แต่เดี๋ยวก่อน... ฟังให้ดี เพราะความลับที่พีคที่สุด กำลังจะเปลี่ยนทุกอาชีพในปีนี้!",
+          "delivery": "curious_whisper",
+          "background": "lab",
+          "timeOfDay": "night",
+          "camera": "closeup",
+          "characters": [
+            {
+              "id": "neo",
+              "name": "นีโอ",
+              "role": "main",
+              "archetype": "tech_host",
+              "voiceProfile": "young_male_tech",
+              "position": "center",
+              "flip": false,
+              "expression": "worried",
+              "pose": "idle",
+              "prop": "laptop",
+              "shirtColor": "#1E293B",
+              "accentColor": "#06B6D4",
+              "hairColor": "#111827",
+              "speaking": true
+            }
+          ],
+          "callout": {
+            "text": "พีคกว่าที่คิด...",
+            "style": "thought",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 3,
+            "value": 30,
+            "delta": 15
+          },
+          "sfx": "whoosh_hit",
+          "buildSfx": "tick",
+          "bgmMode": "duck",
+          "fx": "vignette_pulse",
+          "audioPath": "",
+          "durationInFrames": 120
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "เฉลยพลัง AI Agent",
+      "scenes": [
+        {
+          "id": "ch2-s1",
+          "narration": "งานเดิมที่ต้องใช้คนทั้งทีม ตอนนี้ AI Agent รันจบเองครบทุกขั้นตอน เร็วขึ้นทะลุสิบเท่า!",
+          "delivery": "serious_dramatic",
+          "background": "office",
+          "timeOfDay": "night",
+          "camera": "wide",
+          "characters": [
+            {
+              "id": "dev",
+              "name": "ดร.มายด์",
+              "role": "npc",
+              "archetype": "dev_npc",
+              "voiceProfile": "pro_female_expert",
+              "position": "center",
+              "flip": false,
+              "expression": "happy",
+              "pose": "point",
+              "prop": "chart",
+              "shirtColor": "#334155",
+              "accentColor": "#A855F7",
+              "hairColor": "#2D1B18",
+              "speaking": true
+            }
+          ],
+          "callout": null,
+          "infoCard": {
+            "title": "พลังการทำงาน AI ยุคใหม่",
+            "chartType": "bar",
+            "items": [
+              { "label": "ทำมือแบบเดิม", "value": "1x", "numericValue": 10, "highlight": false },
+              { "label": "Chat AI ปี 2024", "value": "3x", "numericValue": 30, "highlight": false },
+              { "label": "AI Agent ปี 2026", "value": "10x+", "numericValue": 100, "highlight": true }
+            ],
+            "footer": "วางแผนเอง • ใช้เครื่องมือเอง • ตรวจงานเอง"
+          },
+          "hudUpdate": {
+            "day": 4,
+            "value": 100,
+            "delta": 70
+          },
+          "sfx": "boom",
+          "buildSfx": "none",
+          "bgmMode": "silence_drop",
+          "fx": "flash",
+          "audioPath": "",
+          "durationInFrames": 140
+        },
+        {
+          "id": "ch2-s2",
+          "narration": "ใครเริ่มฝึกคุม AI Agent ตั้งแต่วันนี้ คือผู้ชนะของยุคหน้า... ดังนั้นถ้าไม่อยากตกขบวน!",
+          "delivery": "excited_reveal",
+          "background": "abstract",
+          "timeOfDay": "night",
+          "camera": "zoom_out",
+          "characters": [
+            {
+              "id": "neo",
+              "name": "นีโอ",
+              "role": "main",
+              "archetype": "tech_host",
+              "voiceProfile": "young_male_tech",
+              "position": "left",
+              "flip": false,
+              "expression": "happy",
+              "pose": "point",
+              "prop": "ai_orb",
+              "shirtColor": "#1E293B",
+              "accentColor": "#06B6D4",
+              "hairColor": "#111827",
+              "speaking": true
+            },
+            {
+              "id": "b1t",
+              "name": "บิท (AI Bot)",
+              "role": "npc",
+              "archetype": "ai_bot",
+              "voiceProfile": "playful_ai",
+              "position": "right",
+              "flip": true,
+              "expression": "happy",
+              "pose": "idle",
+              "prop": "none",
+              "accentColor": "#22D3EE",
+              "speaking": false
+            }
+          ],
+          "callout": {
+            "text": "กดติดตามไว้เลย!",
+            "style": "shout",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 4,
+            "value": 100,
+            "delta": 0
+          },
+          "sfx": "success",
+          "buildSfx": "none",
+          "bgmMode": "normal",
+          "fx": "spotlight",
+          "audioPath": "",
+          "durationInFrames": 120
+        }
+      ]
+    }
+  ]
+}

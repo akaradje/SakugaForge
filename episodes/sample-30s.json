@@ -1,0 +1,241 @@
+{
+  "title": "เอาชีวิตรอดด้วยเงิน 500 บาท ใน 3 วัน!",
+  "subtitle": "วางแผนดี ชีวิตพลิก จากติดลบสู่กำไร",
+  "slug": "demo-500-baht-30s",
+  "format": "16:9",
+  "fps": 30,
+  "voice": "th-TH-NiwatNeural",
+  "theme": {
+    "primaryColor": "#FF6B35",
+    "accentColor": "#FFD166",
+    "inkColor": "#1A1A2E",
+    "bgmTrack": "upbeat"
+  },
+  "hudConfig": {
+    "enabled": true,
+    "dayLabel": "DAY",
+    "metricLabel": "เงินคงเหลือ",
+    "currencySymbol": "฿",
+    "initialDay": 1,
+    "initialValue": 500
+  },
+  "thumbnail": {
+    "headline": "รอดด้วยเงิน 500฿?!",
+    "badge": "3 วันพลิกเกม",
+    "expression": "shock",
+    "prop": "cash",
+    "background": "abstract"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "บทที่ 1: วิกฤตสิ้นเดือน",
+      "scenes": [
+        {
+          "id": "ch1-s1",
+          "narration": "เปิดกระเป๋าดูตอนสิ้นเดือน ต้นเหลือเงินแค่ห้าร้อยบาทเท่านั้น!",
+          "background": "room",
+          "timeOfDay": "day",
+          "camera": "zoom_in",
+          "characters": [
+            {
+              "id": "hero",
+              "name": "ต้น",
+              "role": "main",
+              "position": "center",
+              "flip": false,
+              "expression": "shock",
+              "pose": "idle",
+              "prop": "phone",
+              "shirtColor": "#3B82F6",
+              "hairColor": "#1F2937",
+              "speaking": true
+            }
+          ],
+          "callout": {
+            "text": "เหลือ 500 บาท?!",
+            "style": "shout",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 1,
+            "value": 500,
+            "delta": 0
+          },
+          "sfx": "alert",
+          "audioPath": "",
+          "durationInFrames": 120
+        },
+        {
+          "id": "ch1-s2",
+          "narration": "แทนที่จะยอมแพ้ เขาเดินออกไปซื้อวัตถุดิบทำแซนด์วิชที่ร้านสะดวกซื้อทันที",
+          "background": "shop",
+          "timeOfDay": "day",
+          "camera": "pan_right",
+          "characters": [
+            {
+              "id": "hero",
+              "name": "ต้น",
+              "role": "main",
+              "position": "left",
+              "flip": false,
+              "expression": "neutral",
+              "pose": "walk",
+              "prop": "cash",
+              "shirtColor": "#3B82F6",
+              "hairColor": "#1F2937",
+              "speaking": true
+            },
+            {
+              "id": "clerk",
+              "name": "พี่ร้านค้า",
+              "role": "npc",
+              "position": "right",
+              "flip": true,
+              "expression": "happy",
+              "pose": "idle",
+              "prop": "none",
+              "shirtColor": "#10B981",
+              "hairColor": "#6D4C41",
+              "speaking": false
+            }
+          ],
+          "callout": {
+            "text": "ลงทุนซื้อวัตถุดิบ!",
+            "style": "badge",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 1,
+            "value": 250,
+            "delta": -250
+          },
+          "sfx": "cash",
+          "audioPath": "",
+          "durationInFrames": 135
+        },
+        {
+          "id": "ch1-s3",
+          "narration": "ตอนเย็นวันแรก ขายหน้าออฟฟิศจนเกลี้ยงแผง ได้เงินกลับมารวมแปดร้อยบาท!",
+          "background": "street",
+          "timeOfDay": "sunset",
+          "camera": "medium",
+          "characters": [
+            {
+              "id": "hero",
+              "name": "ต้น",
+              "role": "main",
+              "position": "center",
+              "flip": false,
+              "expression": "happy",
+              "pose": "point",
+              "prop": "cash",
+              "shirtColor": "#3B82F6",
+              "hairColor": "#1F2937",
+              "speaking": true
+            }
+          ],
+          "callout": {
+            "text": "ขายหมดเกลี้ยง!",
+            "style": "shout",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 2,
+            "value": 800,
+            "delta": 550
+          },
+          "sfx": "ding",
+          "audioPath": "",
+          "durationInFrames": 135
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "บทที่ 2: สรุปผลลัพธ์ 3 วัน",
+      "scenes": [
+        {
+          "id": "ch2-s1",
+          "narration": "พอถึงวันที่สาม ยอดขายพุ่งขึ้นทุกวัน จนเงินในกระเป๋าทะลุหนึ่งพันห้าร้อยบาท",
+          "background": "office",
+          "timeOfDay": "night",
+          "camera": "wide",
+          "characters": [
+            {
+              "id": "hero",
+              "name": "ต้น",
+              "role": "main",
+              "position": "center",
+              "flip": false,
+              "expression": "happy",
+              "pose": "point",
+              "prop": "chart",
+              "shirtColor": "#3B82F6",
+              "hairColor": "#1F2937",
+              "speaking": true
+            }
+          ],
+          "callout": null,
+          "infoCard": {
+            "title": "สรุปยอดเงิน 3 วัน",
+            "chartType": "bar",
+            "items": [
+              { "label": "วันที่ 1 (เริ่มลงทุน)", "value": "฿250", "numericValue": 250, "highlight": false },
+              { "label": "วันที่ 2 (ขายหมดแผง)", "value": "฿800", "numericValue": 800, "highlight": false },
+              { "label": "วันที่ 3 (ขยายออเดอร์)", "value": "฿1,500", "numericValue": 1500, "highlight": true }
+            ],
+            "footer": "กำไรสุทธิ +200% จากทุนเริ่มต้น 500 บาท"
+          },
+          "hudUpdate": {
+            "day": 3,
+            "value": 1500,
+            "delta": 700
+          },
+          "sfx": "cash",
+          "audioPath": "",
+          "durationInFrames": 150
+        },
+        {
+          "id": "ch2-s2",
+          "narration": "จำไว้เลยครับ เงินน้อยไม่ใช่อุปสรรค ถ้าเรากล้าลงมือทำและบริหารให้เป็น!",
+          "background": "abstract",
+          "timeOfDay": "day",
+          "camera": "zoom_out",
+          "characters": [
+            {
+              "id": "hero",
+              "name": "ต้น",
+              "role": "main",
+              "position": "center",
+              "flip": false,
+              "expression": "happy",
+              "pose": "point",
+              "prop": "cash",
+              "shirtColor": "#3B82F6",
+              "hairColor": "#1F2937",
+              "speaking": true
+            }
+          ],
+          "callout": {
+            "text": "ลงมือทำ = ชนะ!",
+            "style": "badge",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 3,
+            "value": 1500,
+            "delta": 0
+          },
+          "sfx": "success",
+          "audioPath": "",
+          "durationInFrames": 120
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "title": "AI Agent ทำงานแทนคนได้จริงไหม? เจาะลึกใน 30 วิ!",
+  "subtitle": "รู้จัก นีโอ & บิท พาเจาะโลก AI ยุคใหม่",
+  "slug": "ai-agent-2026-demo",
+  "format": "16:9",
+  "fps": 30,
+  "voice": "th-TH-NiwatNeural",
+  "theme": {
+    "primaryColor": "#06B6D4",
+    "accentColor": "#FACC15",
+    "inkColor": "#0F172A",
+    "bgmTrack": "upbeat"
+  },
+  "hudConfig": {
+    "enabled": true,
+    "dayLabel": "LEVEL",
+    "metricLabel": "AI SPEED",
+    "currencySymbol": "x",
+    "initialDay": 1,
+    "initialValue": 1
+  },
+  "thumbnail": {
+    "headline": "AI Agent ทำแทนคนได้?!",
+    "badge": "AI & TECH 2026",
+    "expression": "shock",
+    "prop": "ai_orb",
+    "background": "abstract"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "บทที่ 1: จากแชตบอทสู่ AI Agent",
+      "scenes": [
+        {
+          "id": "ch1-s1",
+          "narration": "เคยสงสัยไหมครับ ว่าทำไม AI ยุคใหม่ ถึงไม่ได้แค่ตอบคำถาม แต่ลงมือทำงานแทนเราได้ทั้งระบบ!",
+          "background": "lab",
+          "timeOfDay": "night",
+          "camera": "zoom_in",
+          "characters": [
+            {
+              "id": "neo",
+              "name": "นีโอ",
+              "role": "main",
+              "archetype": "tech_host",
+              "position": "left",
+              "flip": false,
+              "expression": "shock",
+              "pose": "point",
+              "prop": "ai_orb",
+              "shirtColor": "#1E293B",
+              "accentColor": "#06B6D4",
+              "hairColor": "#111827",
+              "speaking": true
+            },
+            {
+              "id": "b1t",
+              "name": "บิท (AI Bot)",
+              "role": "npc",
+              "archetype": "ai_bot",
+              "position": "right",
+              "flip": true,
+              "expression": "happy",
+              "pose": "idle",
+              "prop": "chip",
+              "accentColor": "#22D3EE",
+              "speaking": false
+            }
+          ],
+          "callout": {
+            "text": "AI ลงมือทำเองได้แล้ว!",
+            "style": "shout",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 1,
+            "value": 5,
+            "delta": 4
+          },
+          "sfx": "ding",
+          "audioPath": "",
+          "durationInFrames": 140
+        },
+        {
+          "id": "ch1-s2",
+          "narration": "แค่สั่งเป้าหมายครั้งเดียว เจ้าบิทก็วางแผน เขียนโค้ด ค้นหาข้อมูล และส่งงานเสร็จได้อัตโนมัติ!",
+          "background": "room",
+          "timeOfDay": "night",
+          "camera": "medium",
+          "characters": [
+            {
+              "id": "neo",
+              "name": "นีโอ",
+              "role": "main",
+              "archetype": "tech_host",
+              "position": "left",
+              "flip": false,
+              "expression": "happy",
+              "pose": "idle",
+              "prop": "laptop",
+              "shirtColor": "#1E293B",
+              "accentColor": "#06B6D4",
+              "hairColor": "#111827",
+              "speaking": false
+            },
+            {
+              "id": "b1t",
+              "name": "บิท (AI Bot)",
+              "role": "npc",
+              "archetype": "ai_bot",
+              "position": "right",
+              "flip": true,
+              "expression": "happy",
+              "pose": "point",
+              "prop": "phone",
+              "accentColor": "#22D3EE",
+              "speaking": true
+            }
+          ],
+          "callout": {
+            "text": "วางแผน + รันงานออโต้",
+            "style": "badge",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 2,
+            "value": 20,
+            "delta": 15
+          },
+          "sfx": "whoosh",
+          "audioPath": "",
+          "durationInFrames": 140
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "บทที่ 2: เปรียบเทียบพลังการทำงาน",
+      "scenes": [
+        {
+          "id": "ch2-s1",
+          "narration": "เทียบกันชัดๆ งานเดิมที่คนทำทั้งวัน พอใช้ AI Agent ช่วยประสานงาน ความเร็วพุ่งขึ้นกว่าสิบเท่า!",
+          "background": "office",
+          "timeOfDay": "day",
+          "camera": "wide",
+          "characters": [
+            {
+              "id": "neo",
+              "name": "นีโอ",
+              "role": "main",
+              "archetype": "tech_host",
+              "position": "center",
+              "flip": false,
+              "expression": "happy",
+              "pose": "point",
+              "prop": "chart",
+              "shirtColor": "#1E293B",
+              "accentColor": "#06B6D4",
+              "hairColor": "#111827",
+              "speaking": true
+            }
+          ],
+          "callout": null,
+          "infoCard": {
+            "title": "เปรียบเทียบความเร็วการทำงาน",
+            "chartType": "bar",
+            "items": [
+              { "label": "ทำมือแบบเดิม", "value": "1x", "numericValue": 10, "highlight": false },
+              { "label": "ใช้ Chat AI ทั่วไป", "value": "3x", "numericValue": 30, "highlight": false },
+              { "label": "AI Agent อัตโนมัติ", "value": "10x+", "numericValue": 100, "highlight": true }
+            ],
+            "footer": "มนุษย์โฟกัสไอเดีย ปล่อยงานซ้ำให้ AI จัดการ"
+          },
+          "hudUpdate": {
+            "day": 3,
+            "value": 100,
+            "delta": 80
+          },
+          "sfx": "pop",
+          "audioPath": "",
+          "durationInFrames": 150
+        },
+        {
+          "id": "ch2-s2",
+          "narration": "AI ไม่ได้มาแทนที่คนที่รู้จักปรับตัว แต่มันคือพลังเสริมให้คนที่ใช้เป็น ก้าวนำโลกอนาคตครับ!",
+          "background": "abstract",
+          "timeOfDay": "night",
+          "camera": "zoom_out",
+          "characters": [
+            {
+              "id": "neo",
+              "name": "นีโอ",
+              "role": "main",
+              "archetype": "tech_host",
+              "position": "left",
+              "flip": false,
+              "expression": "happy",
+              "pose": "point",
+              "prop": "ai_orb",
+              "shirtColor": "#1E293B",
+              "accentColor": "#06B6D4",
+              "hairColor": "#111827",
+              "speaking": true
+            },
+            {
+              "id": "dev",
+              "name": "ดร.มายด์",
+              "role": "npc",
+              "archetype": "dev_npc",
+              "position": "right",
+              "flip": true,
+              "expression": "happy",
+              "pose": "idle",
+              "prop": "laptop",
+              "shirtColor": "#334155",
+              "accentColor": "#A855F7",
+              "hairColor": "#2D1B18",
+              "speaking": false
+            }
+          ],
+          "callout": {
+            "text": "ใช้ AI ให้เป็น = ชนะ!",
+            "style": "shout",
+            "position": "top"
+          },
+          "infoCard": null,
+          "hudUpdate": {
+            "day": 3,
+            "value": 100,
+            "delta": 0
+          },
+          "sfx": "success",
+          "audioPath": "",
+          "durationInFrames": 130
+        }
+      ]
+    }
+  ]
+}

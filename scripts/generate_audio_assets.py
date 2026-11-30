@@ -1,0 +1,403 @@
+#!/usr/bin/env python3
+"""
+AutoCartoon Studio - Procedural World-Class Sound Design Generator
+Generates punchy TikTok/YouTube BGM loops (cyber_beat, suspense, upbeat, chill, tense)
+and cinematic suspense SFX (riser, boom, glitch, tick, whoosh_hit, pop, ding, alert, cash, fail, success).
+"""
+
+import math
+import random
+import struct
+import wave
+from pathlib import Path
+
+SAMPLE_RATE = 44100
+
+
+def write_wav(path: Path, samples: list[float]):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "w") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SAMPLE_RATE)
+        frames = bytearray()
+        for s in samples:
+            clamped = max(-1.0, min(1.0, s))
+            frames.extend(struct.pack("<h", int(clamped * 32767)))
+        wf.writeframes(bytes(frames))
+
+
+def sine(freq: float, t: float) -> float:
+    return math.sin(2.0 * math.pi * freq * t)
+
+
+def triangle(freq: float, t: float) -> float:
+    return (2.0 / math.pi) * math.asin(math.sin(2.0 * math.pi * freq * t))
+
+
+def saw(freq: float, t: float) -> float:
+    x = (t * freq) % 1.0
+    return 2.0 * x - 1.0
+
+
+def soft_clip(x: float) -> float:
+    return math.tanh(x * 1.35)
+
+
+def envelope(t: float, dur: float, attack: float = 0.01, release: float = 0.08) -> float:
+    if t < attack:
+        return t / max(attack, 1e-6)
+    if t > dur - release:
+        return max(0.0, (dur - t) / max(release, 1e-6))
+    return 1.0
+
+
+def gen_bgm_loop(mode: str, duration_sec: float = 16.0) -> list[float]:
+    n = int(SAMPLE_RATE * duration_sec)
+    samples = [0.0] * n
+    rng = random.Random(101)
+
+    if mode == "cyber_beat":
+        # Modern 126 BPM dark-cyber TikTok tech pulse: punchy sub-kick, crisp hi-hat, muted minor synth arp
+        bpm = 126.0
+        beat_dur = 60.0 / bpm
+        sub_dur = beat_dur / 2.0  # 8th notes
+        # A minor / F / C / G progression (root bass + clean arp)
+        roots = [110.0, 87.31, 130.81, 98.0]
+        arp_ratios = [1.0, 1.5, 2.0, 1.189, 1.5, 2.0, 2.378, 1.5]
+
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            beat_idx = int(t / beat_dur)
+            step_idx = int(t / sub_dur)
+            local_beat = t % beat_dur
+            local_step = t % sub_dur
+            bar_idx = (beat_idx // 4) % len(roots)
+            root = roots[bar_idx]
+
+            # 808-style tight kick on beats 0, 2 (and syncopated 2.5)
+            kick = 0.0
+            if beat_idx % 4 in (0, 2):
+                k_freq = 44.0 + 95.0 * math.exp(-local_beat * 34.0)
+                kick = 0.42 * math.exp(-local_beat * 11.0) * sine(k_freq, local_beat)
+
+            # Crisp electronic hi-hat on 8th notes (low level, leaves voice pocket clear)
+            hat = 0.0
+            if local_step < 0.035:
+                hat_amp = 0.09 if step_idx % 2 == 1 else 0.05
+                hat = hat_amp * math.exp(-local_step * 95.0) * rng.uniform(-1.0, 1.0)
+
+            # Subtle pulsing synth arp (kept warm so Thai speech pops on top)
+            arp_freq = root * arp_ratios[step_idx % len(arp_ratios)] * 2.0
+            arp_env = math.exp(-local_step * 9.5)
+            arp = 0.14 * arp_env * triangle(arp_freq, t)
+
+            # Warm deep sub-bass sustain
+            bass = 0.18 * sine(root * 0.5, t) * (0.7 + 0.3 * math.exp(-local_beat * 4.0))
+
+            samples[i] = soft_clip((kick + hat + arp + bass) * 0.72)
+
+    elif mode == "suspense":
+        # Cinematic Netflix/TikTok mystery & suspense pulse (deep heartbeat bass + tension pad + soft tick)
+        bpm = 112.0
+        beat_dur = 60.0 / bpm
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            beat_idx = int(t / beat_dur)
+            local_b = t % beat_dur
+
+            # Deep double heartbeat sub-pulse every 2 beats
+            hb = 0.0
+            if beat_idx % 2 == 0:
+                hb = 0.36 * math.exp(-local_b * 10.0) * sine(52.0 + 28.0 * math.exp(-local_b * 24.0), local_b)
+                if local_b > 0.18:
+                    dt = local_b - 0.18
+                    hb += 0.24 * math.exp(-dt * 12.0) * sine(46.0 + 22.0 * math.exp(-dt * 24.0), dt)
+
+            # Subtle dark drone pad (D minor 9th tension)
+            swell = 0.55 + 0.45 * math.sin(2.0 * math.pi * t / 8.0)
+            drone = (
+                0.12 * sine(73.42, t)
+                + 0.07 * sine(110.0, t)
+                + 0.045 * sine(174.61, t)
+                + 0.03 * sine(164.81, t)
+            ) * swell
+
+            # Soft rhythmic suspense clock tick
+            tick = 0.0
+            if local_b < 0.018:
+                tf = 2600.0 if beat_idx % 2 == 0 else 1950.0
+                tick = 0.11 * math.exp(-local_b * 180.0) * sine(tf, local_b)
+
+            samples[i] = soft_clip((hb + drone + tick) * 0.75)
+
+    elif mode == "upbeat":
+        chords = [
+            (261.63, 329.63, 392.00),
+            (196.00, 246.94, 293.66),
+            (220.00, 261.63, 329.63),
+            (174.61, 220.00, 261.63),
+        ]
+        bpm = 122.0
+        beat_dur = 60.0 / bpm
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            beat_idx = int(t / beat_dur)
+            chord = chords[(beat_idx // 4) % len(chords)]
+            local_t = t % beat_dur
+            pluck = math.exp(-local_t * 6.5)
+            note = chord[beat_idx % len(chord)]
+            bass = chord[0] / 2.0
+            kick = 0.22 * math.exp(-local_t * 14.0) * sine(55.0 + 70.0 * math.exp(-local_t * 30.0), local_t) if beat_idx % 2 == 0 else 0.0
+            val = (
+                0.20 * pluck * triangle(note * 2.0, t)
+                + 0.12 * math.exp(-local_t * 3.0) * sine(bass, t)
+                + 0.05 * sine(chord[1], t)
+                + kick
+            )
+            samples[i] = soft_clip(val * 0.68)
+
+    elif mode == "chill":
+        chords = [
+            (174.61, 220.00, 261.63, 329.63),
+            (164.81, 196.00, 246.94, 293.66),
+            (146.83, 174.61, 220.00, 261.63),
+            (130.81, 164.81, 196.00, 246.94),
+        ]
+        bar_dur = 4.0
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            chord = chords[int(t / bar_dur) % len(chords)]
+            local_t = t % bar_dur
+            env = math.sin(math.pi * min(1.0, local_t / bar_dur)) ** 0.4
+            pad = sum(sine(f, t) for f in chord) / len(chord)
+            samples[i] = pad * env * 0.35
+
+    else:  # tense
+        notes = [146.83, 146.83, 174.61, 164.81]
+        step_dur = 0.5
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            idx = int(t / step_dur)
+            f = notes[idx % len(notes)]
+            local_t = t % step_dur
+            pulse = math.exp(-local_t * 5.0)
+            samples[i] = (0.25 * pulse * sine(f, t) + 0.12 * sine(f / 2.0, t)) * 0.6
+
+    # Smooth loop boundaries
+    fade = int(SAMPLE_RATE * 0.08)
+    for i in range(fade):
+        w = i / fade
+        samples[i] *= w
+        samples[n - 1 - i] *= w
+    return samples
+
+
+def gen_sfx(kind: str) -> list[float]:
+    rng = random.Random(42)
+
+    if kind == "riser":
+        # 2.3s cinematic ascending tension riser (white noise sweep + rising synth + shimmer)
+        dur = 2.3
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        prev = 0.0
+        phase = 0.0
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            prog = t / dur
+            # Exponential build peaking just before end, abrupt breath cut at tail
+            amp = (prog ** 2.1) * (1.0 if prog < 0.96 else (1.0 - prog) / 0.04)
+            freq = 160.0 * (2.0 ** (prog * 3.1))
+            phase += 2.0 * math.pi * freq / SAMPLE_RATE
+            tone = 0.42 * math.sin(phase) + 0.22 * math.sin(phase * 1.5)
+            # Swept filtered noise
+            alpha = 0.02 + 0.45 * (prog ** 1.8)
+            noise = rng.uniform(-1.0, 1.0)
+            prev = prev + alpha * (noise - prev)
+            out.append(soft_clip(amp * (tone + 0.72 * prev) * 0.82))
+        return out
+
+    if kind == "boom":
+        # 0.95s cinematic sub-bass drop impact (instant transient + deep sub sweep 125Hz -> 32Hz)
+        dur = 0.95
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        phase = 0.0
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            freq = 32.0 + 98.0 * math.exp(-t * 15.0)
+            phase += 2.0 * math.pi * freq / SAMPLE_RATE
+            sub = math.sin(phase) * math.exp(-t * 3.4)
+            # Punchy chest transient in first 45ms
+            punch = (
+                0.65 * math.exp(-t * 55.0) * rng.uniform(-1.0, 1.0)
+                if t < 0.06
+                else 0.0
+            )
+            val = soft_clip((0.92 * sub + punch) * envelope(t, dur, 0.003, 0.14))
+            out.append(val)
+        return out
+
+    if kind == "glitch":
+        # 0.34s futuristic cyber glitch burst
+        dur = 0.34
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        slice_len = int(SAMPLE_RATE * 0.028)
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            s_idx = i // slice_len
+            if s_idx % 3 == 1:
+                # Micro stutter silence/crackle
+                val = 0.18 * rng.uniform(-1.0, 1.0)
+            else:
+                f = [920.0, 1480.0, 410.0, 2150.0, 680.0][s_idx % 5]
+                raw = saw(f, t) + 0.55 * rng.uniform(-1.0, 1.0)
+                # 4-bit quantization crunch
+                val = round(raw * 6.0) / 6.0
+            out.append(0.62 * envelope(t, dur, 0.004, 0.05) * val)
+        return out
+
+    if kind == "tick":
+        # 2.0s rhythmic suspense stopwatch tick-tock (4 ticks at 120 BPM)
+        dur = 2.0
+        n = int(SAMPLE_RATE * dur)
+        out = [0.0] * n
+        for beat in range(4):
+            start_idx = int(beat * 0.5 * SAMPLE_RATE)
+            freq = 2850.0 if beat % 2 == 0 else 2100.0
+            for j in range(int(0.08 * SAMPLE_RATE)):
+                idx = start_idx + j
+                if idx >= n:
+                    break
+                dt = j / SAMPLE_RATE
+                click = math.exp(-dt * 145.0) * (sine(freq, dt) + 0.4 * sine(freq * 1.7, dt))
+                thump = 0.35 * math.exp(-dt * 28.0) * sine(65.0, dt)
+                out[idx] = soft_clip(0.75 * click + thump)
+        return out
+
+    if kind == "whoosh_hit":
+        # 0.48s fast sweeping air whoosh snapping into a crisp transition impact
+        dur = 0.48
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        prev = 0.0
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            if t < 0.24:
+                p = t / 0.24
+                alpha = 0.06 + 0.38 * p
+                prev = prev + alpha * (rng.uniform(-1.0, 1.0) - prev)
+                out.append(0.78 * (p ** 1.3) * prev)
+            else:
+                dt = t - 0.24
+                hit = math.exp(-dt * 18.0) * sine(95.0 - 45.0 * min(1.0, dt * 8.0), dt)
+                air = math.exp(-dt * 12.0) * prev * 0.4
+                prev = prev + 0.15 * (rng.uniform(-1.0, 1.0) - prev)
+                out.append(soft_clip(0.85 * hit + air))
+        return out
+
+    if kind == "pop":
+        dur = 0.16
+        n = int(SAMPLE_RATE * dur)
+        return [
+            0.72 * envelope(i / SAMPLE_RATE, dur, 0.004, 0.1)
+            * sine(360 + 620 * (i / n), i / SAMPLE_RATE)
+            for i in range(n)
+        ]
+
+    if kind == "cash":
+        dur = 0.55
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            if t < 0.12:
+                val = sine(1567.98, t) * math.exp(-t * 14)
+            else:
+                dt = t - 0.12
+                val = (sine(2093.0, dt) + 0.5 * sine(3135.96, dt)) * math.exp(-dt * 8)
+            out.append(0.65 * val)
+        return out
+
+    if kind == "whoosh":
+        dur = 0.34
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        prev = 0.0
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            env = math.sin(math.pi * (t / dur))
+            noise = rng.uniform(-1.0, 1.0)
+            alpha = 0.08 + 0.36 * env
+            prev = prev + alpha * (noise - prev)
+            out.append(0.75 * env * prev)
+        return out
+
+    if kind == "ding":
+        dur = 0.65
+        n = int(SAMPLE_RATE * dur)
+        return [
+            0.65 * math.exp(-(i / SAMPLE_RATE) * 5.5)
+            * (sine(1046.5, i / SAMPLE_RATE) + 0.35 * sine(2093.0, i / SAMPLE_RATE))
+            for i in range(n)
+        ]
+
+    if kind == "alert":
+        dur = 0.44
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            f = 920.0 if (int(t / 0.11) % 2 == 0) else 690.0
+            out.append(0.55 * envelope(t, dur, 0.008, 0.06) * triangle(f, t))
+        return out
+
+    if kind == "fail":
+        dur = 0.58
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            f = 392.0 - 210.0 * (t / dur)
+            out.append(0.6 * envelope(t, dur, 0.01, 0.14) * triangle(f, t))
+        return out
+
+    # success
+    dur = 0.65
+    n = int(SAMPLE_RATE * dur)
+    notes = [(0.0, 523.25), (0.12, 659.25), (0.24, 783.99), (0.36, 1046.5)]
+    out = [0.0] * n
+    for start, freq in notes:
+        s_idx = int(start * SAMPLE_RATE)
+        for i in range(s_idx, n):
+            dt = (i - s_idx) / SAMPLE_RATE
+            out[i] += 0.35 * math.exp(-dt * 7.0) * sine(freq, dt)
+    return out
+
+
+def main():
+    base = Path(__file__).resolve().parent.parent / "public" / "assets"
+    for mode in ("cyber_beat", "suspense", "upbeat", "chill", "tense"):
+        write_wav(base / "bgm" / f"{mode}.wav", gen_bgm_loop(mode))
+    for sfx in (
+        "riser",
+        "boom",
+        "glitch",
+        "tick",
+        "whoosh_hit",
+        "pop",
+        "cash",
+        "whoosh",
+        "ding",
+        "alert",
+        "fail",
+        "success",
+    ):
+        write_wav(base / "sfx" / f"{sfx}.wav", gen_sfx(sfx))
+    print(f"Generated upgraded studio sound design assets in {base}")
+
+
+if __name__ == "__main__":
+    main()

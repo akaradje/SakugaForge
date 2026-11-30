@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": [
+    "shared/**/*.ts",
+    "connectors/**/*.ts",
+    "pipeline/**/*.ts",
+    "remotion/**/*.ts",
+    "remotion/**/*.tsx",
+    "dashboard/**/*.ts",
+    "scripts/**/*.ts"
+  ],
+  "exclude": ["node_modules", "output", "dist"]
+}

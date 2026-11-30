@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCartoon Studio — ระบบผลิตวิดีโอการ์ตูน 2D อัตโนมัติ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">2D</div>
+      <div>
+        <h1>AutoCartoon Studio</h1>
+        <p>Pure-Code 2D Vector Cartoon Production Engine</p>
+      </div>
+    </div>
+    <div class="status-pill" id="envBadge">พร้อมทำงาน</div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Column: Generator Control Panel -->
+    <section class="panel control-panel">
+      <div class="panel-header">
+        <h2>สร้างตอนใหม่</h2>
+        <div class="mode-toggle" role="tablist">
+          <button type="button" class="mode-btn active" data-mode="ai">โหมด AI อัตโนมัติ</button>
+          <button type="button" class="mode-btn" data-mode="json">นำเข้า JSON เอง</button>
+        </div>
+      </div>
+
+      <form id="generateForm">
+        <!-- AI Mode Block -->
+        <div id="aiModeSection">
+          <label class="field">
+            <span>ชื่อเรื่อง / แนวคิดตอนต่อไป</span>
+            <textarea
+              id="topicInput"
+              rows="3"
+              placeholder="เช่น: AI Agent ปี 2026 ทำงานแทนมนุษย์ได้จริงไหม? หรือ Quantum Computing จะเปลี่ยนโลกยังไง?"
+            ></textarea>
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>รูปแบบวิดีโอ</span>
+              <select id="formatSelect">
+                <option value="9:16" selected>TikTok / Shorts แนวตั้ง (9:16 — 1080x1920 Safe Zone)</option>
+                <option value="16:9">YouTube แนวนอน (16:9 — 1920x1080)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>ความยาวเป้าหมาย</span>
+              <select id="durationSelect">
+                <option value="0.5">30 วินาที (ทดสอบเร็ว)</option>
+                <option value="1" selected>1 นาที (สั้นกระชับ)</option>
+                <option value="5">5 นาที (คลิปเต็ม)</option>
+                <option value="15">15 นาที (เจาะลึกยาว)</option>
+              </select>
+            </label>
+          </div>
+
+          <details class="advanced-box">
+            <summary>ตั้งค่า AI Provider (Gemini / DeepSeek / OpenAI / Ollama)</summary>
+            <div class="grid-2" style="margin-top: 12px;">
+              <label class="field">
+                <span>Provider</span>
+                <select id="providerSelect">
+                  <option value="gemini">Google Gemini</option>
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="ollama">Local Ollama (ฟรี)</option>
+                  <option value="custom">Custom OpenAI-Compatible</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Model (เว้นว่างใช้ค่าเริ่มต้น)</span>
+                <input id="modelInput" type="text" placeholder="เช่น gemini-2.5-flash" />
+              </label>
+            </div>
+            <label class="field">
+              <span>API Key (เว้นว่างเพื่อใช้จากไฟล์ .env)</span>
+              <input id="apiKeyInput" type="password" placeholder="ใส่ API Key หรือเว้นว่างหากตั้งไว้ใน .env แล้ว" />
+            </label>
+          </details>
+        </div>
+
+        <!-- JSON Mode Block -->
+        <div id="jsonModeSection" class="hidden">
+          <div class="json-toolbar">
+            <span>วาง JSON บท EpisodeScript หรืออัปโหลดไฟล์</span>
+            <div class="json-actions">
+              <button type="button" class="btn-small" id="loadSampleBtn">โหลดตัวอย่าง 30 วิ</button>
+              <label class="btn-small file-btn">
+                อัปโหลด .json
+                <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+              </label>
+            </div>
+          </div>
+          <textarea
+            id="jsonInput"
+            rows="10"
+            class="code-textarea"
+            placeholder='{"title": "...", "format": "16:9", "chapters": [...]}'
+          ></textarea>
+          <div class="grid-2" style="margin-top: 12px;">
+            <label class="field">
+              <span>บังคับสัดส่วนภาพ</span>
+              <select id="jsonFormatSelect">
+                <option value="9:16" selected>TikTok / Shorts (9:16 Safe Zone)</option>
+                <option value="16:9">YouTube (16:9)</option>
+              </select>
+            </label>
+            <div class="hint-note">
+              โหมดนี้ไม่ต้องเสียค่า API ภายนอก เหมาะสำหรับใช้คู่กับคำสั่ง <code>/new-episode</code> ใน Antigravity
+            </div>
+          </div>
+        </div>
+
+        <!-- Shared Voice Option -->
+        <label class="field" style="margin-top: 14px;">
+          <span>เสียงพากย์ภาษาไทย (แยกเสียงตามวัย + Studio Vocal Mastering)</span>
+          <select id="voiceSelect"></select>
+        </label>
+
+        <button type="submit" class="btn-primary" id="submitBtn">
+          🚀 สร้างวิดีโออัตโนมัติ
+        </button>
+      </form>
+
+      <!-- Live Pipeline Progress -->
+      <div id="progressCard" class="progress-card hidden">
+        <div class="stepper">
+          <div class="step" data-step="1"><span>1</span>เขียนบท</div>
+          <div class="step" data-step="2"><span>2</span>สร้างเสียง</div>
+          <div class="step" data-step="3"><span>3</span>เรนเดอร์ฉาก</div>
+          <div class="step" data-step="4"><span>4</span>รวมไฟล์</div>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-status" id="progressMessage">กำลังเตรียมระบบ...</div>
+        <div class="log-box" id="logBox"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Preview + History -->
+    <section class="right-col">
+      <div class="panel preview-panel">
+        <div class="panel-header">
+          <h2 id="previewTitle">พรีวิววิดีโอ</h2>
+          <div class="download-actions hidden" id="downloadActions">
+            <a id="downloadVideoBtn" class="btn-download" download>⬇ ดาวน์โหลด .MP4</a>
+            <a id="downloadThumbBtn" class="btn-download secondary" download>🖼 ดาวน์โหลดปก .PNG</a>
+          </div>
+        </div>
+
+        <div id="previewEmpty" class="preview-empty">
+          <div class="empty-icon">🎬</div>
+          <p>เมื่อสร้างวิดีโอเสร็จ วิดีโอและภาพปกจะปรากฏที่นี่ทันที</p>
+        </div>
+
+        <div id="previewContent" class="preview-content hidden">
+          <div class="media-grid">
+            <div class="video-wrap">
+              <video id="videoPlayer" controls playsinline></video>
+            </div>
+            <div class="thumb-wrap">
+              <div class="thumb-label">ภาพปกอัตโนมัติ (Thumbnail)</div>
+              <img id="thumbPreview" alt="Episode Thumbnail" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel history-panel">
+        <div class="panel-header">
+          <h2>ประวัติตอนที่เคยสร้างทั้งหมด</h2>
+          <button type="button" class="btn-small" id="refreshHistoryBtn">รีเฟรช</button>
+        </div>
+        <div id="historyList" class="history-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
