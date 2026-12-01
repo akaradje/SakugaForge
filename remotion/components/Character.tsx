@@ -11,6 +11,7 @@ interface CharacterProps {
   character: SceneCharacter;
   scale?: number;
   animateEntrance?: boolean;
+  voiceAmp?: number;
 }
 
 const INK = '#0F172A';
@@ -44,6 +45,35 @@ const PropGraphic: React.FC<{
   const pulse = 0.78 + 0.22 * Math.sin(frame * 0.22);
 
   if (prop === 'none') return null;
+
+  if (prop === 'camera') {
+    // Detailed Sony a6700 Mirrorless Camera + 16-50mm Lens + Red REC tally
+    return (
+      <g transform="translate(232, 260) rotate(-6)">
+        {/* Top EVF & hot-shoe dial */}
+        <rect x="10" y="-8" width="28" height="12" rx="4" fill="#1E293B" stroke={INK} strokeWidth="3.5" />
+        <rect x="64" y="-6" width="14" height="8" rx="3" fill="#64748B" stroke={INK} strokeWidth="3" />
+        {/* Main Magnesium Body */}
+        <rect x="0" y="2" width="92" height="58" rx="10" fill="#1E293B" stroke={INK} strokeWidth="4.5" />
+        {/* Right textured grip */}
+        <rect x="66" y="4" width="24" height="54" rx="8" fill="#0F172A" />
+        {/* Sony E-mount Signature Orange Ring + 16-50mm Lens */}
+        <circle cx="42" cy="33" r="24" fill="#0F172A" stroke="#F97316" strokeWidth="3.2" />
+        <circle cx="42" cy="33" r="18" fill="#1E293B" stroke={INK} strokeWidth="3" />
+        <circle cx="42" cy="33" r="11" fill="#0EA5E9" fillOpacity="0.6" />
+        <circle cx="38" cy="28" r="4" fill="#FFFFFF" opacity="0.85" />
+        <circle cx="47" cy="38" r="2.2" fill="#FDE047" opacity="0.7" />
+        {/* Blinking Red REC Tally LED */}
+        <circle
+          cx="14"
+          cy="14"
+          r="4.2"
+          fill="#EF4444"
+          opacity={Math.sin(frame * 0.25) > -0.2 ? 1 : 0.25}
+        />
+      </g>
+    );
+  }
 
   if (prop === 'ai_orb') {
     return (
@@ -225,7 +255,8 @@ const AIBotSVG: React.FC<{
   character: SceneCharacter;
   frame: number;
   neon: string;
-}> = ({ character, frame, neon }) => {
+  voiceAmp?: number;
+}> = ({ character, frame, neon, voiceAmp }) => {
   const isSleeping = character.pose === 'sleep';
   const isPointing = character.pose === 'point';
   const isWalking = character.pose === 'walk';
@@ -236,7 +267,9 @@ const AIBotSVG: React.FC<{
   const isBlinking = !isSleeping && frame % 96 >= 92;
   const talkLevel =
     character.speaking !== false && !isSleeping
-      ? Math.abs(Math.sin(frame * 0.55))
+      ? typeof voiceAmp === 'number'
+        ? voiceAmp
+        : Math.abs(Math.sin(frame * 0.55))
       : 0;
 
   const eyeColor =
@@ -476,6 +509,7 @@ export const Character: React.FC<CharacterProps> = ({
   character,
   scale = 1,
   animateEntrance = true,
+  voiceAmp,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -503,25 +537,78 @@ export const Character: React.FC<CharacterProps> = ({
           display: 'inline-block',
         }}
       >
-        <AIBotSVG character={character} frame={frame} neon={neon} />
+        <AIBotSVG character={character} frame={frame} neon={neon} voiceAmp={voiceAmp} />
       </div>
     );
   }
 
   const isHost = archetype === 'tech_host';
+  const isTop = archetype === 'top_filmmaker';
+  const isTopChild = archetype === 'top_child';
+  const isPartner = archetype === 'partner_female';
+
   const jacketColor =
-    character.shirtColor || (isHost ? '#1E293B' : '#334155');
-  const jacketShade = isHost ? '#0F172A' : '#1E293B';
-  const innerTee = isHost ? '#F8FAFC' : '#E2E8F0';
+    character.shirtColor ||
+    (isTop
+      ? '#CBD5E1'
+      : isTopChild
+        ? '#0D9488'
+        : isPartner
+          ? '#FFF7ED'
+          : isHost
+            ? '#1E293B'
+            : '#334155');
+  const jacketShade = isTop
+    ? '#94A3B8'
+    : isTopChild
+      ? '#0F766E'
+      : isPartner
+        ? '#FED7AA'
+        : isHost
+          ? '#0F172A'
+          : '#1E293B';
+  const innerTee = isTop
+    ? '#111827'
+    : isTopChild
+      ? '#0D9488'
+      : isPartner
+        ? '#FFF7ED'
+        : isHost
+          ? '#F8FAFC'
+          : '#E2E8F0';
   const hairColor =
-    character.hairColor || (isHost ? '#111827' : '#3E2723');
-  const skinColor = isHost ? '#FDE4C8' : '#F7D3B1';
-  const skinShadow = isHost ? '#EBC39D' : '#DFB38D';
-  const pantsColor = isHost ? '#0F172A' : '#1E293B';
+    character.hairColor ||
+    (isTop || isTopChild ? '#111827' : isPartner ? '#1F1614' : isHost ? '#111827' : '#3E2723');
+  const skinColor =
+    isTop || isTopChild
+      ? '#E8B88C'
+      : isPartner
+        ? '#F4C9A4'
+        : isHost
+          ? '#FDE4C8'
+          : '#F7D3B1';
+  const skinShadow =
+    isTop || isTopChild
+      ? '#CE986A'
+      : isPartner
+        ? '#DCA77F'
+        : isHost
+          ? '#EBC39D'
+          : '#DFB38D';
+  const pantsColor = isTop
+    ? '#111827'
+    : isTopChild
+      ? '#1E3A5F'
+      : isPartner
+        ? '#334155'
+        : isHost
+          ? '#0F172A'
+          : '#1E293B';
 
   const isWalking = character.pose === 'walk';
   const isSleeping = character.pose === 'sleep';
   const isPointing = character.pose === 'point';
+  const isHoldingHands = character.pose === 'hold_hands';
 
   const walkCycle = Math.sin(frame * 0.32);
   const idleBob = isSleeping ? 0 : Math.sin(frame * 0.13) * 4.5;
@@ -529,28 +616,34 @@ export const Character: React.FC<CharacterProps> = ({
   const bodyY = idleBob + walkBob;
 
   const isBlinking = !isSleeping && frame % 102 >= 98;
+  // Real Audio-Reactive Lip Sync when voiceAmp is provided (mouth closes naturally during breaths!)
   const talkOpen =
     character.speaking !== false && !isSleeping
-      ? Math.abs(Math.sin(frame * 0.56)) > 0.44
+      ? typeof voiceAmp === 'number'
+        ? voiceAmp > 0.14
+        : Math.abs(Math.sin(frame * 0.56)) > 0.44
       : false;
 
   const leftLegAngle = isWalking ? walkCycle * 20 : 0;
   const rightLegAngle = isWalking ? -walkCycle * 20 : 0;
   const leftArmAngle = isWalking ? -walkCycle * 18 : isSleeping ? 14 : 5;
-  const rightArmAngle = isPointing
-    ? -62
-    : character.prop !== 'none'
-      ? -34
-      : isWalking
-        ? walkCycle * 18
-        : -5;
+  const rightArmAngle = isHoldingHands
+    ? -42
+    : isPointing
+      ? -62
+      : character.prop !== 'none'
+        ? -34
+        : isWalking
+          ? walkCycle * 18
+          : -5;
 
   const visorPulse = 0.7 + 0.3 * Math.sin(frame * 0.18);
+  const childScaleFactor = isTopChild ? 0.78 : 1;
 
   return (
     <div
       style={{
-        transform: `scale(${enter * scale}) scaleX(${character.flip ? -1 : 1})`,
+        transform: `scale(${enter * scale * childScaleFactor}) scaleX(${character.flip ? -1 : 1})`,
         transformOrigin: 'bottom center',
         display: 'inline-block',
       }}
@@ -573,6 +666,17 @@ export const Character: React.FC<CharacterProps> = ({
               : `translate(0, ${bodyY})`
           }
         >
+          {/* Back Long Flowing Hair Layer for Partner Character */}
+          {isPartner && (
+            <path
+              d="M114,108 C100,154 96,222 108,268 C132,276 248,276 272,268 C284,222 280,154 266,108 C252,58 228,36 190,36 C152,36 128,58 114,108 Z"
+              fill={hairColor}
+              stroke={INK}
+              strokeWidth={OUTER_STROKE}
+              strokeLinejoin="round"
+            />
+          )}
+
           {/* Left Leg + Modern Chunky Tech Sneaker */}
           <g transform={`rotate(${leftLegAngle} 162 340)`}>
             <path
@@ -661,7 +765,87 @@ export const Character: React.FC<CharacterProps> = ({
               strokeWidth={DETAIL_STROKE}
             />
 
-            {isHost ? (
+            {isTop ? (
+              <>
+                {/* Top's Iconic Open Light-Grey Campus/Workshop Shirt over Black Graphic Tee */}
+                <path
+                  d="M156,204 L168,236 L165,352"
+                  fill="none"
+                  stroke={INK}
+                  strokeWidth="3.5"
+                />
+                <path
+                  d="M224,204 L212,236 L215,352"
+                  fill="none"
+                  stroke={INK}
+                  strokeWidth="3.5"
+                />
+                {/* Subtle White/Silver Graphic Print on Inner Black Tee */}
+                <path
+                  d="M180,256 C186,244 200,248 198,264 C196,278 182,284 180,298"
+                  fill="none"
+                  stroke="#E2E8F0"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  opacity="0.85"
+                />
+                <rect x="177" y="310" width="26" height="5" rx="2" fill="#E2E8F0" opacity="0.7" />
+                <rect x="181" y="320" width="18" height="4" rx="2" fill="#E2E8F0" opacity="0.55" />
+                {/* Shirt Collar + Campus Crest Emblem + Pocket */}
+                <path
+                  d="M152,204 L170,228 L162,236 L142,216 Z"
+                  fill={jacketColor}
+                  stroke={INK}
+                  strokeWidth={DETAIL_STROKE}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M228,204 L210,228 L218,236 L238,216 Z"
+                  fill={jacketColor}
+                  stroke={INK}
+                  strokeWidth={DETAIL_STROKE}
+                  strokeLinejoin="round"
+                />
+                {/* Small Gold-Orange Campus/Studio Crest on Right Chest */}
+                <circle cx="146" cy="252" r="7" fill="#EA580C" stroke={INK} strokeWidth="2.2" />
+                <circle cx="146" cy="252" r="2.8" fill="#FDE047" />
+                {/* Left Chest Pocket */}
+                <rect x="220" y="256" width="22" height="24" rx="4" fill={jacketColor} stroke={INK} strokeWidth="2.6" />
+              </>
+            ) : isTopChild ? (
+              <>
+                {/* Young Top's Warm Striped Kid T-Shirt (Teal & Amber) + Curious Star Badge */}
+                <rect x="134" y="246" width="112" height="16" rx="4" fill="#FDE68A" opacity="0.92" />
+                <rect x="134" y="280" width="112" height="12" rx="4" fill="#F59E0B" opacity="0.88" />
+                <path
+                  d="M168,204 Q190,224 212,204"
+                  fill="none"
+                  stroke="#FFFBEB"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+                {/* Little Golden Star Sketch Emblem on Chest */}
+                <polygon
+                  points="190,226 194,236 205,237 196,243 199,254 190,248 181,254 184,243 175,237 186,236"
+                  fill="#FACC15"
+                  stroke={INK}
+                  strokeWidth="2.2"
+                />
+              </>
+            ) : isPartner ? (
+              <>
+                {/* Elegant Warm Cream/Amber Blouse Collar & Soft Waist Detail */}
+                <path
+                  d="M168,204 Q190,226 212,204"
+                  fill="none"
+                  stroke={INK}
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+                <circle cx="190" cy="242" r="4" fill="#F59E0B" stroke={INK} strokeWidth="2" />
+                <circle cx="190" cy="272" r="4" fill="#F59E0B" stroke={INK} strokeWidth="2" />
+              </>
+            ) : isHost ? (
               <>
                 {/* Glowing Tech Emblem on inner shirt */}
                 <polygon
@@ -835,11 +1019,29 @@ export const Character: React.FC<CharacterProps> = ({
             )}
 
             {/* Dev NPC Smart Glasses */}
-            {!isHost && (
+            {!isHost && !isTop && !isTopChild && !isPartner && (
               <g>
                 <rect x="143" y="109" width="38" height="29" rx="9" fill="#38BDF8" fillOpacity="0.14" stroke={INK} strokeWidth="3.6" />
                 <rect x="199" y="109" width="38" height="29" rx="9" fill="#38BDF8" fillOpacity="0.14" stroke={INK} strokeWidth="3.6" />
                 <line x1="181" y1="122" x2="199" y2="122" stroke={INK} strokeWidth="3.6" />
+              </g>
+            )}
+
+            {/* Top's Signature Mustache & Subtle Goatee (from photo reference) */}
+            {isTop && (
+              <g>
+                <path
+                  d="M166,153 Q178,144 190,149 Q202,144 214,153 Q202,155 190,153 Q178,155 166,153 Z"
+                  fill="#1F2937"
+                  stroke={INK}
+                  strokeWidth="2.2"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M177,178 Q190,185 203,178 Q198,187 190,188 Q182,187 177,178 Z"
+                  fill="#1F2937"
+                  opacity="0.88"
+                />
               </g>
             )}
 
@@ -894,7 +1096,62 @@ export const Character: React.FC<CharacterProps> = ({
             )}
 
             {/* Signature Hair Silhouette */}
-            {isHost ? (
+            {isTop ? (
+              <g>
+                {/* Top's Full Swept Black Bangs (from photo reference) */}
+                <path
+                  d="M118,124 C112,68 136,34 190,32 C244,34 268,68 262,124 C252,102 240,86 226,88 C216,96 202,96 186,98 C170,100 150,96 134,104 C126,108 122,116 118,124 Z"
+                  fill={hairColor}
+                  stroke={INK}
+                  strokeWidth={OUTER_STROKE}
+                  strokeLinejoin="round"
+                />
+                {/* Swept bang parting strands */}
+                <path d="M164,74 Q188,88 214,82" fill="none" stroke="#334155" strokeWidth="3" strokeLinecap="round" opacity="0.65" />
+                {/* Subtle Warm Amber Rim-Light */}
+                <path
+                  d="M124,96 C122,60 146,35 190,33 C234,35 258,60 256,96"
+                  fill="none"
+                  stroke="#F59E0B"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  opacity="0.5"
+                />
+                {/* Top's Signature Dark Sunglasses Perched on Top of Hair! */}
+                <g transform="translate(132, 34)">
+                  <path d="M2,18 Q58,12 114,18" fill="none" stroke="#0F172A" strokeWidth="5" strokeLinecap="round" />
+                  <rect x="6" y="6" width="46" height="28" rx="12" fill="#0F172A" stroke="#334155" strokeWidth="3.5" />
+                  <line x1="16" y1="12" x2="26" y2="26" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
+                  <path d="M52,18 Q58,13 64,18" fill="none" stroke="#334155" strokeWidth="4" strokeLinecap="round" />
+                  <rect x="64" y="6" width="46" height="28" rx="12" fill="#0F172A" stroke="#334155" strokeWidth="3.5" />
+                  <line x1="74" y1="12" x2="84" y2="26" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
+                </g>
+              </g>
+            ) : isTopChild ? (
+              <g>
+                {/* Young Boy Top's Playful Swept Kid Bangs (No sunglasses, no facial hair!) */}
+                <path
+                  d="M118,124 C112,68 138,34 190,34 C242,34 268,68 262,124 C252,100 238,86 220,88 C206,96 190,94 176,98 C158,100 142,96 132,106 C126,110 122,118 118,124 Z"
+                  fill={hairColor}
+                  stroke={INK}
+                  strokeWidth={OUTER_STROKE}
+                  strokeLinejoin="round"
+                />
+                <path d="M154,54 Q188,42 222,52" fill="none" stroke="#FFFFFF" strokeWidth="3.8" strokeLinecap="round" opacity="0.25" />
+              </g>
+            ) : isPartner ? (
+              <g>
+                {/* Graceful Front Swept Side Bangs for Partner */}
+                <path
+                  d="M116,124 C114,62 146,34 190,34 C234,34 266,62 264,124 C248,96 226,80 198,78 C168,78 140,94 116,124 Z"
+                  fill={hairColor}
+                  stroke={INK}
+                  strokeWidth={OUTER_STROKE}
+                  strokeLinejoin="round"
+                />
+                <path d="M150,52 Q188,42 224,52" fill="none" stroke="#FFFFFF" strokeWidth="3.8" strokeLinecap="round" opacity="0.24" />
+              </g>
+            ) : isHost ? (
               <g>
                 {/* Dynamic spiky-swept modern creator haircut */}
                 <path

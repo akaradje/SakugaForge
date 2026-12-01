@@ -32,6 +32,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ script }) => {
       `${ch.id} ${ch.name}`.toLowerCase().includes('บิท')
   );
 
+  const isDocPortrait = firstMainChar?.archetype === 'top_filmmaker';
   const heroChar: SceneCharacter = {
     id: 'thumb-hero',
     name: firstMainChar?.name || 'นีโอ',
@@ -39,10 +40,10 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ script }) => {
     archetype: firstMainChar?.archetype || 'tech_host',
     position: 'right',
     flip: false,
-    expression: thumb?.expression || 'shock',
-    pose: 'point',
-    prop: thumb?.prop || 'ai_orb',
-    shirtColor: firstMainChar?.shirtColor || '#1E293B',
+    expression: thumb?.expression || (isDocPortrait ? 'neutral' : 'shock'),
+    pose: isDocPortrait ? 'idle' : 'point',
+    prop: thumb?.prop || (isDocPortrait ? 'camera' : 'ai_orb'),
+    shirtColor: firstMainChar?.shirtColor || (isDocPortrait ? '#CBD5E1' : '#1E293B'),
     accentColor: firstMainChar?.accentColor || primaryColor,
     hairColor: firstMainChar?.hairColor || '#111827',
     speaking: false,
@@ -72,7 +73,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ script }) => {
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#0B1120' }}>
       <Backgrounds
         background={bgType}
-        timeOfDay="night"
+        timeOfDay={bgType === 'ocean' ? 'sunset' : 'night'}
         primaryColor={primaryColor}
         accentColor={accentColor}
       />

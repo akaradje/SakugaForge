@@ -157,6 +157,59 @@ def gen_bgm_loop(mode: str, duration_sec: float = 16.0) -> list[float]:
             )
             samples[i] = soft_clip(val * 0.68)
 
+    elif mode == "doc_piano":
+        # Warm A24 / Netflix Documentary Minimal Ambient Piano + Soft Emotional Strings Swell (24s loop)
+        # Progression: Cmaj9 - Am9 - Fmaj7 - G6 (warm, contemplative, spacious)
+        duration_sec = 24.0
+        n = int(SAMPLE_RATE * duration_sec)
+        samples = [0.0] * n
+        bars = [
+            (130.81, 196.00, 246.94, 293.66, 329.63),  # Cmaj9
+            (110.00, 164.81, 220.00, 246.94, 329.63),  # Am9
+            (87.31, 130.81, 174.61, 220.00, 261.63),   # Fmaj7
+            (98.00, 146.83, 196.00, 246.94, 293.66),   # G6
+        ]
+        # Sparse contemplative piano notes (start_sec, freq, amp)
+        melody = [
+            (0.0, 261.63, 0.28), (1.8, 329.63, 0.24), (3.5, 392.00, 0.22), (5.0, 293.66, 0.20),
+            (6.0, 220.00, 0.28), (7.9, 329.63, 0.22), (9.6, 440.00, 0.20), (11.1, 392.00, 0.18),
+            (12.0, 174.61, 0.28), (13.8, 261.63, 0.23), (15.5, 329.63, 0.22), (17.0, 293.66, 0.20),
+            (18.0, 196.00, 0.26), (19.9, 293.66, 0.22), (21.6, 329.63, 0.24),
+        ]
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            bar = bars[int(t / 6.0) % len(bars)]
+            local_bar = t % 6.0
+            pad_env = math.sin(math.pi * min(1.0, local_bar / 6.0)) ** 0.55
+            # Warm muted string pad (fundamental + gentle octave)
+            pad = (
+                0.11 * sine(bar[0], t)
+                + 0.08 * sine(bar[1], t)
+                + 0.055 * sine(bar[2], t)
+                + 0.04 * sine(bar[3], t)
+            ) * pad_env
+            samples[i] = pad
+
+        # Overlay resonant felt-piano notes with soft tail decay
+        for start, freq, amp in melody:
+            s_idx = int(start * SAMPLE_RATE)
+            note_len = int(4.2 * SAMPLE_RATE)
+            for j in range(note_len):
+                idx = (s_idx + j) % n
+                dt = j / SAMPLE_RATE
+                att = min(1.0, dt / 0.015)
+                dec = math.exp(-dt * 1.15)
+                # Felt piano harmonic profile (rich fundamental, gentle 2nd/3rd)
+                piano = (
+                    0.72 * sine(freq, dt)
+                    + 0.20 * sine(freq * 2.0, dt) * math.exp(-dt * 1.8)
+                    + 0.08 * sine(freq * 3.0, dt) * math.exp(-dt * 2.6)
+                )
+                samples[idx] += amp * att * dec * piano
+
+        for i in range(n):
+            samples[i] = soft_clip(samples[i] * 0.78)
+
     elif mode == "chill":
         chords = [
             (174.61, 220.00, 261.63, 329.63),
@@ -298,6 +351,41 @@ def gen_sfx(kind: str) -> list[float]:
                 out.append(soft_clip(0.85 * hit + air))
         return out
 
+    if kind == "shutter":
+        # Crisp Sony mirrorless mechanical dual-curtain camera shutter click (~0.18s)
+        dur = 0.18
+        n = int(SAMPLE_RATE * dur)
+        out = [0.0] * n
+        for click_t, gain, freq in ((0.008, 0.85, 3400.0), (0.048, 0.65, 2400.0)):
+            s_idx = int(click_t * SAMPLE_RATE)
+            for j in range(int(0.032 * SAMPLE_RATE)):
+                idx = s_idx + j
+                if idx >= n:
+                    break
+                dt = j / SAMPLE_RATE
+                noise = rng.uniform(-1.0, 1.0)
+                snap = math.exp(-dt * 190.0) * (0.55 * noise + 0.45 * sine(freq, dt))
+                body = 0.35 * math.exp(-dt * 95.0) * sine(420.0, dt)
+                out[idx] += gain * (snap + body)
+        return [soft_clip(v) for v in out]
+
+    if kind == "ocean_wave":
+        # Gentle evening ocean wave rolling ashore (~4.5s warm filtered surf wash)
+        dur = 4.5
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        prev1 = 0.0
+        prev2 = 0.0
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            swell = math.sin(math.pi * (t / dur)) ** 1.6
+            noise = rng.uniform(-1.0, 1.0)
+            alpha = 0.015 + 0.075 * swell
+            prev1 = prev1 + alpha * (noise - prev1)
+            prev2 = prev2 + (alpha * 0.65) * (prev1 - prev2)
+            out.append(0.55 * swell * prev2)
+        return out
+
     if kind == "pop":
         dur = 0.16
         n = int(SAMPLE_RATE * dur)
@@ -379,7 +467,7 @@ def gen_sfx(kind: str) -> list[float]:
 
 def main():
     base = Path(__file__).resolve().parent.parent / "public" / "assets"
-    for mode in ("cyber_beat", "suspense", "upbeat", "chill", "tense"):
+    for mode in ("cyber_beat", "suspense", "doc_piano", "upbeat", "chill", "tense"):
         write_wav(base / "bgm" / f"{mode}.wav", gen_bgm_loop(mode))
     for sfx in (
         "riser",
@@ -387,6 +475,8 @@ def main():
         "glitch",
         "tick",
         "whoosh_hit",
+        "shutter",
+        "ocean_wave",
         "pop",
         "cash",
         "whoosh",

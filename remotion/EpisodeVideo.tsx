@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Easing,
   interpolate,
   Sequence,
   useCurrentFrame,
@@ -16,6 +17,8 @@ import { AudioMixer } from './components/AudioMixer';
 import { Backgrounds } from './components/Backgrounds';
 import { Callout } from './components/Callout';
 import { Character } from './components/Character';
+import { CinemaAtmosphere } from './components/CinemaAtmosphere';
+import { DocumentaryOverlay } from './components/DocumentaryOverlay';
 import { HUD } from './components/HUD';
 import { InfoCard } from './components/InfoCard';
 import { KineticCaptions } from './components/KineticCaptions';
@@ -36,9 +39,11 @@ function getCameraTransform(
   frame: number,
   durationInFrames: number
 ): { scale: number; translateX: number; translateY: number } {
+  // Silky cinema slider cubic ease-in-out instead of rigid linear camera motion!
   const t = interpolate(frame, [0, Math.max(1, durationInFrames - 1)], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.cubic),
   });
 
   switch (camera) {
@@ -96,14 +101,34 @@ const SceneView: React.FC<SceneViewProps> = ({
   const shake = getSuspenseShake(scene.fx, frame);
   const hasInfoCard = Boolean(scene.infoCard);
 
-  // Snappy 4-frame entry fade for punchy TikTok cuts
-  const sceneOpacity = interpolate(frame, [0, 4], [0.82, 1], {
+  // Smooth cinema cross-fade in & out
+  const fadeInFrames = scene.cinemaBars ? 12 : 4;
+  const fadeOutFrames = scene.cinemaBars ? 10 : 0;
+  const enterOp = interpolate(frame, [0, fadeInFrames], [scene.cinemaBars ? 0 : 0.82, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.quad),
   });
+  const exitOp =
+    fadeOutFrames > 0
+      ? interpolate(
+          frame,
+          [scene.durationInFrames - fadeOutFrames, scene.durationInFrames],
+          [1, 0.15],
+          { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+        )
+      : 1;
+  const sceneOpacity = Math.min(enterOp, exitOp);
+
+  // Real 30fps vocal amplitude for TRUE audio-reactive lip-sync (aligned to frame +2 audio start)
+  const audioFrame = Math.max(0, frame - 2);
+  const voiceAmp =
+    scene.voiceEnvelope && scene.voiceEnvelope.length > 0
+      ? scene.voiceEnvelope[Math.min(audioFrame, scene.voiceEnvelope.length - 1)]
+      : undefined;
 
   const getCharXPercent = (
-    pos: 'left' | 'center' | 'right',
+    pos: 'left' | 'center_left' | 'center' | 'center_right' | 'right',
     totalChars: number
   ): number => {
     if (!isVertical && hasInfoCard && totalChars === 1 && pos === 'center') {
@@ -112,18 +137,30 @@ const SceneView: React.FC<SceneViewProps> = ({
     if (isVertical) {
       // TikTok 9:16 Safe Zone: keep right character clear of right 185px button rail!
       if (pos === 'left') return 26;
+      if (pos === 'center_left') return 36;
+      if (pos === 'center_right') return 58;
       if (pos === 'right') return 66;
       return 45;
     }
-    if (pos === 'left') return 25;
-    if (pos === 'right') return 75;
+    if (pos === 'left') return 26;
+    if (pos === 'center_left') return 42.5;
+    if (pos === 'center_right') return 57.5;
+    if (pos === 'right') return 74;
     return 50;
   };
 
-  // In TikTok 9:16, elevate characters cleanly above the Kinetic Captions & bottom UI zone;
-  // when an InfoCard sits above them, scale gently so both fit cleanly in the safe center!
-  const charBottomPx = isVertical ? (hasInfoCard ? 620 : 700) : 155;
+  // Elevate characters cleanly above 1-2 line cinema subtitles (bottom 198px in cinemaBars 16:9!)
+  // so legs & shoes are NEVER covered by subtitles!
+  const charBottomPx = isVertical
+    ? hasInfoCard
+      ? 620
+      : 700
+    : scene.cinemaBars
+      ? 202
+      : 155;
   const speaker = scene.characters.find((c) => c.speaking !== false);
+  const hasHoldingHandsCouple =
+    scene.characters.filter((c) => c.pose === 'hold_hands').length >= 2;
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden', opacity: sceneOpacity }}>
@@ -164,15 +201,49 @@ const SceneView: React.FC<SceneViewProps> = ({
                 position: 'absolute',
                 left: `${leftPct}%`,
                 bottom: charBottomPx,
-                transform: 'translateX(-50%)',
+                // Subtle foreground parallax lift relative to background pan!
+                transform: `translateX(calc(-50% + ${(cam.translateX * 0.12).toFixed(1)}px))`,
                 zIndex: char.role === 'main' ? 18 : 14,
               }}
             >
-              <Character character={char} scale={charScale} />
+              <Character character={char} scale={charScale} voiceAmp={voiceAmp} />
             </div>
           );
         })}
+
+        {/* Warm Golden Heart Glow when a couple stands close holding hands */}
+        {hasHoldingHandsCouple && (
+          <div
+            style={{
+              position: 'absolute',
+              left: '50%',
+              bottom: charBottomPx + 315,
+              transform: `translateX(-50%) translateY(${Math.sin(frame * 0.08) * -8}px)`,
+              zIndex: 24,
+              pointerEvents: 'none',
+            }}
+          >
+            <svg width="74" height="68" viewBox="0 0 74 68">
+              <circle cx="37" cy="34" r="32" fill="#FDE047" opacity="0.24" />
+              <path
+                d="M37,56 C37,56 12,41 12,24 C12,15 19,9 27,9 C32,9 35,12 37,16 C39,12 42,9 47,9 C55,9 62,15 62,24 C62,41 37,56 37,56 Z"
+                fill="#FB7185"
+                stroke="#0F172A"
+                strokeWidth="3.5"
+                opacity="0.92"
+              />
+            </svg>
+          </div>
+        )}
       </AbsoluteFill>
+
+      {/* Subtle Atmospheric Cinema Particles (Golden Bokeh / Stardust / Cyber Motes) */}
+      <CinemaAtmosphere
+        background={scene.background}
+        timeOfDay={scene.timeOfDay}
+        primaryColor={primaryColor}
+        accentColor={accentColor}
+      />
 
       {/* Cinematic Visual Suspense & Pattern-Interrupt VFX */}
       <SuspenseFX
@@ -181,7 +252,18 @@ const SceneView: React.FC<SceneViewProps> = ({
         accentColor={accentColor}
       />
 
-      {/* Top-Left Chapter Pill (TikTok Safe Zone: top 236px in 9:16) */}
+      {/* Cinematic Documentary Overlays (S-Log3 Color Wipe, Viewfinder, Lower Third, Title Card, Cinema Bars) */}
+      <DocumentaryOverlay
+        colorGrade={scene.colorGrade}
+        viewfinder={scene.viewfinder}
+        lowerThird={scene.lowerThird}
+        titleCard={scene.titleCard}
+        cinemaBars={scene.cinemaBars}
+        sceneDurationInFrames={scene.durationInFrames}
+      />
+
+      {/* Top-Left Chapter Pill (hidden during fullscreen Title Cards or Viewfinder HUD for clean cinema) */}
+      {!scene.titleCard && !scene.cinemaBars && (
       <div
         style={{
           position: 'absolute',
@@ -223,6 +305,7 @@ const SceneView: React.FC<SceneViewProps> = ({
           {chapterTitle}
         </span>
       </div>
+      )}
 
       {/* Top-Right HUD */}
       <HUD
@@ -254,13 +337,16 @@ const SceneView: React.FC<SceneViewProps> = ({
       )}
 
       {/* Synchronized Kinetic TikTok Captions (9:16) / Widescreen Highlight Subtitles (16:9) */}
-      <KineticCaptions
-        narration={scene.narration}
-        captions={scene.captions}
-        speakerName={speaker?.name}
-        primaryColor={primaryColor}
-        accentColor={accentColor}
-      />
+      {!scene.titleCard && (
+        <KineticCaptions
+          narration={scene.narration}
+          captions={scene.captions}
+          speakerName={scene.hideSpeakerTag ? undefined : speaker?.name}
+          primaryColor={primaryColor}
+          accentColor={accentColor}
+          cinemaBars={scene.cinemaBars}
+        />
+      )}
     </AbsoluteFill>
   );
 };
@@ -353,7 +439,8 @@ export const ChapterVideo: React.FC<ChapterVideoProps> = ({
         </Sequence>
       ))}
 
-      {/* Subtle Retention Progress Bar inside Safe Zone */}
+      {/* Subtle Retention Progress Bar (hidden in A24/Netflix cinemaBars mode for pure letterbox) */}
+      {!chapter.scenes[0]?.cinemaBars && (
       <div
         style={{
           position: 'absolute',
@@ -375,6 +462,7 @@ export const ChapterVideo: React.FC<ChapterVideoProps> = ({
           }}
         />
       </div>
+      )}
 
       <AudioMixer
         scenes={chapter.scenes}

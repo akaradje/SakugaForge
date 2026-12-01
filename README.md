@@ -6,25 +6,25 @@
 
 ---
 
-## ✨ จุดเด่นของระบบ
+## ✨ จุดเด่นของระบบ (World-Class Short-Film & Viral Studio Engine)
 
 - **Signature 2D Vector Cast (`remotion/components/Character.tsx`)**
-  - **นีโอ (`tech_host`)**: พิธีกรสายเทค แจ็กเก็ตเทคแวร์ขอบนีออน แว่น AR Smart Visor คาดหน้าผาก หูฟังคล้องคอ และ Rim Light
-  - **บิท (`ai_bot`)**: คู่หูหุ่นยนต์ AI ลอยตัว หน้าจอ OLED แสดงอารมณ์เรืองแสง + แถบ Equalizer ขยับตามเสียงพูด
-  - **นักพัฒนา / ผู้เชี่ยวชาญ (`dev_npc`)**: ตัวละครสมทบสายเทค สวมแว่นตาและเบลเซอร์
-  - อุปกรณ์ Prop โฮโลแกรม: `ai_orb`, `chip`, `laptop`, `phone`, `chart`, `tools`, `cash`
-- **6 ฉากเวกเตอร์ปรับแสงตามเวลา (`day`, `sunset`, `night`)**: `lab` (ศูนย์วิจัย AI + Server Racks + จอ Neural Network), `room`, `office`, `street`, `shop`, `abstract`
-- **TikTok 9:16 Safe Zone & Kinetic Captions**:
-  - วางตำแหน่ง HUD, InfoCard, ตัวละคร และซับไตเติลป๊อปอัปใน **Golden Safe Zone** พ้นปุ่มหัวใจ/คอมเมนต์/แชร์ และชื่อช่อง TikTok
-  - ตัดคำภาษาไทยผ่าน `Intl.Segmenter('th')` เด้งคำทีละ 2–4 คำตรงจังหวะเสียงพูด
-- **World-Class Viral Storytelling & Suspense FX**:
-  - สูตร 0–3s Scroll-Stopper Hook → Riser + Bass Drop (`boom`) → Pattern Interrupt ทุก 2.5–4 วิ → `silence_drop` ตัดเพลงเงียบก่อนเฉลย → Seamless Loop-Back
-  - เอฟเฟกต์ภาพ: `speed_lines`, `shake`, `glitch`, `flash`, `vignette_pulse`, `spotlight`
-  - Sound Design: `cyber_beat`, `suspense`, `upbeat`, `chill`, `tense` + SFX `riser`, `boom`, `glitch`, `tick`, `whoosh_hit`, `pop`, `ding`, `alert`, `cash`, `success`, `fail`
-- **4-Tier Human-Like Thai TTS + Studio Vocal Mastering (`connectors/tts.ts`)**:
-  - **ฟรีพร้อมใช้**: `edge-tts` Multi-Voice Copilot (แยกเสียงตามตัวละคร/วัยอัตโนมัติ) + `ffmpeg` Broadcast EQ/Compression + ตัด Dead-Air
-  - **ระดับสตูดิโอ**: รองรับ **Gemini 3.8 Flash TTS** (`gemini-3.8-flash-tts` + `speech_metadata.style` + Voice Design), **ElevenLabs Multilingual v2/v3**, และ **OpenAI `gpt-4o-mini-tts`**
-- **Chapter-Based Rendering (`pipeline/renderer.ts`)**: เรนเดอร์แยกทีละบทผ่าน Remotion CLI แล้วรวมด้วย `ffmpeg` รองรับคลิปยาว 10–20 นาทีโดยเครื่องไม่ค้าง
+  - **AI & Tech Cast**: นีโอ (`tech_host` แจ็กเก็ตเทคแวร์ + แว่น AR Visor + หูฟัง), บิท (`ai_bot` หุ่นยนต์ AI ลอยตัวหน้าจอ OLED + Equalizer ขยับตามเสียงจริง), นักพัฒนา (`dev_npc`)
+  - **Documentary & Short-Film Cast**: ตัวละครสารคดี (`top_filmmaker` พร้อมกล้อง Sony a6700, `top_child` วัยเด็ก, `partner_female` พร้อมท่า `hold_hands` จับมือคู่รัก)
+  - อุปกรณ์ Prop เวกเตอร์: `camera` (Sony a6700), `ai_orb`, `chip`, `laptop`, `phone`, `chart`, `tools`, `cash`
+- **11 ฉากเวกเตอร์ปรับแสงตามเวลา (`day`, `sunset`, `night`)**: `lab`, `room`, `office`, `street`, `shop`, `abstract`, `ocean`, `hometown`, `campus`, `cosmos`, `split_studio`
+- **Acoustic Speech-Island Forced Aligner + 30fps Real Lip-Sync (`connectors/aligner.ts` + `scripts/audio_align.py`)**:
+  - วิเคราะห์คลื่นเสียง PCM จริงทุก 10ms แยกช่วงเสียงพูดจริงออกจากช่วงหยุดหายใจ ล็อกซับและไฮไลต์คำตรงเสียงจริง 0ms drift (ใช้ได้กับทั้ง Gemini 3.8 TTS, ElevenLabs, OpenAI, Edge-TTS และไฟล์อัดเสียงคนจริง!)
+  - สกัดคลื่นความดังเสียง 30fps (`voiceEnvelope`) ให้ปากตัวละครและแถบ Equalizer ขยับตามเสียงพูดจริงและหยุดเมื่อเว้นหายใจ
+- **Silky 100% Frame-Driven Cinema Captions & Netflix/A24 Overlays (`KineticCaptions.tsx` + `DocumentaryOverlay.tsx` + `CinemaAtmosphere.tsx`)**:
+  - ซับ 1–2 บรรทัดลื่นไหลด้วย `interpolate()` + `interpolateColors()` 100% (ไร้ CSS transition กระตุก) + Proactive Lead `-50ms` + เฟดนุ่มนวลช่วงเว้นหายใจ
+  - กรอบ Viewfinder `S-Log3 / 24fps`, **Color Wipe** ปาดสีจาก `S-Log3 RAW` → **Teal & Warm Amber LUT**, Upper-Left Lower Thirds ไม่ชนซับ, Title Card / End Credit, `● REC` Timecode, Cubic Bezier Camera Easing + Parallax + ละอองแสง Golden Bokeh / Stardust
+  - **TikTok 9:16 Official Safe Zone**: วาง HUD, InfoCard, ตัวละคร และ Kinetic Captions พ้นปุ่มหัวใจ/คอมเมนต์/แชร์ และแคปชัน TikTok
+- **4-Tier Human-Like Thai TTS + Smart Cache + Auto-Fallback (`connectors/tts.ts`)**:
+  - **ระดับสตูดิโอ**: **Gemini 3.8 Flash TTS / Flash-Lite TTS** (`Charon`, `Puck`, `Kore` + `speech_metadata` + **Smart SHA-256 Audio Cache** + **Auto-Fallback & Retry-After Backoff** สำหรับ Free Tier), **ElevenLabs Multilingual v2/v3**, **OpenAI `gpt-4o-mini-tts`**
+  - **เสียงอัดคนจริง (Voiceover Drop-in)**: วางไฟล์ `<scene-id>.(mp3|wav|m4a)` ใน `episodes/<slug>-voice/` ระบบจะทำ Mastering และซิงก์ซับให้เอง
+  - **โหมดฟรีพร้อมใช้**: `edge-tts` Multi-Voice Copilot + Breath Pauses + Warm Documentary De-AI EQ
+- **Chapter-Based Rendering (`pipeline/renderer.ts`)**: เรนเดอร์แยกทีละบทผ่าน Remotion CLI แล้วรวมด้วย `ffmpeg` รองรับหนังสั้นและสารคดียาว 10–20 นาทีโดยเครื่องไม่ค้าง
 - **Local Web UI (`dashboard/`) & Antigravity Workflow (`.agent/workflows/new-episode.md`)**: ใช้งานผ่านเว็บด้วยคำสั่งเดียว หรือพิมพ์ `/new-episode "ชื่อเรื่อง"` ใน Antigravity โดยไม่ต้องเสียค่า LLM API
 
 ---

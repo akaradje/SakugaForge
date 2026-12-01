@@ -1,10 +1,12 @@
 import 'dotenv/config';
 import { execFile } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import ffmpegStatic from 'ffmpeg-static';
 import ffprobeStatic from 'ffprobe-static';
+import { alignSceneAudio, analyzeAudioWaveform } from './aligner';
 import type {
   CaptionChunk,
   DeliveryStyle,
@@ -114,6 +116,9 @@ export interface TTSJobItem {
   pitch: string;
   volume?: string;
   isBotVoice?: boolean;
+  isDocumentary?: boolean;
+  humanizePauses?: boolean;
+  ffmpegPath?: string;
 }
 
 export interface TTSResultItem {
@@ -186,6 +191,16 @@ const VOICE_PROFILE_PRESETS: Record<
     openaiVoice: 'ballad',
     agePersonaPrompt:
       '19-year-old Gen-Z Thai tech enthusiast, fast punchy TikTok rhythm, expressive excitement and natural casual tone',
+  },
+  doc_narrator: {
+    edgeVoice: 'th-TH-NiwatNeural',
+    // Keep native 0Hz pitch & natural speed to eliminate synthetic pitch-shift vocoder artifacts!
+    edgePitchBase: 0,
+    edgeRateBase: -1,
+    geminiVoice: 'Charon',
+    openaiVoice: 'onyx',
+    agePersonaPrompt:
+      'warm, deep, calm, sincere native Thai male documentary narrator in his early 30s speaking authentic Bangkok Thai, intimate Netflix and A24 mini-documentary portrait tone, natural gentle breath pauses between clauses, heartfelt and grounded without overacting',
   },
 };
 
@@ -325,29 +340,56 @@ export async function probeAudioDuration(filePath: string): Promise<number> {
  */
 async function masterVoiceAudio(
   inputPath: string,
-  options: { isBotVoice?: boolean; tightTrim?: boolean }
+  options: {
+    isBotVoice?: boolean;
+    isDocumentary?: boolean;
+    isStudioNeural?: boolean;
+    tightTrim?: boolean;
+  }
 ): Promise<number> {
   const ffmpegPath = resolveFfmpegPath();
   const ext = path.extname(inputPath) || '.mp3';
   const tempOut = inputPath.replace(ext, `.mastered${ext}`);
 
-  const filters: string[] = [
-    'highpass=f=85',
-    'equalizer=f=220:width_type=o:width=1.2:g=2.2',
-    'equalizer=f=3200:width_type=o:width=1.4:g=3.0',
-    'equalizer=f=8500:width_type=o:width=1.5:g=1.4',
-  ];
+  const filters: string[] = [];
 
-  if (options.isBotVoice) {
-    // Subtle playful youthful AI sidekick lift + bright clarity via ffmpeg (never breaks Edge-TTS!)
-    filters.push('asetrate=44100*1.07,aresample=44100,atempo=0.96');
-    filters.push('equalizer=f=4800:width_type=o:width=1.2:g=2.5');
+  if (options.isStudioNeural) {
+    // Transparent Cinema Mastering for Gemini 3.8 Flash TTS / ElevenLabs / OpenAI:
+    // Preserves 100% of natural human breath, vocal timbre & high-frequency realism!
+    filters.push(
+      'highpass=f=65',
+      'equalizer=f=170:width_type=o:width=1.4:g=1.4',
+      'acompressor=threshold=-20dB:ratio=1.8:attack=18:release=180:makeup=1.5'
+    );
+    if (options.isBotVoice) {
+      filters.push('equalizer=f=4800:width_type=o:width=1.2:g=1.8');
+    }
+  } else if (options.isDocumentary) {
+    // Warm Netflix/A24 Documentary De-AI Vocal Chain for legacy Edge-TTS:
+    filters.push(
+      'highpass=f=75',
+      'equalizer=f=180:width_type=o:width=1.4:g=2.6',
+      'equalizer=f=950:width_type=o:width=1.3:g=-1.0',
+      'equalizer=f=3200:width_type=o:width=1.5:g=-2.4',
+      'lowpass=f=6800',
+      'aecho=0.88:0.9:18:0.06',
+      'acompressor=threshold=-20dB:ratio=2.1:attack=16:release=160:makeup=1.8'
+    );
+  } else {
+    filters.push(
+      'highpass=f=85',
+      'equalizer=f=210:width_type=o:width=1.2:g=2.0',
+      'equalizer=f=3400:width_type=o:width=1.4:g=-0.8',
+      'lowpass=f=8200'
+    );
+    if (options.isBotVoice) {
+      filters.push('asetrate=44100*1.07,aresample=44100,atempo=0.96');
+      filters.push('equalizer=f=4800:width_type=o:width=1.2:g=2.2');
+    }
+    filters.push('acompressor=threshold=-18dB:ratio=2.6:attack=10:release=120:makeup=2.0');
   }
 
-  filters.push('acompressor=threshold=-18dB:ratio=3:attack=8:release=110:makeup=2.5');
-
   if (options.tightTrim) {
-    // Remove leading silence & trailing dead-air for snappy TikTok pacing
     filters.push(
       'silenceremove=start_periods=1:start_duration=0.02:start_threshold=-42dB:detection=peak'
     );
@@ -395,13 +437,34 @@ async function masterVoiceAudio(
 }
 
 /**
- * Segment Thai + English narration into snappy 2-4 word TikTok Kinetic Caption phrases
- * synchronized cleanly to measured audio duration (or Edge-TTS WordBoundary timestamps).
+ * Reconstructs natural Thai/English spacing between consecutive words from the source narration
+ * and groups REAL WordBoundary timestamps into comfortable 1-2 line spoken phrases!
+ */
+function needsSpaceBetween(a: string, b: string, sourceText: string): boolean {
+  if (!a || !b) return false;
+  // Never put space before Thai tone marks/punctuation or right after opening quotes
+  if (/^[!?,.:;…ๆฯ)”’"']/.test(b)) return false;
+  if (/[("‘“']$/.test(a)) return false;
+  // Always separate English/digits from English/digits or English<->Thai boundaries cleanly
+  const aLatin = /[A-Za-z0-9]$/.test(a);
+  const bLatin = /^[A-Za-z0-9]/.test(b);
+  if (aLatin && bLatin) return true;
+  if (aLatin !== bLatin) return true;
+  // Preserve intentional spaces that existed in the original Thai narration!
+  const escapedA = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escapedB = b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`${escapedA}\\s+${escapedB}`).test(sourceText);
+}
+
+/**
+ * Segment Thai + English narration into natural spoken phrases synchronized to REAL WordBoundary
+ * speech timestamps (with phonetic fallback when a provider doesn't return word timings).
  */
 export function buildKineticCaptions(
   narration: string,
   durationSec: number,
-  rawTimings?: RawWordTiming[]
+  rawTimings?: RawWordTiming[],
+  options?: { isCinemaMode?: boolean; isVertical?: boolean }
 ): CaptionChunk[] {
   const cleanText = narration
     .replace(/<[^>]+>/g, ' ')
@@ -410,7 +473,146 @@ export function buildKineticCaptions(
 
   if (!cleanText || durationSec <= 0) return [];
 
-  // Use native Thai Intl.Segmenter for accurate Thai word boundaries
+  const isCinema = Boolean(options?.isCinemaMode);
+  const isVertical = Boolean(options?.isVertical);
+  // Target readable chunk size:
+  // - 16:9 Cinema Documentary: 1-2 crisp lines breaking cleanly on Thai clause spaces & natural pauses
+  // - 9:16 TikTok: snappy 2-4 words (~17 chars)
+  const softClauseChars = isVertical ? 12 : isCinema ? 20 : 18;
+  const maxPhraseChars = isVertical ? 17 : isCinema ? 54 : 46;
+  const maxPhraseWords = isVertical ? 4 : isCinema ? 15 : 12;
+
+  // === PATH A: TRUE REAL SPEECH WORD TIMESTAMPS (ZERO DRIFT!) ===
+  if (rawTimings && rawTimings.length >= 2) {
+    const phrases: CaptionChunk[] = [];
+    let curWords: Array<{
+      text: string;
+      startSec: number;
+      endSec: number;
+      spaceAfter: boolean;
+    }> = [];
+    let curCharLen = 0;
+
+    const flush = () => {
+      if (curWords.length === 0) return;
+      curWords[curWords.length - 1].spaceAfter = false;
+      const joined = curWords
+        .map((w) => w.text + (w.spaceAfter ? ' ' : ''))
+        .join('')
+        .trim();
+      const emphasis =
+        /[!?0-9%฿]|AI|Agent|Sony|RMUTR|ฟรี|ลับ|ห้าม|ช็อก|พีค|อุปนายก/i.test(
+          joined
+        );
+      phrases.push({
+        text: joined,
+        startSec: curWords[0].startSec,
+        endSec: curWords[curWords.length - 1].endSec,
+        emphasis,
+        words: curWords,
+      });
+      curWords = [];
+      curCharLen = 0;
+    };
+
+    for (let i = 0; i < rawTimings.length; i++) {
+      const w = rawTimings[i];
+      const next = rawTimings[i + 1];
+      const prev = curWords[curWords.length - 1];
+
+      // Determine spacing BEFORE deciding whether to break cleanly at a Thai clause boundary
+      const hasIntentionalSpace = prev
+        ? needsSpaceBetween(prev.text, w.text, cleanText)
+        : false;
+      const acousticGap = prev ? w.startSec - prev.endSec : 0;
+
+      // 1. Prefer breaking cleanly on natural speaker breath/pause (>= 0.22s)
+      if (prev && acousticGap >= 0.22 && curCharLen >= 10) {
+        flush();
+      }
+      // 2. Or break cleanly on an intentional Thai clause space once we have a solid readable phrase
+      else if (
+        prev &&
+        hasIntentionalSpace &&
+        !/[A-Za-z0-9]$/.test(prev.text) &&
+        !/^[A-Za-z0-9]/.test(w.text) &&
+        curCharLen >= softClauseChars
+      ) {
+        flush();
+      }
+
+      const prevInCur = curWords[curWords.length - 1];
+      if (prevInCur) {
+        prevInCur.spaceAfter = needsSpaceBetween(
+          prevInCur.text,
+          w.text,
+          cleanText
+        );
+      }
+
+      // 3. Hard ceiling so a single phrase never exceeds 2 lines on mobile
+      if (
+        curWords.length > 0 &&
+        (curCharLen + w.text.length > maxPhraseChars ||
+          curWords.length >= maxPhraseWords)
+      ) {
+        // Look back up to 4 words for a cleaner clause break (space or Thai conjunction)
+        let splitAt = -1;
+        if (isCinema && curWords.length >= 5) {
+          for (let k = curWords.length - 1; k >= Math.max(2, curWords.length - 5); k--) {
+            if (curWords[k - 1].spaceAfter) {
+              splitAt = k;
+              break;
+            }
+          }
+        }
+        if (splitAt > 0) {
+          const carry = curWords.slice(splitAt);
+          curWords = curWords.slice(0, splitAt);
+          flush();
+          curWords = carry;
+          curCharLen = carry.reduce(
+            (s, cw) => s + cw.text.length + (cw.spaceAfter ? 1 : 0),
+            0
+          );
+        } else {
+          flush();
+        }
+      }
+
+      curWords.push({
+        text: w.text,
+        startSec: w.startSec,
+        endSec: w.endSec,
+        spaceAfter: false,
+      });
+      curCharLen += w.text.length + (curWords.length > 1 && curWords[curWords.length - 2].spaceAfter ? 1 : 0);
+
+      // Break cleanly after sentence punctuation (?, !, …)
+      if (/[!?…]$/.test(w.text) && curCharLen >= 12) {
+        flush();
+      } else if (next && next.startSec - w.endSec >= 0.32 && curCharLen >= 12) {
+        flush();
+      }
+    }
+    flush();
+
+    // Extend each phrase's visual endSec seamlessly to just before the next phrase starts (no blank flicker!)
+    for (let i = 0; i < phrases.length; i++) {
+      if (i < phrases.length - 1) {
+        phrases[i].endSec = Math.max(
+          phrases[i].endSec,
+          Number((phrases[i + 1].startSec - 0.02).toFixed(3))
+        );
+      } else {
+        phrases[i].endSec = Math.max(phrases[i].endSec, durationSec);
+      }
+    }
+
+    if (phrases.length > 0) return phrases;
+  }
+
+  // === PATH B: FALLBACK FOR PROVIDERS WITHOUT WORD TIMESTAMPS (Gemini / ElevenLabs / OpenAI) ===
   let tokens: string[] = [];
   try {
     const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
@@ -422,74 +624,34 @@ export function buildKineticCaptions(
     tokens = cleanText.split(/\s+/).filter(Boolean);
   }
 
-  // Group into punchy TikTok chunks (~12-18 Thai chars or 3-4 words max per flash)
-  const phrases: string[] = [];
-  let current = '';
-  let wordCount = 0;
+  // Estimate spoken weight more accurately for English acronyms, numbers, and Thai syllables
+  const tokenWeight = (tok: string): number => {
+    if (/^[0-9]+$/.test(tok)) return Math.max(4, tok.length * 2.4);
+    if (/^[A-Za-z0-9-]+$/.test(tok)) return Math.max(3, tok.length * 1.45);
+    return Math.max(2, tok.replace(/[\s!?.,]/g, '').length);
+  };
 
-  for (const tok of tokens) {
-    const isPunct = /^[!?,.:;…ๆฯ]+$/.test(tok);
-    const needsSpace =
-      current.length > 0 &&
-      /[A-Za-z0-9]$/.test(current) &&
-      /^[A-Za-z0-9]/.test(tok);
-
-    if (isPunct) {
-      current += tok;
-      if (/[!?…]/.test(tok) && current.length >= 6) {
-        phrases.push(current.trim());
-        current = '';
-        wordCount = 0;
-      }
-      continue;
-    }
-
-    const candidate = current + (needsSpace ? ' ' : '') + tok;
-    if (
-      current.length > 0 &&
-      (candidate.length > 17 || wordCount >= 4)
-    ) {
-      phrases.push(current.trim());
-      current = tok;
-      wordCount = 1;
-    } else {
-      current = candidate;
-      wordCount += 1;
-    }
-  }
-  if (current.trim()) phrases.push(current.trim());
-
-  if (phrases.length === 0) {
-    return [{ text: cleanText, startSec: 0, endSec: durationSec, emphasis: true }];
-  }
-
-  // Distribute timing proportional to weighted syllable/character weight (very accurate for Thai speech!)
-  const weights = phrases.map((p) =>
-    Math.max(4, p.replace(/[\s!?.,]/g, '').length)
+  const totalWeight = Math.max(
+    1,
+    tokens.reduce((acc, t) => acc + tokenWeight(t), 0)
   );
-  const totalWeight = weights.reduce((a, b) => a + b, 0);
-
-  // If rawTimings are present and span cleanly, align start/end bounds to real speech envelope
-  const speechStart =
-    rawTimings && rawTimings.length > 0
-      ? Math.max(0, Math.min(0.15, rawTimings[0].startSec))
-      : 0;
-  const speechSpan = Math.max(0.4, durationSec - speechStart);
-
-  let cursor = speechStart;
-  return phrases.map((phrase, idx) => {
-    const slice = (weights[idx] / totalWeight) * speechSpan;
-    const startSec = Number(cursor.toFixed(3));
-    const endSec = Number(
-      Math.min(durationSec, idx === phrases.length - 1 ? durationSec : cursor + slice).toFixed(3)
-    );
-    cursor = endSec;
-    const emphasis =
-      idx === 0 ||
-      idx === phrases.length - 1 ||
-      /[!?0-9%฿]|AI|Agent|ฟรี|ลับ|ห้าม|ช็อก|พีค/i.test(phrase);
-    return { text: phrase, startSec, endSec, emphasis };
+  let cursor = 0;
+  const syntheticTimings: RawWordTiming[] = tokens.map((tok) => {
+    const dur = (tokenWeight(tok) / totalWeight) * durationSec;
+    const item = {
+      text: tok,
+      startSec: Number(cursor.toFixed(3)),
+      endSec: Number(Math.min(durationSec, cursor + dur).toFixed(3)),
+    };
+    cursor += dur;
+    return item;
   });
+
+  // Reuse the exact same phrase grouping logic!
+  if (syntheticTimings.length >= 2) {
+    return buildKineticCaptions(narration, durationSec, syntheticTimings, options);
+  }
+  return [{ text: cleanText, startSec: 0, endSec: durationSec, emphasis: false }];
 }
 
 /**
@@ -544,9 +706,12 @@ export class EdgeTTSProvider implements ITTSProvider {
 
       for (const r of parsed.results) {
         const job = itemByScene.get(r.sceneId);
+        // Preserve leading alignment whenever real WordBoundary timings exist (0ms drift!)
+        const hasRealWordTimings = Boolean(r.timings && r.timings.length >= 2);
         const masteredDur = await masterVoiceAudio(r.output, {
           isBotVoice: job?.isBotVoice,
-          tightTrim: true,
+          isDocumentary: job?.isDocumentary,
+          tightTrim: !hasRealWordTimings,
         });
         const duration = masteredDur > 0 ? masteredDur : r.duration;
         verified.push({
@@ -584,6 +749,84 @@ export class GeminiTTSProvider implements ITTSProvider {
     this.model = model || process.env.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts';
   }
 
+  private async requestAudioWithModel(
+    modelName: string,
+    item: TTSJobItem
+  ): Promise<{ ok: boolean; status: number; base64Audio?: string; error?: string }> {
+    const res = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/interactions',
+      {
+        method: 'POST',
+        headers: {
+          'x-goog-api-key': this.apiKey,
+          'Content-Type': 'application/json',
+        },
+        signal: AbortSignal.timeout(45000),
+        body: JSON.stringify({
+          model: modelName,
+          input: [
+            {
+              type: 'user_input',
+              content: [
+                {
+                  type: 'text',
+                  text: item.text,
+                  annotations: [
+                    {
+                      type: 'speech_metadata',
+                      style: item.stylePrompt,
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          response_format: { type: 'audio' },
+          generation_config: {
+            speech_config: [{ voice: item.voice }],
+          },
+        }),
+      }
+    );
+
+    if (!res.ok) {
+      const err = await res.text().catch(() => '');
+      return {
+        ok: false,
+        status: res.status,
+        error: `Gemini TTS (${modelName}) error (${res.status}): ${err.slice(0, 360)}`,
+      };
+    }
+
+    const data = (await res.json()) as {
+      output_audio?: { data?: string };
+      steps?: Array<{
+        type?: string;
+        content?: Array<{ type?: string; data?: string }>;
+      }>;
+    };
+
+    let base64Audio = data.output_audio?.data;
+    if (!base64Audio && Array.isArray(data.steps)) {
+      for (const step of [...data.steps].reverse()) {
+        if (step.type === 'model_output' && Array.isArray(step.content)) {
+          const audioPart = [...step.content]
+            .reverse()
+            .find((c) => c.type === 'audio' && c.data);
+          if (audioPart?.data) {
+            base64Audio = audioPart.data;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!base64Audio) {
+      return { ok: false, status: 500, error: `${modelName} returned no audio data.` };
+    }
+    return { ok: true, status: 200, base64Audio };
+  }
+
   async synthesizeBatch(items: TTSJobItem[]): Promise<TTSResultItem[]> {
     if (!this.apiKey) {
       throw new Error(
@@ -592,75 +835,94 @@ export class GeminiTTSProvider implements ITTSProvider {
     }
 
     const results: TTSResultItem[] = [];
-    for (const item of items) {
+    // Active model automatically steps down to gemini-3.8-flash-lite-tts on 429 quota!
+    let activeModel = this.model;
+    const cacheDir = items.length > 0 ? path.dirname(items[0].output) : '';
+    const cachePath = cacheDir ? path.join(cacheDir, '_tts_cache.json') : '';
+    let cache: Record<string, { hash: string; model: string }> = {};
+    if (cachePath && fs.existsSync(cachePath)) {
+      try {
+        cache = JSON.parse(fs.readFileSync(cachePath, 'utf-8'));
+      } catch {
+        cache = {};
+      }
+    }
+
+    for (let idx = 0; idx < items.length; idx++) {
+      const item = items[idx];
       fs.mkdirSync(path.dirname(item.output), { recursive: true });
-      const wavPath = item.output.replace(/\.mp3$/i, '.wav');
+      const cacheHash = crypto
+        .createHash('sha256')
+        .update(`gemini-tts|${item.voice}|${item.text}`)
+        .digest('hex')
+        .slice(0, 16);
 
-      const res = await fetch(
-        'https://generativelanguage.googleapis.com/v1beta/interactions',
-        {
-          method: 'POST',
-          headers: {
-            'x-goog-api-key': this.apiKey,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: this.model,
-            input: [
-              {
-                type: 'user_input',
-                content: [
-                  {
-                    type: 'text',
-                    text: item.text,
-                    annotations: [
-                      {
-                        type: 'speech_metadata',
-                        style: item.stylePrompt,
-                      },
-                    ],
-                  },
-                ],
-              },
-            ],
-            response_format: { type: 'audio' },
-            generation_config: {
-              speech_config: [{ voice: item.voice }],
-            },
-          }),
+      // Instant zero-quota cache hit if this exact scene/voice MP3 was already generated!
+      if (
+        cache[item.sceneId]?.hash === cacheHash &&
+        fs.existsSync(item.output) &&
+        fs.statSync(item.output).size > 2000
+      ) {
+        const cachedDur = await probeAudioDuration(item.output);
+        if (cachedDur > 0.5) {
+          results.push({
+            sceneId: item.sceneId,
+            output: item.output,
+            duration: cachedDur,
+          });
+          continue;
         }
-      );
-
-      if (!res.ok) {
-        const err = await res.text().catch(() => '');
-        throw new Error(`Gemini 3.8 TTS error (${res.status}): ${err.slice(0, 400)}`);
       }
 
-      const data = (await res.json()) as {
-        output_audio?: { data?: string };
-        steps?: Array<{
-          type?: string;
-          content?: Array<{ type?: string; data?: string }>;
-        }>;
-      };
+      const wavPath = item.output.replace(/\.mp3$/i, '.wav');
+      let base64Audio: string | undefined;
+      let lastErr = '';
 
-      let base64Audio = data.output_audio?.data;
-      if (!base64Audio && Array.isArray(data.steps)) {
-        for (const step of [...data.steps].reverse()) {
-          if (step.type === 'model_output' && Array.isArray(step.content)) {
-            const audioPart = [...step.content]
-              .reverse()
-              .find((c) => c.type === 'audio' && c.data);
-            if (audioPart?.data) {
-              base64Audio = audioPart.data;
-              break;
+      for (let attempt = 1; attempt <= 5; attempt++) {
+        try {
+          const resp = await this.requestAudioWithModel(activeModel, item);
+          if (resp.ok && resp.base64Audio) {
+            base64Audio = resp.base64Audio;
+            break;
+          }
+          lastErr = resp.error || 'Gemini TTS failed';
+
+          // Handle HTTP 429 intelligently:
+          // 1) If per-day quota hit on primary flash-tts -> switch smoothly to flash-lite-tts
+          // 2) If per-minute (RPM) limit hit ("retry in XXs") -> wait exact requested cooldown & retry!
+          if (resp.status === 429) {
+            const isDaily = /per day/i.test(lastErr);
+            if (isDaily && activeModel !== 'gemini-3.8-flash-lite-tts') {
+              console.log(
+                `  ↳ [${item.sceneId}] ${activeModel} reached daily limit -> switching to gemini-3.8-flash-lite-tts`
+              );
+              activeModel = 'gemini-3.8-flash-lite-tts';
+              continue;
+            }
+            const retrySecMatch = lastErr.match(/retry in\s+(\d+)\s*s/i);
+            if (retrySecMatch && !isDaily) {
+              const waitSec = Math.min(68, parseInt(retrySecMatch[1], 10) + 3);
+              console.log(
+                `  ↳ [${item.sceneId}] ${activeModel} RPM limit -> waiting ${waitSec}s before resuming...`
+              );
+              await new Promise((r) => setTimeout(r, waitSec * 1000));
+              continue;
+            }
+            if (activeModel !== 'gemini-3.8-flash-lite-tts') {
+              activeModel = 'gemini-3.8-flash-lite-tts';
+              continue;
             }
           }
+        } catch (err) {
+          lastErr = err instanceof Error ? err.message : String(err);
+        }
+        if (attempt < 5) {
+          await new Promise((r) => setTimeout(r, 2000 * attempt));
         }
       }
 
       if (!base64Audio) {
-        throw new Error('Gemini 3.8 TTS returned no audio data.');
+        throw new Error(lastErr || 'Gemini 3.8 TTS returned no audio data.');
       }
 
       fs.writeFileSync(wavPath, Buffer.from(base64Audio, 'base64'));
@@ -687,14 +949,26 @@ export class GeminiTTSProvider implements ITTSProvider {
 
       const duration = await masterVoiceAudio(item.output, {
         isBotVoice: item.isBotVoice,
-        tightTrim: true,
+        isDocumentary: item.isDocumentary,
+        isStudioNeural: true,
+        tightTrim: !item.isDocumentary,
       });
+
+      // Persist cache immediately per scene so resuming NEVER wastes API quota!
+      if (cachePath) {
+        cache[item.sceneId] = { hash: cacheHash, model: activeModel };
+        fs.writeFileSync(cachePath, JSON.stringify(cache, null, 2), 'utf-8');
+      }
 
       results.push({
         sceneId: item.sceneId,
         output: item.output,
         duration: Math.max(1.0, duration),
       });
+
+      if (idx < items.length - 1) {
+        await new Promise((r) => setTimeout(r, 350));
+      }
     }
 
     return results;
@@ -770,9 +1044,12 @@ export class ElevenLabsTTSProvider implements ITTSProvider {
       }
 
       fs.writeFileSync(item.output, Buffer.from(await res.arrayBuffer()));
+      // Gemini 3.8 TTS prefers pure clean text with natural pauses; speech_metadata carries style
       const duration = await masterVoiceAudio(item.output, {
         isBotVoice: item.isBotVoice,
-        tightTrim: true,
+        isDocumentary: item.isDocumentary,
+        isStudioNeural: true,
+        tightTrim: !item.isDocumentary,
       });
       results.push({
         sceneId: item.sceneId,
@@ -829,9 +1106,12 @@ export class OpenAITTSProvider implements ITTSProvider {
       }
 
       fs.writeFileSync(item.output, Buffer.from(await res.arrayBuffer()));
+      // Gemini 3.8 TTS prefers pure clean text with natural pauses; speech_metadata carries style
       const duration = await masterVoiceAudio(item.output, {
         isBotVoice: item.isBotVoice,
-        tightTrim: true,
+        isDocumentary: item.isDocumentary,
+        isStudioNeural: true,
+        tightTrim: !item.isDocumentary,
       });
       results.push({
         sceneId: item.sceneId,
@@ -882,7 +1162,9 @@ function buildSceneTTSJob(
   isTikTokVertical: boolean
 ): TTSJobItem {
   const speaker = scene.characters.find((c) => c.speaking !== false) || scene.characters[0];
-  const voiceProfile = inferVoiceProfile(speaker);
+  const voiceProfile: VoiceProfile =
+    speaker?.voiceProfile ||
+    (scene.cinemaBars ? 'doc_narrator' : inferVoiceProfile(speaker));
   const profilePreset = VOICE_PROFILE_PRESETS[voiceProfile];
   const delivery: DeliveryStyle = scene.delivery || 'warm_conversational';
   const mod = DELIVERY_MODIFIERS[delivery];
@@ -910,10 +1192,15 @@ function buildSceneTTSJob(
         : profilePreset.openaiVoice;
   }
 
-  // Clamp Edge-TTS rate/pitch strictly inside Microsoft's reliable Thai neural voice range
+  // For documentary mode: NEVER pitch-shift Edge-TTS (prevents metallic robot artifact!)
+  const isDocumentary = Boolean(scene.cinemaBars) || voiceProfile === 'doc_narrator';
   const tiktokBoost = isTikTokVertical ? 2 : 0;
-  const rateVal = Math.max(-8, Math.min(14, profilePreset.edgeRateBase + Math.round(mod.rateDelta * 0.5) + tiktokBoost));
-  const pitchVal = Math.max(-4, Math.min(4, profilePreset.edgePitchBase + Math.round(mod.pitchDelta * 0.5)));
+  const rateVal = isDocumentary
+    ? Math.max(-3, Math.min(2, profilePreset.edgeRateBase))
+    : Math.max(-8, Math.min(14, profilePreset.edgeRateBase + Math.round(mod.rateDelta * 0.5) + tiktokBoost));
+  const pitchVal = isDocumentary
+    ? 0
+    : Math.max(-4, Math.min(4, profilePreset.edgePitchBase + Math.round(mod.pitchDelta * 0.5)));
 
   const stylePrompt = scene.voiceStylePrompt
     ? `${profilePreset.agePersonaPrompt}. ${scene.voiceStylePrompt}`
@@ -931,6 +1218,9 @@ function buildSceneTTSJob(
     pitch: formatSigned(pitchVal, 'Hz'),
     volume: '+0%',
     isBotVoice,
+    isDocumentary,
+    humanizePauses: isDocumentary,
+    ffmpegPath: resolveFfmpegPath(),
   };
 }
 
@@ -947,8 +1237,10 @@ export async function generateEpisodeAudio(
   const tts = createTTSProvider(options.provider, voice);
   const fps = script.fps || 30;
   const isVertical = script.format === '9:16';
-  // Tighter TikTok jump-cut pacing (0.28s breathing gap) vs relaxed YouTube pacing (0.5s)
-  const paddingSeconds = options.paddingSeconds ?? (isVertical ? 0.28 : 0.5);
+  // Check if documentary cinema mode (calm measured breathing pauses!)
+  const isDocMode = script.theme?.bgmTrack === 'doc_piano';
+  const paddingSeconds =
+    options.paddingSeconds ?? (isDocMode ? 0.95 : isVertical ? 0.28 : 0.5);
 
   const publicAudioDir = path.resolve(
     process.cwd(),
@@ -965,41 +1257,103 @@ export async function generateEpisodeAudio(
     { chapterIdx: number; sceneIdx: number; relPath: string }
   >();
 
+  // Check for optional real human voice recordings in `episodes/<slug>-voice/<scene.id>.(mp3|wav|m4a)`
+  const customVoiceDir = path.resolve(
+    process.cwd(),
+    'episodes',
+    `${options.episodeSlug}-voice`
+  );
+  const customResults: TTSResultItem[] = [];
+
   let index = 0;
-  script.chapters.forEach((chapter, chapterIdx) => {
-    chapter.scenes.forEach((scene, sceneIdx) => {
+  for (let chapterIdx = 0; chapterIdx < script.chapters.length; chapterIdx++) {
+    const chapter = script.chapters[chapterIdx];
+    for (let sceneIdx = 0; sceneIdx < chapter.scenes.length; sceneIdx++) {
+      const scene = chapter.scenes[sceneIdx];
       index += 1;
       const safeId = `s${String(index).padStart(3, '0')}_${scene.id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
       const fileName = `${safeId}.mp3`;
       const absPath = path.join(publicAudioDir, fileName);
       const relPath = `episodes/${options.episodeSlug}/audio/${fileName}`;
-
-      jobs.push(buildSceneTTSJob(scene, absPath, tts.name, voice, isVertical));
       sceneLookup.set(scene.id, { chapterIdx, sceneIdx, relPath });
-    });
-  });
 
-  const results = await tts.synthesizeBatch(jobs);
+      // If user recorded a real human voice file for this scene, master & use it directly!
+      const customMatch = ['.mp3', '.wav', '.m4a']
+        .map((ext) => path.join(customVoiceDir, `${scene.id}${ext}`))
+        .find((p) => fs.existsSync(p));
+
+      if (customMatch) {
+        const ffmpegPath = resolveFfmpegPath();
+        await execFileAsync(ffmpegPath, [
+          '-y',
+          '-i',
+          customMatch,
+          '-ar',
+          '44100',
+          '-ac',
+          '1',
+          '-b:a',
+          '192k',
+          absPath,
+        ]);
+        const dur = await masterVoiceAudio(absPath, {
+          isDocumentary: Boolean(scene.cinemaBars),
+          tightTrim: false,
+        });
+        customResults.push({
+          sceneId: scene.id,
+          output: absPath,
+          duration: Math.max(1.0, dur),
+        });
+      } else {
+        jobs.push(buildSceneTTSJob(scene, absPath, tts.name, voice, isVertical));
+      }
+    }
+  }
+
+  const ttsResults = jobs.length > 0 ? await tts.synthesizeBatch(jobs) : [];
+  const results = [...customResults, ...ttsResults];
 
   const cloned: EpisodeScript = structuredClone(script);
   cloned.voice = voice;
 
-  results.forEach((res, idx) => {
+  for (let idx = 0; idx < results.length; idx++) {
+    const res = results[idx];
     const loc = sceneLookup.get(res.sceneId);
-    if (!loc) return;
+    if (!loc) continue;
     const scene = cloned.chapters[loc.chapterIdx].scenes[loc.sceneIdx];
     scene.audioPath = loc.relPath;
-    scene.captions = buildKineticCaptions(
-      scene.narration,
-      res.duration,
-      res.timings
-    );
+
+    const hasRealWordTimings = Boolean(res.timings && res.timings.length >= 2);
+    if (hasRealWordTimings) {
+      // Edge-TTS already supplied true millisecond WordBoundary timestamps -> extract 30fps Lip-Sync envelope too!
+      const waveform = await analyzeAudioWaveform(res.output, fps);
+      scene.voiceEnvelope = waveform.voiceEnvelope;
+      scene.captions = buildKineticCaptions(
+        scene.narration,
+        res.duration,
+        res.timings,
+        { isCinemaMode: Boolean(scene.cinemaBars), isVertical }
+      );
+    } else {
+      // Gemini 3.8 Flash TTS / ElevenLabs / OpenAI / Human Recording:
+      // Run Acoustic Speech-Island Forced Aligner (10ms PCM VAD) so every phrase snaps to REAL voice onset & skips silent breath pauses!
+      const aligned = await alignSceneAudio(res.output, scene.narration, {
+        fps,
+        isCinemaMode: Boolean(scene.cinemaBars),
+        isVertical,
+        useGeminiTranscribe: false,
+      });
+      scene.captions = aligned.captions;
+      scene.voiceEnvelope = aligned.voiceEnvelope;
+    }
+
     // Extra brief suspense beat if silence_drop is active before reveal
     const silencePad = scene.bgmMode === 'silence_drop' ? 0.16 : 0;
     const totalSeconds = res.duration + paddingSeconds + silencePad;
     scene.durationInFrames = Math.max(40, Math.ceil(totalSeconds * fps));
     options.onProgress?.(idx + 1, results.length, res.sceneId);
-  });
+  }
 
   return cloned;
 }

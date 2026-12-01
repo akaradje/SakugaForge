@@ -676,6 +676,421 @@ export const Backgrounds: React.FC<BackgroundsProps> = ({
         </g>
       )}
 
+      {/* ==================== 7. CINEMATIC OCEAN (PRACHUAP / BANG LAMUNG / SATTAHIP) ==================== */}
+      {background === 'ocean' && (
+        <g>
+          <defs>
+            <linearGradient id={`ocean-sky-${timeOfDay}`} x1="0" y1="0" x2="0" y2="1">
+              <stop
+                offset="0%"
+                stopColor={
+                  timeOfDay === 'sunset'
+                    ? '#0F3D56'
+                    : timeOfDay === 'night'
+                      ? '#041224'
+                      : '#0E7490'
+                }
+              />
+              <stop
+                offset="55%"
+                stopColor={
+                  timeOfDay === 'sunset'
+                    ? '#EA580C'
+                    : timeOfDay === 'night'
+                      ? '#0F2942'
+                      : '#38BDF8'
+                }
+              />
+              <stop
+                offset="100%"
+                stopColor={
+                  timeOfDay === 'sunset'
+                    ? '#FDE047'
+                    : timeOfDay === 'night'
+                      ? '#134E4A'
+                      : '#FEF3C7'
+                }
+              />
+            </linearGradient>
+            <linearGradient id={`ocean-sea-${timeOfDay}`} x1="0" y1="0" x2="0" y2="1">
+              <stop
+                offset="0%"
+                stopColor={
+                  timeOfDay === 'sunset'
+                    ? '#0F766E'
+                    : timeOfDay === 'night'
+                      ? '#082F49'
+                      : '#0284C7'
+                }
+              />
+              <stop
+                offset="100%"
+                stopColor={
+                  timeOfDay === 'sunset'
+                    ? '#0B3B49'
+                    : timeOfDay === 'night'
+                      ? '#041526'
+                      : '#0F4C75'
+                }
+              />
+            </linearGradient>
+          </defs>
+
+          {/* Sky */}
+          <rect x="0" y="0" width="1920" height="580" fill={`url(#ocean-sky-${timeOfDay})`} />
+
+          {/* Glowing Sun / Golden Hour Orb */}
+          <circle
+            cx="960"
+            cy={timeOfDay === 'sunset' ? 495 : timeOfDay === 'day' ? 280 : 210}
+            r={timeOfDay === 'sunset' ? 145 : 85}
+            fill={timeOfDay === 'night' ? '#FEF9C3' : '#FDE68A'}
+            opacity={timeOfDay === 'sunset' ? 0.32 : 0.22}
+          />
+          <circle
+            cx="960"
+            cy={timeOfDay === 'sunset' ? 495 : timeOfDay === 'day' ? 280 : 210}
+            r={timeOfDay === 'sunset' ? 88 : 54}
+            fill={timeOfDay === 'night' ? '#FEF9C3' : '#FEF08A'}
+          />
+
+          {/* Distant Coastal Mountains (Prachuap / Sattahip Headland Silhouette) */}
+          <path
+            d="M0,580 L0,470 Q180,380 390,465 Q560,520 710,580 Z"
+            fill={timeOfDay === 'sunset' ? '#134E4A' : '#0F2942'}
+            opacity="0.72"
+          />
+          <path
+            d="M1260,580 Q1460,460 1680,415 Q1820,395 1920,445 L1920,580 Z"
+            fill={timeOfDay === 'sunset' ? '#115E59' : '#0F2942'}
+            opacity="0.68"
+          />
+
+          {/* Ocean Surface */}
+          <rect x="0" y="575" width="1920" height="295" fill={`url(#ocean-sea-${timeOfDay})`} />
+
+          {/* Golden Sun Shimmer Path across Waves */}
+          {[0, 1, 2, 3, 4, 5, 6].map((wi) => {
+            const wy = 602 + wi * 34;
+            const ww = 160 + wi * 52 + Math.sin(frame * 0.1 + wi) * 28;
+            const wx = 960 - ww / 2 + Math.cos(frame * 0.08 + wi) * 16;
+            return (
+              <rect
+                key={wi}
+                x={wx}
+                y={wy}
+                width={ww}
+                height="9"
+                rx="4.5"
+                fill={timeOfDay === 'night' ? '#38BDF8' : '#FDE047'}
+                opacity={0.58 - wi * 0.06}
+              />
+            );
+          })}
+
+          {/* Gentle Rolling Wave Foam Lines */}
+          {[640, 720, 810].map((ly, li) => (
+            <path
+              key={li}
+              d={`M-40,${ly} Q480,${ly - 12 + Math.sin(frame * 0.07 + li) * 8} 960,${ly} T1960,${ly}`}
+              fill="none"
+              stroke="#E0F2FE"
+              strokeWidth="4"
+              opacity={0.35 + li * 0.14}
+            />
+          ))}
+
+          {/* Warm Coastal Beach Shore */}
+          <path
+            d="M0,855 Q520,825 1040,860 T1920,842 L1920,1080 L0,1080 Z"
+            fill={timeOfDay === 'night' ? '#1E293B' : timeOfDay === 'sunset' ? '#B45309' : '#E7CBA9'}
+            stroke={INK}
+            strokeWidth={LINE}
+          />
+          <path
+            d="M0,855 Q520,825 1040,860 T1920,842"
+            fill="none"
+            stroke="#FFFBEB"
+            strokeWidth="8"
+            opacity="0.65"
+          />
+
+          {/* Framing Coastal Palm Silhouettes */}
+          <g fill="#0B1F2A" opacity="0.82">
+            <path d="M-20,1080 Q40,620 115,310 L145,320 Q85,620 35,1080 Z" />
+            <path d="M128,318 Q245,250 365,305 Q255,295 140,332 Z" />
+            <path d="M128,318 Q220,330 325,405 Q225,365 130,336 Z" />
+            <path d="M124,314 Q45,245 -30,290 Q45,280 118,326 Z" />
+          </g>
+        </g>
+      )}
+
+      {/* ==================== 8. RMUTR WANG KLAI KANGWON CAMPUS ==================== */}
+      {background === 'campus' && (
+        <g>
+          <rect x="0" y="0" width="1920" height="740" fill={`url(#sky-${timeOfDay})`} />
+          {/* Warm Morning Sun Rays */}
+          <circle cx="1620" cy="185" r="95" fill="#FDE047" opacity="0.28" />
+          <circle cx="1620" cy="185" r="56" fill="#FEF08A" stroke={INK} strokeWidth={THIN + 1} />
+
+          {/* Main Thai University Academic Building */}
+          <g stroke={INK} strokeWidth={LINE} strokeLinejoin="round">
+            <rect x="240" y="295" width="1440" height="450" rx="14" fill="#FFFBEB" />
+            {/* Terracotta Classic Campus Roof */}
+            <polygon points="190,305 960,165 1730,305" fill="#C2410C" />
+            <polygon points="680,295 960,185 1240,295" fill="#EA580C" />
+            {/* Campus Crest Medallion */}
+            <circle cx="960" cy="245" r="28" fill="#FACC15" stroke={INK} strokeWidth={THIN + 1} />
+
+            {/* Pillars & Windows */}
+            {[320, 480, 640, 1280, 1440, 1600].map((wx) => (
+              <g key={wx}>
+                <rect x={wx - 36} y="365" width="72" height="115" rx="8" fill="#38BDF8" fillOpacity="0.6" />
+                <rect x={wx - 36} y="520" width="72" height="125" rx="8" fill="#0284C7" fillOpacity="0.45" />
+              </g>
+            ))}
+            {/* Central Grand Arch Entrance */}
+            <path d="M840,745 L840,510 Q960,420 1080,510 L1080,745 Z" fill="#1E293B" />
+            <rect x="760" y="340" width="400" height="62" rx="10" fill="#0F172A" />
+            <text
+              x="960"
+              y="382"
+              textAnchor="middle"
+              fontSize="28"
+              fontWeight="800"
+              fill="#FDE047"
+              fontFamily="Kanit, sans-serif"
+            >
+              RMUTR • WANG KLAI KANGWON
+            </text>
+          </g>
+
+          {/* Campus Lawn & Walkway */}
+          <rect x="0" y="740" width="1920" height="340" fill="#15803D" stroke={INK} strokeWidth={LINE} />
+          <polygon points="780,740 1140,740 1440,1080 480,1080" fill="#E2E8F0" stroke={INK} strokeWidth={LINE} />
+
+          {/* Campus Trees */}
+          {[130, 1790].map((tx) => (
+            <g key={tx} transform={`translate(${tx}, 520)`}>
+              <rect x="-14" y="90" width="28" height="145" rx="8" fill="#78350F" stroke={INK} strokeWidth={LINE} />
+              <circle cx="0" cy="60" r="82" fill="#16A34A" stroke={INK} strokeWidth={LINE} />
+            </g>
+          ))}
+        </g>
+      )}
+
+      {/* ==================== 9. SPLIT STUDIO (ACT 2: ART & CINEMA vs TECH & AI) ==================== */}
+      {background === 'split_studio' && (
+        <g>
+          {/* LEFT HALF: Warm Amber Film Color Grading Suite */}
+          <rect x="0" y="0" width="960" height="1080" fill="#181210" />
+          <rect x="0" y="0" width="960" height="1080" fill="url(#tech-grid)" opacity="0.6" />
+          {/* Warm Amber Studio Glow */}
+          <circle cx="440" cy="400" r="360" fill="#F59E0B" opacity="0.11" />
+
+          {/* Color Grading Reference Monitor */}
+          <g transform="translate(86, 155)">
+            <rect x="0" y="0" width="760" height="440" rx="22" fill="#0F172A" stroke="#F59E0B" strokeWidth="4" />
+            <rect x="20" y="20" width="720" height="255" rx="12" fill="#0B3B49" />
+            {/* Mini Sunset Ocean Preview inside Color Monitor */}
+            <rect x="20" y="20" width="720" height="145" rx="10" fill="#EA580C" opacity="0.65" />
+            <circle cx="380" cy="145" r="44" fill="#FDE047" />
+            <rect x="20" y="160" width="720" height="115" fill="#0F766E" opacity="0.85" />
+            {/* 3 Color Wheels (Lift / Gamma / Gain) */}
+            {[155, 380, 605].map((cx, wi) => (
+              <g key={cx} transform={`translate(${cx}, 355)`}>
+                <circle cx="0" cy="0" r="52" fill="#1E293B" stroke={wi === 0 ? '#14B8A6' : wi === 1 ? '#F59E0B' : '#38BDF8'} strokeWidth="4" />
+                <circle cx={wi === 0 ? -12 : 14} cy={wi === 1 ? -10 : 8} r="10" fill="#F8FAFC" />
+              </g>
+            ))}
+            <text x="34" y="424" fontSize="18" fontWeight="700" fill="#FCD34D" fontFamily="Consolas, monospace">
+              S-LOG3 → S-CINETONE / REC.709 • SONY a6700
+            </text>
+          </g>
+
+          {/* RIGHT HALF: Cool Cyan PC Hardware & AI Workstation */}
+          <rect x="960" y="0" width="960" height="1080" fill="#091322" />
+          <rect x="960" y="0" width="960" height="1080" fill="url(#tech-grid)" />
+          <circle cx="1480" cy="400" r="360" fill="#06B6D4" opacity="0.12" />
+
+          {/* Custom PC Case Blueprint & Spec Panel */}
+          <g transform="translate(1075, 155)">
+            <rect x="0" y="0" width="760" height="440" rx="22" fill="#0F172A" stroke="#06B6D4" strokeWidth="4" />
+            {/* Motherboard & Ryzen CPU Block */}
+            <rect x="38" y="40" width="310" height="360" rx="14" fill="#1E293B" stroke="#334155" strokeWidth="3" />
+            <rect x="118" y="80" width="130" height="110" rx="12" fill="#0F172A" stroke="#22D3EE" strokeWidth="3.5" />
+            <text x="183" y="130" textAnchor="middle" fontSize="22" fontWeight="800" fill="#22D3EE" fontFamily="Kanit, sans-serif">
+              RYZEN 5
+            </text>
+            <text x="183" y="160" textAnchor="middle" fontSize="20" fontWeight="700" fill="#E2E8F0" fontFamily="Consolas, monospace">
+              5600
+            </text>
+            {/* RTX 5060 Dual-Fan GPU */}
+            <rect x="64" y="230" width="256" height="84" rx="10" fill="#0F172A" stroke="#10B981" strokeWidth="3.5" />
+            <circle cx="136" cy="272" r="28" fill="none" stroke="#34D399" strokeWidth="4" strokeDasharray="12 8" transform={`rotate(${frame * 4} 136 272)`} />
+            <circle cx="246" cy="272" r="28" fill="none" stroke="#34D399" strokeWidth="4" strokeDasharray="12 8" transform={`rotate(${frame * 4} 246 272)`} />
+            <text x="192" y="365" textAnchor="middle" fontSize="22" fontWeight="800" fill="#34D399" fontFamily="Consolas, monospace">
+              RTX 5060 • NVMe SSD
+            </text>
+
+            {/* AI Co-pilot Panel inside right monitor */}
+            <rect x="384" y="40" width="338" height="360" rx="14" fill="#0B1120" stroke="#38BDF8" strokeWidth="2.5" />
+            <text x="412" y="92" fontSize="24" fontWeight="800" fill="#38BDF8" fontFamily="Kanit, sans-serif">
+              AI + HUMAN LOGIC
+            </text>
+            {[0, 1, 2, 3, 4].map((row) => (
+              <rect
+                key={row}
+                x="412"
+                y={124 + row * 46}
+                width={row % 2 === 0 ? 260 : 195}
+                height="18"
+                rx="9"
+                fill={row === 0 ? '#22D3EE' : row === 2 ? '#A855F7' : '#334155'}
+                opacity="0.88"
+              />
+            ))}
+          </g>
+
+          {/* Center Luminous Split Divider */}
+          <line x1="960" y1="0" x2="960" y2="1080" stroke="#F8FAFC" strokeWidth="4" opacity="0.45" />
+          {/* Floor */}
+          <rect x="0" y="790" width="1920" height="290" fill="#0B1120" stroke={INK} strokeWidth={LINE} />
+        </g>
+      )}
+
+      {/* ==================== 10. COSMOS, EARTH & DOLPHINS (ACT 3: INTERSTELLAR VIBE) ==================== */}
+      {background === 'cosmos' && (
+        <g>
+          <defs>
+            <radialGradient id="cosmos-bg" cx="50%" cy="38%" r="72%">
+              <stop offset="0%" stopColor="#123047" />
+              <stop offset="55%" stopColor="#091326" />
+              <stop offset="100%" stopColor="#020612" />
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="1920" height="1080" fill="url(#cosmos-bg)" />
+
+          {/* Twinkling Starfield */}
+          {[
+            [140, 110], [280, 210], [420, 95], [580, 180], [740, 80], [920, 140],
+            [1120, 95], [1310, 175], [1490, 105], [1680, 195], [1810, 120],
+            [210, 340], [490, 310], [820, 290], [1220, 320], [1590, 350], [1760, 410],
+          ].map(([sx, sy], idx) => (
+            <circle
+              key={idx}
+              cx={sx}
+              cy={sy}
+              r={idx % 3 === 0 ? 4.2 : 2.5}
+              fill={idx % 4 === 0 ? '#FDE68A' : '#E0F2FE'}
+              opacity={0.45 + 0.55 * Math.sin(frame * 0.08 + idx * 1.3)}
+            />
+          ))}
+
+          {/* Glowing Rotating Earth Horizon in Upper Sky */}
+          <g transform={`translate(960, 420) rotate(${frame * 0.12})`}>
+            <circle cx="0" cy="0" r="245" fill="#0EA5E9" opacity="0.14" />
+            <circle cx="0" cy="0" r="195" fill="#0C4A6E" stroke="#38BDF8" strokeWidth="4" />
+            {/* Stylized glowing continents & orbital ring */}
+            <path d="M-90,-60 Q-30,-110 40,-70 Q95,-20 55,40 Q-10,70 -85,15 Z" fill="#14B8A6" opacity="0.68" />
+            <path d="M60,-95 Q125,-65 135,10 Q95,45 75,-15 Z" fill="#F59E0B" opacity="0.45" />
+            <ellipse cx="0" cy="0" rx="310" ry="72" fill="none" stroke="#F59E0B" strokeWidth="3" strokeDasharray="16 12" opacity="0.65" />
+          </g>
+
+          {/* Midnight Bioluminescent Ocean + Leaping Dolphin Silhouettes */}
+          <rect x="0" y="750" width="1920" height="330" fill="#062033" />
+          <line x1="0" y1="750" x2="1920" y2="750" stroke="#22D3EE" strokeWidth="4" opacity="0.55" />
+
+          {/* Graceful Leaping Dolphin Silhouettes */}
+          {[
+            { x: 260, y: 710, sc: 1.0 },
+            { x: 1520, y: 725, sc: -0.95 },
+          ].map((d, di) => (
+            <g
+              key={di}
+              transform={`translate(${d.x}, ${d.y + Math.sin(frame * 0.09 + di * 2) * 14}) scale(${d.sc}, 1)`}
+              opacity="0.82"
+            >
+              <path
+                d="M-85,36 C-55,-24 25,-34 86,18 C66,18 48,14 28,20 C8,26 -16,42 -58,52 C-72,56 -88,68 -96,52 C-86,44 -82,40 -85,36 Z"
+                fill="#38BDF8"
+                stroke="#0F172A"
+                strokeWidth="3.5"
+              />
+              {/* Dorsal fin */}
+              <path d="M-6,-14 Q14,-44 26,-10 Z" fill="#38BDF8" stroke="#0F172A" strokeWidth="3" />
+            </g>
+          ))}
+        </g>
+      )}
+
+      {/* ==================== 11. PRACHUAP CHILDHOOD HOMETOWN (ACT 1: EST. 1998) ==================== */}
+      {background === 'hometown' && (
+        <g>
+          <defs>
+            <linearGradient id="hometown-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#0284C7" />
+              <stop offset="52%" stopColor="#7DD3FC" />
+              <stop offset="100%" stopColor="#FEF3C7" />
+            </linearGradient>
+          </defs>
+          {/* Warm Nostalgic Morning Sky */}
+          <rect x="0" y="0" width="1920" height="630" fill="url(#hometown-sky)" />
+          <circle cx="1520" cy="215" r="105" fill="#FDE68A" opacity="0.32" />
+          <circle cx="1520" cy="215" r="62" fill="#FEF08A" />
+
+          {/* Prachuap Coastal Mountains & Full-Width Turquoise Bay Horizon */}
+          <path d="M0,620 Q280,505 620,565 Q960,610 1280,455 Q1620,410 1920,460 L1920,630 L0,630 Z" fill="#0F766E" opacity="0.56" />
+          <rect x="0" y="610" width="1920" height="165" fill="#0EA5E9" opacity="0.76" />
+          {[650, 700, 745].map((wy, i) => (
+            <line
+              key={i}
+              x1={1040 + i * 60}
+              y1={wy}
+              x2={1820 - i * 40}
+              y2={wy}
+              stroke="#FEF9C3"
+              strokeWidth="4"
+              opacity="0.45"
+            />
+          ))}
+
+          {/* Green Coastal Lawn & Warm Garden Path */}
+          <rect x="0" y="755" width="1920" height="325" fill="#15803D" stroke={INK} strokeWidth={LINE} />
+          <path d="M0,755 L980,755 L1180,1080 L0,1080 Z" fill="#16A34A" />
+          <polygon points="540,755 820,755 1120,1080 340,1080" fill="#E7D7C1" stroke={INK} strokeWidth={THIN + 1} />
+
+          {/* Warm Thai Family Home Silhouette (Prachuap Khiri Khan, 1998) */}
+          <g transform="translate(115, 290)" stroke={INK} strokeWidth={LINE} strokeLinejoin="round">
+            {/* Main House Body */}
+            <rect x="55" y="165" width="520" height="300" rx="10" fill="#FFFBEB" />
+            {/* Warm Terracotta Gable Roof */}
+            <polygon points="0,175 315,25 630,175" fill="#C2410C" />
+            <polygon points="95,175 315,72 535,175" fill="#EA580C" />
+            {/* Cozy Wooden Porch Pillars */}
+            <rect x="110" y="295" width="20" height="170" fill="#92400E" />
+            <rect x="500" y="295" width="20" height="170" fill="#92400E" />
+            {/* Warm Glowing Windows & Wooden Front Door */}
+            <rect x="155" y="235" width="96" height="92" rx="8" fill="#FEF08A" />
+            <line x1="203" y1="235" x2="203" y2="327" stroke={INK} strokeWidth={THIN} />
+            <line x1="155" y1="281" x2="251" y2="281" stroke={INK} strokeWidth={THIN} />
+            <rect x="380" y="235" width="96" height="92" rx="8" fill="#FEF08A" />
+            <line x1="428" y1="235" x2="428" y2="327" stroke={INK} strokeWidth={THIN} />
+            <line x1="380" y1="281" x2="476" y2="281" stroke={INK} strokeWidth={THIN} />
+            <rect x="275" y="315" width="84" height="150" rx="8" fill="#92400E" />
+            <circle cx="342" cy="395" r="5" fill="#FDE047" />
+          </g>
+
+          {/* Warm Coastal Palm Trees */}
+          <g fill="#065F46" stroke={INK} strokeWidth={THIN}>
+            <rect x="1690" y="450" width="24" height="320" rx="8" fill="#78350F" />
+            <path d="M1702,455 Q1580,395 1480,455 Q1590,445 1702,475 Z" />
+            <path d="M1702,455 Q1820,390 1910,455 Q1810,445 1702,475 Z" />
+            <path d="M1702,455 Q1620,330 1540,365 Q1630,385 1702,465 Z" />
+          </g>
+        </g>
+      )}
+
       <rect x="0" y="0" width="1920" height="1080" fill={p.ambientOverlay} />
     </svg>
   );

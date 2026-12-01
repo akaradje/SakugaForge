@@ -10,6 +10,11 @@ export const BackgroundTypeSchema = z.enum([
   'office',
   'abstract',
   'lab',
+  'ocean',
+  'campus',
+  'cosmos',
+  'split_studio',
+  'hometown',
 ]);
 export type BackgroundType = z.infer<typeof BackgroundTypeSchema>;
 
@@ -36,7 +41,7 @@ export const ExpressionSchema = z.enum([
 ]);
 export type CharacterExpression = z.infer<typeof ExpressionSchema>;
 
-export const PoseSchema = z.enum(['idle', 'walk', 'sleep', 'point']);
+export const PoseSchema = z.enum(['idle', 'walk', 'sleep', 'point', 'hold_hands']);
 export type CharacterPose = z.infer<typeof PoseSchema>;
 
 export const PropSchema = z.enum([
@@ -48,6 +53,7 @@ export const PropSchema = z.enum([
   'laptop',
   'ai_orb',
   'chip',
+  'camera',
 ]);
 export type CharacterProp = z.infer<typeof PropSchema>;
 
@@ -55,6 +61,9 @@ export const CharacterArchetypeSchema = z.enum([
   'tech_host',
   'ai_bot',
   'dev_npc',
+  'top_filmmaker',
+  'top_child',
+  'partner_female',
 ]);
 export type CharacterArchetype = z.infer<typeof CharacterArchetypeSchema>;
 
@@ -64,6 +73,7 @@ export const VoiceProfileSchema = z.enum([
   'pro_female_expert',
   'mature_narrator',
   'energetic_teen',
+  'doc_narrator',
 ]);
 export type VoiceProfile = z.infer<typeof VoiceProfileSchema>;
 
@@ -92,10 +102,12 @@ export const SfxTypeSchema = z.enum([
   'boom',
   'glitch',
   'tick',
+  'shutter',
+  'ocean_wave',
 ]);
 export type SfxType = z.infer<typeof SfxTypeSchema>;
 
-export const BuildSfxTypeSchema = z.enum(['none', 'riser', 'tick']);
+export const BuildSfxTypeSchema = z.enum(['none', 'riser', 'tick', 'ocean_wave']);
 export type BuildSfxType = z.infer<typeof BuildSfxTypeSchema>;
 
 export const BgmModeSchema = z.enum(['normal', 'duck', 'silence_drop']);
@@ -112,21 +124,55 @@ export const SuspenseFxSchema = z.enum([
 ]);
 export type SuspenseFx = z.infer<typeof SuspenseFxSchema>;
 
+export const ColorGradeSchema = z.enum([
+  'normal',
+  'slog3',
+  'slog3_wipe',
+  'teal_amber',
+]);
+export type ColorGrade = z.infer<typeof ColorGradeSchema>;
+
+export const ViewfinderModeSchema = z.enum(['none', 'slog3_hud', 'rec_outro']);
+export type ViewfinderMode = z.infer<typeof ViewfinderModeSchema>;
+
+export const LowerThirdSchema = z.object({
+  title: z.string().min(1),
+  subtitle: z.string().optional(),
+});
+export type SceneLowerThird = z.infer<typeof LowerThirdSchema>;
+
+export const TitleCardSchema = z.object({
+  kicker: z.string().optional(),
+  main: z.string().min(1),
+  sub: z.string().optional(),
+});
+export type SceneTitleCard = z.infer<typeof TitleCardSchema>;
+
 export const BgmTrackSchema = z.enum([
   'upbeat',
   'chill',
   'tense',
   'suspense',
   'cyber_beat',
+  'doc_piano',
   'none',
 ]);
 export type BgmTrack = z.infer<typeof BgmTrackSchema>;
+
+export const CaptionWordSchema = z.object({
+  text: z.string().min(1),
+  startSec: z.number().min(0),
+  endSec: z.number().min(0),
+  spaceAfter: z.boolean().optional().default(false),
+});
+export type CaptionWord = z.infer<typeof CaptionWordSchema>;
 
 export const CaptionChunkSchema = z.object({
   text: z.string().min(1),
   startSec: z.number().min(0),
   endSec: z.number().min(0),
   emphasis: z.boolean().optional().default(false),
+  words: z.array(CaptionWordSchema).optional(),
 });
 export type CaptionChunk = z.infer<typeof CaptionChunkSchema>;
 
@@ -137,7 +183,9 @@ export const CharacterSchema = z.object({
   archetype: CharacterArchetypeSchema.optional(),
   voiceProfile: VoiceProfileSchema.optional(),
   customVoiceId: z.string().optional(),
-  position: z.enum(['left', 'center', 'right']).default('center'),
+  position: z
+    .enum(['left', 'center_left', 'center', 'center_right', 'right'])
+    .default('center'),
   flip: z.boolean().optional().default(false),
   expression: ExpressionSchema.default('neutral'),
   pose: PoseSchema.default('idle'),
@@ -195,8 +243,15 @@ export const SceneSchema = z.object({
   buildSfx: BuildSfxTypeSchema.optional().default('none'),
   bgmMode: BgmModeSchema.optional().default('normal'),
   fx: SuspenseFxSchema.optional().default('none'),
+  colorGrade: ColorGradeSchema.optional().default('normal'),
+  viewfinder: ViewfinderModeSchema.optional().default('none'),
+  lowerThird: LowerThirdSchema.nullable().optional(),
+  titleCard: TitleCardSchema.nullable().optional(),
+  cinemaBars: z.boolean().optional().default(false),
+  hideSpeakerTag: z.boolean().optional().default(false),
   audioPath: z.string().optional().default(''),
   captions: z.array(CaptionChunkSchema).optional().default([]),
+  voiceEnvelope: z.array(z.number()).optional().default([]),
   durationInFrames: z.number().int().min(30).default(120),
 });
 export type EpisodeScene = z.infer<typeof SceneSchema>;

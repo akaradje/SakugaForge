@@ -125,7 +125,7 @@ export const AudioMixer: React.FC<AudioMixerProps> = ({
               </Sequence>
             )}
 
-            {/* Tension Build SFX (Riser leading into next scene's Boom, or Tick-tock countdown) */}
+            {/* Tension / Ambient Build SFX (Riser leading into cut, Tick-tock, or soft Ocean Waves) */}
             {scene.buildSfx && scene.buildSfx !== 'none' && (
               <Sequence
                 from={from + riserOffset}
@@ -136,8 +136,14 @@ export const AudioMixer: React.FC<AudioMixerProps> = ({
               >
                 <Audio
                   src={staticFile(`assets/sfx/${scene.buildSfx}.wav`)}
-                  loop={scene.buildSfx === 'tick'}
-                  volume={scene.buildSfx === 'riser' ? 0.5 : 0.34}
+                  loop={scene.buildSfx === 'tick' || scene.buildSfx === 'ocean_wave'}
+                  volume={
+                    scene.buildSfx === 'riser'
+                      ? 0.5
+                      : scene.buildSfx === 'ocean_wave'
+                        ? 0.24
+                        : 0.34
+                  }
                 />
               </Sequence>
             )}
