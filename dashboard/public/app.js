@@ -7,6 +7,7 @@ const els = {
   envBadge: document.getElementById('envBadge'),
   modeButtons: document.querySelectorAll('.mode-btn'),
   cinemaSection: document.getElementById('cinemaModeSection'),
+  cinemaSeriesSelect: document.getElementById('cinemaSeriesSelect'),
   cinemaConceptInput: document.getElementById('cinemaConceptInput'),
   cinemaFormatsSelect: document.getElementById('cinemaFormatsSelect'),
   cinemaDurationSelect: document.getElementById('cinemaDurationSelect'),
@@ -59,6 +60,20 @@ async function init() {
     els.envBadge.textContent = cfg.hasEnvApiKey
       ? `AI พร้อม (${cfg.activeProvider})`
       : `โหมดพร้อมใช้ (ตั้ง Key หรือใช้ JSON)`;
+
+    // Populate Series Bible selector
+    const sRes = await fetch('/api/series');
+    if (sRes.ok) {
+      const sData = await sRes.json();
+      const seriesOpts = (sData.series || [])
+        .map(
+          (b) =>
+            `<option value="${b.seriesId}">${b.seriesTitle} (ถัดไป: EP.${b.nextEpisodeNumber})</option>`
+        )
+        .join('');
+      els.cinemaSeriesSelect.innerHTML =
+        '<option value="">ตอนเดี่ยวอิสระ (Standalone Short Film)</option>' + seriesOpts;
+    }
   } catch (err) {
     console.error('Failed to load config:', err);
   }
@@ -203,6 +218,9 @@ els.form.addEventListener('submit', async (e) => {
       }
     } else if (concept) {
       payload.concept = concept;
+      if (els.cinemaSeriesSelect.value) {
+        payload.seriesId = els.cinemaSeriesSelect.value;
+      }
       payload.targetSeconds = Number(els.cinemaDurationSelect.value) || 60;
       payload.llmProvider = els.providerSelect.value;
       if (els.modelInput.value.trim()) payload.llmModel = els.modelInput.value.trim();

@@ -56,6 +56,20 @@ export const SfxStingerSchema = z.enum([
   'glitch_hit',
 ]);
 
+export const AudioTransitionTypeSchema = z.enum([
+  'hard_cut',
+  'j_cut',
+  'l_cut',
+]);
+
+export const BgmIntensitySchema = z.enum([
+  'auto',
+  'act1',
+  'act2',
+  'act3',
+  'silence_drop',
+]);
+
 export const CinemaSettingSchema = z.enum([
   'cyber_alley',
   'war_room',
@@ -74,6 +88,9 @@ export const CinemaActorArchetypeSchema = z.enum([
 
 export const CinemaBgmTrackSchema = z.enum([
   'cinema_thriller',
+  'cinema_act1_ambient',
+  'cinema_act2_pulse',
+  'cinema_act3_climax',
   'suspense',
   'cyber_beat',
   'doc_piano',
@@ -82,9 +99,9 @@ export const CinemaBgmTrackSchema = z.enum([
 ]);
 
 /**
- * Engine 1 — Master Timeline Contract (CinemaShotSchema)
+ * Engine 1 — Master Timeline Contract (CinemaShotSchema v2.2)
  * Locks exact camera framing (dual 9:16 & 16:9), lighting, procedural performance,
- * and audio-first fields emitted by the Multi-Agent Director crew.
+ * J-Cut/L-Cut cross-shot audio transitions, Dynamic 3-Act BGM intensity & Hard Silence Drops.
  */
 export const CinemaShotSchema = z.object({
   shotId: z.string().min(1),
@@ -114,14 +131,27 @@ export const CinemaShotSchema = z.object({
     dialogueTh: z.string().optional(),
     voiceEmotionTag: VoiceEmotionTagSchema.default('calm'),
     sfxStinger: SfxStingerSchema.default('none'),
+    /** Hollywood cross-shot audio transition: j_cut (voice leads 0.25-0.4s before visual cut) or l_cut (prev voice carries over cut) */
+    transition: z
+      .object({
+        type: AudioTransitionTypeSchema.default('hard_cut'),
+        overlapSec: z.number().min(0).max(0.8).default(0),
+      })
+      .default({ type: 'hard_cut', overlapSec: 0 }),
+    /** Override Dynamic 3-Act music stem intensity or force a full silence drop */
+    bgmIntensity: BgmIntensitySchema.default('auto'),
+    /** Hard Silence Drop duration (e.g. 0.8s): surgically mutes BGM right before this shot's revelation line! */
+    hardSilenceDropSec: z.number().min(0).max(2.0).default(0),
   }),
-  // Scene stage & diegetic overlay (optional defaults so strict shot JSON stays clean)
+  // Scene stage & diegetic overlay
   setting: CinemaSettingSchema.default('war_room'),
   hudNote: z.string().optional(),
   // Audio-First Hydrated Timeline fields (populated automatically by Engine 4)
   audioPath: z.string().optional(),
   audioDurationSec: z.number().min(0).optional(),
   durationInFrames: z.number().int().min(12).optional(),
+  /** Exact offset of voice relative to shot frame 0: positive = pause after cut, NEGATIVE = J-Cut audio lead before cut! */
+  voiceOffsetSec: z.number().optional(),
   captions: z.array(CaptionChunkSchema).optional(),
   voiceEnvelope: z.array(z.number()).optional(),
 });
@@ -137,8 +167,12 @@ export const CinemaActorSchema = z.object({
   hairColor: z.string().default('#0B1120'),
   skinTone: z.string().default('#F4C9A8'),
   customVoiceId: z.string().optional(),
-  /** Optional path inside public/ to a .riv Rive character file (Rive-ready adapter hook) */
+  /** Optional path inside public/ to a .riv Rive character file (powered by @remotion/rive) */
   riveSrc: z.string().optional(),
+  /** Optional Rive Artboard name inside the .riv file */
+  riveArtboard: z.string().optional(),
+  /** Optional mapping from RigState / MouthViseme to Rive linear animation names */
+  riveAnimationMap: z.record(z.string(), z.string()).optional(),
 });
 
 export const ContinuityReportSchema = z.object({
@@ -154,8 +188,17 @@ export const CinemaProjectSchema = z.object({
   subtitle: z.string().default(''),
   slug: z.string().optional(),
   fps: z.number().int().min(24).max(60).default(24),
+  /** dynamic_3act crossfades Act 1 ambient -> Act 2 pulse -> Act 3 climax stems automatically! */
+  bgmMode: z.enum(['dynamic_3act', 'single_track']).default('dynamic_3act'),
   bgmTrack: CinemaBgmTrackSchema.default('cinema_thriller'),
   voice: z.string().default('th-TH-NiwatNeural'),
+  // Optional Serialized Mini-Series Metadata (linked to Series Bible JSON)
+  seriesId: z.string().optional(),
+  episodeNumber: z.number().int().min(1).optional(),
+  episodeSummary: z.string().optional(),
+  cliffhanger: z.string().optional(),
+  openPlotThreads: z.array(z.string()).optional(),
+  resolvedPlotThreads: z.array(z.string()).optional(),
   thumbnail: z
     .object({
       headline: z.string().min(1),
@@ -178,6 +221,8 @@ export type RigState = z.infer<typeof RigStateSchema>;
 export type EyeDartTarget = z.infer<typeof EyeDartTargetSchema>;
 export type VoiceEmotionTag = z.infer<typeof VoiceEmotionTagSchema>;
 export type SfxStinger = z.infer<typeof SfxStingerSchema>;
+export type AudioTransitionType = z.infer<typeof AudioTransitionTypeSchema>;
+export type BgmIntensity = z.infer<typeof BgmIntensitySchema>;
 export type CinemaSetting = z.infer<typeof CinemaSettingSchema>;
 export type CinemaActorArchetype = z.infer<typeof CinemaActorArchetypeSchema>;
 export type CinemaBgmTrack = z.infer<typeof CinemaBgmTrackSchema>;
@@ -213,14 +258,14 @@ export function getCinemaShotDurationInFrames(shot: CinemaShot, fps = 24): numbe
   if (shot.durationInFrames && shot.durationInFrames >= 12) {
     return shot.durationInFrames;
   }
-  const pre = shot.performance.prePauseSec ?? 0.4;
+  const offset = shot.voiceOffsetSec ?? shot.performance.prePauseSec ?? 0.4;
   const post = shot.performance.postHoldSec ?? 1.0;
   const audioSec =
     shot.audioDurationSec ??
     (shot.audio.dialogueTh && shot.audio.dialogueTh.trim().length > 0
       ? Math.max(1.2, shot.audio.dialogueTh.trim().length / 11)
       : 0.8);
-  return Math.max(24, Math.ceil((pre + audioSec + post) * fps));
+  return Math.max(24, Math.ceil((Math.max(-0.5, offset) + audioSec + post) * fps));
 }
 
 export function getCinemaDurationInFrames(project: CinemaProject): number {

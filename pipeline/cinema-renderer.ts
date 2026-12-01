@@ -95,7 +95,7 @@ export function computeCinemaShotHash(
     .createHash('sha256')
     .update(
       JSON.stringify({
-        engineVersion: '2d-cinema-v2.1',
+        engineVersion: '2d-cinema-v2.2-hollywood',
         format,
         fps: project.fps || 24,
         shot,
@@ -289,7 +289,7 @@ export async function renderCinemaProject(
             '--muted',
             '--codec=h264',
             '--pixel-format=yuv420p',
-            '--crf=18',
+            '--crf=16',
             '--concurrency=2',
             '--log=error',
           ],

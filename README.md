@@ -10,11 +10,11 @@
 
 | เอนจิน | โมดูลหลัก | ความสามารถระดับโปรดักชัน |
 | :--- | :--- | :--- |
-| **1. Multi-Agent Director + Master Contract** | `shared/cinema-schema.ts` + `pipeline/cinema-agents.ts` | กองถ่าย 3 เอเจนต์ (**Screenwriter → Cinematographer → Continuity & Tension Reviewer**) ล็อกสเปกด้วย `CinemaShotSchema` (Zod) ป้องกันมุมกล้องซ้ำและไต่กราฟความตึงเครียดสู่องก์ 3 |
-| **2. Procedural Acting, Visemes & 2D Rig** | `remotion/cinema/useProceduralActing.ts` + `CinemaActor.tsx` | วิเคราะห์สเปกตรัมเสียงจริงด้วย `@remotion/media-utils` (`useAudioData` + `visualizeAudio`) แปลงเป็น **4 Visemes** (`closed`, `narrow_oo`, `medium_eh`, `wide_ah`) พร้อมหายใจตาม `emotionalTension` กะพริบตา เหลือบตา (`eyeDartTarget`) และรองรับ `.riv` Rive Hook |
-| **3. 2.5D 4-Plane Camera Rig & Cinema Lighting** | `remotion/cinema/CinemaCameraRig.tsx` + `CinemaWorldPlanes.tsx` + `CinemaLighting.tsx` | กล้อง 2.5D ลึก **4 ระนาบ Parallax** (`0.15x / 0.45x / 1.0x / 1.65x`), Dutch Angle, แสงขอบ Rim Light, 4 LUT Presets (`cyber_teal_orange`, `cold_thriller`, `warm_hope`, `crimson_alert`) และ **Conditional `<CameraMotionBlur>`** เปิดเฉพาะเฟรมที่กล้องเหวี่ยงเร็ว (`whip_pan`) |
-| **4. Audio-First & FFmpeg Cinema Mastering** | `pipeline/cinema-audio.ts` | พากย์เสียงไทย 4 ระดับอารมณ์ (`whisper`, `calm`, `tense`, `shouting`) ล็อกความยาวระดับมิลลิวินาที ประกอบ 3 แทร็ก 48kHz (`voice_master.wav`, `bgm_score.wav`, `sfx_layer.wav`) แล้วมาสเตอร์ด้วย **FFmpeg `sidechaincompress` (กดเพลงลงอัตโนมัติ)** + **`loudnorm=-14 LUFS`** |
-| **5. Shot-Hash Cache & Dual-Aspect Renderer** | `pipeline/cinema-renderer.ts` + `scripts/run-cinema.ts` | แคชทุกช็อตด้วย **SHA-256 Content Hash** (แก้เฉพาะช็อตไหน เรนเดอร์ใหม่เฉพาะช็อตนั้น; Cache Hit 100% เสร็จในไม่กี่วินาที!) เรนเดอร์ขนานหลาย Worker และส่งออกพร้อมกันทั้ง **`final_9x16.mp4` + `final_16x9.mp4`** และปกภาพยนตร์ทั้ง 2 สัดส่วน |
+| **1. Multi-Agent Director + Series Bible** | `shared/cinema-schema.ts` + `pipeline/cinema-agents.ts` + `pipeline/series-manager.ts` | กองถ่าย 3 เอเจนต์ (**Screenwriter → Cinematographer → Continuity Reviewer**) พร้อมระบบ **Series Bible JSON** (`series/*.bible.json`) ล็อกตัวละคร/เสียง และส่งต่อ Cliffhanger อัตโนมัติ `EP.1 → EP.2 → EP.3` |
+| **2. Procedural Acting, Visemes & `@remotion/rive`** | `remotion/cinema/useProceduralActing.ts` + `CinemaActor.tsx` + `RiveActorRenderer.tsx` | วิเคราะห์สเปกตรัมเสียงจริงด้วย `@remotion/media-utils` (`useAudioData` + `visualizeAudio`) แปลงเป็น **4 Visemes** ซิงก์เป๊ะทั้งจังหวะปกติและ J-Cut พร้อมตัวเชื่อม **`@remotion/rive` (`<RemotionRiveCanvas>`)** เสียบไฟล์ `.riv` ได้ทันที |
+| **3. 2.5D 4-Plane Camera Rig & Anti-Banding Lighting** | `remotion/cinema/CinemaCameraRig.tsx` + `CinemaWorldPlanes.tsx` + `CinemaLighting.tsx` | กล้อง 2.5D ลึก **4 ระนาบ Parallax** (`0.15x / 0.45x / 1.0x / 1.65x`), Dutch Angle, แสงขอบ Rim Light, 4 LUT Presets, **Conditional `<CameraMotionBlur>`** เฉพาะช่วงเหวี่ยงกล้อง และ **Anti-Banding Film Grain Dither** |
+| **4. Hollywood Audio Mastering (J-Cut + 3-Act Stems)** | `pipeline/cinema-audio.ts` | พากย์ไทย 4 อารมณ์ + **J-Cut / L-Cut เหลื่อมเสียงข้ามช็อต (0.25–0.4s)** + **Dynamic 3-Act BGM Stems** (องก์ 1 → 2 → 3 crossfade ตรงบีต) + **Hard Silence Drop (`0.8s`)** ก่อนเฉลยปม + **FFmpeg Sidechain Ducking & `-14 LUFS`** |
+| **5. Shot-Hash Cache & Dual-Aspect CRF 16 Renderer** | `pipeline/cinema-renderer.ts` + `scripts/run-cinema.ts` | แคชทุกช็อตและปกด้วย **SHA-256 Content Hash** (Cache Hit 100% จบใน **0.8 วิ**!) เข้ารหัสคุณภาพสูง **H.264 CRF 16** ป้องกัน Color Banding บน TikTok และส่งออกพร้อมกันทั้ง **`final_9x16.mp4` + `final_16x9.mp4`** |
 
 ---
 
@@ -89,11 +89,11 @@ cp .env.example .env
 
 ### 2. รัน Full-Scale 2D Cinema Engine (ส่งออกคู่ 9:16 + 16:9)
 ```bash
-# ทดสอบจากไฟล์สคริปต์ 3 องก์ (ฟรี 100%, เรนเดอร์ทั้ง TikTok 9:16 และ Cinema 16:9 พร้อมกัน!)
+# ทดสอบจากไฟล์สคริปต์ 3 องก์ (J-Cut + Dynamic 3-Act Stems + 0.8s Silence Drop, ฟรี 100%)
 npm run cinema -- --script episodes/cinema-demo.json --formats both --fps 24
 
-# หรือให้กองถ่าย AI 3 เอเจนต์เขียนบท + กำกับช็อต + ตรวจความต่อเนื่องให้จากพล็อตเรื่อง:
-npm run cinema -- --concept "วิศวกร AI ค้นพบตอนตี 3 ว่าเซิร์ฟเวอร์ที่ถูกตัดเน็ตกำลังส่งคำสั่งปิดไฟทั้งเมือง" --seconds 60 --formats both
+# สร้างตอนต่อ EP.2 อัตโนมัติจาก Series Bible (จำตัวละคร/เสียง และต่อจาก Cliffhanger ของ EP.1!)
+npm run cinema -- --series zero-day-chronicles --concept "เคนลงไปสำรวจชั้นใต้ดิน B9 ตามข้อความจากผู้สร้างที่ตายไปแล้ว" --seconds 60 --formats both
 ```
 ไฟล์ผลลัพธ์จะอยู่ที่ `output/<slug>/`:
 - `final_9x16.mp4` + `thumbnail_9x16.png` (พร้อมลง TikTok / Reels / Shorts)

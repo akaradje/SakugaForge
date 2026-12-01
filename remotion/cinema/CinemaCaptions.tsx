@@ -66,16 +66,19 @@ export const CinemaCaptions: React.FC<CinemaCaptionsProps> = ({
   const active = chunks[activeIdx];
   const nextChunk = activeIdx < chunks.length - 1 ? chunks[activeIdx + 1] : null;
 
-  const enterProgress = interpolate(
-    visualSec,
-    [active.startSec - 0.08, active.startSec + 0.14],
-    [0, 1],
-    {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-      easing: Easing.out(Easing.cubic),
-    }
-  );
+  const enterProgress =
+    active.startSec <= 0
+      ? 1
+      : interpolate(
+          visualSec,
+          [active.startSec - 0.08, active.startSec + 0.14],
+          [0, 1],
+          {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+            easing: Easing.out(Easing.cubic),
+          }
+        );
 
   const gapAfter = nextChunk ? nextChunk.startSec - active.endSec : 1.0;
   const fadeOutStart =

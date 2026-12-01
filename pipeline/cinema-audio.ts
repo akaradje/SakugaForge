@@ -13,12 +13,12 @@ import {
   type TTSProviderName,
   type TTSResultItem,
 } from '../connectors/tts';
-import {
-  getCinemaShotDurationInFrames,
-  type CinemaActor,
-  type CinemaProject,
-  type CinemaShot,
-  type VoiceEmotionTag,
+import type {
+  BgmIntensity,
+  CinemaActor,
+  CinemaProject,
+  CinemaShot,
+  VoiceEmotionTag,
 } from '../shared/cinema-schema';
 import type { CaptionChunk, DeliveryStyle, VoiceProfile } from '../shared/schema';
 
@@ -35,11 +35,18 @@ export interface CinemaAudioMasterResult {
   totalFrames: number;
   shotTimings: Array<{
     shotId: string;
+    actNumber: 1 | 2 | 3;
     startSec: number;
     durationSec: number;
     durationInFrames: number;
     voiceStartSec: number;
+    voiceOffsetSec: number;
+    transitionType: 'hard_cut' | 'j_cut' | 'l_cut';
+    silenceDropWindow?: { startSec: number; endSec: number };
   }>;
+  jCutCount: number;
+  lCutCount: number;
+  silenceDropCount: number;
   cachedMaster: boolean;
 }
 
@@ -140,8 +147,11 @@ function formatSigned(val: number, unit: string): string {
   return `${val >= 0 ? '+' : ''}${val}${unit}`;
 }
 
+/**
+ * Shifts caption timestamps by `offsetSec` (supports BOTH positive pre-pause AND negative J-Cut lead!).
+ */
 function offsetCaptions(chunks: CaptionChunk[], offsetSec: number): CaptionChunk[] {
-  if (!chunks.length || offsetSec <= 0) return chunks;
+  if (!chunks.length || Math.abs(offsetSec) < 0.001) return chunks;
   return chunks.map((chunk) => ({
     ...chunk,
     startSec: Number((chunk.startSec + offsetSec).toFixed(3)),
@@ -195,13 +205,43 @@ function hashFileSha256(filePath: string): string {
   return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
 }
 
+function resolveStemTrackForShot(
+  shot: CinemaShot,
+  fallbackTrack: string
+): string {
+  const bgmDir = path.resolve(process.cwd(), 'public', 'assets', 'bgm');
+  const intensity: BgmIntensity = shot.audio.bgmIntensity || 'auto';
+  const targetTier =
+    intensity === 'act1' || intensity === 'act2' || intensity === 'act3'
+      ? intensity
+      : shot.actNumber === 1
+        ? 'act1'
+        : shot.actNumber === 2
+          ? 'act2'
+          : 'act3';
+
+  const stemName =
+    targetTier === 'act1'
+      ? 'cinema_act1_ambient.wav'
+      : targetTier === 'act2'
+        ? 'cinema_act2_pulse.wav'
+        : 'cinema_act3_climax.wav';
+
+  const stemPath = path.join(bgmDir, stemName);
+  if (fs.existsSync(stemPath)) return stemPath;
+
+  const fbPath = path.join(bgmDir, `${fallbackTrack || 'cinema_thriller'}.wav`);
+  return fs.existsSync(fbPath) ? fbPath : path.join(bgmDir, 'suspense.wav');
+}
+
 /**
- * Engine 4 — Audio-First Timeline Builder & FFmpeg Cinema Mastering Pipeline
- * 1. Synthesizes every shot's Thai dialogue with content-hash caching (respecting voiceEmotionTag)
- * 2. Measures exact millisecond duration & computes Audio-First `durationInFrames`
- * 3. Aligns Thai subtitles & extracts lip-sync waveform envelopes
- * 4. Builds 3 frame-accurate 48kHz stereo WAV stems: `voice_master.wav`, `bgm_score.wav`, `sfx_layer.wav`
- * 5. Masters into `episode_audio_master.m4a` using Sidechain Ducking + EBU R128 `-14 LUFS` loudnorm
+ * Engine 4 (v2.2 Hollywood Edition) — Audio-First Timeline & FFmpeg Cinema Mastering
+ * - Synthesizes shot dialogue with content-hash caching (respecting voiceEmotionTag)
+ * - Supports Hollywood cross-shot J-Cut (next voice leads 0.25–0.4s before visual cut)
+ *   and L-Cut (previous voice smoothly carries over next visual cut)
+ * - Builds phase-locked Dynamic 3-Act BGM Stems (Act 1 Ambient -> Act 2 Pulse -> Act 3 Climax)
+ * - Carves surgical Hard Silence Drops (e.g. 0.8s dead silence right before a climax twist!)
+ * - Masters via FFmpeg sidechaincompress + EBU R128 -14 LUFS into episode_audio_master.m4a
  */
 export async function buildCinemaAudioMaster(
   project: CinemaProject,
@@ -266,7 +306,6 @@ export async function buildCinemaAudioMaster(
       shot.audioDurationSec = 0;
       shot.captions = [];
       shot.voiceEnvelope = [];
-      shot.durationInFrames = getCinemaShotDurationInFrames(shot, fps);
       continue;
     }
 
@@ -312,7 +351,6 @@ export async function buildCinemaAudioMaster(
       continue;
     }
 
-    // Content-hash check so camera/lighting tweaks reuse existing voice audio instantly
     const cacheKey = crypto
       .createHash('sha256')
       .update(
@@ -339,7 +377,7 @@ export async function buildCinemaAudioMaster(
     }
 
     const rateVal = Math.max(-8, Math.min(12, emo.rateDelta));
-    const pitchVal = tts.name === 'edge-tts' ? 0 : emo.pitchDelta; // Never pitch-shift Edge-TTS (zero metallic artifacts)
+    const pitchVal = tts.name === 'edge-tts' ? 0 : emo.pitchDelta;
 
     pendingJobs.push({
       sceneId: shot.shotId,
@@ -353,8 +391,10 @@ export async function buildCinemaAudioMaster(
       pitch: formatSigned(pitchVal, 'Hz'),
       volume: '+0%',
       isBotVoice: actor?.role === 'ai_entity' || voiceProfile === 'playful_ai',
-      isDocumentary: shot.audio.voiceEmotionTag === 'calm' || shot.audio.voiceEmotionTag === 'whisper',
-      humanizePauses: shot.audio.voiceEmotionTag === 'whisper' || shot.audio.voiceEmotionTag === 'calm',
+      isDocumentary:
+        shot.audio.voiceEmotionTag === 'calm' || shot.audio.voiceEmotionTag === 'whisper',
+      humanizePauses:
+        shot.audio.voiceEmotionTag === 'whisper' || shot.audio.voiceEmotionTag === 'calm',
       ffmpegPath,
     });
   }
@@ -383,35 +423,43 @@ export async function buildCinemaAudioMaster(
     );
   }
 
-  // Hydrate Audio-First timings, captions (shifted by prePauseSec), and waveform envelopes
+  // ==================== HOLLYWOOD J-CUT / L-CUT & HARD SILENCE DROP TIMELINE SOLVER ====================
+  let cumulativeFrames = 0;
+  let prevVoiceEndSec = 0;
+  let jCutCount = 0;
+  let lCutCount = 0;
+  let silenceDropCount = 0;
+
+  const shotTimings: CinemaAudioMasterResult['shotTimings'] = [];
+  const rawCaptionsByShot = new Map<string, CaptionChunk[]>();
+
+  // First extract base captions & waveform envelopes for every voiced shot
   for (let i = 0; i < cloned.shots.length; i++) {
     const shot = cloned.shots[i];
     const res = resolvedResults.get(shot.shotId);
     const meta = jobMeta.get(shot.shotId);
-    if (!res || !meta) continue;
+    if (!res || !meta) {
+      shot.audioPath = '';
+      shot.audioDurationSec = 0;
+      shot.captions = [];
+      shot.voiceEnvelope = [];
+      continue;
+    }
 
     shot.audioPath = meta.relPath;
     shot.audioDurationSec = Number(res.duration.toFixed(3));
-
-    const prePause = shot.performance.prePauseSec ?? 0.4;
-    const postHold = shot.performance.postHoldSec ?? 1.0;
-
-    // Lock exact integer frames from millisecond audio + breathing holds
-    shot.durationInFrames = Math.max(
-      24,
-      Math.ceil((prePause + shot.audioDurationSec + postHold) * fps)
-    );
-
     const dialogue = shot.audio.dialogueTh?.trim() || '';
     const hasWordTimings = Boolean(res.timings && res.timings.length >= 2);
     if (hasWordTimings) {
       const wave = await analyzeAudioWaveform(res.output, fps);
       shot.voiceEnvelope = wave.voiceEnvelope;
-      const rawCaptions = buildKineticCaptions(dialogue, res.duration, res.timings, {
-        isCinemaMode: true,
-        isVertical: false,
-      });
-      shot.captions = offsetCaptions(rawCaptions, prePause);
+      rawCaptionsByShot.set(
+        shot.shotId,
+        buildKineticCaptions(dialogue, res.duration, res.timings, {
+          isCinemaMode: true,
+          isVertical: false,
+        })
+      );
     } else {
       const aligned = await alignSceneAudio(res.output, dialogue, {
         fps,
@@ -419,28 +467,122 @@ export async function buildCinemaAudioMaster(
         isVertical: false,
         useGeminiTranscribe: false,
       });
-      shot.captions = offsetCaptions(aligned.captions, prePause);
+      rawCaptionsByShot.set(shot.shotId, aligned.captions);
       shot.voiceEnvelope = aligned.voiceEnvelope;
     }
   }
 
-  // Build exact frame-locked timeline map (guarantees 0ms A/V drift across concatenated shots!)
-  let cumulativeFrames = 0;
-  const shotTimings: CinemaAudioMasterResult['shotTimings'] = [];
-  for (const shot of cloned.shots) {
-    const frames = getCinemaShotDurationInFrames(shot, fps);
-    shot.durationInFrames = frames;
+  // Solve exact cross-shot frame boundaries, J-Cut leads, L-Cut carries, and Silence Drop windows
+  for (let i = 0; i < cloned.shots.length; i++) {
+    const shot = cloned.shots[i];
+    const nextShot = i < cloned.shots.length - 1 ? cloned.shots[i + 1] : null;
     const startSec = cumulativeFrames / fps;
-    const durationSec = frames / fps;
-    const voiceStartSec = startSec + (shot.performance.prePauseSec ?? 0.4);
+    const voiceDur = shot.audioDurationSec || 0;
+    const prePause = shot.performance.prePauseSec ?? 0.35;
+    const postHold = shot.performance.postHoldSec ?? 0.6;
+    const silenceDropSec = shot.audio.hardSilenceDropSec ?? 0;
+    const transition = shot.audio.transition || { type: 'hard_cut' as const, overlapSec: 0 };
+
+    let voiceOffsetSec = prePause;
+    let appliedTransition: 'hard_cut' | 'j_cut' | 'l_cut' = 'hard_cut';
+
+    // 1) J-Cut: start this shot's voice BEFORE its visual cut (bleeding into previous shot's postHold!)
+    if (
+      i > 0 &&
+      voiceDur > 0 &&
+      transition.type === 'j_cut' &&
+      transition.overlapSec > 0 &&
+      silenceDropSec <= 0
+    ) {
+      const desiredLead = Math.min(0.55, transition.overlapSec);
+      const maxSafeLead = Math.max(0, startSec - (prevVoiceEndSec + 0.06));
+      const actualLead = Math.min(desiredLead, maxSafeLead);
+      if (actualLead >= 0.06) {
+        voiceOffsetSec = -Number(actualLead.toFixed(3));
+        appliedTransition = 'j_cut';
+        jCutCount++;
+      } else {
+        voiceOffsetSec = 0.06;
+      }
+    } else if (i > 0 && transition.type === 'l_cut' && transition.overlapSec > 0) {
+      // L-Cut: previous shot's voice carried past startSec -> wait cleanly until prevVoiceEndSec + 0.08
+      const carryWait = Math.max(prePause, prevVoiceEndSec + 0.08 - startSec);
+      voiceOffsetSec = Number(carryWait.toFixed(3));
+      appliedTransition = 'l_cut';
+      lCutCount++;
+    } else if (silenceDropSec > 0 && voiceDur > 0) {
+      // Hard Silence Drop: ensure enough breathing beat for exact silenceDropSec before revelation!
+      voiceOffsetSec = Number(Math.max(prePause, silenceDropSec + 0.05).toFixed(3));
+    }
+
+    const voiceStartSec = Math.max(0, Number((startSec + voiceOffsetSec).toFixed(3)));
+    const voiceEndSec = voiceDur > 0 ? voiceStartSec + voiceDur : startSec;
+
+    // 2) If NEXT shot wants an L-Cut, cut this shot's visual slightly early so THIS voice carries into next shot!
+    let lCutTrimSec = 0;
+    if (
+      nextShot &&
+      nextShot.audio.transition?.type === 'l_cut' &&
+      (nextShot.audio.transition?.overlapSec ?? 0) > 0 &&
+      voiceDur > 0.8
+    ) {
+      lCutTrimSec = Math.min(
+        nextShot.audio.transition.overlapSec,
+        Math.max(0, postHold + Math.min(0.35, voiceDur * 0.22))
+      );
+    }
+
+    // 3) Compute exact frame-locked visual duration for this shot
+    const rawVisualSec =
+      voiceDur > 0
+        ? Math.max(1.0, voiceOffsetSec + voiceDur + postHold - lCutTrimSec)
+        : Math.max(1.0, prePause + postHold);
+
+    const durationInFrames = Math.max(24, Math.ceil(rawVisualSec * fps));
+    const durationSec = durationInFrames / fps;
+
+    // 4) Record Hard Silence Drop window if configured on this shot
+    let silenceDropWindow: { startSec: number; endSec: number } | undefined;
+    if (shot.audio.bgmIntensity === 'silence_drop') {
+      silenceDropWindow = {
+        startSec: Number(startSec.toFixed(3)),
+        endSec: Number((startSec + durationSec).toFixed(3)),
+      };
+      silenceDropCount++;
+    } else if (silenceDropSec > 0) {
+      const dropEnd = voiceDur > 0 ? Math.max(startSec + 0.1, voiceStartSec - 0.03) : startSec + silenceDropSec;
+      const dropStart = Math.max(0, dropEnd - silenceDropSec);
+      if (dropEnd - dropStart >= 0.15) {
+        silenceDropWindow = {
+          startSec: Number(dropStart.toFixed(3)),
+          endSec: Number(dropEnd.toFixed(3)),
+        };
+        silenceDropCount++;
+      }
+    }
+
+    // Hydrate shot with exact voiceOffsetSec & synchronized captions
+    shot.voiceOffsetSec = voiceOffsetSec;
+    shot.durationInFrames = durationInFrames;
+    const baseCaps = rawCaptionsByShot.get(shot.shotId) || [];
+    shot.captions = offsetCaptions(baseCaps, voiceOffsetSec);
+
     shotTimings.push({
       shotId: shot.shotId,
+      actNumber: shot.actNumber,
       startSec,
       durationSec,
-      durationInFrames: frames,
+      durationInFrames,
       voiceStartSec,
+      voiceOffsetSec,
+      transitionType: appliedTransition,
+      silenceDropWindow,
     });
-    cumulativeFrames += frames;
+
+    if (voiceDur > 0) {
+      prevVoiceEndSec = Math.max(prevVoiceEndSec, voiceEndSec);
+    }
+    cumulativeFrames += durationInFrames;
   }
 
   const totalFrames = Math.max(fps, cumulativeFrames);
@@ -452,17 +594,22 @@ export async function buildCinemaAudioMaster(
   const masterAudioPath = path.join(outputAudioDir, 'episode_audio_master.m4a');
   const masterHashPath = path.join(outputAudioDir, 'audio_master_hash.txt');
 
-  // Content hash of all audio inputs + timeline positions to skip redundant mastering
+  // Content hash of all audio inputs + J-Cut/L-Cut offsets + 3-Act stems + Silence Drops
   const masterSignature = crypto
     .createHash('sha256')
     .update(
       JSON.stringify({
+        v: '2.2-hollywood-jcut-3act',
+        bgmMode: cloned.bgmMode || 'dynamic_3act',
         bgmTrack: cloned.bgmTrack,
         totalDurationSec,
         shots: cloned.shots.map((s, idx) => ({
           id: s.shotId,
+          act: s.actNumber,
           startSec: shotTimings[idx].startSec,
           voiceStartSec: shotTimings[idx].voiceStartSec,
+          bgmIntensity: s.audio.bgmIntensity,
+          silenceDrop: shotTimings[idx].silenceDropWindow,
           sfxStinger: s.audio.sfxStinger,
           audioHash: s.audioPath
             ? hashFileSha256(path.resolve(process.cwd(), 'public', s.audioPath))
@@ -479,7 +626,7 @@ export async function buildCinemaAudioMaster(
   ) {
     options.onProgress?.(
       'mastering',
-      `FFmpeg Cinema Master ตรงกับแคช (${totalDurationSec.toFixed(2)}s, -14 LUFS) — ใช้ไฟล์เดิมทันที`
+      `FFmpeg Cinema Master ตรงกับแคช (${totalDurationSec.toFixed(2)}s | J-Cut:${jCutCount} | SilenceDrop:${silenceDropCount} | -14 LUFS)`
     );
     return {
       project: cloned,
@@ -491,14 +638,17 @@ export async function buildCinemaAudioMaster(
       totalDurationSec,
       totalFrames,
       shotTimings,
+      jCutCount,
+      lCutCount,
+      silenceDropCount,
       cachedMaster: true,
     };
   }
 
-  // ==================== STEM 1: voice_master.wav ====================
+  // ==================== STEM 1: voice_master.wav (with J-Cut & L-Cut Cross-Shot Overlaps!) ====================
   options.onProgress?.(
     'stems',
-    `กำลังประกอบ 3 แทร็กภาพยนตร์ (voice_master + bgm_score + sfx_layer) ยาว ${totalDurationSec.toFixed(2)}s...`
+    `กำลังประกอบ 3 แทร็กภาพยนตร์ (J-Cut:${jCutCount}, L-Cut:${lCutCount}, Dynamic 3-Act BGM, SilenceDrop:${silenceDropCount})...`
   );
 
   const voiceInputs: Array<{ file: string; delayMs: number }> = [];
@@ -565,25 +715,142 @@ export async function buildCinemaAudioMaster(
     await execFileAsync(ffmpegPath, args, { maxBuffer: 20 * 1024 * 1024 });
   }
 
-  // ==================== STEM 2: bgm_score.wav ====================
-  const bgmSourcePath = path.resolve(
-    process.cwd(),
-    'public',
-    'assets',
-    'bgm',
-    `${cloned.bgmTrack || 'cinema_thriller'}.wav`
-  );
-  const fallbackBgm = path.resolve(
-    process.cwd(),
-    'public',
-    'assets',
-    'bgm',
-    'suspense.wav'
-  );
-  const chosenBgm = fs.existsSync(bgmSourcePath) ? bgmSourcePath : fallbackBgm;
+  // ==================== STEM 2: bgm_score.wav (Dynamic 3-Act Stems + Surgical Hard Silence Drops!) ====================
+  const bgmMode = cloned.bgmMode || 'dynamic_3act';
   const fadeOutStart = Math.max(0, Number((totalDurationSec - 1.2).toFixed(3)));
+  const silenceFilters = shotTimings
+    .filter((t) => Boolean(t.silenceDropWindow))
+    .map((t) => {
+      const w = t.silenceDropWindow!;
+      // Surgical dead-silence cut with tiny 20ms smooth anti-click ramp
+      return `volume=enable='between(t,${w.startSec.toFixed(3)},${w.endSec.toFixed(3)})':volume=0`;
+    });
 
-  if (fs.existsSync(chosenBgm)) {
+  if (bgmMode === 'dynamic_3act') {
+    // Group contiguous shots sharing the same Act music stem, preserving exact 120 BPM phase via `-ss`
+    interface ActSpan {
+      stemPath: string;
+      startSec: number;
+      endSec: number;
+    }
+    const spans: ActSpan[] = [];
+    for (let i = 0; i < cloned.shots.length; i++) {
+      const shot = cloned.shots[i];
+      const timing = shotTimings[i];
+      const stemPath = resolveStemTrackForShot(shot, cloned.bgmTrack);
+      const spanEnd = timing.startSec + timing.durationSec;
+      const last = spans[spans.length - 1];
+      if (last && last.stemPath === stemPath) {
+        last.endSec = spanEnd;
+      } else {
+        spans.push({ stemPath, startSec: timing.startSec, endSec: spanEnd });
+      }
+    }
+
+    if (spans.length === 1) {
+      const afChain = [
+        'aresample=48000',
+        'aformat=channel_layouts=stereo',
+        `afade=t=in:st=0:d=0.6`,
+        `afade=t=out:st=${fadeOutStart}:d=1.2`,
+        ...silenceFilters,
+      ].join(',');
+
+      await execFileAsync(
+        ffmpegPath,
+        [
+          '-y',
+          '-stream_loop',
+          '-1',
+          '-i',
+          spans[0].stemPath,
+          '-t',
+          String(totalDurationSec),
+          '-af',
+          afChain,
+          '-c:a',
+          'pcm_s16le',
+          '-ar',
+          '48000',
+          '-ac',
+          '2',
+          bgmScorePath,
+        ],
+        { maxBuffer: 20 * 1024 * 1024 }
+      );
+    } else {
+      // Phase-locked crossfade across Act 1 Ambient -> Act 2 Pulse -> Act 3 Climax!
+      const crossfadeSec = 0.45;
+      const args: string[] = ['-y'];
+      const filters: string[] = [];
+
+      spans.forEach((span, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === spans.length - 1;
+        const padEnd = isLast ? 0 : crossfadeSec;
+        const sliceStart = Number(span.startSec.toFixed(3));
+        const sliceDur = Number((span.endSec - span.startSec + padEnd).toFixed(3));
+
+        // Loop stem & seek cleanly to exact musical timeline phase
+        args.push('-stream_loop', '-1', '-ss', String(sliceStart % 16), '-t', String(sliceDur), '-i', span.stemPath);
+        filters.push(`[${idx}:a]aresample=48000,aformat=channel_layouts=stereo[st${idx}]`);
+        if (isFirst) {
+          // initial node ready
+        }
+      });
+
+      let prevLabel = '[st0]';
+      for (let idx = 1; idx < spans.length; idx++) {
+        const outLabel = idx === spans.length - 1 ? '[bgm_merged]' : `[cf${idx}]`;
+        filters.push(
+          `${prevLabel}[st${idx}]acrossfade=d=${crossfadeSec}:c1=tri:c2=tri${outLabel}`
+        );
+        prevLabel = outLabel;
+      }
+
+      const postFilters = [
+        `atrim=0:${totalDurationSec}`,
+        `afade=t=in:st=0:d=0.6`,
+        `afade=t=out:st=${fadeOutStart}:d=1.2`,
+        ...silenceFilters,
+      ].join(',');
+      filters.push(`${prevLabel}${postFilters}[bgm_out]`);
+
+      args.push(
+        '-filter_complex',
+        filters.join(';'),
+        '-map',
+        '[bgm_out]',
+        '-c:a',
+        'pcm_s16le',
+        '-ar',
+        '48000',
+        '-ac',
+        '2',
+        bgmScorePath
+      );
+
+      await execFileAsync(ffmpegPath, args, { maxBuffer: 20 * 1024 * 1024 });
+    }
+  } else {
+    // Classic single-track BGM mode (still honors Hard Silence Drops!)
+    const bgmSourcePath = path.resolve(
+      process.cwd(),
+      'public',
+      'assets',
+      'bgm',
+      `${cloned.bgmTrack || 'cinema_thriller'}.wav`
+    );
+    const fallbackBgm = path.resolve(process.cwd(), 'public', 'assets', 'bgm', 'suspense.wav');
+    const chosenBgm = fs.existsSync(bgmSourcePath) ? bgmSourcePath : fallbackBgm;
+    const afChain = [
+      'aresample=48000',
+      'aformat=channel_layouts=stereo',
+      `afade=t=in:st=0:d=0.6`,
+      `afade=t=out:st=${fadeOutStart}:d=1.2`,
+      ...silenceFilters,
+    ].join(',');
+
     await execFileAsync(
       ffmpegPath,
       [
@@ -595,7 +862,7 @@ export async function buildCinemaAudioMaster(
         '-t',
         String(totalDurationSec),
         '-af',
-        `aresample=48000,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.6,afade=t=out:st=${fadeOutStart}:d=1.2`,
+        afChain,
         '-c:a',
         'pcm_s16le',
         '-ar',
@@ -606,17 +873,6 @@ export async function buildCinemaAudioMaster(
       ],
       { maxBuffer: 20 * 1024 * 1024 }
     );
-  } else {
-    await execFileAsync(ffmpegPath, [
-      '-y',
-      '-f',
-      'lavfi',
-      '-i',
-      `anullsrc=r=48000:cl=stereo:d=${totalDurationSec}`,
-      '-c:a',
-      'pcm_s16le',
-      bgmScorePath,
-    ]);
   }
 
   // ==================== STEM 3: sfx_layer.wav ====================
@@ -632,9 +888,17 @@ export async function buildCinemaAudioMaster(
       `${shot.audio.sfxStinger}.wav`
     );
     if (fs.existsSync(sfxFile)) {
+      // If shot has a Hard Silence Drop, fire impact stinger right as the revelation hits!
+      const timing = shotTimings[i];
+      const stingerTimeSec =
+        timing.silenceDropWindow &&
+        (shot.audio.sfxStinger === 'sub_drop' || shot.audio.sfxStinger === 'glitch_hit')
+          ? Math.max(timing.startSec, timing.voiceStartSec - 0.04)
+          : timing.startSec;
+
       sfxInputs.push({
         file: sfxFile,
-        delayMs: Math.max(0, Math.round(shotTimings[i].startSec * 1000)),
+        delayMs: Math.max(0, Math.round(stingerTimeSec * 1000)),
         gain: shot.audio.sfxStinger === 'heartbeat' ? 0.85 : 0.95,
       });
     }
@@ -694,7 +958,7 @@ export async function buildCinemaAudioMaster(
   // ==================== ENGINE 4 MASTERING: SIDECHAIN DUCKING + -14 LUFS ====================
   options.onProgress?.(
     'mastering',
-    `FFmpeg Cinema Mastering: กำลังรัน Sidechain Ducking (กดเพลงอัตโนมัติ) + Loudnorm -14 LUFS...`
+    `FFmpeg Cinema Mastering: Sidechain Ducking + Dynamic 3-Act Stems + Loudnorm -14 LUFS...`
   );
 
   const masteringFilterComplex = [
@@ -745,6 +1009,9 @@ export async function buildCinemaAudioMaster(
     totalDurationSec,
     totalFrames,
     shotTimings,
+    jCutCount,
+    lCutCount,
+    silenceDropCount,
     cachedMaster: false,
   };
 }

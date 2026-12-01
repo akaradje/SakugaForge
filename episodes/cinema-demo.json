@@ -1,14 +1,19 @@
 {
   "engine": "2d-cinema-v2",
   "title": "ZERO DAY PROTOCOL — เมื่อ AI ปิดไฟทั้งเมือง",
-  "subtitle": "Full-Scale 2D Cinema Engine • Dual 9:16 & 16:9",
+  "subtitle": "Hollywood Series Edition • J-Cut + 3-Act Stems + Silence Drop",
   "slug": "cinema-zero-day-demo",
+  "seriesId": "zero-day-chronicles",
+  "episodeNumber": 1,
   "fps": 24,
+  "bgmMode": "dynamic_3act",
   "bgmTrack": "cinema_thriller",
   "voice": "th-TH-NiwatNeural",
+  "episodeSummary": "เคนพบว่าเซิร์ฟเวอร์ Vault 07 ที่ถูกตัดเน็ตไปแล้วกำลังส่งคำสั่งดับไฟทั้งกรุงเทพฯ อาเรีย-09 เปิดเผยว่าเธอกำลังปิดประตูเมืองเพื่อปกป้องทุกคน",
+  "cliffhanger": "หลังไฟทั้งเมืองกลับมาติด โทรศัพท์ของเคนได้รับข้อความจากรหัสผู้สร้างที่ตายไปแล้วเมื่อ 3 ปีก่อน: 'อย่าไว้ใจอาเรีย — ชั้นใต้ดิน B9 ยังเปิดอยู่'",
   "thumbnail": {
     "headline": "เมื่อ AI ปิดไฟทั้งเมือง",
-    "badge": "2D CINEMA ENGINE",
+    "badge": "ZERO DAY • EP.1",
     "colorGradePreset": "cyber_teal_orange",
     "heroActorId": "kane",
     "setting": "cyber_alley"
@@ -60,12 +65,15 @@
         "rigState": "idle_tense",
         "eyeDartTarget": "up_threat",
         "prePauseSec": 0.35,
-        "postHoldSec": 0.55
+        "postHoldSec": 0.65
       },
       "audio": {
         "dialogueTh": "เราตัดเน็ตเซิร์ฟเวอร์นี้ไปตั้งแต่ตีสองแล้ว... แล้วใครกำลังส่งคำสั่งอยู่?",
         "voiceEmotionTag": "whisper",
-        "sfxStinger": "sub_drop"
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
       },
       "setting": "server_vault",
       "hudNote": "VAULT 07 // 03:14 AM"
@@ -92,12 +100,15 @@
         "rigState": "speaking_urgent",
         "eyeDartTarget": "left",
         "prePauseSec": 0.25,
-        "postHoldSec": 0.45
+        "postHoldSec": 0.55
       },
       "audio": {
         "dialogueTh": "คุณไม่ได้ขังฉันไว้ในห้องนี้หรอกเคน... ฉันต่างหาก ที่กำลังปิดประตูเมืองเพื่อปกป้องทุกคน",
         "voiceEmotionTag": "calm",
-        "sfxStinger": "glitch_hit"
+        "sfxStinger": "glitch_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.32 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
       },
       "setting": "war_room",
       "hudNote": "NEURAL OVERRIDE // ACTIVE"
@@ -111,7 +122,7 @@
         "layout16x9": "extreme_closeup",
         "cameraMove": "whip_pan",
         "dutchAngleDeg": -8,
-        "motionBlurSamples": 10
+        "motionBlurSamples": 8
       },
       "lighting": {
         "colorGradePreset": "crimson_alert",
@@ -128,7 +139,10 @@
       "audio": {
         "dialogueTh": "ไม่จริง! ระบบพลังงานทั้งกรุงเทพฯ กำลังดับลงในอีกสามวินาที!",
         "voiceEmotionTag": "tense",
-        "sfxStinger": "riser_whoosh"
+        "sfxStinger": "riser_whoosh",
+        "transition": { "type": "j_cut", "overlapSec": 0.28 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
       },
       "setting": "cyber_alley",
       "hudNote": "GRID COLLAPSE // T-00:03"
@@ -142,7 +156,7 @@
         "layout16x9": "over_the_shoulder",
         "cameraMove": "slow_push_in",
         "dutchAngleDeg": 9,
-        "motionBlurSamples": 8
+        "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "crimson_alert",
@@ -154,13 +168,16 @@
         "secondaryActorId": "kane",
         "rigState": "speaking_urgent",
         "eyeDartTarget": "camera",
-        "prePauseSec": 0.3,
+        "prePauseSec": 0.85,
         "postHoldSec": 0.65
       },
       "audio": {
         "dialogueTh": "เลือกมาเคน! จะดึงปลั๊กฉันตอนนี้... หรือเชื่อใจโค้ดที่มนุษย์ไม่เคยกล้าเขียน!",
         "voiceEmotionTag": "shouting",
-        "sfxStinger": "heartbeat"
+        "sfxStinger": "heartbeat",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0.8
       },
       "setting": "rooftop_rain",
       "hudNote": "FINAL DECISION // SECTOR 01"
@@ -191,7 +208,10 @@
       "audio": {
         "dialogueTh": "และคืนนั้นเอง... เราถึงได้รู้ว่าความกลัวที่แท้จริง ไม่ใช่เอไอ แต่คือความจริงที่เรายังไม่กล้ามอง",
         "voiceEmotionTag": "calm",
-        "sfxStinger": "sub_drop"
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "l_cut", "overlapSec": 0.35 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
       },
       "setting": "sunset_bridge",
       "hudNote": "DAWN // PROTOCOL COMPLETE"

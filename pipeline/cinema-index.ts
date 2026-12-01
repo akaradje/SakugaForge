@@ -19,6 +19,7 @@ import {
   renderCinemaProject,
   type RenderCinemaResult,
 } from './cinema-renderer';
+import { recordEpisodeIntoSeriesBible } from './series-manager';
 
 export interface CinemaPipelineEvent {
   stage: 'agents' | 'audio' | 'render' | 'done' | 'error';
@@ -34,6 +35,9 @@ export interface RunCinemaPipelineOptions {
   scriptPath?: string;
   /** Pre-built CinemaProject object */
   project?: CinemaProject;
+  /** Optional Series Bible ID (e.g. "zero-day-chronicles") for multi-episode continuity & cliffhangers */
+  seriesId?: string;
+  episodeNumber?: number;
   slug?: string;
   targetSeconds?: number;
   fps?: number;
@@ -97,6 +101,8 @@ export async function runCinemaPipeline(
     emit('agents', 1, 5, 'เริ่มกองถ่าย AI 3 เอเจนต์ (Screenwriter → Cinematographer → Continuity Reviewer)...');
     project = await generateCinemaProjectWithAgents({
       concept: options.concept.trim(),
+      seriesId: options.seriesId,
+      episodeNumber: options.episodeNumber,
       targetSeconds: options.targetSeconds ?? 60,
       fps: options.fps ?? 24,
       voice: options.voice,
@@ -166,11 +172,21 @@ export async function runCinemaPipeline(
     },
   });
 
+  // Auto-save episode summary & cliffhanger back into Series Bible when linked to a series
+  const activeSeriesId = options.seriesId || project.seriesId;
+  if (activeSeriesId) {
+    try {
+      recordEpisodeIntoSeriesBible(activeSeriesId, project, slug);
+    } catch {
+      // Non-fatal if standalone JSON referenced a non-existent local bible
+    }
+  }
+
   emit(
     'done',
     4,
     100,
-    `ผลิตภาพยนตร์ 2D Cinema เสร็จสมบูรณ์! (${formats.join(' + ')} | Cache Hits: ${render.totalCacheHits})`
+    `ผลิตภาพยนตร์ 2D Cinema เสร็จสมบูรณ์! (${formats.join(' + ')} | J-Cut:${audioMaster.jCutCount} L-Cut:${audioMaster.lCutCount} SilenceDrop:${audioMaster.silenceDropCount} | Cache Hits:${render.totalCacheHits})`
   );
 
   return {

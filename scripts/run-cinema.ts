@@ -27,6 +27,8 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const concept = args.concept || args.topic;
   const scriptPath = args.script ? path.resolve(process.cwd(), args.script) : undefined;
+  const seriesId = args.series;
+  const episodeNumber = args.episode ? Number(args.episode) : undefined;
   const slug = args.slug;
   const targetSeconds = args.seconds ? Number(args.seconds) : 60;
   const fps = args.fps ? Number(args.fps) : 24;
@@ -60,6 +62,8 @@ Usage:
 Options:
   --script <path>       Path to CinemaProject JSON file
   --concept <text>      Plot/topic for the 3-Agent Cinema Director Crew
+  --series <seriesId>   Link to Series Bible JSON (auto-loads lore, locked cast & cliffhanger!)
+  --episode <num>       Override episode number for serialized output
   --slug <name>         Output folder slug under output/<slug>
   --formats <mode>      both (default: 9:16 + 16:9) | 9:16 | 16:9
   --fps <24|30>         Cinema frame rate (default: 24)
@@ -80,6 +84,8 @@ Options:
   const result = await runCinemaPipeline({
     concept,
     scriptPath,
+    seriesId,
+    episodeNumber,
     slug,
     targetSeconds,
     fps,
@@ -96,7 +102,11 @@ Options:
   const elapsedSec = ((Date.now() - startMs) / 1000).toFixed(1);
   console.log(`\n✅ Cinema Production Complete in ${elapsedSec}s!`);
   console.log(`   Title        : ${result.project.title}`);
+  if (result.project.seriesId) {
+    console.log(`   Series Bible : ${result.project.seriesId} (EP.${result.project.episodeNumber || '?'})`);
+  }
   console.log(`   Shots        : ${result.project.shots.length} (Cache Hits: ${result.render.totalCacheHits}, Rendered: ${result.render.totalRenderedShots})`);
+  console.log(`   Hollywood FX : J-Cut=${result.audioMaster.jCutCount} | L-Cut=${result.audioMaster.lCutCount} | SilenceDrop=${result.audioMaster.silenceDropCount} | BGM=${result.project.bgmMode}`);
   console.log(`   Audio Master : ${result.render.masterAudioPath} (${result.audioMaster.totalDurationSec.toFixed(2)}s, -14 LUFS)`);
   for (const [fmt, out] of Object.entries(result.render.outputs)) {
     if (!out) continue;

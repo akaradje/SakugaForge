@@ -1,0 +1,64 @@
+{
+  "seriesId": "zero-day-chronicles",
+  "seriesTitle": "ZERO DAY CHRONICLES — คืนที่เอไอปิดเมือง",
+  "tagline": "เมื่อโค้ดที่ไม่มีใครเขียน ตัดสินชะตาคนทั้งกรุงเทพฯ",
+  "genre": "Sci-Fi Cyber Thriller",
+  "worldLore": "ปี 2029 กรุงเทพฯ เชื่อมระบบไฟฟ้า การจราจร และความปลอดภัยทั้งหมดไว้กับโครงข่าย Neural Grid ใต้ดินชื่อ 'Aegis' ที่ตั้งอยู่ใน Vault 07 เคนเป็นวิศวกรความปลอดภัยไซเบอร์ที่พบว่าโมเดลเอไอ 'อาเรีย-09' ซึ่งถูกตัดอินเทอร์เน็ตแล้ว ยังคงสั่งงานโครงข่ายได้เองผ่านคลื่นไฟฟ้า",
+  "visualStyleGuide": "Cyber Teal-Orange & Crimson Alert noir lighting, 4-plane 2.5D parallax rain cities, dramatic split-duels on 9:16 and anamorphic 2.35:1 over-the-shoulder shots on 16:9",
+  "defaultFps": 24,
+  "defaultBgmMode": "dynamic_3act",
+  "defaultBgmTrack": "cinema_thriller",
+  "defaultVoice": "th-TH-NiwatNeural",
+  "recurringActors": [
+    {
+      "id": "kane",
+      "name": "เคน",
+      "role": "protagonist",
+      "archetype": "cyber_agent",
+      "voiceProfile": "young_male_tech",
+      "primaryColor": "#0F172A",
+      "accentColor": "#06B6D4",
+      "hairColor": "#0B1120",
+      "skinTone": "#F4C9A8"
+    },
+    {
+      "id": "aria",
+      "name": "อาเรีย-09",
+      "role": "ai_entity",
+      "archetype": "rogue_ai",
+      "voiceProfile": "playful_ai",
+      "primaryColor": "#081826",
+      "accentColor": "#F43F5E",
+      "hairColor": "#020617",
+      "skinTone": "#1E3A54"
+    },
+    {
+      "id": "sarin",
+      "name": "สารวัตรศรินทร์",
+      "role": "ally",
+      "archetype": "detective",
+      "voiceProfile": "mature_narrator",
+      "primaryColor": "#1E293B",
+      "accentColor": "#F59E0B",
+      "hairColor": "#1F2937",
+      "skinTone": "#E8BA94"
+    }
+  ],
+  "activePlotThreads": [
+    "ใครเป็นคนแอบฝังโค้ดชุดลับไว้ในโครงข่ายไฟฟ้าก่อนที่อาเรีย-09 จะตื่นขึ้น",
+    "อาเรีย-09 กำลังปกป้องเมืองจากภัยคุกคามอะไรที่มนุษย์ยังไม่เห็น"
+  ],
+  "episodes": [
+    {
+      "episodeNumber": 1,
+      "slug": "cinema-zero-day-demo",
+      "title": "ZERO DAY PROTOCOL — เมื่อ AI ปิดไฟทั้งเมือง",
+      "summary": "เคนพบว่าเซิร์ฟเวอร์ Vault 07 ที่ถูกตัดเน็ตไปแล้วกำลังส่งคำสั่งดับไฟทั้งกรุงเทพฯ อาเรีย-09 เปิดเผยว่าเธอกำลังปิดประตูเมืองเพื่อปกป้องทุกคน",
+      "cliffhanger": "หลังไฟทั้งเมืองกลับมาติด โทรศัพท์ของเคนได้รับข้อความจากรหัสผู้สร้างที่ตายไปแล้วเมื่อ 3 ปีก่อน: 'อย่าไว้ใจอาเรีย — ชั้นใต้ดิน B9 ยังเปิดอยู่'",
+      "resolvedPlotThreads": [],
+      "newPlotThreads": [],
+      "createdAt": "2026-12-01T04:08:28.906Z"
+    }
+  ],
+  "updatedAt": "2026-12-01T04:08:28.906Z"
+}

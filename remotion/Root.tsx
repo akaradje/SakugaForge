@@ -114,6 +114,7 @@ const DEFAULT_CINEMA_PROJECT: CinemaProject = {
   title: 'ZERO DAY PROTOCOL',
   subtitle: 'Full-Scale 2D Cinema Engine Demo',
   fps: 24,
+  bgmMode: 'dynamic_3act',
   bgmTrack: 'cinema_thriller',
   voice: 'th-TH-NiwatNeural',
   thumbnail: {
@@ -176,6 +177,9 @@ const DEFAULT_CINEMA_PROJECT: CinemaProject = {
         dialogueTh: 'เราตัดเน็ตเซิร์ฟเวอร์นี้ไปแล้ว... แล้วใครกำลังส่งคำสั่งอยู่?',
         voiceEmotionTag: 'whisper',
         sfxStinger: 'sub_drop',
+        transition: { type: 'hard_cut', overlapSec: 0 },
+        bgmIntensity: 'auto',
+        hardSilenceDropSec: 0,
       },
       setting: 'server_vault',
       hudNote: 'VAULT 07 // 03:14 AM',

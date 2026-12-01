@@ -226,6 +226,100 @@ def gen_bgm_loop(mode: str, duration_sec: float = 16.0) -> list[float]:
             pad = sum(sine(f, t) for f in chord) / len(chord)
             samples[i] = pad * env * 0.35
 
+    elif mode == "cinema_act1_ambient":
+        # 16s Act 1 Stem (D-minor 120 BPM): Ominous deep sub-drone + sparse eerie atmospheric pad (low intensity)
+        dur = 16.0
+        n = int(SAMPLE_RATE * dur)
+        samples = [0.0] * n
+        chords = [
+            (73.42, [146.83, 220.00, 349.23]),
+            (58.27, [116.54, 174.61, 293.66]),
+            (49.00, [146.83, 196.00, 293.66]),
+            (55.00, [110.00, 164.81, 277.18]),
+        ]
+        bar_dur = 4.0
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            bar_idx = int(t / bar_dur) % len(chords)
+            bass_f, pad_notes = chords[bar_idx]
+            local_bar = t % bar_dur
+            breath = 0.65 + 0.35 * math.sin(2.0 * math.pi * 0.125 * t)
+            sub_drone = 0.28 * breath * sine(bass_f, t)
+            pad_env = 0.25 + 0.55 * (math.sin(math.pi * min(1.0, local_bar / bar_dur)) ** 0.7)
+            pad = sum(sine(f, t) for f in pad_notes) / len(pad_notes)
+            # Sparse distant eerie bell ping at start of every 4s bar
+            ping = 0.14 * math.exp(-local_bar * 2.8) * sine(pad_notes[-1] * 2.0, t)
+            samples[i] = soft_clip((sub_drone + 0.22 * pad_env * pad + ping) * 0.68)
+
+    elif mode == "cinema_act2_pulse":
+        # 16s Act 2 Stem (D-minor 120 BPM): Adds driving dark 8th-note synth pulse + metallic suspense ticks
+        dur = 16.0
+        n = int(SAMPLE_RATE * dur)
+        samples = [0.0] * n
+        chords = [
+            (73.42, [146.83, 220.00, 293.66, 349.23]),
+            (58.27, [116.54, 174.61, 233.08, 293.66]),
+            (49.00, [146.83, 196.00, 233.08, 293.66]),
+            (55.00, [110.00, 164.81, 220.00, 277.18]),
+        ]
+        bar_dur = 4.0
+        pulse_step = 0.25  # 120 BPM 8th-note pulse
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            bar_idx = int(t / bar_dur) % len(chords)
+            bass_f, pad_notes = chords[bar_idx]
+            local_bar = t % bar_dur
+            local_pulse = t % pulse_step
+            step_idx = int(t / pulse_step)
+            accent = 1.0 if step_idx % 4 == 0 else 0.72
+            pulse_env = accent * (0.28 + 0.72 * math.exp(-local_pulse * 12.0))
+            bass_pulse = 0.44 * pulse_env * (
+                sine(bass_f, t) + 0.45 * sine(bass_f * 2.0, t) + 0.16 * saw(bass_f * 2.0, t)
+            )
+            pad_env = 0.38 + 0.62 * (math.sin(math.pi * min(1.0, local_bar / bar_dur)) ** 0.5)
+            pad = sum(sine(f, t) + 0.15 * sine(f * 1.004, t) for f in pad_notes) / (len(pad_notes) * 1.15)
+            # Tight rhythmic metallic clock tick on 16th/8th off-beats
+            tick = 0.16 * math.exp(-local_pulse * 48.0) * sine(1760.0 if step_idx % 2 == 0 else 1320.0, t)
+            samples[i] = soft_clip((bass_pulse + 0.30 * pad_env * pad + tick) * 0.78)
+
+    elif mode == "cinema_act3_climax":
+        # 16s Act 3 Climax Stem (D-minor 120 BPM): Full theatrical brassy ostinato + soaring strings + cinema war drums
+        dur = 16.0
+        n = int(SAMPLE_RATE * dur)
+        samples = [0.0] * n
+        chords = [
+            (73.42, [146.83, 220.00, 293.66, 349.23, 587.33]),
+            (58.27, [116.54, 174.61, 233.08, 293.66, 523.25]),
+            (49.00, [146.83, 196.00, 233.08, 293.66, 466.16]),
+            (55.00, [110.00, 164.81, 220.00, 277.18, 554.37]),
+        ]
+        bar_dur = 4.0
+        pulse_step = 0.125  # Driving 16th-note climax ostinato
+        drum_step = 0.5     # Heavy cinematic taiko/tom beat every 0.5s
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            bar_idx = int(t / bar_dur) % len(chords)
+            bass_f, pad_notes = chords[bar_idx]
+            local_pulse = t % pulse_step
+            local_drum = t % drum_step
+            # Massive brassy sub-ostinato
+            ostinato_env = 0.32 + 0.68 * math.exp(-local_pulse * 16.0)
+            brass_bass = 0.48 * ostinato_env * (
+                sine(bass_f, t)
+                + 0.55 * sine(bass_f * 2.0, t)
+                + 0.28 * saw(bass_f * 2.0, t)
+                + 0.14 * saw(bass_f * 3.0, t)
+            )
+            # Soaring high tension strings wall
+            strings = sum(
+                sine(f, t) + 0.25 * sine(f * 1.005, t) + 0.12 * triangle(f * 2.0, t)
+                for f in pad_notes
+            ) / (len(pad_notes) * 1.35)
+            # Cinematic low tom/drum hit
+            drum_f = 42.0 + 68.0 * math.exp(-local_drum * 22.0)
+            drum = 0.46 * math.exp(-local_drum * 8.5) * sine(drum_f, local_drum)
+            samples[i] = soft_clip((brass_bass + 0.42 * strings + drum) * 0.86)
+
     elif mode == "cinema_thriller":
         # 16s dark A24 / Hans Zimmer pulsing sub-bass + moody ambient strings + distant synth pulse
         dur = 16.0
@@ -594,7 +688,18 @@ def gen_sfx(kind: str) -> list[float]:
 
 def main():
     base = Path(__file__).resolve().parent.parent / "public" / "assets"
-    for mode in ("cinema_thriller", "cyber_beat", "suspense", "doc_piano", "upbeat", "chill", "tense"):
+    for mode in (
+        "cinema_act1_ambient",
+        "cinema_act2_pulse",
+        "cinema_act3_climax",
+        "cinema_thriller",
+        "cyber_beat",
+        "suspense",
+        "doc_piano",
+        "upbeat",
+        "chill",
+        "tense",
+    ):
         write_wav(base / "bgm" / f"{mode}.wav", gen_bgm_loop(mode))
     for sfx in (
         "sub_drop",

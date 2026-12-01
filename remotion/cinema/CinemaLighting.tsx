@@ -157,14 +157,14 @@ export const CinemaLighting: React.FC<CinemaLightingProps> = ({
         }}
       />
 
-      {/* 5. Organic Micro Film Grain (deterministic per-frame shift) */}
+      {/* 5. Anti-Banding Micro Film Grain Dither (prevents dark-scene TikTok H.264 color banding!) */}
       <svg
         width="100%"
         height="100%"
         style={{
           position: 'absolute',
           inset: 0,
-          opacity: 0.045,
+          opacity: 0.058,
           mixBlendMode: 'overlay',
         }}
       >

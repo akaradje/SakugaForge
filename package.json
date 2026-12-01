@@ -17,6 +17,7 @@
     "@remotion/media-utils": "^4.0.547",
     "@remotion/motion-blur": "^4.0.547",
     "@remotion/renderer": "^4.0.242",
+    "@remotion/rive": "^4.0.547",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",

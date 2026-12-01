@@ -60,7 +60,9 @@ const ShotFrame: React.FC<{
     easing: Easing.out(Easing.quad),
   });
 
-  const prePauseFrames = Math.max(0, Math.round((shot.performance.prePauseSec ?? 0.4) * fps));
+  const voiceOffsetSec = shot.voiceOffsetSec ?? shot.performance.prePauseSec ?? 0.4;
+  const prePauseFrames = Math.max(0, Math.round(voiceOffsetSec * fps));
+  const startFromFrames = voiceOffsetSec < 0 ? Math.round(Math.abs(voiceOffsetSec) * fps) : 0;
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#03050A' }}>
@@ -143,7 +145,7 @@ const ShotFrame: React.FC<{
       {/* Optional Studio Preview Audio (disabled during Engine 5 silent shot cache rendering, since FFmpeg muxes mastered -14 LUFS audio) */}
       {enablePreviewAudio && shot.audioPath && (
         <Sequence from={prePauseFrames}>
-          <Audio src={staticFile(shot.audioPath)} />
+          <Audio src={staticFile(shot.audioPath)} startFrom={startFromFrames} />
         </Sequence>
       )}
     </AbsoluteFill>

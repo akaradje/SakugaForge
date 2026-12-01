@@ -14,6 +14,11 @@ import {
   type Layout16x9,
   type Layout9x16,
 } from '../shared/cinema-schema';
+import {
+  buildSeriesContextPrompt,
+  getNextEpisodeNumber,
+  loadSeriesBible,
+} from './series-manager';
 
 /**
  * Engine 1 — Multi-Agent Cinema Director Crew
@@ -39,7 +44,12 @@ const BeatSchema = z.object({
 const ScreenplayOutputSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().default(''),
+  bgmMode: z.enum(['dynamic_3act', 'single_track']).default('dynamic_3act'),
   bgmTrack: CinemaBgmTrackSchema.default('cinema_thriller'),
+  episodeSummary: z.string().optional(),
+  cliffhanger: z.string().optional(),
+  openPlotThreads: z.array(z.string()).default([]),
+  resolvedPlotThreads: z.array(z.string()).default([]),
   thumbnail: z.object({
     headline: z.string().min(1),
     badge: z.string().default('CINEMA SHORT'),
@@ -59,6 +69,8 @@ const ShotListOutputSchema = z.object({
 
 export interface MultiAgentDirectorOptions {
   concept: string;
+  seriesId?: string;
+  episodeNumber?: number;
   targetSeconds?: number;
   fps?: number;
   voice?: string;
@@ -185,9 +197,11 @@ const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้
    - \`prePauseSec\`: 0.25–0.7 วินาที (ช็อตเปิด/ช็อกให้หยุดหายใจก่อนพูด 0.5–0.8s)
    - \`postHoldSec\`: 0.45–1.4 วินาที (ช็อตพีคหรือช็อตปิดให้ค้างอารมณ์ 1.0–1.5s)
    - \`eyeDartTarget\`: สลับสายตาระหว่าง "camera", "left", "right", "up_threat" ให้ตัวละครดูมีชีวิตและมีไหวพริบ
-6. เอฟเฟกต์เสียง (\`sfxStinger\`):
-   - วาง stinger ให้มีจังหวะ (ห้ามยัดทุกช็อต! ประมาณ 45–65% ของช็อต)
-   - "sub_drop" สำหรับช็อตเปิดแรง/เฉลยความจริง, "riser_whoosh" สำหรับช็อตเร่งเครื่องหรือ \`whip_pan\`, "heartbeat" สำหรับช็อตลุ้นเงียบ, "glitch_hit" สำหรับ AI แทรกแซงหรือหักมุม
+6. เอฟเฟกต์เสียงและการตัดต่อเสียงระดับฮอลลีวูด (\`audio\`):
+   - \`sfxStinger\`: วางจังหวะ (ประมาณ 45–65% ของช็อต): "sub_drop", "riser_whoosh", "heartbeat", "glitch_hit"
+   - \`transition\`: ใช้ \`{ "type": "j_cut", "overlapSec": 0.3 }\` กับช็อตโต้ตอบ/ปะทะหลังช็อตแรก (ให้เสียงพูดนำก่อนภาพตัด 0.25–0.38 วินาที เหมือนหนังฮอลลีวูด!) และใช้ \`{ "type": "l_cut", "overlapSec": 0.35 }\` กับช็อตรีแอคชันหรือช็อตสรุปอารมณ์!
+   - \`hardSilenceDropSec\`: ตั้งค่า \`0.8\` วินาที 1 ครั้งที่ช็อตเฉลยปมหรือช็อตพีคสุดขององก์ 3 (ระบบจะตัดดนตรีเงียบสนิท 0.8 วินาทีก่อนประโยคช็อก!)
+   - \`bgmIntensity\`: ใช้ \`"auto"\` (ระบบ Dynamic 3-Act Stems จะเปลี่ยนดนตรีตามองก์ 1 → 2 → 3 อัตโนมัติ!)
 
 ส่งออกเป็น JSON object รูปแบบ \`{ "shots": [ ... ] }\` ที่มีทุกฟิลด์ตาม CinemaShotSchema เป๊ะๆ ห้ามตกหล่นแม้แต่ฟิลด์เดียว:
 - shotId (string เช่น "s01", "s02")
@@ -196,7 +210,7 @@ const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้
 - framing: { layout9x16, layout16x9, cameraMove, dutchAngleDeg (-15..15), motionBlurSamples (0..16 int) }
 - lighting: { colorGradePreset, rimLightIntensity (0..1), vignetteStrength (0..1) }
 - performance: { actorId, secondaryActorId?, rigState, eyeDartTarget, prePauseSec (0..3), postHoldSec (0..4) }
-- audio: { dialogueTh?, voiceEmotionTag, sfxStinger }
+- audio: { dialogueTh?, voiceEmotionTag, sfxStinger, transition: { type, overlapSec }, bgmIntensity, hardSilenceDropSec }
 - setting, hudNote?`;
 
 /**
@@ -299,7 +313,7 @@ export function auditAndRefineCinemaContinuity(
     }
   }
 
-  // 4. Verify Act 3 Tension Arc rises higher than Act 1 average
+  // 4. Verify Act 3 Tension Arc rises higher than Act 1 average & ensure climax Hard Silence Drop + J-Cut pacing
   const act1Shots = cloned.shots.filter((s) => s.actNumber === 1);
   const act3Shots = cloned.shots.filter((s) => s.actNumber === 3);
   if (act1Shots.length > 0 && act3Shots.length > 0) {
@@ -307,7 +321,6 @@ export function auditAndRefineCinemaContinuity(
       act1Shots.reduce((acc, s) => acc + s.emotionalTension, 0) / act1Shots.length;
     const act3Peak = Math.max(...act3Shots.map((s) => s.emotionalTension));
     if (act3Peak <= act1Avg + 1.0) {
-      // Escalate Act 3 climax shot cleanly
       const climaxIdx = act3Shots.length > 1 ? act3Shots.length - 2 : 0;
       const climaxShot = act3Shots[climaxIdx];
       climaxShot.emotionalTension = Math.min(10, Math.max(9, Math.round((act1Avg + 3.5) * 10) / 10));
@@ -315,6 +328,35 @@ export function auditAndRefineCinemaContinuity(
       fixes.push(
         `Shot ${climaxShot.shotId}: lifted Act 3 climax tension to ${climaxShot.emotionalTension}/10 for stronger dramatic arc`
       );
+    }
+
+    // Ensure at least one Hollywood 0.8s Hard Silence Drop before Act 3 peak line
+    const hasSilenceDrop = cloned.shots.some(
+      (s) => (s.audio.hardSilenceDropSec ?? 0) >= 0.4 || s.audio.bgmIntensity === 'silence_drop'
+    );
+    if (!hasSilenceDrop && act3Shots.length > 0) {
+      const peakShot = act3Shots.reduce((best, s) =>
+        s.emotionalTension >= best.emotionalTension ? s : best
+      );
+      peakShot.audio.hardSilenceDropSec = 0.8;
+      fixes.push(`Shot ${peakShot.shotId}: added 0.8s Hard Silence Drop before Act 3 climax revelation`);
+    }
+  }
+
+  // Ensure smooth Hollywood J-Cut pacing on multi-shot edits if all cuts were flat hard cuts
+  if (cloned.shots.length >= 3) {
+    const hasOverlapCut = cloned.shots.some(
+      (s) => s.audio.transition?.type === 'j_cut' || s.audio.transition?.type === 'l_cut'
+    );
+    if (!hasOverlapCut) {
+      for (let i = 1; i < cloned.shots.length - 1; i++) {
+        const s = cloned.shots[i];
+        if ((s.audio.hardSilenceDropSec ?? 0) <= 0 && s.audio.dialogueTh?.trim()) {
+          s.audio.transition = { type: 'j_cut', overlapSec: 0.3 };
+          fixes.push(`Shot ${s.shotId}: upgraded flat hard cut -> Hollywood J-Cut (0.3s audio lead)`);
+          break;
+        }
+      }
     }
   }
 
@@ -344,12 +386,23 @@ export async function generateCinemaProjectWithAgents(
   const adapter = new LLMAdapter(options.llm);
   const targetSeconds = Math.max(25, Math.min(120, options.targetSeconds ?? 65));
   const targetShots = Math.max(6, Math.min(16, Math.round(targetSeconds / 6.5)));
-  const fps = options.fps ?? 24;
+
+  // Load Series Bible memory when generating a serialized episode (EP.1 -> EP.2 -> EP.3)
+  const seriesBible = options.seriesId ? loadSeriesBible(options.seriesId) : null;
+  const resolvedEpisodeNum = seriesBible
+    ? (options.episodeNumber ?? getNextEpisodeNumber(seriesBible))
+    : options.episodeNumber;
+  const fps = options.fps ?? seriesBible?.defaultFps ?? 24;
+  const seriesPromptBlock = seriesBible
+    ? `\n\n${buildSeriesContextPrompt(seriesBible, resolvedEpisodeNum)}`
+    : '';
 
   // --- AGENT 1: SCREENWRITER ---
   options.onAgentProgress?.(
     'screenwriter',
-    `Agent 1 (Screenwriter): กำลังแตกโครงเรื่อง 3 องก์ (~${targetSeconds}s / ${targetShots} ช็อต)...`
+    seriesBible
+      ? `Agent 1 (Screenwriter): กำลังเขียน ${seriesBible.seriesTitle} EP.${resolvedEpisodeNum} ต่อจาก Series Bible (~${targetSeconds}s)...`
+      : `Agent 1 (Screenwriter): กำลังแตกโครงเรื่อง 3 องก์ (~${targetSeconds}s / ${targetShots} ช็อต)...`
   );
   const screenplay: ScreenplayOutput = await runWithZodRetry(
     adapter,
@@ -360,17 +413,28 @@ export async function generateCinemaProjectWithAgents(
         content:
           `พล็อตเรื่อง / หัวข้อ: "${options.concept}"\n` +
           `ความยาวเป้าหมาย: ประมาณ ${targetSeconds} วินาที (จำนวนประมาณ ${targetShots} บีต แบ่งเป็น Act 1 / Act 2 / Act 3 ครบถ้วน)\n` +
-          `ออกแบบตัวละคร 2–3 ตัวที่มีบุคลิกตัดกันชัดเจนและสร้างบทพูดภาษาไทยที่เป็นธรรมชาติ น่าติดตามตั้งแต่วินาทีแรก!`,
+          `ออกแบบตัวละคร 2–3 ตัวที่มีบุคลิกตัดกันชัดเจนและสร้างบทพูดภาษาไทยที่เป็นธรรมชาติ น่าติดตามตั้งแต่วินาทีแรก!` +
+          seriesPromptBlock,
       },
     ],
     ScreenplayOutputSchema,
     'Agent 1 (Screenwriter)'
   );
 
+  // Preserve locked recurring cast identity (voices, colors, archetypes, Rive assets) from Series Bible!
+  const mergedActors = seriesBible
+    ? [
+        ...seriesBible.recurringActors,
+        ...screenplay.actors.filter(
+          (a) => !seriesBible.recurringActors.some((ra) => ra.id === a.id)
+        ),
+      ]
+    : screenplay.actors;
+
   // --- AGENT 2: CINEMATOGRAPHER / SHOT DIRECTOR ---
   options.onAgentProgress?.(
     'cinematographer',
-    `Agent 2 (Cinematographer): กำลังกำกับมุมกล้อง Dual 9:16 + 16:9 แสง และวิชวลให้ครบ ${screenplay.beats.length} ช็อต...`
+    `Agent 2 (Cinematographer): กำลังกำกับมุมกล้อง Dual 9:16 + 16:9, J-Cut/L-Cut และ Hard Silence Drop ให้ครบ ${screenplay.beats.length} ช็อต...`
   );
   const shotOutput = await runWithZodRetry(
     adapter,
@@ -380,7 +444,7 @@ export async function generateCinemaProjectWithAgents(
         role: 'user',
         content:
           `นี่คือ Cast และบท 3 องก์จาก Agent 1 (Screenwriter):\n` +
-          `${JSON.stringify(screenplay, null, 2)}\n\n` +
+          `${JSON.stringify({ ...screenplay, actors: mergedActors }, null, 2)}\n\n` +
           `จงแปลงทุก beat เป็นรายการ shots ที่มีจำนวนเท่ากับ beats (${screenplay.beats.length} ช็อต) โดยใช้ actorId จาก actors ที่มีเท่านั้น!`,
       },
     ],
@@ -391,12 +455,21 @@ export async function generateCinemaProjectWithAgents(
   const rawProject: CinemaProject = CinemaProjectSchema.parse({
     engine: '2d-cinema-v2',
     title: screenplay.title,
-    subtitle: screenplay.subtitle,
+    subtitle:
+      screenplay.subtitle ||
+      (seriesBible ? `${seriesBible.seriesTitle} • EP.${resolvedEpisodeNum}` : ''),
     fps,
-    bgmTrack: screenplay.bgmTrack,
-    voice: options.voice || process.env.TTS_VOICE || 'th-TH-NiwatNeural',
+    bgmMode: seriesBible?.defaultBgmMode || screenplay.bgmMode || 'dynamic_3act',
+    bgmTrack: seriesBible?.defaultBgmTrack || screenplay.bgmTrack,
+    voice: options.voice || seriesBible?.defaultVoice || process.env.TTS_VOICE || 'th-TH-NiwatNeural',
+    seriesId: seriesBible?.seriesId,
+    episodeNumber: resolvedEpisodeNum,
+    episodeSummary: screenplay.episodeSummary,
+    cliffhanger: screenplay.cliffhanger,
+    openPlotThreads: screenplay.openPlotThreads,
+    resolvedPlotThreads: screenplay.resolvedPlotThreads,
     thumbnail: screenplay.thumbnail,
-    actors: screenplay.actors,
+    actors: mergedActors,
     shots: shotOutput.shots,
   });
 

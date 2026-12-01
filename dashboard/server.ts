@@ -7,6 +7,11 @@ import { getSupportedProviders, resolveLLMConfig, type LLMProviderName } from '.
 import { THAI_VOICE_OPTIONS } from '../connectors/tts';
 import { runCinemaPipeline } from '../pipeline/cinema-index';
 import { runAutoCartoonPipeline, type PipelineEvent } from '../pipeline/index';
+import {
+  getNextEpisodeNumber,
+  listSeriesBibles,
+  saveSeriesBible,
+} from '../pipeline/series-manager';
 import type { VideoFormat } from '../shared/schema';
 
 const app = express();
@@ -88,6 +93,23 @@ app.get('/api/sample-script', (_req, res) => {
     return;
   }
   res.status(404).json({ error: 'Sample script not found' });
+});
+
+app.get('/api/series', (_req, res) => {
+  const bibles = listSeriesBibles().map((b) => ({
+    ...b,
+    nextEpisodeNumber: getNextEpisodeNumber(b),
+  }));
+  res.json({ series: bibles });
+});
+
+app.post('/api/series', (req, res) => {
+  try {
+    const filePath = saveSeriesBible(req.body);
+    res.json({ ok: true, filePath });
+  } catch (err) {
+    res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+  }
 });
 
 app.get('/api/cinema/sample', (_req, res) => {
@@ -196,6 +218,7 @@ app.post('/api/cinema/generate', (req, res) => {
   const {
     concept,
     rawProject,
+    seriesId,
     formats = ['9:16', '16:9'],
     targetSeconds = 60,
     fps = 24,
@@ -207,6 +230,7 @@ app.post('/api/cinema/generate', (req, res) => {
   } = req.body as {
     concept?: string;
     rawProject?: unknown;
+    seriesId?: string;
     formats?: VideoFormat[];
     targetSeconds?: number;
     fps?: number;
@@ -248,6 +272,7 @@ app.post('/api/cinema/generate', (req, res) => {
       const output = await runCinemaPipeline({
         concept: rawProject ? undefined : concept,
         project: rawProject ? (rawProject as never) : undefined,
+        seriesId: seriesId || undefined,
         formats: Array.isArray(formats) && formats.length > 0 ? formats : ['9:16', '16:9'],
         targetSeconds: Number(targetSeconds) || 60,
         fps: Number(fps) || 24,

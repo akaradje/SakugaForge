@@ -14,13 +14,13 @@ import {
   type CinemaActor as CinemaActorDef,
   type CinemaShot,
 } from '../../shared/cinema-schema';
-import { CinemaActor } from './CinemaActor';
 import { COLOR_GRADE_PALETTES } from './CinemaLighting';
 import {
   CinemaPlane0Sky,
   CinemaPlane1Midground,
   CinemaPlane3Foreground,
 } from './CinemaWorldPlanes';
+import { CinemaActorStage as CinemaActor } from './RiveActorRenderer';
 import { computeProceduralActing } from './useProceduralActing';
 
 interface CinemaCameraRigProps {
@@ -74,6 +74,7 @@ const CinemaViewportPlanes: React.FC<{
     eyeDartTarget: shot.performance.eyeDartTarget,
     rigState: shot.performance.rigState,
     prePauseSec: shot.performance.prePauseSec,
+    voiceOffsetSec: shot.voiceOffsetSec ?? shot.performance.prePauseSec,
     voiceEnvelope: shot.voiceEnvelope,
     isSecondaryActor: false,
   });

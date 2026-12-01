@@ -24,6 +24,8 @@ export interface ProceduralActingOptions {
   eyeDartTarget?: EyeDartTarget;
   rigState?: RigState;
   prePauseSec?: number;
+  /** Signed audio start offset relative to shot frame 0: positive = pause, NEGATIVE = J-Cut lead before visual cut! */
+  voiceOffsetSec?: number;
   voiceEnvelope?: number[];
   isSecondaryActor?: boolean;
 }
@@ -50,13 +52,16 @@ export function computeProceduralActing(params: {
   eyeDartTarget?: EyeDartTarget;
   rigState?: RigState;
   prePauseSec?: number;
+  voiceOffsetSec?: number;
   voiceEnvelope?: number[];
   isSecondaryActor?: boolean;
 }): ProceduralActingState {
   const frame = Math.max(0, params.frame);
   const { fps, audioData, hasAudio } = params;
   const tension = Math.max(0, Math.min(10, params.tensionLevel));
-  const prePauseFrames = Math.max(0, Math.round((params.prePauseSec ?? 0.4) * fps));
+  // Supports BOTH positive pre-pause AND negative J-Cut lead (voice started before frame 0!)
+  const voiceOffsetSec = params.voiceOffsetSec ?? params.prePauseSec ?? 0.4;
+  const voiceOffsetFrames = Math.round(voiceOffsetSec * fps);
   const rigState: RigState = params.rigState ?? 'idle_tense';
   const eyeDartTarget: EyeDartTarget = params.eyeDartTarget ?? 'camera';
 
@@ -98,7 +103,7 @@ export function computeProceduralActing(params: {
   let speechEnergy = 0;
 
   if (hasAudio) {
-    const localVoiceFrame = Math.floor(frame - prePauseFrames);
+    const localVoiceFrame = Math.floor(frame - voiceOffsetFrames);
     if (localVoiceFrame >= 0) {
       if (audioData) {
         const totalVoiceFrames = Math.ceil(audioData.durationInSeconds * fps);

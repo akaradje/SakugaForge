@@ -2,13 +2,13 @@ import React from 'react';
 import { AbsoluteFill, useVideoConfig } from 'remotion';
 import type { CinemaProject } from '../../shared/cinema-schema';
 import { FONT_HEADING } from '../fonts';
-import { CinemaActor } from './CinemaActor';
 import { COLOR_GRADE_PALETTES, CinemaLighting } from './CinemaLighting';
 import {
   CinemaPlane0Sky,
   CinemaPlane1Midground,
   CinemaPlane3Foreground,
 } from './CinemaWorldPlanes';
+import { CinemaActorStage as CinemaActor } from './RiveActorRenderer';
 import { getStaticActingPose } from './useProceduralActing';
 
 export interface CinemaThumbnailProps {
