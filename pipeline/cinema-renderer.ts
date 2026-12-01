@@ -1,0 +1,443 @@
+import { execFile } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { promisify } from 'node:util';
+import ffmpegStatic from 'ffmpeg-static';
+import {
+  getEffectiveMotionBlurSamples,
+  type CinemaProject,
+  type CinemaShot,
+} from '../shared/cinema-schema';
+import type { VideoFormat } from '../shared/schema';
+import type { CinemaAudioMasterResult } from './cinema-audio';
+
+const execFileAsync = promisify(execFile);
+
+export interface RenderCinemaOptions {
+  slug: string;
+  project: CinemaProject;
+  audioMaster: CinemaAudioMasterResult;
+  formats?: VideoFormat[];
+  concurrency?: number;
+  onProgress?: (
+    stage: 'bundle' | 'shots' | 'mux' | 'thumbnail',
+    message: string,
+    stats?: { done: number; total: number; cacheHits: number }
+  ) => void;
+}
+
+export interface RenderedFormatOutput {
+  format: VideoFormat;
+  videoPath: string;
+  thumbnailPath: string;
+  shotFiles: string[];
+  cacheHits: number;
+  renderedShots: number;
+}
+
+export interface RenderCinemaResult {
+  outputDir: string;
+  projectJsonPath: string;
+  masterAudioPath: string;
+  outputs: Partial<Record<VideoFormat, RenderedFormatOutput>>;
+  primaryVideoPath: string;
+  primaryThumbnailPath: string;
+  totalCacheHits: number;
+  totalRenderedShots: number;
+}
+
+function resolveFfmpegPath(): string {
+  if (ffmpegStatic && fs.existsSync(ffmpegStatic)) return ffmpegStatic;
+  return 'ffmpeg';
+}
+
+function resolveRemotionBin(): { cmd: string; prefixArgs: string[] } {
+  const localBin = path.resolve(
+    process.cwd(),
+    'node_modules',
+    '@remotion',
+    'cli',
+    'remotion-cli.js'
+  );
+  if (fs.existsSync(localBin)) {
+    return { cmd: process.execPath, prefixArgs: [localBin] };
+  }
+  const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+  return { cmd: npxCmd, prefixArgs: ['remotion'] };
+}
+
+function hashFileQuick(filePath: string): string {
+  if (!fs.existsSync(filePath)) return 'none';
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex').slice(0, 16);
+}
+
+/**
+ * Computes a deterministic SHA-256 content hash for a single CinemaShot + format + actors + audio file.
+ * Any untouched shot hits cache immediately (0ms render time during iterative fine-tuning!).
+ */
+export function computeCinemaShotHash(
+  project: CinemaProject,
+  shot: CinemaShot,
+  format: VideoFormat
+): string {
+  const primaryActor =
+    project.actors.find((a) => a.id === shot.performance.actorId) || project.actors[0];
+  const secondaryActor = shot.performance.secondaryActorId
+    ? project.actors.find((a) => a.id === shot.performance.secondaryActorId)
+    : project.actors.find((a) => a.id !== primaryActor.id);
+
+  const audioFileHash = shot.audioPath
+    ? hashFileQuick(path.resolve(process.cwd(), 'public', shot.audioPath))
+    : 'silent';
+
+  return crypto
+    .createHash('sha256')
+    .update(
+      JSON.stringify({
+        engineVersion: '2d-cinema-v2.1',
+        format,
+        fps: project.fps || 24,
+        shot,
+        primaryActor,
+        secondaryActor,
+        audioFileHash,
+      })
+    )
+    .digest('hex')
+    .slice(0, 14);
+}
+
+async function runPool<T>(
+  items: T[],
+  concurrency: number,
+  worker: (item: T, index: number) => Promise<void>
+): Promise<void> {
+  const limit = Math.max(1, Math.min(concurrency, items.length || 1));
+  let nextIdx = 0;
+
+  const workers = Array.from({ length: limit }, async () => {
+    while (true) {
+      const idx = nextIdx++;
+      if (idx >= items.length) break;
+      await worker(items[idx], idx);
+    }
+  });
+
+  await Promise.all(workers);
+}
+
+/**
+ * Engine 5 — Shot-Level Content-Hash Caching & Parallel Dual-Aspect (9:16 + 16:9) Cinema Renderer
+ * 1. Bundles Remotion project ONCE per render job (5x-10x faster than re-bundling per shot!)
+ * 2. Hashes every shot JSON + audio file -> reuses cached shot .mp4 files automatically
+ * 3. Renders uncached shots in parallel via bounded local workers (24fps + conditional Motion Blur)
+ * 4. Concatenates shots losslessly and muxes FFmpeg -14 LUFS sidechain-ducked audio master
+ * 5. Exports BOTH 9:16 (TikTok) and 16:9 (YouTube/Cinema) videos + poster thumbnails!
+ */
+export async function renderCinemaProject(
+  options: RenderCinemaOptions
+): Promise<RenderCinemaResult> {
+  const { slug, project, audioMaster } = options;
+  const formats: VideoFormat[] =
+    options.formats && options.formats.length > 0 ? options.formats : ['9:16', '16:9'];
+  const concurrency = Math.max(1, Math.min(4, options.concurrency ?? 2));
+
+  const outputDir = path.resolve(process.cwd(), 'output', slug);
+  const shotsCacheDir = path.join(outputDir, 'shots_cache');
+  const propsDir = path.join(outputDir, 'props');
+  const bundleDir = path.join(outputDir, '.cinema_bundle');
+
+  fs.mkdirSync(outputDir, { recursive: true });
+  fs.mkdirSync(shotsCacheDir, { recursive: true });
+  fs.mkdirSync(propsDir, { recursive: true });
+
+  const projectJsonPath = path.join(outputDir, 'cinema.json');
+  fs.writeFileSync(projectJsonPath, JSON.stringify(project, null, 2), 'utf-8');
+
+  const remotionEntry = path.resolve(process.cwd(), 'remotion', 'index.ts');
+  const { cmd: remotionCmd, prefixArgs } = resolveRemotionBin();
+  const ffmpegPath = resolveFfmpegPath();
+
+  // Check if any shot or thumbnail actually needs Remotion rendering
+  const shotPlanByFormat = new Map<
+    VideoFormat,
+    Array<{
+      shotIndex: number;
+      shot: CinemaShot;
+      hash: string;
+      cacheFile: string;
+      cached: boolean;
+    }>
+  >();
+
+  let totalUncached = 0;
+  let totalShotsAcrossFormats = 0;
+
+  for (const format of formats) {
+    const tag = format === '9:16' ? '9x16' : '16x9';
+    const plan = project.shots.map((shot, shotIndex) => {
+      const hash = computeCinemaShotHash(project, shot, format);
+      const safeId = shot.shotId.replace(/[^a-zA-Z0-9_-]/g, '');
+      const cacheFile = path.join(shotsCacheDir, `${tag}_${safeId}_${hash}.mp4`);
+      const cached = fs.existsSync(cacheFile) && fs.statSync(cacheFile).size > 8192;
+      if (!cached) totalUncached++;
+      totalShotsAcrossFormats++;
+      return { shotIndex, shot, hash, cacheFile, cached };
+    });
+    shotPlanByFormat.set(format, plan);
+  }
+
+  // Check if thumbnails are also cached by content hash
+  const thumbHashByFormat = new Map<VideoFormat, { hash: string; cached: boolean; thumbPath: string; hashFile: string }>();
+  let anyThumbNeedsRender = false;
+  for (const format of formats) {
+    const tag = format === '9:16' ? '9x16' : '16x9';
+    const thumbPath = path.join(outputDir, `thumbnail_${tag}.png`);
+    const hashFile = path.join(shotsCacheDir, `thumb_${tag}.hash`);
+    const thumbHash = crypto
+      .createHash('sha256')
+      .update(JSON.stringify({ v: '2.1', format, title: project.title, subtitle: project.subtitle, thumbnail: project.thumbnail, actors: project.actors }))
+      .digest('hex')
+      .slice(0, 14);
+    const cached =
+      fs.existsSync(thumbPath) &&
+      fs.existsSync(hashFile) &&
+      fs.readFileSync(hashFile, 'utf-8').trim() === thumbHash;
+    if (!cached) anyThumbNeedsRender = true;
+    thumbHashByFormat.set(format, { hash: thumbHash, cached, thumbPath, hashFile });
+  }
+
+  // Step 1: Bundle Remotion Entry ONCE — or SKIP entirely when 100% of shots & thumbnails hit cache!
+  const needsRemotion = totalUncached > 0 || anyThumbNeedsRender;
+  if (needsRemotion) {
+    options.onProgress?.(
+      'bundle',
+      `กำลังสร้าง Remotion Cinema Bundle ครั้งเดียว (เพื่อเรนเดอร์ ${formats.join(' + ')} แบบเร็วสุด)...`
+    );
+
+    await execFileAsync(
+      remotionCmd,
+      [...prefixArgs, 'bundle', remotionEntry, '--out-dir', bundleDir, '--log=error'],
+      { cwd: process.cwd(), maxBuffer: 25 * 1024 * 1024 }
+    );
+  } else {
+    options.onProgress?.(
+      'bundle',
+      `100% CACHE HIT — ข้ามขั้น Remotion Bundle และเรนเดอร์ซ้ำทั้งหมด!`
+    );
+  }
+
+  // Step 2: Render all uncached shots with bounded parallel workers
+  let doneCount = 0;
+  let totalCacheHits = 0;
+  let totalRenderedShots = 0;
+
+  const outputs: Partial<Record<VideoFormat, RenderedFormatOutput>> = {};
+
+  for (const format of formats) {
+    const tag = format === '9:16' ? '9x16' : '16x9';
+    const shotCompId = format === '9:16' ? 'CinemaShot9x16' : 'CinemaShot16x9';
+    const thumbCompId = format === '9:16' ? 'CinemaThumb9x16' : 'CinemaThumb16x9';
+    const plan = shotPlanByFormat.get(format)!;
+
+    let formatCacheHits = 0;
+    let formatRendered = 0;
+
+    // Count cache hits up front
+    for (const item of plan) {
+      if (item.cached) {
+        formatCacheHits++;
+        totalCacheHits++;
+        doneCount++;
+      }
+    }
+
+    const uncachedItems = plan.filter((item) => !item.cached);
+
+    if (uncachedItems.length > 0) {
+      options.onProgress?.(
+        'shots',
+        `[${format}] กำลังเรนเดอร์ ${uncachedItems.length} ช็อตใหม่ (${formatCacheHits} ช็อตใช้จากแคช Hash) ด้วย ${concurrency} Worker...`,
+        { done: doneCount, total: totalShotsAcrossFormats, cacheHits: totalCacheHits }
+      );
+
+      await runPool(uncachedItems, concurrency, async (item) => {
+        const propsFile = path.join(propsDir, `shot_${tag}_${item.shotIndex}.json`);
+        fs.writeFileSync(
+          propsFile,
+          JSON.stringify({
+            project,
+            shotIndex: item.shotIndex,
+            enablePreviewAudio: false,
+          }),
+          'utf-8'
+        );
+
+        const blurSamples = getEffectiveMotionBlurSamples(item.shot);
+        const blurLabel = blurSamples > 0 ? `MotionBlur:${blurSamples}x` : 'Crisp';
+
+        await execFileAsync(
+          remotionCmd,
+          [
+            ...prefixArgs,
+            'render',
+            bundleDir,
+            shotCompId,
+            item.cacheFile,
+            `--props=${propsFile}`,
+            '--muted',
+            '--codec=h264',
+            '--pixel-format=yuv420p',
+            '--crf=18',
+            '--concurrency=2',
+            '--log=error',
+          ],
+          { cwd: process.cwd(), maxBuffer: 25 * 1024 * 1024 }
+        );
+
+        formatRendered++;
+        totalRenderedShots++;
+        doneCount++;
+        options.onProgress?.(
+          'shots',
+          `[${format}] เสร็จช็อต ${item.shot.shotId} (${item.shot.framing.cameraMove} | ${blurLabel}) [${doneCount}/${totalShotsAcrossFormats}]`,
+          { done: doneCount, total: totalShotsAcrossFormats, cacheHits: totalCacheHits }
+        );
+      });
+    } else {
+      options.onProgress?.(
+        'shots',
+        `[${format}] CACHE HIT 100%! ทุก ${plan.length} ช็อตดึงจากแคชทันที!`,
+        { done: doneCount, total: totalShotsAcrossFormats, cacheHits: totalCacheHits }
+      );
+    }
+
+    // Step 3: Concatenate ordered shot clips + mux FFmpeg -14 LUFS audio master
+    options.onProgress?.(
+      'mux',
+      `[${format}] กำลังต่อไฟล์ ${plan.length} ช็อตและสวมเสียง Cinema Master (-14 LUFS)...`
+    );
+
+    const concatListPath = path.join(outputDir, `concat_${tag}.txt`);
+    const concatBody = plan
+      .map((item) => `file '${item.cacheFile.replace(/\\/g, '/').replace(/'/g, "'\\''")}'`)
+      .join('\n');
+    fs.writeFileSync(concatListPath, concatBody, 'utf-8');
+
+    const finalVideoPath = path.join(outputDir, `final_${tag}.mp4`);
+    await execFileAsync(
+      ffmpegPath,
+      [
+        '-y',
+        '-f',
+        'concat',
+        '-safe',
+        '0',
+        '-i',
+        concatListPath,
+        '-i',
+        audioMaster.masterAudioPath,
+        '-map',
+        '0:v:0',
+        '-map',
+        '1:a:0',
+        '-c:v',
+        'copy',
+        '-c:a',
+        'copy',
+        '-movflags',
+        '+faststart',
+        '-shortest',
+        finalVideoPath,
+      ],
+      { maxBuffer: 20 * 1024 * 1024 }
+    );
+
+    // Step 4: Render Poster Thumbnail Still for this Aspect Ratio (with content-hash cache!)
+    const thumbMeta = thumbHashByFormat.get(format)!;
+    const finalThumbPath = thumbMeta.thumbPath;
+    if (thumbMeta.cached) {
+      options.onProgress?.(
+        'thumbnail',
+        `[${format}] ปกภาพยนตร์ตรงกับแคช — ใช้ไฟล์เดิมทันที`
+      );
+    } else {
+      options.onProgress?.(
+        'thumbnail',
+        `[${format}] กำลังเรนเดอร์ปกภาพยนตร์อัตโนมัติ (${thumbCompId})...`
+      );
+      const thumbPropsFile = path.join(propsDir, `thumb_${tag}.json`);
+      fs.writeFileSync(thumbPropsFile, JSON.stringify({ project }), 'utf-8');
+
+      await execFileAsync(
+        remotionCmd,
+        [
+          ...prefixArgs,
+          'still',
+          bundleDir,
+          thumbCompId,
+          finalThumbPath,
+          `--props=${thumbPropsFile}`,
+          '--log=error',
+        ],
+        { cwd: process.cwd(), maxBuffer: 25 * 1024 * 1024 }
+      );
+      fs.writeFileSync(thumbMeta.hashFile, thumbMeta.hash, 'utf-8');
+    }
+
+    outputs[format] = {
+      format,
+      videoPath: finalVideoPath,
+      thumbnailPath: finalThumbPath,
+      shotFiles: plan.map((p) => p.cacheFile),
+      cacheHits: formatCacheHits,
+      renderedShots: formatRendered,
+    };
+  }
+
+  // Also mirror primary format to `final.mp4` & `thumbnail.png` + write `meta.json` for Studio Gallery
+  const primaryFormat: VideoFormat = outputs['9:16'] ? '9:16' : formats[0];
+  const primaryOut = outputs[primaryFormat]!;
+  const primaryVideoPath = path.join(outputDir, 'final.mp4');
+  const primaryThumbnailPath = path.join(outputDir, 'thumbnail.png');
+  fs.copyFileSync(primaryOut.videoPath, primaryVideoPath);
+  fs.copyFileSync(primaryOut.thumbnailPath, primaryThumbnailPath);
+
+  const meta = {
+    engine: '2d-cinema-v2',
+    slug,
+    title: project.title,
+    subtitle: project.subtitle,
+    format: primaryFormat,
+    formatsRendered: formats,
+    fps: project.fps || 24,
+    durationSeconds: Math.round(audioMaster.totalDurationSec * 10) / 10,
+    chapters: 3,
+    scenes: project.shots.length,
+    shots: project.shots.length,
+    cacheHits: totalCacheHits,
+    renderedShots: totalRenderedShots,
+    continuityReport: project.continuityReport,
+    createdAt: new Date().toISOString(),
+  };
+  fs.writeFileSync(path.join(outputDir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf-8');
+
+  // Clean up temporary webpack bundle directory (keep shots_cache & audio for instant re-renders!)
+  try {
+    fs.rmSync(bundleDir, { recursive: true, force: true });
+  } catch {
+    // ignore cleanup failure on Windows file lock
+  }
+
+  return {
+    outputDir,
+    projectJsonPath,
+    masterAudioPath: audioMaster.masterAudioPath,
+    outputs,
+    primaryVideoPath,
+    primaryThumbnailPath,
+    totalCacheHits,
+    totalRenderedShots,
+  };
+}

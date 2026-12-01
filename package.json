@@ -6,6 +6,7 @@
   "scripts": {
     "studio": "tsx dashboard/server.ts",
     "pipeline": "tsx scripts/run-pipeline.ts",
+    "cinema": "tsx scripts/run-cinema.ts",
     "remotion:studio": "remotion studio remotion/index.ts",
     "typecheck": "tsc --noEmit",
     "gen-assets": "python scripts/generate_audio_assets.py"
@@ -13,6 +14,8 @@
   "dependencies": {
     "@remotion/cli": "^4.0.242",
     "@remotion/google-fonts": "^4.0.242",
+    "@remotion/media-utils": "^4.0.547",
+    "@remotion/motion-blur": "^4.0.547",
     "@remotion/renderer": "^4.0.242",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",

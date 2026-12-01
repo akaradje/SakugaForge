@@ -27,14 +27,61 @@
       <div class="panel-header">
         <h2>สร้างตอนใหม่</h2>
         <div class="mode-toggle" role="tablist">
-          <button type="button" class="mode-btn active" data-mode="ai">โหมด AI อัตโนมัติ</button>
-          <button type="button" class="mode-btn" data-mode="json">นำเข้า JSON เอง</button>
+          <button type="button" class="mode-btn active" data-mode="cinema">🎬 2D Cinema Engine</button>
+          <button type="button" class="mode-btn" data-mode="ai">AI การ์ตูนเร็ว</button>
+          <button type="button" class="mode-btn" data-mode="json">นำเข้า JSON</button>
         </div>
       </div>
 
       <form id="generateForm">
+        <!-- Full-Scale 2D Cinema Engine (5-Engine Mode) -->
+        <div id="cinemaModeSection">
+          <div class="hint-note" style="margin-bottom: 12px;">
+            <strong>Full-Scale 2D Cinema Engine (5 เอนจิน):</strong> กองถ่าย 3 เอเจนต์ (Screenwriter → Cinematographer → Continuity) + Audio-First Timeline + Spectral Visemes + กล้อง 2.5D 4 ระนาบ + FFmpeg Sidechain Ducking (-14 LUFS) + Shot-Hash Cache + ส่งออกคู่ 9:16 &amp; 16:9
+          </div>
+          <label class="field">
+            <span>พล็อตเรื่องภาพยนตร์สั้น (ให้กองถ่าย 3 เอเจนต์แตกเป็น 3 องก์)</span>
+            <textarea
+              id="cinemaConceptInput"
+              rows="3"
+              placeholder="เช่น: วิศวกร AI ค้นพบตอนตี 3 ว่าเซิร์ฟเวอร์ที่ถูกตัดเน็ตแล้วกำลังส่งคำสั่งปิดไฟทั้งกรุงเทพฯ"
+            ></textarea>
+          </label>
+          <div class="grid-2">
+            <label class="field">
+              <span>ส่งออกสัดส่วนภาพ (Dual Export)</span>
+              <select id="cinemaFormatsSelect">
+                <option value="both" selected>ทั้งคู่ 9:16 (TikTok) + 16:9 (YouTube/โรง)</option>
+                <option value="9:16">เฉพาะ TikTok / Shorts (9:16)</option>
+                <option value="16:9">เฉพาะ Cinema / YouTube (16:9)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>ความยาวเป้าหมาย &amp; เฟรมเรต</span>
+              <select id="cinemaDurationSelect">
+                <option value="30">~30 วินาที (ตัวอย่าง 24fps)</option>
+                <option value="60" selected>~60 วินาที (TikTok 3 องก์ 24fps)</option>
+                <option value="90">~90 วินาที (หนังสั้นเต็ม 24fps)</option>
+              </select>
+            </label>
+          </div>
+          <details class="advanced-box" style="margin-top: 10px;">
+            <summary>หรือวาง CinemaProject JSON เอง (ข้าม LLM — ทดสอบฟรีทันที)</summary>
+            <div class="json-toolbar" style="margin-top: 10px;">
+              <span>วาง JSON ตาม CinemaProjectSchema</span>
+              <button type="button" class="btn-small" id="loadCinemaSampleBtn">โหลดตัวอย่าง Zero Day</button>
+            </div>
+            <textarea
+              id="cinemaJsonInput"
+              rows="6"
+              class="code-textarea"
+              placeholder="เว้นว่างหากต้องการให้กองถ่าย 3 เอเจนต์เขียนบทให้จากพล็อตด้านบน"
+            ></textarea>
+          </details>
+        </div>
+
         <!-- AI Mode Block -->
-        <div id="aiModeSection">
+        <div id="aiModeSection" class="hidden">
           <label class="field">
             <span>ชื่อเรื่อง / แนวคิดตอนต่อไป</span>
             <textarea
@@ -79,7 +126,7 @@
               </label>
               <label class="field">
                 <span>Model (เว้นว่างใช้ค่าเริ่มต้น)</span>
-                <input id="modelInput" type="text" placeholder="เช่น gemini-2.5-flash" />
+                <input id="modelInput" type="text" placeholder="เช่น gemini-4-hydrogen" />
               </label>
             </div>
             <label class="field">

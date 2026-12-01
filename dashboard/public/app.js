@@ -1,11 +1,17 @@
 const state = {
-  mode: 'ai',
+  mode: 'cinema',
   eventSource: null,
 };
 
 const els = {
   envBadge: document.getElementById('envBadge'),
   modeButtons: document.querySelectorAll('.mode-btn'),
+  cinemaSection: document.getElementById('cinemaModeSection'),
+  cinemaConceptInput: document.getElementById('cinemaConceptInput'),
+  cinemaFormatsSelect: document.getElementById('cinemaFormatsSelect'),
+  cinemaDurationSelect: document.getElementById('cinemaDurationSelect'),
+  cinemaJsonInput: document.getElementById('cinemaJsonInput'),
+  loadCinemaSampleBtn: document.getElementById('loadCinemaSampleBtn'),
   aiSection: document.getElementById('aiModeSection'),
   jsonSection: document.getElementById('jsonModeSection'),
   form: document.getElementById('generateForm'),
@@ -64,9 +70,19 @@ els.modeButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     state.mode = btn.dataset.mode;
     els.modeButtons.forEach((b) => b.classList.toggle('active', b === btn));
+    els.cinemaSection.classList.toggle('hidden', state.mode !== 'cinema');
     els.aiSection.classList.toggle('hidden', state.mode !== 'ai');
     els.jsonSection.classList.toggle('hidden', state.mode !== 'json');
   });
+});
+
+els.loadCinemaSampleBtn.addEventListener('click', async () => {
+  const res = await fetch('/api/cinema/sample');
+  if (!res.ok) {
+    alert('ไม่พบไฟล์ตัวอย่าง Cinema');
+    return;
+  }
+  els.cinemaJsonInput.value = await res.text();
 });
 
 els.loadSampleBtn.addEventListener('click', async () => {
@@ -172,7 +188,33 @@ els.form.addEventListener('submit', async (e) => {
     voice: els.voiceSelect.value,
   };
 
-  if (state.mode === 'ai') {
+  let endpoint = '/api/generate';
+
+  if (state.mode === 'cinema') {
+    endpoint = '/api/cinema/generate';
+    const rawJsonText = els.cinemaJsonInput.value.trim();
+    const concept = els.cinemaConceptInput.value.trim();
+    if (rawJsonText) {
+      try {
+        payload.rawProject = JSON.parse(rawJsonText);
+      } catch {
+        alert('รูปแบบ Cinema JSON ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง');
+        return;
+      }
+    } else if (concept) {
+      payload.concept = concept;
+      payload.targetSeconds = Number(els.cinemaDurationSelect.value) || 60;
+      payload.llmProvider = els.providerSelect.value;
+      if (els.modelInput.value.trim()) payload.llmModel = els.modelInput.value.trim();
+      if (els.apiKeyInput.value.trim()) payload.llmApiKey = els.apiKeyInput.value.trim();
+    } else {
+      alert('กรุณากรอกพล็อตเรื่องหรือกดโหลดตัวอย่าง Cinema JSON ก่อนครับ');
+      return;
+    }
+    const fmtVal = els.cinemaFormatsSelect.value;
+    payload.formats = fmtVal === 'both' ? ['9:16', '16:9'] : [fmtVal];
+    payload.fps = 24;
+  } else if (state.mode === 'ai') {
     const topic = els.topicInput.value.trim();
     if (!topic) {
       alert('กรุณากรอกหัวข้อเรื่องก่อนครับ');
@@ -202,7 +244,7 @@ els.form.addEventListener('submit', async (e) => {
   els.logBox.innerHTML = '';
 
   try {
-    const res = await fetch('/api/generate', {
+    const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),

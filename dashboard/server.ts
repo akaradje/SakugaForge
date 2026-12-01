@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getSupportedProviders, resolveLLMConfig, type LLMProviderName } from '../connectors/llm';
 import { THAI_VOICE_OPTIONS } from '../connectors/tts';
+import { runCinemaPipeline } from '../pipeline/cinema-index';
 import { runAutoCartoonPipeline, type PipelineEvent } from '../pipeline/index';
 import type { VideoFormat } from '../shared/schema';
 
@@ -36,6 +37,8 @@ interface JobRecord {
     videoUrl: string;
     thumbnailUrl: string;
     scriptUrl: string;
+    video9x16Url?: string;
+    video16x9Url?: string;
   };
   error?: string;
   clients: Set<express.Response>;
@@ -85,6 +88,15 @@ app.get('/api/sample-script', (_req, res) => {
     return;
   }
   res.status(404).json({ error: 'Sample script not found' });
+});
+
+app.get('/api/cinema/sample', (_req, res) => {
+  const samplePath = path.resolve(process.cwd(), 'episodes', 'cinema-demo.json');
+  if (fs.existsSync(samplePath)) {
+    res.type('application/json').send(fs.readFileSync(samplePath, 'utf-8'));
+    return;
+  }
+  res.status(404).json({ error: 'Cinema sample script not found' });
 });
 
 app.get('/api/episodes', (_req, res) => {
@@ -153,7 +165,16 @@ app.get('/api/episodes', (_req, res) => {
 
 app.get('/api/download/:slug/:file', (req, res) => {
   const { slug, file } = req.params;
-  const allowed = new Set(['final.mp4', 'thumbnail.png', 'episode.json']);
+  const allowed = new Set([
+    'final.mp4',
+    'final_9x16.mp4',
+    'final_16x9.mp4',
+    'thumbnail.png',
+    'thumbnail_9x16.png',
+    'thumbnail_16x9.png',
+    'episode.json',
+    'cinema.json',
+  ]);
   if (!allowed.has(file) || slug.includes('..') || slug.includes('/') || slug.includes('\\')) {
     res.status(400).json({ error: 'Invalid download request' });
     return;
@@ -163,13 +184,139 @@ app.get('/api/download/:slug/:file', (req, res) => {
     res.status(404).json({ error: 'File not found' });
     return;
   }
-  const downloadName =
-    file === 'final.mp4'
-      ? `${slug}.mp4`
-      : file === 'thumbnail.png'
-        ? `${slug}-thumbnail.png`
-        : `${slug}.json`;
+  const downloadName = file.endsWith('.mp4')
+    ? `${slug}-${file}`
+    : file.endsWith('.png')
+      ? `${slug}-${file}`
+      : `${slug}-${file}`;
   res.download(fullPath, downloadName);
+});
+
+app.post('/api/cinema/generate', (req, res) => {
+  const {
+    concept,
+    rawProject,
+    formats = ['9:16', '16:9'],
+    targetSeconds = 60,
+    fps = 24,
+    voice = 'th-TH-NiwatNeural',
+    llmProvider,
+    llmApiKey,
+    llmModel,
+    llmBaseUrl,
+  } = req.body as {
+    concept?: string;
+    rawProject?: unknown;
+    formats?: VideoFormat[];
+    targetSeconds?: number;
+    fps?: number;
+    voice?: string;
+    llmProvider?: LLMProviderName;
+    llmApiKey?: string;
+    llmModel?: string;
+    llmBaseUrl?: string;
+  };
+
+  if (!rawProject && (!concept || !concept.trim())) {
+    res.status(400).json({ error: 'กรุณากรอกพล็อตเรื่องหรือวาง Cinema JSON ก่อนเริ่ม' });
+    return;
+  }
+
+  const jobId = `cinema_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+  const job: JobRecord = {
+    id: jobId,
+    status: 'running',
+    stage: 'script',
+    stepNumber: 1,
+    progress: 2,
+    message: 'เริ่มต้น Full-Scale 2D Cinema Engine (5 เอนจิน Audio-First)...',
+    logs: [
+      {
+        time: new Date().toLocaleTimeString('th-TH'),
+        step: 1,
+        progress: 2,
+        message: 'เปิดกองถ่ายอัตโนมัติ 5 เอนจิน (Multi-Agent → Audio-First → 2.5D Rig → Dual Export)',
+      },
+    ],
+    clients: new Set(),
+  };
+  jobs.set(jobId, job);
+  res.json({ jobId });
+
+  void (async () => {
+    try {
+      const output = await runCinemaPipeline({
+        concept: rawProject ? undefined : concept,
+        project: rawProject ? (rawProject as never) : undefined,
+        formats: Array.isArray(formats) && formats.length > 0 ? formats : ['9:16', '16:9'],
+        targetSeconds: Number(targetSeconds) || 60,
+        fps: Number(fps) || 24,
+        voice,
+        llm:
+          !rawProject
+            ? {
+                provider: llmProvider || undefined,
+                apiKey: llmApiKey || undefined,
+                model: llmModel || undefined,
+                baseUrl: llmBaseUrl || undefined,
+              }
+            : undefined,
+        onEvent: (ev) => {
+          job.stage =
+            ev.stage === 'agents'
+              ? 'script'
+              : ev.stage === 'audio'
+                ? 'tts'
+                : ev.stage === 'render'
+                  ? 'render'
+                  : ev.stage;
+          job.stepNumber = ev.stepNumber;
+          job.progress = ev.progress;
+          job.message = ev.message;
+          job.logs.push({
+            time: new Date().toLocaleTimeString('th-TH'),
+            step: ev.stepNumber,
+            progress: ev.progress,
+            message: ev.message,
+          });
+          broadcastJob(job);
+        },
+      });
+
+      const primaryFmt: VideoFormat = output.render.outputs['9:16'] ? '9:16' : '16:9';
+      job.status = 'done';
+      job.stage = 'done';
+      job.stepNumber = 4;
+      job.progress = 100;
+      job.result = {
+        slug: output.slug,
+        title: output.project.title,
+        format: primaryFmt,
+        videoUrl: `/output/${encodeURIComponent(output.slug)}/final.mp4`,
+        thumbnailUrl: `/output/${encodeURIComponent(output.slug)}/thumbnail.png`,
+        scriptUrl: `/output/${encodeURIComponent(output.slug)}/cinema.json`,
+        video9x16Url: output.render.outputs['9:16']
+          ? `/output/${encodeURIComponent(output.slug)}/final_9x16.mp4`
+          : undefined,
+        video16x9Url: output.render.outputs['16:9']
+          ? `/output/${encodeURIComponent(output.slug)}/final_16x9.mp4`
+          : undefined,
+      };
+      broadcastJob(job);
+    } catch (err) {
+      job.status = 'error';
+      job.stage = 'error';
+      job.error = err instanceof Error ? err.message : String(err);
+      job.message = `เกิดข้อผิดพลาด: ${job.error}`;
+      job.logs.push({
+        time: new Date().toLocaleTimeString('th-TH'),
+        step: job.stepNumber,
+        progress: job.progress,
+        message: `❌ ${job.error}`,
+      });
+      broadcastJob(job);
+    }
+  })();
 });
 
 app.post('/api/generate', (req, res) => {

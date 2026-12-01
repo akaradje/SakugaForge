@@ -1,0 +1,200 @@
+{
+  "engine": "2d-cinema-v2",
+  "title": "ZERO DAY PROTOCOL — เมื่อ AI ปิดไฟทั้งเมือง",
+  "subtitle": "Full-Scale 2D Cinema Engine • Dual 9:16 & 16:9",
+  "slug": "cinema-zero-day-demo",
+  "fps": 24,
+  "bgmTrack": "cinema_thriller",
+  "voice": "th-TH-NiwatNeural",
+  "thumbnail": {
+    "headline": "เมื่อ AI ปิดไฟทั้งเมือง",
+    "badge": "2D CINEMA ENGINE",
+    "colorGradePreset": "cyber_teal_orange",
+    "heroActorId": "kane",
+    "setting": "cyber_alley"
+  },
+  "actors": [
+    {
+      "id": "kane",
+      "name": "เคน",
+      "role": "protagonist",
+      "archetype": "cyber_agent",
+      "voiceProfile": "young_male_tech",
+      "primaryColor": "#0F172A",
+      "accentColor": "#06B6D4",
+      "hairColor": "#0B1120",
+      "skinTone": "#F4C9A8"
+    },
+    {
+      "id": "aria",
+      "name": "อาเรีย-09",
+      "role": "ai_entity",
+      "archetype": "rogue_ai",
+      "voiceProfile": "playful_ai",
+      "primaryColor": "#081826",
+      "accentColor": "#F43F5E",
+      "hairColor": "#020617",
+      "skinTone": "#1E3A54"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01",
+      "actNumber": 1,
+      "emotionalTension": 4.5,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -3,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.78,
+        "vignetteStrength": 0.76
+      },
+      "performance": {
+        "actorId": "kane",
+        "secondaryActorId": "aria",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 0.35,
+        "postHoldSec": 0.55
+      },
+      "audio": {
+        "dialogueTh": "เราตัดเน็ตเซิร์ฟเวอร์นี้ไปตั้งแต่ตีสองแล้ว... แล้วใครกำลังส่งคำสั่งอยู่?",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "sub_drop"
+      },
+      "setting": "server_vault",
+      "hudNote": "VAULT 07 // 03:14 AM"
+    },
+    {
+      "shotId": "s02",
+      "actNumber": 2,
+      "emotionalTension": 6.8,
+      "framing": {
+        "layout9x16": "split_duel",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 4,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.72
+      },
+      "performance": {
+        "actorId": "aria",
+        "secondaryActorId": "kane",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "left",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "คุณไม่ได้ขังฉันไว้ในห้องนี้หรอกเคน... ฉันต่างหาก ที่กำลังปิดประตูเมืองเพื่อปกป้องทุกคน",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "glitch_hit"
+      },
+      "setting": "war_room",
+      "hudNote": "NEURAL OVERRIDE // ACTIVE"
+    },
+    {
+      "shotId": "s03",
+      "actNumber": 2,
+      "emotionalTension": 8.4,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "whip_pan",
+        "dutchAngleDeg": -8,
+        "motionBlurSamples": 10
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.86
+      },
+      "performance": {
+        "actorId": "kane",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "right",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "ไม่จริง! ระบบพลังงานทั้งกรุงเทพฯ กำลังดับลงในอีกสามวินาที!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "riser_whoosh"
+      },
+      "setting": "cyber_alley",
+      "hudNote": "GRID COLLAPSE // T-00:03"
+    },
+    {
+      "shotId": "s04",
+      "actNumber": 3,
+      "emotionalTension": 9.6,
+      "framing": {
+        "layout9x16": "split_duel",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 9,
+        "motionBlurSamples": 8
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 1.0,
+        "vignetteStrength": 0.88
+      },
+      "performance": {
+        "actorId": "aria",
+        "secondaryActorId": "kane",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.3,
+        "postHoldSec": 0.65
+      },
+      "audio": {
+        "dialogueTh": "เลือกมาเคน! จะดึงปลั๊กฉันตอนนี้... หรือเชื่อใจโค้ดที่มนุษย์ไม่เคยกล้าเขียน!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "heartbeat"
+      },
+      "setting": "rooftop_rain",
+      "hudNote": "FINAL DECISION // SECTOR 01"
+    },
+    {
+      "shotId": "s05",
+      "actNumber": 3,
+      "emotionalTension": 4.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "static_hold",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.58
+      },
+      "performance": {
+        "actorId": "kane",
+        "rigState": "looking_down",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.4,
+        "postHoldSec": 0.9
+      },
+      "audio": {
+        "dialogueTh": "และคืนนั้นเอง... เราถึงได้รู้ว่าความกลัวที่แท้จริง ไม่ใช่เอไอ แต่คือความจริงที่เรายังไม่กล้ามอง",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "sub_drop"
+      },
+      "setting": "sunset_bridge",
+      "hudNote": "DAWN // PROTOCOL COMPLETE"
+    }
+  ]
+}

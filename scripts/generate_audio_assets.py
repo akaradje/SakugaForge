@@ -226,6 +226,42 @@ def gen_bgm_loop(mode: str, duration_sec: float = 16.0) -> list[float]:
             pad = sum(sine(f, t) for f in chord) / len(chord)
             samples[i] = pad * env * 0.35
 
+    elif mode == "cinema_thriller":
+        # 16s dark A24 / Hans Zimmer pulsing sub-bass + moody ambient strings + distant synth pulse
+        dur = 16.0
+        n = int(SAMPLE_RATE * dur)
+        samples = [0.0] * n
+        # D minor -> Bb major -> G minor -> A suspended tension progression (4s per chord)
+        chords = [
+            (73.42, [146.83, 220.00, 293.66, 349.23]),
+            (58.27, [116.54, 174.61, 233.08, 293.66]),
+            (49.00, [146.83, 196.00, 233.08, 293.66]),
+            (55.00, [110.00, 164.81, 220.00, 277.18]),
+        ]
+        bar_dur = 4.0
+        pulse_step = 0.25  # 120 BPM 8th-note sub pulse
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            bar_idx = int(t / bar_dur) % len(chords)
+            bass_f, pad_notes = chords[bar_idx]
+            local_bar = t % bar_dur
+            local_pulse = t % pulse_step
+            # Deep cinematic pulsing bass (dark Hans Zimmer ostinato)
+            pulse_env = 0.45 + 0.55 * math.exp(-local_pulse * 9.5)
+            sub_bass = 0.42 * pulse_env * (sine(bass_f, t) + 0.35 * sine(bass_f * 2.0, t))
+            # Wide dark swelling strings pad
+            pad_env = 0.4 + 0.6 * (math.sin(math.pi * min(1.0, local_bar / bar_dur)) ** 0.55)
+            pad = sum(
+                sine(f, t) + 0.18 * sine(f * 1.003, t) for f in pad_notes
+            ) / (len(pad_notes) * 1.18)
+            # Subtle high tension shimmer harmonic in bar 3 & 4
+            shimmer = (
+                0.08 * math.sin(2.0 * math.pi * 880.0 * t) * (0.5 + 0.5 * math.sin(2.0 * math.pi * 0.5 * t))
+                if bar_idx >= 2
+                else 0.0
+            )
+            samples[i] = soft_clip((sub_bass + 0.34 * pad_env * pad + shimmer) * 0.72)
+
     else:  # tense
         notes = [146.83, 146.83, 174.61, 164.81]
         step_dur = 0.5
@@ -248,6 +284,97 @@ def gen_bgm_loop(mode: str, duration_sec: float = 16.0) -> list[float]:
 
 def gen_sfx(kind: str) -> list[float]:
     rng = random.Random(42)
+
+    if kind == "sub_drop":
+        # 1.45s theatrical cinema sub-bass drop (115Hz -> 28Hz with dark chest punch & long tail)
+        dur = 1.45
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        phase = 0.0
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            freq = 28.0 + 88.0 * math.exp(-t * 8.5)
+            phase += 2.0 * math.pi * freq / SAMPLE_RATE
+            sub = math.sin(phase) * math.exp(-t * 2.1)
+            harm = 0.25 * math.sin(phase * 2.0) * math.exp(-t * 5.2)
+            punch = (
+                0.75 * math.exp(-t * 48.0) * rng.uniform(-1.0, 1.0)
+                if t < 0.075
+                else 0.0
+            )
+            out.append(soft_clip((0.95 * sub + harm + punch) * envelope(t, dur, 0.004, 0.22)))
+        return out
+
+    if kind == "riser_whoosh":
+        # 1.65s dramatic thriller riser culminating in a sharp cinema whip-whoosh impact
+        dur = 1.65
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        prev = 0.0
+        phase = 0.0
+        hit_t = 1.28
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            if t < hit_t:
+                prog = t / hit_t
+                amp = (prog ** 2.2) * 0.85
+                freq = 130.0 * (2.0 ** (prog * 3.2))
+                phase += 2.0 * math.pi * freq / SAMPLE_RATE
+                tone = 0.38 * math.sin(phase) + 0.2 * math.sin(phase * 1.5)
+                alpha = 0.02 + 0.5 * (prog ** 1.7)
+                noise = rng.uniform(-1.0, 1.0)
+                prev = prev + alpha * (noise - prev)
+                out.append(soft_clip(amp * (tone + 0.8 * prev)))
+            else:
+                dt = t - hit_t
+                sub_hit = 0.9 * math.exp(-dt * 9.0) * sine(46.0 + 95.0 * math.exp(-dt * 24.0), dt)
+                air = 0.55 * math.exp(-dt * 12.0) * rng.uniform(-1.0, 1.0)
+                out.append(soft_clip((sub_hit + air) * envelope(dt, dur - hit_t, 0.002, 0.08)))
+        return out
+
+    if kind == "heartbeat":
+        # 2.1s visceral cinema lub-dub heartbeat (3 deep low-passed pulses)
+        dur = 2.1
+        n = int(SAMPLE_RATE * dur)
+        out = [0.0] * n
+        for cycle in range(3):
+            base_t = cycle * 0.68
+            for offset, peak_f, gain in ((0.0, 56.0, 0.92), (0.17, 46.0, 0.68)):
+                t0 = base_t + offset
+                s_idx = int(t0 * SAMPLE_RATE)
+                pulse_len = int(0.18 * SAMPLE_RATE)
+                for j in range(pulse_len):
+                    idx = s_idx + j
+                    if idx >= n:
+                        break
+                    dt = j / SAMPLE_RATE
+                    f = peak_f * math.exp(-dt * 4.5) + 26.0
+                    env = math.sin(math.pi * min(1.0, dt / 0.03)) if dt < 0.015 else math.exp(-(dt - 0.015) * 18.0)
+                    out[idx] += gain * env * (sine(f, dt) + 0.25 * sine(f * 1.9, dt))
+        return [soft_clip(v * 0.88) for v in out]
+
+    if kind == "glitch_hit":
+        # 0.48s heavy sci-fi data-shatter glitch + sub punch impact
+        dur = 0.48
+        n = int(SAMPLE_RATE * dur)
+        out = []
+        slice_len = int(SAMPLE_RATE * 0.024)
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            s_idx = i // slice_len
+            sub_punch = 0.82 * math.exp(-t * 14.0) * sine(38.0 + 110.0 * math.exp(-t * 32.0), t)
+            if s_idx % 4 == 2:
+                glitch_val = 0.2 * rng.uniform(-1.0, 1.0)
+            else:
+                f = [1180.0, 620.0, 2340.0, 440.0, 1720.0][s_idx % 5]
+                raw = saw(f, t) + 0.65 * rng.uniform(-1.0, 1.0)
+                glitch_val = (round(raw * 5.0) / 5.0) * math.exp(-t * 4.5)
+            out.append(soft_clip((sub_punch + 0.58 * glitch_val) * envelope(t, dur, 0.002, 0.06)))
+        return out
+
+    if kind == "silence":
+        # 0.25s clean digital silence helper for Remotion audio-data fallback
+        return [0.0] * int(SAMPLE_RATE * 0.25)
 
     if kind == "riser":
         # 2.3s cinematic ascending tension riser (white noise sweep + rising synth + shimmer)
@@ -467,9 +594,14 @@ def gen_sfx(kind: str) -> list[float]:
 
 def main():
     base = Path(__file__).resolve().parent.parent / "public" / "assets"
-    for mode in ("cyber_beat", "suspense", "doc_piano", "upbeat", "chill", "tense"):
+    for mode in ("cinema_thriller", "cyber_beat", "suspense", "doc_piano", "upbeat", "chill", "tense"):
         write_wav(base / "bgm" / f"{mode}.wav", gen_bgm_loop(mode))
     for sfx in (
+        "sub_drop",
+        "riser_whoosh",
+        "heartbeat",
+        "glitch_hit",
+        "silence",
         "riser",
         "boom",
         "glitch",
