@@ -167,6 +167,9 @@ export const CinemaActorSchema = z.object({
   hairColor: z.string().default('#0B1120'),
   skinTone: z.string().default('#F4C9A8'),
   customVoiceId: z.string().optional(),
+  /** Default vocal emotion tag & visual signature cues for Series Bible continuity */
+  voiceEmotionDefault: VoiceEmotionTagSchema.optional(),
+  signatureVisual: z.string().optional(),
   /** Optional path inside public/ to a .riv Rive character file (powered by @remotion/rive) */
   riveSrc: z.string().optional(),
   /** Optional Rive Artboard name inside the .riv file */

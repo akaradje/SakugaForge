@@ -25,6 +25,7 @@ export const SeriesBibleSchema = z.object({
   seriesTitle: z.string().min(1),
   tagline: z.string().default(''),
   genre: z.string().default('Sci-Fi Cyber Thriller'),
+  toneRules: z.array(z.string()).default([]),
   worldLore: z.string().min(1),
   visualStyleGuide: z
     .string()

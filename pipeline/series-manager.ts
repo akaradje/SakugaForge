@@ -79,9 +79,17 @@ export function buildSeriesContextPrompt(bible: SeriesBible, nextEpNumber?: numb
   const castLines = bible.recurringActors
     .map(
       (a) =>
-        `  - id="${a.id}" | ชื่อ="${a.name}" | role=${a.role} | archetype=${a.archetype} | voiceProfile=${a.voiceProfile} | สีชุด=${a.primaryColor} / แสงเน้น=${a.accentColor}`
+        `  - id="${a.id}" | ชื่อ="${a.name}" | role=${a.role} | archetype=${a.archetype} | voiceProfile=${a.voiceProfile}` +
+        `${a.voiceEmotionDefault ? ` | defaultEmotion=${a.voiceEmotionDefault}` : ''}` +
+        ` | สีชุด=${a.primaryColor} / แสงเน้น=${a.accentColor}` +
+        `${a.signatureVisual ? ` | เอกลักษณ์=${a.signatureVisual}` : ''}`
     )
     .join('\n');
+
+  const toneRuleLines =
+    bible.toneRules && bible.toneRules.length > 0
+      ? `\nกฎโทนเรื่องประจำซีรีส์ (Tone Rules — ห้ามละเมิด!):\n${bible.toneRules.map((r) => `  - ${r}`).join('\n')}\n`
+      : '';
 
   const historyLines =
     bible.episodes.length > 0
@@ -105,7 +113,7 @@ export function buildSeriesContextPrompt(bible: SeriesBible, nextEpNumber?: numb
 ตอนที่กำลังเขียน: EP.${epNum}
 โลกของเรื่อง (World Lore): ${bible.worldLore}
 สไตล์ภาพประจำช่อง: ${bible.visualStyleGuide}
-
+${toneRuleLines}
 ตัวละครหลักที่ถูกล็อกถาวร (ห้ามเปลี่ยน id, ชื่อ, archetype, voiceProfile, หรือสีชุด!):
 ${castLines}
 

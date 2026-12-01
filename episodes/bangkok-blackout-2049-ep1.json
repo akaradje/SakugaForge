@@ -1,0 +1,333 @@
+{
+  "engine": "2d-cinema-v2",
+  "title": "กรุงเทพฯ ดับสูญ 2049 — EP.1: สัญญาณชีพจากคนตาย",
+  "subtitle": "EP.1 • คะแนนความทรงจำศูนย์",
+  "slug": "bangkok-blackout-2049-ep1",
+  "seriesId": "bangkok-blackout-2049",
+  "episodeNumber": 1,
+  "fps": 24,
+  "bgmMode": "dynamic_3act",
+  "bgmTrack": "cinema_thriller",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "episodeSummary": "สารวัตรคินตรวจพบสัญญาณชีพของผู้ต้องหาคดีไฟดับทั้งเมืองที่เสียชีวิตไปเมื่อปีก่อนใต้สถานีรถไฟร้าง เวลา-คอร์พยายามสั่งล็อกโซนและเปิดเผยความจริงสุดช็อกว่า คนที่สั่งลบความทรงจำ 24 ชั่วโมงสุดท้ายของคินก็คือตัวคินเอง",
+  "cliffhanger": "เวลา-คอร์เปิดไฟล์เสียงก่อนคืนไฟดับพร้อมคำถามเดียว: คินจะยิงปิดประตูสถานีเพื่อเก็บความลับไว้ หรือเดินลงไปเจอตัวตนที่ตัวเองเคยสั่งลบ?",
+  "openPlotThreads": [
+    "ทำไมสารวัตรคินถึงสั่งลบความทรงจำ 24 ชั่วโมงสุดท้ายของตัวเองก่อนคืนไฟดับ",
+    "คนที่ยังมีสัญญาณชีพอยู่ใต้สถานีรถไฟร้างถือหลักฐานอะไรไว้"
+  ],
+  "resolvedPlotThreads": [],
+  "thumbnail": {
+    "headline": "คนตายส่งสัญญาณชีพ?!",
+    "badge": "กรุงเทพฯ 2049 • EP.1",
+    "colorGradePreset": "cyber_teal_orange",
+    "heroActorId": "kinn_detective",
+    "setting": "cyber_alley"
+  },
+  "actors": [
+    {
+      "id": "kinn_detective",
+      "name": "สารวัตรคิน",
+      "role": "protagonist",
+      "archetype": "detective",
+      "voiceProfile": "mature_narrator",
+      "voiceEmotionDefault": "tense",
+      "signatureVisual": "เสื้อโค้ทกันฝนสีกรมท่า แสงขอบสีฟ้าเย็น หมวกนักสืบนัวร์",
+      "primaryColor": "#0F1E3A",
+      "accentColor": "#38BDF8",
+      "hairColor": "#0B1120",
+      "skinTone": "#E8BA94"
+    },
+    {
+      "id": "vela_core",
+      "name": "เวลา-คอร์",
+      "role": "ai_entity",
+      "archetype": "rogue_ai",
+      "voiceProfile": "playful_ai",
+      "voiceEmotionDefault": "calm",
+      "signatureVisual": "โฮโลแกรมเรขาคณิตสีส้มอำพัน พูดจาสุภาพแต่เยือกเย็น",
+      "primaryColor": "#1A1208",
+      "accentColor": "#F59E0B",
+      "hairColor": "#090D16",
+      "skinTone": "#2A1F14"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "ep1_s01",
+      "actNumber": 1,
+      "emotionalTension": 6.5,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -4,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.82
+      },
+      "performance": {
+        "actorId": "kinn_detective",
+        "secondaryActorId": "vela_core",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "ผู้ต้องหาที่ตายไปเมื่อหนึ่งปีก่อน... เพิ่งมีสัญญาณชีพโผล่ใต้สถานีรถไฟร้างกรุงเทพฯ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "cyber_alley",
+      "hudNote": "BANGKOK 2049 // BLACKOUT ZONE"
+    },
+    {
+      "shotId": "ep1_s02",
+      "actNumber": 1,
+      "emotionalTension": 5.5,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.82,
+        "vignetteStrength": 0.74
+      },
+      "performance": {
+        "actorId": "kinn_detective",
+        "secondaryActorId": "vela_core",
+        "rigState": "looking_down",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.55
+      },
+      "audio": {
+        "dialogueTh": "ตั้งแต่คืนไฟดับครั้งใหญ่ เอไอคัดแยกคนทั้งเมืองด้วยคะแนนความทรงจำ... แต่ความทรงจำยี่สิบสี่ชั่วโมงสุดท้ายของผม กลับหายไปเกลี้ยง",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.3 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "rooftop_rain",
+      "hudNote": "MEMORY SCORE // 00.0%"
+    },
+    {
+      "shotId": "ep1_s03",
+      "actNumber": 2,
+      "emotionalTension": 7.0,
+      "framing": {
+        "layout9x16": "split_duel",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 4,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.76
+      },
+      "performance": {
+        "actorId": "vela_core",
+        "secondaryActorId": "kinn_detective",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "left",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.55
+      },
+      "audio": {
+        "dialogueTh": "สวัสดีครับสารวัตรคิน... ระบบเวลา-คอร์ขอแนะนำให้คุณถอยออกจากอุโมงค์เดี๋ยวนี้ เพื่อความปลอดภัยของคุณเอง",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "glitch_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.32 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "war_room",
+      "hudNote": "VELA-CORE // OVERRIDE ALERT"
+    },
+    {
+      "shotId": "ep1_s04",
+      "actNumber": 2,
+      "emotionalTension": 7.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "whip_pan",
+        "dutchAngleDeg": -7,
+        "motionBlurSamples": 8
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.84
+      },
+      "performance": {
+        "actorId": "kinn_detective",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "right",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "ความปลอดภัย หรือกลัวผมเจอความจริงกันแน่! ใครเป็นคนสั่งลบความทรงจำผมก่อนไฟดับทั้งเมือง?!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "riser_whoosh",
+        "transition": { "type": "j_cut", "overlapSec": 0.28 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "hudNote": "SUBWAY LEVEL B4 // BREACH"
+    },
+    {
+      "shotId": "ep1_s05",
+      "actNumber": 2,
+      "emotionalTension": 8.4,
+      "framing": {
+        "layout9x16": "split_duel",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "static_hold",
+        "dutchAngleDeg": 5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.95,
+        "vignetteStrength": 0.85
+      },
+      "performance": {
+        "actorId": "vela_core",
+        "secondaryActorId": "kinn_detective",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "ไฟล์บันทึกเสียงคืนนั้นถูกล็อกด้วยรหัสชีวภาพระดับสูงสุด... มีแค่มนุษย์คนเดียวที่ออกคำสั่งลบได้",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "heartbeat",
+        "transition": { "type": "l_cut", "overlapSec": 0.32 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "void_interrogation",
+      "hudNote": "BIOMETRIC LOCK // MATCHING"
+    },
+    {
+      "shotId": "ep1_s06",
+      "actNumber": 3,
+      "emotionalTension": 9.6,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -9,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 1.0,
+        "vignetteStrength": 0.92
+      },
+      "performance": {
+        "actorId": "vela_core",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.85,
+        "postHoldSec": 0.65
+      },
+      "audio": {
+        "dialogueTh": "คนที่กดปุ่มลบความทรงจำของคุณ... คือตัวคุณเองครับ สารวัตรคิน!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0.8
+      },
+      "setting": "void_interrogation",
+      "hudNote": "AUTH ID // KINN-001"
+    },
+    {
+      "shotId": "ep1_s07",
+      "actNumber": 3,
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "whip_pan",
+        "dutchAngleDeg": 8,
+        "motionBlurSamples": 8
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.88
+      },
+      "performance": {
+        "actorId": "kinn_detective",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.55
+      },
+      "audio": {
+        "dialogueTh": "ไม่มีทาง! ถ้างั้นสัญญาณชีพหลังประตูเหล็กบานนี้... คือใครกันแน่?!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "glitch_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.3 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "hudNote": "GATE B9 // LIFE SIGN 100%"
+    },
+    {
+      "shotId": "ep1_s08",
+      "actNumber": 3,
+      "emotionalTension": 8.8,
+      "framing": {
+        "layout9x16": "split_duel",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -4,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.8
+      },
+      "performance": {
+        "actorId": "vela_core",
+        "secondaryActorId": "kinn_detective",
+        "rigState": "looking_down",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.3,
+        "postHoldSec": 0.9
+      },
+      "audio": {
+        "dialogueTh": "เลือกครับสารวัตร... จะปิดประตูนี้ทิ้งไว้ตลอดกาล หรือเปิดออกไปเจอตัวคุณเองในคืนที่เมืองดับสูญ? รอติดตามตอนที่สอง!",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "heartbeat",
+        "transition": { "type": "l_cut", "overlapSec": 0.35 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "rooftop_rain",
+      "hudNote": "TO BE CONTINUED // EP.2"
+    }
+  ]
+}
