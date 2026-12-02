@@ -1,10 +1,15 @@
 node_modules/
 .env
+.env.*
+!.env.example
 output/
 public/episodes/
-public/cinema/
+public/cinema/*
+!public/cinema/office-family/
+public/assets/earshot_cache/
 episodes/raw-to-reality-*.json
 episodes/*-voice/
+/*.wav
 *.log
 .remotion/
 __pycache__/

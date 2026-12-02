@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "earshot": {
+      "command": "python",
+      "args": ["-m", "earshot", "mcp"],
+      "env": {
+        "EARSHOT_THREADS": "4"
+      },
+      "_note": "Install MCP + listening models with: pip install \"earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot\" — enables live AI agent audio critique (describe, match, realness, critique, timeline) inside Antigravity or Claude Code!"
+    }
+  }
+}

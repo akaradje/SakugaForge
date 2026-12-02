@@ -1,0 +1,44 @@
+{
+  "name": "ton_tired",
+  "width": 770,
+  "height": 1156,
+  "aspect": 0.6661,
+  "parts": {
+    "eyeStrip": "cinema/office-family/sprites/v7_rig/ton_tired/eye_strip.png",
+    "head": "cinema/office-family/sprites/v7_rig/ton_tired/head.png",
+    "body": "cinema/office-family/sprites/v7_rig/ton_tired/body.png"
+  },
+  "neckPivot": {
+    "x": 0.545,
+    "y": 0.382
+  },
+  "maxHeadRotDeg": 6.0,
+  "ponytailPivot": null,
+  "gestureArmPivot": null,
+  "leftEye": {
+    "cx": 0.525,
+    "cy": 0.242,
+    "w": 0.08,
+    "h": 0.024
+  },
+  "rightEye": {
+    "cx": 0.658,
+    "cy": 0.242,
+    "w": 0.07,
+    "h": 0.024
+  },
+  "hasGlasses": false,
+  "mouth": {
+    "cx": 0.598,
+    "cy": 0.326,
+    "w": 0.084,
+    "h": 0.024,
+    "baseOpen": false
+  },
+  "colors": {
+    "mouthSkin": "#E8B888",
+    "mouthShadow": "#E7B787",
+    "eyeSkin": "#E8B98C",
+    "eyeShadow": "#D8B083"
+  }
+}

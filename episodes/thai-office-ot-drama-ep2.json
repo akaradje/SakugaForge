@@ -1,0 +1,886 @@
+{
+  "engine": "2d-drama-v4",
+  "title": "เราอยู่กันแบบครอบครัว — EP.2: ค่าที่ปรึกษาคนในครอบครัว",
+  "subtitle": "เมื่อบอสโทรตาม 14 สาย... ต้นจึงกลับมาในฐานะที่ปรึกษา!",
+  "slug": "thai-office-ot-drama-ep2",
+  "seriesId": "office-family-chronicles",
+  "episodeNumber": 2,
+  "genre": "satire_comedy",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "upbeat",
+  "voice": "th-TH-NiwatNeural",
+  "episodeSummary": "เช้าวันจันทร์บอสชัยโทรตามต้น 14 สายเพราะเปิดรหัสไฟล์พรีเซนต์บอร์ดไม่ได้ สุดท้ายออฟฟิศต้องยอมทุ่มงบจ้างที่ปรึกษานอก ซึ่งผู้เชี่ยวชาญที่เดินเข้าห้องประชุมก็คือต้นในค่าตัวชั่วโมงละ 4,999 บาท!",
+  "cliffhanger": "ต้นลดราคาให้ 1 บาทเพราะเห็นว่าเป็นครอบครัว แต่ CEO ที่นั่งดูอยู่ข้างหลังกลับยิ้มแล้วหันมามองต้นอย่างสนใจ!",
+  "openPlotThreads": [
+    "CEO จะชวนต้นกลับมานั่งตำแหน่งแทนบอสชัยหรือไม่"
+  ],
+  "resolvedPlotThreads": [
+    "บอสชัยจะรับมือพรีเซนต์ใหญ่เช้าวันจันทร์โดยไม่มีต้นได้ยังไง"
+  ],
+  "thumbnail": {
+    "headline": "ค่าที่ปรึกษา 4,999?!",
+    "badge": "ละครสั้น 2D • EP.2",
+    "colorGradePreset": "pop_satire",
+    "heroActorId": "ton",
+    "setting": "cafe_rain"
+  },
+  "actors": [
+    {
+      "id": "ton",
+      "name": "ต้น",
+      "role": "protagonist",
+      "archetype": "office_worker",
+      "voiceProfile": "young_male_tech",
+      "voiceEmotionDefault": "deadpan",
+      "primaryColor": "#1E293B",
+      "accentColor": "#38BDF8",
+      "hairColor": "#0F172A",
+      "skinTone": "#F3C8A4",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/ton_tired.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/ton_tired.png",
+          "deadpan": "cinema/office-family/sprites/ton_tired.png",
+          "exhausted": "cinema/office-family/sprites/ton_tired.png",
+          "smug": "cinema/office-family/sprites/ton_tired.png",
+          "forced_smile": "cinema/office-family/sprites/ton_tired.png",
+          "shock_wide": "cinema/office-family/sprites/ton_shock.png",
+          "sweat_panic": "cinema/office-family/sprites/ton_shock.png",
+          "angry_vein": "cinema/office-family/sprites/ton_shock.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.25,
+        "mouthLineY": 0.34
+      }
+    },
+    {
+      "id": "boss_chai",
+      "name": "บอสชัย",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "mature_narrator",
+      "voiceEmotionDefault": "sarcastic",
+      "primaryColor": "#172554",
+      "accentColor": "#EF4444",
+      "hairColor": "#1E293B",
+      "skinTone": "#E8B992",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/boss_smug.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/boss_smug.png",
+          "smug": "cinema/office-family/sprites/boss_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/boss_smug.png",
+          "shock_wide": "cinema/office-family/sprites/boss_panic.png",
+          "sweat_panic": "cinema/office-family/sprites/boss_panic.png",
+          "angry_vein": "cinema/office-family/sprites/boss_panic.png",
+          "heartbreak": "cinema/office-family/sprites/boss_panic.png"
+        },
+        "naturalFacing": "left",
+        "eyeLineY": 0.23,
+        "mouthLineY": 0.33
+      }
+    },
+    {
+      "id": "may",
+      "name": "เมย์",
+      "role": "ally",
+      "archetype": "cafe_girl",
+      "voiceProfile": "pro_female_expert",
+      "voiceEmotionDefault": "sarcastic",
+      "primaryColor": "#92400E",
+      "accentColor": "#FACC15",
+      "hairColor": "#271812",
+      "skinTone": "#F6D1B3",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/may_smug.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/may_smug.png",
+          "smug": "cinema/office-family/sprites/may_smug.png",
+          "deadpan": "cinema/office-family/sprites/may_smug.png",
+          "forced_smile": "cinema/office-family/sprites/may_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/may_serious.png",
+          "angry_vein": "cinema/office-family/sprites/may_serious.png",
+          "shock_wide": "cinema/office-family/sprites/may_serious.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.27,
+        "mouthLineY": 0.36
+      }
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "ep2_s01_cafe_call",
+      "actNumber": 1,
+      "shotType": "insert_evidence",
+      "emotionalTension": 4.2,
+      "silentDurationSec": 3.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.78,
+        "vignetteStrength": 0.58
+      },
+      "performance": {
+        "actorId": "boss_chai",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.3
+      },
+      "audio": {
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "cafe_rain",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/office-family/sets/cafe_rain_16x9.jpg",
+        "locationSlate": "เช้าวันจันทร์ 09:05 น. • คาเฟ่ใกล้ออฟฟิศเก่า",
+        "impactText": "14 สาย!!",
+        "impactAtRatio": 0.14,
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "phone_chat",
+          "sender": "บอสชัย (โทรมา 14 สาย!!)",
+          "clockTo": "09:05",
+          "accentColor": "#EF4444",
+          "messages": [
+            {
+              "from": "other",
+              "senderName": "บอสชัย",
+              "text": "ต้น!! กลับมาเถอะ พี่ขึ้นให้ห้าร้อยเลยนะ!! 🙏",
+              "time": "09:04",
+              "atRatio": 0.10
+            },
+            {
+              "from": "other",
+              "senderName": "บอสชัย",
+              "text": "บ่ายนี้พรีเซนต์บอร์ดใหญ่ ไฟล์ทั้งหมดพี่เปิดรหัสไม่ได้!! 😭",
+              "time": "09:05",
+              "atRatio": 0.54
+            }
+          ]
+        }
+      },
+      "soundDesign": {
+        "ambiencePrompt": "cozy rainy coffee shop ambience loop",
+        "ambienceSoundId": "cafe/busy",
+        "ambienceVolume": 0.24,
+        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
+        "bgmSoundId": "bed/playful",
+        "acousticSpace": "cafe_warm",
+        "foleyEvents": [
+          {
+            "id": "call_ping_1",
+            "prompt": "notification chime ding",
+            "soundId": "notify/pair",
+            "atRatio": 0.10,
+            "volume": 0.95,
+            "fallbackSfx": "ding"
+          },
+          {
+            "id": "call_ping_2",
+            "prompt": "notification chime ding",
+            "soundId": "notify/pair",
+            "atRatio": 0.54,
+            "volume": 1.0,
+            "fallbackSfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "shotId": "ep2_s02_ton_cafe_sip",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 5.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pan_right",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.82,
+        "vignetteStrength": 0.54
+      },
+      "performance": {
+        "actorId": "ton",
+        "secondaryActorId": "may",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "right",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "เมื่อวานบอกจะให้สามร้อย เช้านี้ขยับเป็นห้าร้อย... อัตราเงินเฟ้อของความรักในครอบครัวพุ่งไวดีนะครับ",
+        "voiceEmotionTag": "deadpan",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "cafe_rain",
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/office-family/sets/cafe_rain_16x9.jpg",
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "impactAtRatio": 0.2,
+        "actorsOnStage": [
+          {
+            "actorId": "ton",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.33,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "sip_coffee",
+            "expression": "deadpan",
+            "heldProp": "coffee_cup",
+            "animeFx": "none",
+            "scaleMultiplier": 1.0
+          },
+          {
+            "actorId": "may",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.70,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "heldProp": "coffee_cup",
+            "animeFx": "none",
+            "scaleMultiplier": 0.96
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "sb_may_laugh",
+            "atRatio": 0.58,
+            "cutType": "reaction_cutaway",
+            "targetActorId": "may",
+            "targetAngle": "three_quarter_right",
+            "overrideExpression": "smug",
+            "overrideAnimeFx": "sparkle_smug",
+            "overrideCameraMove": "crash_zoom",
+            "transition": "flash_impact",
+            "impactText": "จุก!!"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "cozy rainy coffee shop ambience loop",
+        "ambienceSoundId": "cafe/busy",
+        "ambienceVolume": 0.22,
+        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
+        "bgmSoundId": "bed/playful",
+        "acousticSpace": "cafe_warm",
+        "foleyEvents": [
+          {
+            "id": "cut_whoosh_may",
+            "prompt": "fast swoosh swipe transition",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.58,
+            "volume": 0.85,
+            "fallbackSfx": "whoosh_hit"
+          }
+        ]
+      }
+    },
+    {
+      "shotId": "ep2_s03_boss_office_crisis",
+      "actNumber": 2,
+      "shotType": "dialogue",
+      "emotionalTension": 7.6,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "whip_pan",
+        "dutchAngleDeg": -4,
+        "motionBlurSamples": 8
+      },
+      "lighting": {
+        "colorGradePreset": "office_fluorescent",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.74
+      },
+      "performance": {
+        "actorId": "boss_chai",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.18,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "ซวยแล้ว! ไฟล์งบไตรมาสสี่ล็อกรหัสหมด! ฝ่ายไอทีบอกต้องจ้างที่ปรึกษานอกด่วน ไม่งั้นโปรเจกต์พังทั้งแผนก!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.28 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "office_night",
+      "dramaStage": {
+        "sceneMode": "dialogue_staging",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/office-family/sets/office_night_16x9.jpg",
+        "locationSlate": "ออฟฟิศชั้น 18 • ภาวะฉุกเฉิน!",
+        "transitionIn": "whip_pan",
+        "sakugaFx": "none",
+        "impactAtRatio": 0.12,
+        "actorsOnStage": [
+          {
+            "actorId": "boss_chai",
+            "roleInShot": "speaker",
+            "angle": "front",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "step_back",
+            "expression": "sweat_panic",
+            "heldProp": "none",
+            "animeFx": "shock_bolts",
+            "scaleMultiplier": 1.06
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "sb_boss_punch",
+            "atRatio": 0.56,
+            "cutType": "camera_punch",
+            "targetActorId": "boss_chai",
+            "overrideExpression": "shock_wide",
+            "overrideAnimeFx": "shock_bolts",
+            "overrideCameraMove": "crash_zoom",
+            "zoomMultiplier": 1.26,
+            "transition": "flash_impact",
+            "sakugaFx": "speed_lines",
+            "impactText": "พังแล้ว!!"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "quiet office room tone ambience loop",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.22,
+        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
+        "bgmSoundId": "bed/playful",
+        "acousticSpace": "office_room",
+        "stingerPrompt": "dramatic cinematic whoosh impact hit",
+        "stingerSoundId": "slam/title",
+        "stingerVolume": 0.85,
+        "foleyEvents": [
+          {
+            "id": "boss_panic_slam",
+            "prompt": "heavy dramatic slam impact crash",
+            "soundId": "impact/slam",
+            "atRatio": 0.56,
+            "volume": 0.92,
+            "fallbackSfx": "sub_drop"
+          }
+        ]
+      }
+    },
+    {
+      "shotId": "ep2_s04_may_twist_reveal",
+      "actNumber": 2,
+      "shotType": "dialogue",
+      "emotionalTension": 7.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.86,
+        "vignetteStrength": 0.6
+      },
+      "performance": {
+        "actorId": "may",
+        "secondaryActorId": "ton",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "ต้น... เมื่อกี้เอชอาร์เพิ่งเซ็นจ้างบริษัทที่ปรึกษานอกด่วนเข้ามา... ซึ่งบริษัทนั้นเพิ่งรับนายเข้าทำงานเมื่อเช้านี้เอง!",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.26 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "cafe_rain",
+      "dramaStage": {
+        "sceneMode": "dialogue_staging",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/office-family/sets/cafe_rain_16x9.jpg",
+        "transitionIn": "shutter_wipe",
+        "sakugaFx": "none",
+        "impactAtRatio": 0.15,
+        "actorsOnStage": [
+          {
+            "actorId": "may",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "lean_in",
+            "expression": "scheming_glasses",
+            "heldProp": "none",
+            "animeFx": "sparkle_smug",
+            "scaleMultiplier": 1.04
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "sb_offer_flash",
+            "atRatio": 0.54,
+            "cutType": "prop_flash",
+            "transition": "flash_impact",
+            "sakugaFx": "none",
+            "propInsert": {
+              "type": "laptop_slide",
+              "title": "JOB OFFER // SENIOR CONSULTANT",
+              "headline": "ลูกค้ารายแรก: บริษัทเก่าของคุณ!",
+              "subtext": "เรตค่าที่ปรึกษาด่วนพิเศษ: 5,000 บาท / ชั่วโมง",
+              "badge": "รับงานแล้ว ✓",
+              "accentColor": "#FACC15"
+            }
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "cozy rainy coffee shop ambience loop",
+        "ambienceSoundId": "cafe/busy",
+        "ambienceVolume": 0.2,
+        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
+        "bgmSoundId": "bed/playful",
+        "acousticSpace": "cafe_warm",
+        "foleyEvents": [
+          {
+            "id": "twist_sparkle",
+            "prompt": "bright crystal sparkle chime",
+            "soundId": "gem/sparkle",
+            "atRatio": 0.54,
+            "volume": 0.9,
+            "fallbackSfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "shotId": "ep2_s05_boardroom_tension",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.2,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.78
+      },
+      "performance": {
+        "actorId": "boss_chai",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.85,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "เชิญเลยครับท่านผู้เชี่ยวชาญ! ออฟฟิศเรายินดีจ่ายไม่อั้น ขอแค่ช่วยกู้ไฟล์นี้ให้ทันบ่ายนี้ที!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0.8
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "dialogue_staging",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมใหญ่ • 13:00 น.",
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "impactAtRatio": 0.15,
+        "actorsOnStage": [
+          {
+            "actorId": "boss_chai",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.52,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "lean_in",
+            "expression": "scheming_glasses",
+            "heldProp": "document",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 1.05
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "sb_eye_cutin",
+            "atRatio": 0.68,
+            "cutType": "prop_flash",
+            "transition": "flash_impact",
+            "sakugaFx": "impact_flash_bw",
+            "impactText": "ตึง!!",
+            "propInsert": {
+              "type": "eye_flash",
+              "accentColor": "#FACC15"
+            }
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "quiet office room tone ambience loop",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.2,
+        "bgmPrompt": "dark tense cinematic drone loop",
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "door_steps",
+            "prompt": "footsteps on wooden floor",
+            "soundId": "step/floorboard",
+            "atRatio": 0.05,
+            "volume": 0.9,
+            "maxDurationSec": 1.2,
+            "fallbackSfx": "tick"
+          },
+          {
+            "id": "eye_slam",
+            "prompt": "heavy dramatic slam impact crash",
+            "soundId": "impact/slam",
+            "atRatio": 0.68,
+            "volume": 0.98,
+            "fallbackSfx": "sub_drop"
+          }
+        ]
+      }
+    },
+    {
+      "shotId": "ep2_s06_ton_walks_in_reveal",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "split_duel",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 3,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.68
+      },
+      "performance": {
+        "actorId": "ton",
+        "secondaryActorId": "boss_chai",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "left",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "สวัสดีครับบอส... ไม่เจอกันตั้งสิบเอ็ดชั่วโมง คิดถึงคนในครอบครัวจังเลยครับ",
+        "voiceEmotionTag": "deadpan",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "over_the_shoulder",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "transitionIn": "flash_impact",
+        "sakugaFx": "none",
+        "impactAtRatio": 0.1,
+        "actorsOnStage": [
+          {
+            "actorId": "ton",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.84,
+            "xEnd": 0.60,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "walk_in",
+            "expression": "smug",
+            "heldProp": "coffee_cup",
+            "animeFx": "sparkle_smug",
+            "scaleMultiplier": 1.04
+          },
+          {
+            "actorId": "boss_chai",
+            "roleInShot": "listener",
+            "angle": "back_silhouette",
+            "xStart": 0.16,
+            "yOffset": 30,
+            "depthZ": "foreground",
+            "action": "step_back",
+            "expression": "shock_wide",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1.06
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "sb_boss_soul_leaves",
+            "atRatio": 0.54,
+            "cutType": "reaction_cutaway",
+            "targetActorId": "boss_chai",
+            "targetAngle": "front",
+            "overrideExpression": "shock_wide",
+            "overrideAnimeFx": "soul_leaving",
+            "overrideCameraMove": "crash_zoom",
+            "transition": "flash_impact",
+            "sakugaFx": "comic_freeze_tint",
+            "impactText": "ห๊ะ?!!"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "quiet office room tone ambience loop",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.2,
+        "bgmPrompt": "dark tense cinematic drone loop",
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "ton_walk_steps",
+            "prompt": "footsteps on wooden floor",
+            "soundId": "step/floorboard",
+            "atRatio": 0.04,
+            "volume": 0.88,
+            "maxDurationSec": 1.4,
+            "fallbackSfx": "tick"
+          },
+          {
+            "id": "boss_soul_hit",
+            "prompt": "dramatic cinematic whoosh impact hit",
+            "soundId": "slam/title",
+            "atRatio": 0.54,
+            "volume": 0.95,
+            "fallbackSfx": "glitch_hit"
+          }
+        ]
+      }
+    },
+    {
+      "shotId": "ep2_s07_split_punchline",
+      "actNumber": 3,
+      "shotType": "dialogue",
+      "emotionalTension": 9.5,
+      "framing": {
+        "layout9x16": "split_duel",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "whip_pan",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 8
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.64
+      },
+      "performance": {
+        "actorId": "ton",
+        "secondaryActorId": "boss_chai",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.16,
+        "postHoldSec": 0.55
+      },
+      "audio": {
+        "dialogueTh": "ค่าที่ปรึกษาชั่วโมงละห้าพันครับบอส... แต่เห็นว่าเราอยู่กันแบบครอบครัว เดี๋ยวผมลดให้เหลือ สี่พันเก้าร้อยเก้าสิบเก้า!",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.24 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "split_comedy",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "transitionIn": "shutter_wipe",
+        "sakugaFx": "none",
+        "impactAtRatio": 0.15,
+        "actorsOnStage": [
+          {
+            "actorId": "ton",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.28,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "sip_coffee",
+            "expression": "smug",
+            "heldProp": "coffee_cup",
+            "animeFx": "sparkle_smug",
+            "scaleMultiplier": 1.0
+          },
+          {
+            "actorId": "boss_chai",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "step_back",
+            "expression": "sweat_panic",
+            "heldProp": "none",
+            "animeFx": "shock_bolts",
+            "scaleMultiplier": 1.0
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "sb_discount_1baht",
+            "atRatio": 0.68,
+            "cutType": "camera_punch",
+            "zoomMultiplier": 1.18,
+            "transition": "flash_impact",
+            "sakugaFx": "speed_lines",
+            "impactText": "ลดตั้ง 1 บาท!!"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "quiet office room tone ambience loop",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.18,
+        "bgmPrompt": "warm uplifting acoustic resolution bed loop",
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "office_room",
+        "stingerPrompt": "fast swoosh swipe transition",
+        "stingerSoundId": "whoosh/fast",
+        "stingerVolume": 0.82,
+        "foleyEvents": [
+          {
+            "id": "discount_chime",
+            "prompt": "bright triumphant success chime",
+            "soundId": "success/triad",
+            "atRatio": 0.68,
+            "volume": 1.0,
+            "fallbackSfx": "success"
+          }
+        ]
+      }
+    },
+    {
+      "shotId": "ep2_s08_ep3_cliffhanger",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 6.0,
+      "silentDurationSec": 3.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.66
+      },
+      "performance": {
+        "actorId": "ton",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "bangkok_street",
+      "titleCard": {
+        "eyebrow": "เราอยู่กันแบบครอบครัว • EP.2",
+        "headline": "ลดให้หนึ่งบาท...\nเพราะรักนะบอส!",
+        "subline": "รอติดตาม EP.3 — เมื่อ CEO ขอให้ต้นมานั่งแทนบอสชัย!"
+      },
+      "dramaStage": {
+        "sceneMode": "establishing",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "wind_leaves",
+        "backgroundPlate16x9": "cinema/office-family/sets/bangkok_street_16x9.jpg",
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "impactAtRatio": 0.1,
+        "actorsOnStage": []
+      },
+      "soundDesign": {
+        "ambiencePrompt": "evening city street outdoor traffic ambience loop",
+        "ambienceSoundId": "city/street",
+        "ambienceVolume": 0.26,
+        "bgmPrompt": "warm uplifting acoustic resolution bed loop",
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "street_outdoor",
+        "foleyEvents": []
+      }
+    }
+  ]
+}

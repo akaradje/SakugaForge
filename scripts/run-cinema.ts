@@ -107,6 +107,12 @@ Options:
   }
   console.log(`   Shots        : ${result.project.shots.length} (Cache Hits: ${result.render.totalCacheHits}, Rendered: ${result.render.totalRenderedShots})`);
   console.log(`   Hollywood FX : J-Cut=${result.audioMaster.jCutCount} | L-Cut=${result.audioMaster.lCutCount} | SilenceDrop=${result.audioMaster.silenceDropCount} | BGM=${result.project.bgmMode}`);
+  if (result.audioMaster.earshotStats) {
+    const es = result.audioMaster.earshotStats;
+    console.log(
+      `   Earshot SFX  : ${es.available ? 'ACTIVE' : 'FALLBACK'} | New=${es.generated} Cached=${es.cached} | Foley=${es.foleyPlaced} Ambience=${es.ambienceSpans}${es.auditLufs !== undefined ? ` | Measured=${es.auditLufs.toFixed(1)} LUFS` : ''}`
+    );
+  }
   console.log(`   Audio Master : ${result.render.masterAudioPath} (${result.audioMaster.totalDurationSec.toFixed(2)}s, -14 LUFS)`);
   for (const [fmt, out] of Object.entries(result.render.outputs)) {
     if (!out) continue;

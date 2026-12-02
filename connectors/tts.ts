@@ -476,11 +476,12 @@ export function buildKineticCaptions(
   const isCinema = Boolean(options?.isCinemaMode);
   const isVertical = Boolean(options?.isVertical);
   // Target readable chunk size:
-  // - 16:9 Cinema Documentary: 1-2 crisp lines breaking cleanly on Thai clause spaces & natural pauses
-  // - 9:16 TikTok: snappy 2-4 words (~17 chars)
-  const softClauseChars = isVertical ? 12 : isCinema ? 20 : 18;
-  const maxPhraseChars = isVertical ? 17 : isCinema ? 54 : 46;
-  const maxPhraseWords = isVertical ? 4 : isCinema ? 15 : 12;
+  // - 16:9 Cinema: crisp 1-2 Netflix/A24 lines (~38-42 Thai glyphs max), never whole paragraphs
+  // - 9:16 TikTok/Reels: punchy 1-2 short natural Thai phrases (~26-28 glyphs max, never splitting mid-compound!)
+  const softClauseChars = isVertical ? 13 : isCinema ? 18 : 18;
+  const maxPhraseChars = isVertical ? 28 : isCinema ? 42 : 44;
+  const maxPhraseWords = isVertical ? 8 : isCinema ? 13 : 12;
+  const STICKY_PREFIX_RE = /^(เพื่อ|ความ|การ|ครั้ง|ยี่|ทั้ง|ของ|ใน|ที่|จะ|ไม่|คือ|ตัว|กับ|และ|หรือ|แต่|ได้|ระบบ|คะแนน)$/;
 
   // === PATH A: TRUE REAL SPEECH WORD TIMESTAMPS (ZERO DRIFT!) ===
   if (rawTimings && rawTimings.length >= 2) {
@@ -550,20 +551,34 @@ export function buildKineticCaptions(
         );
       }
 
-      // 3. Hard ceiling so a single phrase never exceeds 2 lines on mobile
+      // 3. Hard ceiling so a single phrase never exceeds 2 lines on mobile (avoid breaking mid-compound Thai words!)
       if (
         curWords.length > 0 &&
         (curCharLen + w.text.length > maxPhraseChars ||
           curWords.length >= maxPhraseWords)
       ) {
-        // Look back up to 4 words for a cleaner clause break (space or Thai conjunction)
+        // Look back up to 5 words for a cleaner clause break (space or Thai conjunction, never trailing sticky prefixes)
         let splitAt = -1;
-        if (isCinema && curWords.length >= 5) {
+        if (curWords.length >= 3) {
           for (let k = curWords.length - 1; k >= Math.max(2, curWords.length - 5); k--) {
             if (curWords[k - 1].spaceAfter) {
               splitAt = k;
               break;
             }
+          }
+          if (splitAt === -1) {
+            for (let k = curWords.length - 1; k >= Math.max(2, curWords.length - 4); k--) {
+              if (
+                !STICKY_PREFIX_RE.test(curWords[k - 1].text) &&
+                /^(ที่|และ|แต่|จาก|เพื่อ|จน|หรือ|เพราะ|ด้วย|ใน|ของ|กลับ|คือ)$/.test(curWords[k].text)
+              ) {
+                splitAt = k;
+                break;
+              }
+            }
+          }
+          if (splitAt === -1 && STICKY_PREFIX_RE.test(curWords[curWords.length - 1].text)) {
+            splitAt = curWords.length - 1;
           }
         }
         if (splitAt > 0) {
@@ -596,6 +611,37 @@ export function buildKineticCaptions(
       }
     }
     flush();
+
+    // Rebalance tiny Thai orphan tails (e.g. lone "ครับ!", "เอง", "?!"): merge into previous phrase if compact
+    const visualGlyphLen = (s: string) => s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\s]/g, '').length;
+    for (let i = phrases.length - 1; i >= 1; i--) {
+      const cur = phrases[i];
+      const prev = phrases[i - 1];
+      const curGlyphs = visualGlyphLen(cur.text);
+      const mergedGlyphs = visualGlyphLen(prev.text) + curGlyphs;
+      if (curGlyphs <= 6 && mergedGlyphs <= maxPhraseChars + 7) {
+        const prevWords = prev.words ? [...prev.words] : [];
+        const curWordsList = cur.words ? [...cur.words] : [];
+        if (prevWords.length > 0 && curWordsList.length > 0) {
+          prevWords[prevWords.length - 1] = {
+            ...prevWords[prevWords.length - 1],
+            spaceAfter: needsSpaceBetween(
+              prevWords[prevWords.length - 1].text,
+              curWordsList[0].text,
+              cleanText
+            ),
+          };
+        }
+        const mergedWords = [...prevWords, ...curWordsList];
+        const joinSpace =
+          prevWords.length > 0 && prevWords[prevWords.length - 1].spaceAfter ? ' ' : '';
+        prev.text = `${prev.text}${joinSpace}${cur.text}`.trim();
+        prev.endSec = cur.endSec;
+        prev.emphasis = Boolean(prev.emphasis || cur.emphasis);
+        prev.words = mergedWords.length > 0 ? mergedWords : undefined;
+        phrases.splice(i, 1);
+      }
+    }
 
     // Extend each phrase's visual endSec seamlessly to just before the next phrase starts (no blank flicker!)
     for (let i = 0; i < phrases.length; i++) {

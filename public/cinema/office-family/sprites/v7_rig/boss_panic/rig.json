@@ -1,0 +1,44 @@
+{
+  "name": "boss_panic",
+  "width": 874,
+  "height": 1183,
+  "aspect": 0.7388,
+  "parts": {
+    "eyeStrip": "cinema/office-family/sprites/v7_rig/boss_panic/eye_strip.png",
+    "body": "cinema/office-family/sprites/boss_panic.png",
+    "head": null
+  },
+  "neckPivot": {
+    "x": 0.455,
+    "y": 0.378
+  },
+  "maxHeadRotDeg": 2.2,
+  "ponytailPivot": null,
+  "gestureArmPivot": null,
+  "leftEye": {
+    "cx": 0.365,
+    "cy": 0.228,
+    "w": 0.052,
+    "h": 0.032
+  },
+  "rightEye": {
+    "cx": 0.478,
+    "cy": 0.228,
+    "w": 0.06,
+    "h": 0.034
+  },
+  "hasGlasses": true,
+  "mouth": {
+    "cx": 0.422,
+    "cy": 0.318,
+    "w": 0.114,
+    "h": 0.064,
+    "baseOpen": true
+  },
+  "colors": {
+    "mouthSkin": "#E0B48B",
+    "mouthShadow": "#B67D6C",
+    "eyeSkin": "#C5A187",
+    "eyeShadow": "#A5785F"
+  }
+}

@@ -311,8 +311,8 @@ export function alignScriptToSpeechIslands(
   // Group verbatim words into natural spoken clauses (breaking on spaces/punctuation)
   const isVertical = Boolean(options?.isVertical);
   const isCinema = Boolean(options?.isCinemaMode);
-  const softClauseChars = isVertical ? 12 : isCinema ? 14 : 16;
-  const maxPhraseChars = isVertical ? 17 : isCinema ? 54 : 46;
+  const softClauseChars = isVertical ? 13 : isCinema ? 16 : 16;
+  const maxPhraseChars = isVertical ? 28 : isCinema ? 42 : 44;
 
   // Step 1: Build natural spoken clauses first (prioritizing real spaces & Thai clause boundaries!)
   const clauses: Array<Array<{ text: string; spaceAfter: boolean }>> = [];
@@ -452,6 +452,29 @@ export function alignScriptToSpeechIslands(
       emphasis,
       words: timedWords,
     });
+  }
+
+  // Rebalance short Thai orphan tails (<= 6 base glyphs) cleanly into the preceding clause
+  const baseGlyphLen = (s: string) => s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\s]/g, '').length;
+  for (let i = chunks.length - 1; i >= 1; i--) {
+    const cur = chunks[i];
+    const prev = chunks[i - 1];
+    if (baseGlyphLen(cur.text) <= 6 && baseGlyphLen(prev.text) + baseGlyphLen(cur.text) <= maxPhraseChars + 7) {
+      const pWords = prev.words ? [...prev.words] : [];
+      const cWords = cur.words ? [...cur.words] : [];
+      const needsGap =
+        pWords.length > 0 &&
+        cWords.length > 0 &&
+        (/[A-Za-z0-9]$/.test(pWords[pWords.length - 1].text) || /^[A-Za-z0-9]/.test(cWords[0].text));
+      if (pWords.length > 0) {
+        pWords[pWords.length - 1] = { ...pWords[pWords.length - 1], spaceAfter: needsGap };
+      }
+      prev.text = `${prev.text}${needsGap ? ' ' : ''}${cur.text}`.trim();
+      prev.endSec = cur.endSec;
+      prev.emphasis = Boolean(prev.emphasis || cur.emphasis);
+      prev.words = pWords.length > 0 || cWords.length > 0 ? [...pWords, ...cWords] : undefined;
+      chunks.splice(i, 1);
+    }
   }
 
   return chunks;

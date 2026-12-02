@@ -1,0 +1,44 @@
+{
+  "name": "boss_smug",
+  "width": 863,
+  "height": 1184,
+  "aspect": 0.7289,
+  "parts": {
+    "eyeStrip": "cinema/office-family/sprites/v7_rig/boss_smug/eye_strip.png",
+    "head": "cinema/office-family/sprites/v7_rig/boss_smug/head.png",
+    "body": "cinema/office-family/sprites/v7_rig/boss_smug/body.png"
+  },
+  "neckPivot": {
+    "x": 0.44,
+    "y": 0.358
+  },
+  "maxHeadRotDeg": 5.5,
+  "ponytailPivot": null,
+  "gestureArmPivot": null,
+  "leftEye": {
+    "cx": 0.334,
+    "cy": 0.228,
+    "w": 0.056,
+    "h": 0.02
+  },
+  "rightEye": {
+    "cx": 0.456,
+    "cy": 0.228,
+    "w": 0.064,
+    "h": 0.02
+  },
+  "hasGlasses": true,
+  "mouth": {
+    "cx": 0.402,
+    "cy": 0.296,
+    "w": 0.094,
+    "h": 0.024,
+    "baseOpen": false
+  },
+  "colors": {
+    "mouthSkin": "#E4B98F",
+    "mouthShadow": "#E3B68D",
+    "eyeSkin": "#E5B992",
+    "eyeShadow": "#E3B790"
+  }
+}

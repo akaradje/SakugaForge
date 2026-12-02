@@ -1,104 +1,102 @@
 <div align="center">
 
-# 🎬 AutoCartoon Studio — Full-Scale 2D Cinema Engine
+# ⚡ SakugaForge — Studio-Grade 2D Anime Short Drama Engine
 
-**Pure-Code 2D Vector Cinema & Viral Mini-Series Production Studio**
-Generate **TikTok / Shorts (`9:16`)** and **YouTube / Cinema (`16:9`)** animated short films simultaneously from **ONE** Audio-First Timeline.
+**Live2D Articulated 2D Cel-Animation • Living 2.5D Painted Sets • Mid-Shot Reaction Cut-Ins • Leonxlnx/earshot 5-Stem Cinema Audio**
 
+สร้างละครสั้น 2D อนิเมะระดับสตูดิโอที่ **ตัวละครพูดขยับปาก-กะพริบตา-หัวเอียงแยกไหล่จริง**, แสงสีกลืนฉากระดับฟิล์มอนิเมะ, ตัดสลับมุมกล้องกลางประโยค และมาสเตอร์เสียง 5 แทร็กจาก **1 Audio-First Timeline** ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
+
+[![Version](https://img.shields.io/badge/Release-v7.0.0_SakugaForge-F59E0B?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v7.0.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Remotion](https://img.shields.io/badge/Remotion-4.0_Cinema-0B84F3?style=for-the-badge)](https://www.remotion.dev/)
+[![Remotion](https://img.shields.io/badge/Remotion-4.0_24fps-0B84F3?style=for-the-badge)](https://www.remotion.dev/)
+[![Earshot](https://img.shields.io/badge/Audio-Leonxlnx%2Fearshot_5--Stem-10B981?style=for-the-badge)](https://github.com/Leonxlnx/earshot)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg--14_LUFS_Sidechain-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
 [![Rive](https://img.shields.io/badge/Rive-@remotion%2Frive-FF2D55?style=for-the-badge)](https://rive.app/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
 <br/>
 
-### ⚡ Dual-Aspect Live Preview — `9:16` TikTok Split-Duel ↔ `16:9` Anamorphic Cinema (Same Shot JSON)
+### 🎬 v7 Live Preview — Live2D Articulated Acting, Painted Eye Cut-In & Mid-Shot SubBeats
 
-![AutoCartoon Studio Dual-Aspect 9:16 vs 16:9 Live Preview](docs/showcase/dual_aspect_preview.gif)
+![SakugaForge v7 Live2D Anime Preview](docs/showcase/sakugaforge_v7_preview.gif)
 
-*Rendered natively at `24fps` (`CRF 16 Anti-Banding`) from `episodes/bangkok-blackout-2049-ep1.json` — featuring live spectral Visemes (`@remotion/media-utils`), 4-plane 2.5D parallax, J-Cut/L-Cut audio overlaps, dynamic 3-Act stems, 0.8s Hard Silence Drop, and conditional `<CameraMotionBlur>` on whip-pans.*
+*เรนเดอร์จริงจาก `episodes/thai-office-ot-drama-ep2.json` (`24fps` กล้องลื่น / `12fps` On-Twos ตัวละคร, `CRF 16 Anti-Banding`, `-15.4 LUFS` Earshot 5-Stem Audio)*
 
 </div>
 
 ---
 
-## 📸 One Timeline → Two Cinematic Compositions
+## 📸 One Audio-First Timeline → Dual-Aspect Studio Anime (`9:16` + `16:9`)
 
-![9:16 Split Duel vs 16:9 Over-the-Shoulder Comparison](docs/showcase/dual_aspect_comparison.png)
+![SakugaForge v7 Dual-Aspect Studio Showcase](docs/showcase/sakugaforge_v7_banner.png)
 
-> **ซ้าย (`9:16` TikTok / Reels)**: จัดเฟรม `split_duel` แบ่งจอทะแยงพร้อมแสงขอบ Rim Light และซับไทยพ้น TikTok Safe Zone
-> **ขวา (`16:9` YouTube / Cinema)**: จาก JSON ช็อตเดียวกันเป๊ะ แปลงเป็น `over_the_shoulder` เบลอไหล่หน้าฉาก + แถบหนัง `2.35:1` อัตโนมัติ
+> **ซ้าย (`9:16` TikTok / Reels)**: จัดเฟรมแนวตั้งอัจฉริยะ (Split Comedy Clash, Two-Shot แยกคนไม่ทับกัน, ซับไทยพ้น TikTok Safe Zone)
+> **ขวา (`16:9` YouTube / Cinema)**: ฉากเดียวกันเป๊ะแปลงเป็นมุมกล้องจอกว้าง + Dynamic Rack Focus + Persona 5/JJK Painted Eye Cut-In + แถบ 6-Frame Live2D Lip-Sync & Blink Proof
 
 ---
 
-## 🏗️ Full-Scale 2D Cinema Engine (สถาปัตยกรรม 5 เอนจิน Audio-First)
+## 🔥 สถาปัตยกรรม SakugaForge v7.0.0 (5 เอนจินหลัก + Earshot Sound Engine)
 
-หัวใจของ **Cinema Engine v2.2 (Hollywood Series Edition)** คือหลักการ **เสียงกำหนดเวลา (Audio-First Timeline)** — สร้างเสียงพากย์และมาสเตอร์เสียงภาพยนตร์ก่อน แล้วคำนวณจำนวนเฟรม ทรงปาก การหายใจ แสง และมุมกล้อง 2.5D ตามกราฟเสียงจริง 100%:
+หัวใจของ **SakugaForge** คือแนวคิด **Audio-First 2D Cel Cinema** — คุมความต่อเนื่องของตัวละคร ฉาก การแสดง และจังหวะตัดต่อได้แม่นระดับเฟรม (ซึ่ง AI Video Generator ทั่วไปยังทำไม่ได้) โดยยังคงความสวยงามของภาพวาดอนิเมะ 2D ไว้เต็มร้อย:
 
-| เอนจิน | โมดูลหลัก | ความสามารถระดับโปรดักชัน |
+| โมดูลหลัก | ไฟล์สถาปัตยกรรม | ความสามารถระดับสตูดิโอใน v7.0.0 |
 | :--- | :--- | :--- |
-| **1. Multi-Agent Director + Series Bible** | `shared/cinema-schema.ts` + `pipeline/cinema-agents.ts` + `pipeline/series-manager.ts` | กองถ่าย 3 เอเจนต์ (**Screenwriter → Cinematographer → Continuity Reviewer**) ล็อกสเปกด้วย Zod พร้อมระบบ **Series Bible JSON** (`series/*.bible.json`) จำ `toneRules`, ล็อกตัวละคร/เสียง และส่งต่อ **Cliffhanger** อัตโนมัติ `EP.1 → EP.2 → EP.3` |
-| **2. Procedural Acting, Visemes & `@remotion/rive`** | `remotion/cinema/useProceduralActing.ts` + `CinemaActor.tsx` + `RiveActorRenderer.tsx` | วิเคราะห์สเปกตรัมเสียงจริงด้วย `@remotion/media-utils` (`useAudioData` + `visualizeAudio`) แปลงเป็น **4 Visemes** (`closed`, `narrow_oo`, `medium_eh`, `wide_ah`) ซิงก์เป๊ะทั้งจังหวะปกติและ J-Cut พร้อมตัวเชื่อม **`@remotion/rive` (`<RemotionRiveCanvas>`)** เสียบไฟล์ `.riv` ได้ทันที |
-| **3. 2.5D 4-Plane Camera Rig & Anti-Banding Lighting** | `remotion/cinema/CinemaCameraRig.tsx` + `CinemaWorldPlanes.tsx` + `CinemaLighting.tsx` | กล้อง 2.5D ลึก **4 ระนาบ Parallax** (`0.15x / 0.45x / 1.0x / 1.65x`), Dutch Angle, แสงขอบ Rim Light, 4 LUT Presets (`cyber_teal_orange`, `cold_thriller`, `warm_hope`, `crimson_alert`), **Conditional `<CameraMotionBlur>`** เฉพาะช่วงเหวี่ยงกล้อง และ **Anti-Banding Film Grain Dither** |
-| **4. Hollywood Audio Mastering (J-Cut + 3-Act Stems)** | `pipeline/cinema-audio.ts` | พากย์ไทย 4 อารมณ์ + **J-Cut / L-Cut เหลื่อมเสียงข้ามช็อต (0.25–0.4s)** + **Dynamic 3-Act BGM Stems** (องก์ 1 → 2 → 3 crossfade ตรงบีต 120 BPM) + **Hard Silence Drop (`0.8s`)** ก่อนเฉลยปม + **FFmpeg Sidechain Ducking & `-14 LUFS`** |
-| **5. Shot-Hash Cache & Dual-Aspect CRF 16 Renderer** | `pipeline/cinema-renderer.ts` + `scripts/run-cinema.ts` | แคชทุกช็อตและปกด้วย **SHA-256 Content Hash** (**Cache Hit 100% จบใน 0.8 วินาที!**) เข้ารหัสคุณภาพสูง **H.264 CRF 16** ป้องกัน Color Banding บน TikTok และส่งออกพร้อมกันทั้ง **`final_9x16.mp4` + `final_16x9.mp4`** |
-
----
-
-## ✨ ความสามารถเพิ่มเติม (Classic Viral Cartoon & Documentary Mode)
-
-ระบบยังคงรองรับโหมดการ์ตูนไวรัลและสารคดีแบบเต็มรูปแบบไว้ 100%:
-- **Signature 2D Vector Cast (`remotion/components/Character.tsx`)**: นีโอ (`tech_host`), บิท (`ai_bot`), นักพัฒนา (`dev_npc`), และชุดสารคดี (`top_filmmaker`, `top_child`, `partner_female`) พร้อม 11 ฉากเวกเตอร์ปรับเวลา (`day` / `sunset` / `night`)
-- **Acoustic Speech-Island Forced Aligner (`connectors/aligner.ts` + `scripts/audio_align.py`)**: วิเคราะห์คลื่นเสียง PCM จริงทุก 10ms ซิงก์ซับไทยเป๊ะ 0ms drift บนทุก TTS และเสียงอัดคนจริง
-- **4-Tier Thai TTS (`connectors/tts.ts`)**: Gemini 3.8 Flash / Flash-Lite TTS (`Charon`, `Puck`, `Kore` + Smart Cache + 429 Auto-Fallback), ElevenLabs, OpenAI `gpt-4o-mini-tts`, Edge-TTS ฟรี และไฟล์อัดเสียงคนจริง Drop-in
-- **Local Web Studio (`dashboard/`)**: สลับใช้งานได้ทั้ง **🎬 2D Cinema Engine (พร้อมเลือก Series Bible)**, **AI การ์ตูนเร็ว**, และ **นำเข้า JSON** พร้อมดูพรีวิวและดาวน์โหลดทันที
+| **1. Live2D Articulated Cutout Rig + 5-Viseme Lip-Sync & Blink** | `scripts/build_v7_rigs.py` + `scripts/chroma_cutout.py` + `remotion/drama/PaintedAnimeActor.tsx` + `v7RigManifest.ts` | แยกสไปรต์ภาพวาดอนิเมะพื้นใสออกเป็นชิ้นส่วนขยับอิสระ (**หัวแยกจากลำตัว/คอ**, **ผมหางม้า Secondary Physics**, **แขนชี้นิ้ว Gesture Arm**, **แถบตาภาพวาดจริง**) พร้อมดูดสีผิวอัตโนมัติ สร้าง **ปากอนิเมะ 5 Viseme ซิงก์คลื่นเสียงพากย์ 1:1**, **กะพริบตาจริงแบบ Glasses-Aware** และจังหวะ **Sakuga 12-Principles** (Anticipation → Overshoot → Follow-Through) |
+| **2. Anime Film Compositing & Dynamic Rack Focus** | `remotion/drama/PaintedAnimeActor.tsx` + `DramaLivingStage.tsx` | เลิกฟีลสติกเกอร์แปะฉาก! ใช้ **Alpha-Masked Directional Lighting** (`mask-image` + `multiply` สีบรรยากาศห้อง + `soft-light` แสงหน้าต่าง) + Soft Halation Rim Bloom + **Dynamic Rack Focus** เบลอคนฟัง (`1.4px`) ให้คนพูดคมกริบ |
+| **3. Living 2.5D Painted Sets & Foreground Depth Occluders** | `remotion/drama/DramaLivingEnvironmentFX.tsx` + `DramaLivingSets.tsx` | ปลุกฉากวาดสไตล์ Makoto Shinkai ให้มีชีวิต: หยดฝนไหลลงกระจกคาเฟ่, ไฟรถโบเก้วิ่งผ่านหน้าต่าง, แสงหลอดเอดิสัน, ไฟตึกกรุงเทพฯ กะพริบ, กราฟจอห้องประชุมขยับสด, รถไฟฟ้า BTS วิ่งผ่าน + **Foreground Depth Occluders** (ขอบโต๊ะคาเฟ่+ควันกาแฟ, ขอบโต๊ะประชุมกระจก) + **Anime Film Post-FX** (Pro-Mist Halation, 35mm Grain, Impact RGB Split) |
+| **4. Dynamic Mid-Shot Cut-Ins (`subBeats[]`) & Real Painted Eye Cut-In** | `remotion/drama/DramaLivingStage.tsx` + `DramaPropInserts.tsx` + `shared/cinema-schema.ts` | ตัดสลับมุมกล้อง/รีแอคชัน **กลางประโยคพูดภายในช็อตเดียว** (`camera_punch`, `reaction_cutaway`, `prop_flash`, `split_clash`) โดยเสียงพากย์ไหลต่อเนื่อง + คัตอิน **แถบตาภาพวาดจริงสไตล์ Persona 5 / JJK** + อินเสิร์ตแชทไทย/จอ Offer พิมพ์สด (`localFrame`) |
+| **5. Leonxlnx/earshot 5-Stem Audio + Studio Acoustic Auto-Critique** | `connectors/earshot.ts` + `scripts/earshot_worker.py` + `pipeline/cinema-audio.ts` + `.mcp.earshot.example.json` | สังเคราะห์เสียงกายภาพบน CPU ล้วนไม่ต้องใช้ GPU ครบ 5 แทร็ก: **Dialogue + Room Acoustics**, **Earshot Adaptive BGM** (`earshot_adaptive`), **Continuous Ambience Bed**, **Frame-Synced Foley**, **Stingers** พร้อม J-Cut/L-Cut, Hard Silence Drop `0.8s`, Dual Sidechain Ducking `-14 LUFS` และตรวจคุณภาพเสียงอัตโนมัติลง `earshot_audit.json` + รองรับ **Earshot MCP** |
+| **6. Multi-Agent Director, Series Bible & SHA-256 Shot Cache** | `pipeline/cinema-agents.ts` + `series-manager.ts` + `cinema-renderer.ts` | กองถ่าย 3 เอเจนต์ล็อกสเปกด้วย Zod + ระบบ **Series Bible JSON** ล็อกตัวละคร/สไปรต์/เสียง/ปมเรื่องข้ามตอน (`EP.1 → EP.2 → EP.3`) + แคชระดับช็อตและเสียงด้วย SHA-256 (**แก้เฉพาะจุดเรนเดอร์ซ้ำไวขึ้น 4x–10x**) |
 
 ---
 
 ## 🗂️ โครงสร้างโปรเจกต์
 
 ```text
-AutoCartoon/
+SakugaForge/
 ├── shared/
-│   ├── cinema-schema.ts             # Engine 1: Master Timeline Contract (CinemaShotSchema / CinemaProjectSchema)
-│   ├── series-bible.ts              # Series Bible Zod Contract (toneRules, recurringActors, cliffhangers)
-│   └── schema.ts                    # Classic EpisodeScript Zod Schema
+│   ├── cinema-schema.ts                # Zod Contract v4–v7 (DramaStage, PaintedSpriteRig, subBeats[], soundDesign)
+│   ├── series-bible.ts                 # Multi-Episode Series Bible Schema
+│   └── schema.ts                       # Classic Viral Episode Schema
 ├── connectors/
-│   ├── llm.ts                       # Modular LLM Adapter (Gemini 4, DeepSeek, OpenAI, Ollama)
-│   ├── tts.ts                       # 4-Tier Thai TTS + Smart Cache + Auto-Fallback
-│   └── aligner.ts                   # 10ms PCM Acoustic Speech-Island Forced Aligner
+│   ├── earshot.ts                      # Leonxlnx/earshot Batch Synthesizer Cache & Acoustic Critique Adapter
+│   ├── tts.ts                          # 4-Tier Thai TTS (Gemini TTS / ElevenLabs / OpenAI / Edge-TTS / Human Drop-in)
+│   ├── aligner.ts                      # 10ms PCM Acoustic Speech-Island Forced Aligner
+│   ├── llm.ts                          # Modular LLM Adapter (Gemini, DeepSeek, OpenAI, Ollama)
+│   └── image-gen.ts                    # Painted Set & Key Visual Generator Adapter
 ├── pipeline/
-│   ├── cinema-agents.ts             # Engine 1: 3-Agent Cinema Director (Screenwriter / DP / Continuity)
-│   ├── series-manager.ts            # Persistent Multi-Episode Series Bible Manager
-│   ├── cinema-audio.ts              # Engine 4: J-Cut/L-Cut + Dynamic 3-Act Stems + Silence Drop + -14 LUFS
-│   ├── cinema-renderer.ts           # Engine 5: SHA-256 Shot Cache + Dual-Aspect CRF 16 Renderer
-│   └── cinema-index.ts              # Full-Scale 5-Engine Orchestrator
+│   ├── cinema-agents.ts                # 3-Agent Cinema Director (Screenwriter / Cinematographer / Continuity)
+│   ├── cinema-visuals.ts               # Hybrid Painted Set Plate Manager
+│   ├── cinema-audio.ts                 # 5-Stem Cinema Audio Mastering (Room Acoustics + Earshot + Sidechain -14 LUFS)
+│   ├── cinema-renderer.ts              # SHA-256 Shot-Hash Cache + Parallel Dual-Aspect (9:16 + 16:9) CRF 16 Renderer
+│   ├── series-manager.ts               # Persistent Series Bible Manager
+│   └── cinema-index.ts                 # End-to-End 5-Engine Orchestrator
 ├── remotion/
-│   ├── Root.tsx                     # CinemaShot/Preview/Thumb (9:16 & 16:9) + Classic Compositions
-│   ├── cinema/
-│   │   ├── useProceduralActing.ts   # Engine 2: Spectral Visemes (@remotion/media-utils), Breathing, Blinking, Eye-Darts
-│   │   ├── CinemaActor.tsx          # Engine 2: Articulated 2D Vector Cinema Rig + Rim Light
-│   │   ├── RiveActorRenderer.tsx    # Engine 2: Plug-and-Play @remotion/rive Runtime Adapter
-│   │   ├── CinemaWorldPlanes.tsx    # Engine 3: 4-Plane 2.5D Depth Sets (6 Cinema Worlds + Rain/Bokeh)
-│   │   ├── CinemaCameraRig.tsx      # Engine 3: Dual Framing (Split Duel / OTS / Closeup) + Conditional Motion Blur
-│   │   ├── CinemaLighting.tsx       # Engine 3: 4 LUT Presets + Vignette + Anti-Banding Film Grain + 2.35:1 Matte
-│   │   ├── CinemaCaptions.tsx       # Frame-Driven Silky Thai Cinema & TikTok Captions (J-Cut synced)
-│   │   ├── CinemaShotComp.tsx       # Shot & Full-Film Preview Compositions
-│   │   └── CinemaThumbnail.tsx      # Dual-Aspect Cinema Poster Generator
-│   └── components/                  # Classic 2D Vector Cast, Backgrounds, Documentary Overlays
+│   ├── Root.tsx                        # Dual-Aspect Shot / Preview / Poster Compositions
+│   ├── drama/
+│   │   ├── PaintedAnimeActor.tsx       # v7 Live2D Articulated Rig + 5-Viseme Lip-Sync + Blink + Alpha Lighting
+│   │   ├── v7RigManifest.ts            # Auto-Calibrated Landmark & Color Manifest for Articulated Sprites
+│   │   ├── DramaLivingStage.tsx        # v7 Stage, Dynamic Rack Focus, Mid-Shot SubBeats & Sakuga Camera Physics
+│   │   ├── DramaLivingEnvironmentFX.tsx# v7 Living 2.5D Set Animations, Foreground Occluders & Film Post-FX
+│   │   ├── DramaLivingSets.tsx         # 6 Procedural 2.5D Thai Drama Sets + Weather Planes
+│   │   ├── DramaActor2D.tsx            # Hybrid Actor Dispatcher (v7 Painted Rig / @remotion/rive / Anime SVG)
+│   │   └── DramaPropInserts.tsx        # Animated Thai Phone Chat, Clock, Live Typing Laptop, Painted Eye Cut-In
+│   └── cinema/                         # Spectral Acting Hook, LUT Lighting, Captions, Thumbnail Poster, Rive Adapter
 ├── series/
-│   ├── bangkok-blackout-2049.bible.json  # Flagship Sci-Fi Noir Series Bible ("กรุงเทพฯ ดับสูญ 2049")
-│   └── zero-day-chronicles.bible.json    # Cyber Thriller Series Bible ("ZERO DAY CHRONICLES")
+│   ├── office-family-chronicles.bible.json  # Flagship Thai Office Satire Series Bible ("เราอยู่กันแบบครอบครัว")
+│   └── bangkok-blackout-2049.bible.json     # Sci-Fi Noir Series Bible
 ├── episodes/
-│   ├── bangkok-blackout-2049-ep1.json    # Flagship 60s+ EP.1 Script (J-Cut + 3-Act + 0.8s Silence Drop)
-│   ├── cinema-demo.json                  # 3-Act Quick Cinema Thriller Demo
-│   └── tiktok-ai-viral-30s.json          # Classic Viral TikTok Sample
-├── dashboard/                       # Local Web Studio UI (`npm run studio`)
-└── scripts/
-    ├── run-cinema.ts                # Full-Scale 2D Cinema Engine CLI (`npm run cinema`)
-    ├── run-pipeline.ts              # Classic Episode Pipeline CLI (`npm run pipeline`)
-    └── generate_audio_assets.py     # Dynamic 3-Act BGM Stems & Cinema SFX Stingers Generator
+│   ├── thai-office-ot-drama-ep2.json        # v7 Flagship Showcase EP.2 (Painted Rigs + 6 SubBeats + Earshot 5-Stem)
+│   ├── thai-office-ot-drama-v4.json         # EP.1 Showcase ("สี่ทุ่มคืนวันศุกร์")
+│   └── bangkok-blackout-2049-ep1.json       # Sci-Fi Noir EP.1
+├── public/cinema/office-family/        # Painted Empty Anime Sets (4) + Transparent Sprites (6) + v7 Articulated Rigs
+├── scripts/
+│   ├── run-cinema.ts                   # SakugaForge Cinema CLI (`npm run cinema`)
+│   ├── build_v7_rigs.py                # Automated Live2D Head/Body/Ponytail/Arm/Eye-Strip Rig Builder
+│   ├── chroma_cutout.py                # Broadcast-Grade HSV Chroma Key + Green-Spill Desaturation Cutout Tool
+│   └── earshot_worker.py               # Single-Process Earshot Batch Synthesizer & Acoustic Studio Critique
+├── dashboard/                          # Local Web Studio UI (`npm run studio`)
+├── docs/v5-hybrid-drama-earshot.md     # Detailed Architecture & Earshot MCP Guide
+└── .mcp.earshot.example.json           # Ready-to-Use Earshot MCP Server Config
 ```
 
 ---
@@ -107,49 +105,53 @@ AutoCartoon/
 
 ### ความต้องการของระบบ
 - **Node.js** >= 18
-- **Python** >= 3.10 พร้อม `pip install edge-tts mutagen`
+- **Python** >= 3.10
 
-### 1. ติดตั้ง Dependencies
+### 1. ติดตั้ง Dependencies (Node + Python + Leonxlnx/earshot)
 ```bash
 npm install
-pip install edge-tts mutagen
+pip install edge-tts mutagen pillow numpy scipy soundfile
+pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
 cp .env.example .env
 ```
-*(ใส่ `GEMINI_API_KEY` หรือ API Key ของ LLM/TTS ที่ต้องการใน `.env` — หรือทดสอบรันฟรี 100% ผ่านไฟล์ JSON + Edge-TTS ได้ทันที)*
+*(เสริมตัวฟังวิเคราะห์ & MCP Server ของ Earshot: `pip install "earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot"` แล้วคัดลอกการตั้งค่าจาก `.mcp.earshot.example.json`)*
 
-### 2. รัน Full-Scale 2D Cinema Engine (ส่งออกคู่ `9:16` + `16:9`)
+### 2. รันผลิตละครสั้น 2D ระดับสตูดิโอ (ส่งออกคู่ `9:16` + `16:9`)
 ```bash
-# เรนเดอร์ EP.1 ซีรีส์เรือธง "กรุงเทพฯ ดับสูญ 2049" (ฟรี 100%, CRF 16 Anti-Banding, J-Cut + 3-Act + 0.8s Silence Drop)
-npm run cinema -- --script episodes/bangkok-blackout-2049-ep1.json --formats both --fps 24
+# เรนเดอร์ EP.2 Flagship v7 (Live2D Rigs + Living Sets + Mid-Shot SubBeats + Earshot 5-Stem — ฟรี 100%)
+npm run cinema -- --script episodes/thai-office-ot-drama-ep2.json --formats both --fps 24 --concurrency 3
 
-# สั่งกองถ่าย 3 เอเจนต์เขียนและสร้าง EP.2 ต่อจาก Cliffhanger ใน Series Bible อัตโนมัติ:
-npm run cinema -- --series bangkok-blackout-2049 --concept "สารวัตรคินตัดสินใจเปิดประตูเหล็ก B9 และพบชายที่หน้าเหมือนตัวเองทุกประการ" --seconds 60 --formats both
+# เรนเดอร์ EP.1 ต้นแบบ
+npm run cinema -- --script episodes/thai-office-ot-drama-v4.json --formats both --fps 24 --concurrency 3
+
+# สั่งกองถ่าย AI เขียนและกำกับตอนใหม่ต่อจาก Series Bible อัตโนมัติ
+npm run cinema -- --series office-family-chronicles --concept "CEO เรียกต้นเข้าห้องส่วนตัวและเสนอตำแหน่งหัวหน้าแทนบอสชัย" --seconds 55 --formats both
 ```
 
-ไฟล์ผลลัพธ์จะอยู่ที่ `output/<slug>/`:
-- `final_9x16.mp4` + `thumbnail_9x16.png` (`1080×1920 @ 24fps`, `CRF 16`, พร้อมอัปโหลดผ่านเว็บ TikTok บนคอมพิวเตอร์)
-- `final_16x9.mp4` + `thumbnail_16x9.png` (`1920×1080 @ 24fps`, `2.35:1` Anamorphic Matte พร้อมลง YouTube)
-- `audio/episode_audio_master.m4a` (เสียงมาสเตอร์ Sidechain Ducking `-14 LUFS`, 48kHz Stereo)
-- `shots_cache/` (แคชช็อตรายไฟล์ด้วย SHA-256 — แก้เฉพาะจุดหรือรันซ้ำเสร็จใน **0.8 วินาที**)
-
-### 3. เปิดหน้าเว็บควบคุม (Studio Web UI)
+### 3. เครื่องมือสายภาพวาด (Asset & Rig Pipeline)
 ```bash
+# ไดคัทสไปรต์ตัวละครอนิเมะใหม่จากพื้นเขียวเป็น PNG พื้นใสไร้ขอบเขียว
+python scripts/chroma_cutout.py --input raw_sprite.jpg --output public/cinema/office-family/sprites/char_pose.png
+
+# แยกสไปรต์เป็นเลเยอร์ Live2D (head/body/ponytail/gesture_arm/eye_strip) + คาลิเบรตจุดตา-ปาก-สีผิว
+python scripts/build_v7_rigs.py
+
+# เปิด Studio Web UI (http://localhost:3456)
 npm run studio
 ```
-เปิดเบราว์เซอร์ไปที่ `http://localhost:3456` เลือกแท็บ **🎬 2D Cinema Engine** เลือกซีรีส์จาก Series Bible แล้วเริ่มออกกองถ่ายได้เลย
 
 ---
 
-## 📋 เช็กลิสต์ก่อนอัปโหลดลง TikTok
+## 📊 มาตรฐานคุณภาพที่ผ่านการตรวจสอบจริง (EP.2 v7 Benchmark)
 
-| รายการตรวจเช็ก | ค่ามาตรฐานในเอนจิน | ประโยชน์ |
-| :--- | :--- | :--- |
-| **ภาพส่งออก TikTok** | `1080×1920`, `24fps`, H.264 **`CRF 16`** + Film Grain Dither | โทนมืดไซเบอร์เนียนกริบ ลดอาการ Color Banding เมื่อ TikTok บีบอัดซ้ำ |
-| **เสียงมาตรฐานสตรีมมิง** | Sidechain Ducking + EBU R128 **`-14 LUFS`** (`48kHz Stereo`) | เสียงพากย์ไทยพุ่งชัดเหนือดนตรี ไม่โดนระบบลดความดัง |
-| **จุดพีคท้ายคลิป** | Dynamic 3-Act BGM + **Hard Silence Drop `0.8s`** | ดึงความสนใจคนดู 100% เข้าสู่ประโยคเฉลยปม/Cliffhanger |
-| **วิธีอัปโหลดแนะนำ** | อัปโหลดผ่าน **เว็บ TikTok บนคอมพิวเตอร์** | รักษาบิตเรตภาพ CRF 16 และเสียงสเตอริโอได้คมชัดกว่าแอปมือถือ |
+| รายการตรวจเช็ก | ค่าที่วัดได้จริงใน v7.0.0 |
+| :--- | :--- |
+| **Video Dual-Aspect** | `1080×1920` (9:16) & `1920×1080` (16:9), `24fps` กล้องลื่น / `12fps` On-Twos ตัวละคร, H.264 `CRF 16` |
+| **Audio Loudness (FFmpeg EBU R128)** | Integrated **`-15.4 LUFS`**, `LRA 3.3 LU`, True Peak **`-0.8 dBFS`** (48kHz Stereo AAC) |
+| **Earshot Acoustic Critique** | `clean: true` • `clipped_samples: 0` • `vocal_clarity_score: 100` • `dead_air_gaps: []` |
+| **Iterative Cache Performance** | Audio + Earshot 28 เสียง Cache Hit 100% (~3s), ช็อตที่ไม่แก้ Cache Hit 100% (0s) |
 
 ---
 
 ## 📜 License
-MIT
+Private Studio Project — MIT

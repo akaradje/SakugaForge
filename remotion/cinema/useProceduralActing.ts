@@ -12,6 +12,8 @@ export interface ProceduralActingState {
   eyeDartY: number;
   mouthShape: MouthViseme;
   speechEnergy: number;
+  /** 0..1 spike strictly when a new spoken phrase/syllable starts (for natural anime head-nod & gesture accents!) */
+  speechOnset: number;
   headTiltDeg: number;
   headOffsetY: number;
   bodyOffsetY: number;
@@ -73,16 +75,19 @@ export function computeProceduralActing(params: {
   const shoulderOffsetY =
     Math.sin(frame * breathSpeed + phaseOffset - 0.35) * (0.9 + tension * 0.14);
 
-  // 2. Organic automatic blinking every ~3.5s (4 frames smooth close/open)
-  const blinkPeriod = Math.max(48, Math.round(fps * (params.isSecondaryActor ? 4.1 : 3.5)));
-  const blinkCycle = Math.floor(frame + (params.isSecondaryActor ? 19 : 7)) % blinkPeriod;
+  // 2. Organic automatic blinking every ~3.2s (compatible with both 24fps and 12fps on-twos!)
+  const blinkPeriod = Math.max(54, Math.round(fps * (params.isSecondaryActor ? 3.8 : 3.1)));
+  const blinkOffset = params.isSecondaryActor ? 26 : 16;
+  const blinkCycle = Math.floor(frame + blinkOffset) % blinkPeriod;
   let eyeOpenRatio = 1.0;
-  if (blinkCycle === 0 || blinkCycle === 3) {
-    eyeOpenRatio = 0.42;
-  } else if (blinkCycle === 1 || blinkCycle === 2) {
-    eyeOpenRatio = 0.05;
+  if (blinkCycle <= 1) {
+    eyeOpenRatio = 0.45;
+  } else if (blinkCycle >= 2 && blinkCycle <= 4) {
+    eyeOpenRatio = 0.02;
+  } else if (blinkCycle >= 5 && blinkCycle <= 6) {
+    eyeOpenRatio = 0.55;
   }
-  if (rigState === 'shock_recoil' && frame < 10) {
+  if (rigState === 'shock_recoil' && frame < 14) {
     eyeOpenRatio = 1.15;
   }
 
@@ -98,43 +103,52 @@ export function computeProceduralActing(params: {
   const eyeDartX = targetCoords.x * dartProgress + microSaccadeX;
   const eyeDartY = targetCoords.y * dartProgress + microSaccadeY;
 
-  // 4. Spectral Viseme Analysis using @remotion/media-utils (respecting prePauseSec)
+  // 4. Spectral Viseme Analysis using @remotion/media-utils (calibrated for Thai TTS + real dialogue!)
   let mouthShape: MouthViseme = 'closed';
   let speechEnergy = 0;
+  let prevSpeechEnergy = 0;
+
+  const sampleVoiceAt = (vf: number): { energy: number; lowMid: number; high: number } => {
+    if (!hasAudio || vf < 0) return { energy: 0, lowMid: 0, high: 0 };
+    if (audioData) {
+      const totalVoiceFrames = Math.ceil(audioData.durationInSeconds * fps);
+      if (vf < totalVoiceFrames) {
+        const spectrum = visualizeAudio({
+          fps,
+          frame: vf,
+          audioData,
+          numberOfSamples: 16,
+        });
+        const lowMid = ((spectrum[1] ?? 0) + (spectrum[2] ?? 0) + (spectrum[3] ?? 0)) / 3;
+        const high = ((spectrum[5] ?? 0) + (spectrum[6] ?? 0) + (spectrum[7] ?? 0)) / 3;
+        return { energy: Math.min(1, lowMid * 3.1 + high * 1.1), lowMid, high };
+      }
+    } else if (params.voiceEnvelope && vf < params.voiceEnvelope.length) {
+      const amp = params.voiceEnvelope[vf] ?? 0;
+      return { energy: amp, lowMid: amp * 0.35, high: amp * 0.18 };
+    }
+    return { energy: 0, lowMid: 0, high: 0 };
+  };
 
   if (hasAudio) {
     const localVoiceFrame = Math.floor(frame - voiceOffsetFrames);
-    if (localVoiceFrame >= 0) {
-      if (audioData) {
-        const totalVoiceFrames = Math.ceil(audioData.durationInSeconds * fps);
-        if (localVoiceFrame < totalVoiceFrames) {
-          const spectrum = visualizeAudio({
-            fps,
-            frame: localVoiceFrame,
-            audioData,
-            numberOfSamples: 16,
-          });
-          const lowMidEnergy = ((spectrum[1] ?? 0) + (spectrum[2] ?? 0) + (spectrum[3] ?? 0)) / 3;
-          const highEnergy = ((spectrum[6] ?? 0) + (spectrum[7] ?? 0)) / 2;
-          speechEnergy = Math.min(1, lowMidEnergy * 2.4 + highEnergy * 0.8);
+    const cur = sampleVoiceAt(localVoiceFrame);
+    const prev = sampleVoiceAt(localVoiceFrame - 4);
+    speechEnergy = cur.energy;
+    prevSpeechEnergy = prev.energy;
 
-          if (lowMidEnergy > 0.32) {
-            mouthShape = 'wide_ah';
-          } else if (lowMidEnergy > 0.16 && highEnergy > 0.08) {
-            mouthShape = 'medium_eh';
-          } else if (lowMidEnergy > 0.06) {
-            mouthShape = 'narrow_oo';
-          }
-        }
-      } else if (params.voiceEnvelope && localVoiceFrame < params.voiceEnvelope.length) {
-        const amp = params.voiceEnvelope[localVoiceFrame] ?? 0;
-        speechEnergy = amp;
-        if (amp > 0.65) mouthShape = 'wide_ah';
-        else if (amp > 0.36) mouthShape = 'medium_eh';
-        else if (amp > 0.14) mouthShape = 'narrow_oo';
-      }
+    // Expressive Japanese-anime 4-viseme quantization (closed / narrow_oo / medium_eh / wide_ah)
+    if (cur.energy > 0.52 || cur.lowMid > 0.20) {
+      mouthShape = 'wide_ah';
+    } else if (cur.energy > 0.26 || (cur.lowMid > 0.10 && cur.high > 0.045)) {
+      mouthShape = 'medium_eh';
+    } else if (cur.energy > 0.10 || cur.lowMid > 0.042) {
+      mouthShape = 'narrow_oo';
     }
   }
+
+  // Speech onset impulse: spikes strictly when a new word/phrase attacks after a dip!
+  const speechOnset = Math.max(0, Math.min(1, (speechEnergy - prevSpeechEnergy * 0.72) * 1.8));
 
   // 5. Skeletal Rig Posture Physics by rigState
   const speechNod = speechEnergy * Math.sin(frame * 0.42) * 2.4;
@@ -186,6 +200,7 @@ export function computeProceduralActing(params: {
     eyeDartY,
     mouthShape,
     speechEnergy,
+    speechOnset,
     headTiltDeg,
     headOffsetY,
     bodyOffsetY,
@@ -235,13 +250,14 @@ export function getStaticActingPose(
     eyeOpenRatio: rigState === 'shock_recoil' ? 1.12 : 1.0,
     eyeDartX: coords.x,
     eyeDartY: coords.y,
-    mouthShape: rigState === 'speaking_urgent' ? 'medium_eh' : 'closed',
-    speechEnergy: rigState === 'speaking_urgent' ? 0.55 : 0,
+    mouthShape: 'closed',
+    speechEnergy: 0,
+    speechOnset: 0,
     headTiltDeg: rigState === 'shock_recoil' ? -4 : rigState === 'looking_down' ? 4 : -1.5,
     headOffsetY: rigState === 'looking_down' ? 8 : 0,
     bodyOffsetY: 0,
     recoilScale: 1,
     browIntensity: rigState === 'shock_recoil' ? -0.75 : Math.min(1, 0.35 + tension * 0.06),
-    jawDropPx: rigState === 'speaking_urgent' ? 2.5 : 0,
+    jawDropPx: 0,
   };
 }

@@ -91,17 +91,48 @@ export function computeCinemaShotHash(
     ? hashFileQuick(path.resolve(process.cwd(), 'public', shot.audioPath))
     : 'silent';
 
+  const visualBeatHashes = (shot.visualBeats || []).map((b) => {
+    const primaryPlate = format === '9:16' ? b.still9x16 || b.still16x9 : b.still16x9 || b.still9x16;
+    return {
+      beatId: b.beatId,
+      plateHash: primaryPlate
+        ? hashFileQuick(path.resolve(process.cwd(), 'public', primaryPlate.replace(/^\/+/, '')))
+        : 'none',
+    };
+  });
+
+  const dramaBgPlate = shot.dramaStage
+    ? format === '9:16'
+      ? shot.dramaStage.backgroundPlate9x16 || shot.dramaStage.backgroundPlate16x9
+      : shot.dramaStage.backgroundPlate16x9 || shot.dramaStage.backgroundPlate9x16
+    : undefined;
+  const dramaBgHash = dramaBgPlate
+    ? hashFileQuick(path.resolve(process.cwd(), 'public', dramaBgPlate.replace(/^\/+/, '')))
+    : 'procedural';
+
+  const spriteHashes = [primaryActor, secondaryActor]
+    .filter(Boolean)
+    .map((a) => {
+      const rig = a!.spriteRig;
+      if (!rig) return 'svg';
+      const paths = [rig.defaultSprite, ...Object.values(rig.expressions || {})];
+      return paths.map((p) => hashFileQuick(path.resolve(process.cwd(), 'public', p.replace(/^\/+/, '')))).join(',');
+    });
+
   return crypto
     .createHash('sha256')
     .update(
       JSON.stringify({
-        engineVersion: '2d-cinema-v2.2-hollywood',
+        engineVersion: '2d-drama-v7-live2d-film-compositing',
         format,
         fps: project.fps || 24,
         shot,
         primaryActor,
         secondaryActor,
         audioFileHash,
+        visualBeatHashes,
+        dramaBgHash,
+        spriteHashes,
       })
     )
     .digest('hex')
@@ -195,9 +226,26 @@ export async function renderCinemaProject(
     const tag = format === '9:16' ? '9x16' : '16x9';
     const thumbPath = path.join(outputDir, `thumbnail_${tag}.png`);
     const hashFile = path.join(shotsCacheDir, `thumb_${tag}.hash`);
+    const thumbPlate =
+      format === '9:16'
+        ? project.thumbnail?.still9x16 || project.thumbnail?.still16x9
+        : project.thumbnail?.still16x9 || project.thumbnail?.still9x16;
+    const thumbPlateHash = thumbPlate
+      ? hashFileQuick(path.resolve(process.cwd(), 'public', thumbPlate.replace(/^\/+/, '')))
+      : 'vector';
     const thumbHash = crypto
       .createHash('sha256')
-      .update(JSON.stringify({ v: '2.1', format, title: project.title, subtitle: project.subtitle, thumbnail: project.thumbnail, actors: project.actors }))
+      .update(
+        JSON.stringify({
+          v: '5.1-solid-poster',
+          format,
+          title: project.title,
+          subtitle: project.subtitle,
+          thumbnail: project.thumbnail,
+          thumbPlateHash,
+          actors: project.actors,
+        })
+      )
       .digest('hex')
       .slice(0, 14);
     const cached =
@@ -405,7 +453,7 @@ export async function renderCinemaProject(
   fs.copyFileSync(primaryOut.thumbnailPath, primaryThumbnailPath);
 
   const meta = {
-    engine: '2d-cinema-v2',
+    engine: project.engine || '2d-cinema-v3',
     slug,
     title: project.title,
     subtitle: project.subtitle,

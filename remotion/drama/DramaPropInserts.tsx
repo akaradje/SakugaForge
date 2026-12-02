@@ -1,0 +1,713 @@
+import React from 'react';
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import type { CinemaActor, DramaPropInsert } from '../../shared/cinema-schema';
+import { FONT_BODY, FONT_HEADING } from '../fonts';
+import { lookupV7Rig } from './v7RigManifest';
+
+export interface DramaPropInsertViewProps {
+  insert: DramaPropInsert;
+  primaryActor?: CinemaActor;
+  accentFallback: string;
+  /** Optional local frame offset when triggered mid-shot via v6/v7 subBeats (`prop_flash`) */
+  localFrame?: number;
+  localDuration?: number;
+}
+
+/**
+ * Engine v7 — Animated 2D Storytelling Prop Inserts ("Show, Don't Tell" Cutaways!)
+ * Renders genuine animated 2D cinema cutaways (Thai chat app notifications, ticking office clocks,
+ * dramatic laptop slides/resignation emails with glass specular sweep, banking app shock,
+ * and Persona 5 / JJK-style real painted character eye-slash cut-ins!).
+ */
+export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
+  insert,
+  primaryActor,
+  accentFallback,
+  localFrame,
+  localDuration,
+}) => {
+  const globalFrame = useCurrentFrame();
+  const frame = localFrame !== undefined ? Math.max(0, localFrame) : globalFrame;
+  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const isVertical = height > width;
+  const dur = Math.max(12, localDuration ?? durationInFrames);
+  const progress = Math.min(1, frame / dur);
+  const accent = insert.accentColor || accentFallback;
+
+  // ==================== 1. PHONE CHAT INSERT (Animated Thai LINE-Style Viral Cutaway!) ====================
+  if (insert.type === 'phone_chat') {
+    const messages = insert.messages || [];
+    // Vibrate phone violently right as each new incoming message lands!
+    let vibAmp = 0;
+    for (const msg of messages) {
+      const mFrame = Math.round((msg.atRatio ?? 0.12) * dur);
+      const dt = frame - mFrame;
+      if (dt >= 0 && dt < 9) {
+        vibAmp = Math.max(vibAmp, (1 - dt / 9) * 8);
+      }
+    }
+    const vibX = Math.sin(frame * 2.8) * vibAmp;
+    const vibRot = Math.cos(frame * 3.1) * (vibAmp * 0.25);
+    const enter = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
+    const phoneY = interpolate(enter, [0, 1], [110, 0]);
+    const phoneW = isVertical ? 690 : 540;
+    const phoneH = isVertical ? 1120 : 810;
+
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          background: 'radial-gradient(ellipse at 50% 45%, rgba(14, 165, 233, 0.18) 0%, rgba(2, 6, 18, 0.72) 76%)',
+        }}
+      >
+        <div
+          style={{
+            width: phoneW,
+            height: phoneH,
+            borderRadius: 54,
+            backgroundColor: '#0B1220',
+            border: '10px solid #1E293B',
+            boxShadow: `0 30px 90px rgba(0,0,0,0.85), 0 0 65px rgba(56, 189, 248, 0.28)`,
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            transform: `translate3d(${vibX.toFixed(1)}px, ${(phoneY - (isVertical ? 80 : 12)).toFixed(1)}px, 0) rotate(${(-2 + vibRot).toFixed(2)}deg)`,
+          }}
+        >
+          {/* Phone Top Notch + Chat Header */}
+          <div
+            style={{
+              padding: '28px 28px 20px',
+              backgroundColor: '#131D31',
+              borderBottom: '1px solid rgba(148,163,184,0.18)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div
+                style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: '50%',
+                  backgroundColor: accent,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontFamily: FONT_HEADING,
+                  fontSize: 24,
+                  fontWeight: 900,
+                  color: '#030712',
+                }}
+              >
+                {(insert.sender || 'B').slice(0, 1)}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <span
+                  style={{
+                    fontFamily: FONT_HEADING,
+                    fontSize: 27,
+                    fontWeight: 800,
+                    color: '#F8FAFC',
+                  }}
+                >
+                  {insert.sender || 'หัวหน้า (ด่วนมาก)'}
+                </span>
+                <span style={{ fontFamily: FONT_BODY, fontSize: 16, color: '#22C55E', fontWeight: 600 }}>
+                  ● ออนไลน์อยู่
+                </span>
+              </div>
+            </div>
+            <span style={{ fontFamily: FONT_HEADING, fontSize: 18, color: '#94A3B8', fontWeight: 700 }}>
+              {insert.clockTo || '22:00'}
+            </span>
+          </div>
+
+          {/* Chat Thread Canvas */}
+          <div
+            style={{
+              flex: 1,
+              padding: '26px 24px',
+              background: 'linear-gradient(180deg, #1E293B 0%, #0F172A 100%)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 18,
+            }}
+          >
+            {messages.map((msg, idx) => {
+              const startF = Math.round((msg.atRatio ?? 0.1 + idx * 0.25) * dur);
+              if (frame < startF) return null;
+              const pop = spring({
+                frame: frame - startF,
+                fps,
+                config: { damping: 12, stiffness: 210 },
+              });
+              const isMe = msg.from === 'me';
+              const isSys = msg.from === 'system';
+
+              if (isSys) {
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      alignSelf: 'center',
+                      padding: '6px 18px',
+                      borderRadius: 999,
+                      backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                      border: '1px solid rgba(239, 68, 68, 0.5)',
+                      color: '#FCA5A5',
+                      fontFamily: FONT_HEADING,
+                      fontSize: 18,
+                      fontWeight: 700,
+                      transform: `scale(${pop.toFixed(3)})`,
+                    }}
+                  >
+                    {msg.text}
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    alignSelf: isMe ? 'flex-end' : 'flex-start',
+                    maxWidth: '84%',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: isMe ? 'flex-end' : 'flex-start',
+                    gap: 4,
+                    transform: `scale(${pop.toFixed(3)}) translateY(${interpolate(pop, [0, 1], [18, 0]).toFixed(1)}px)`,
+                    transformOrigin: isMe ? 'bottom right' : 'bottom left',
+                  }}
+                >
+                  {msg.senderName && !isMe && (
+                    <span style={{ fontFamily: FONT_BODY, fontSize: 16, color: '#94A3B8', marginLeft: 6 }}>
+                      {msg.senderName}
+                    </span>
+                  )}
+                  <div
+                    style={{
+                      padding: '16px 22px',
+                      borderRadius: isMe ? '24px 24px 6px 24px' : '24px 24px 24px 6px',
+                      backgroundColor: isMe ? '#22C55E' : '#F8FAFC',
+                      color: isMe ? '#022C22' : '#0F172A',
+                      fontFamily: FONT_BODY,
+                      fontSize: isVertical ? 28 : 24,
+                      fontWeight: 700,
+                      lineHeight: 1.38,
+                      boxShadow: '0 6px 18px rgba(0,0,0,0.3)',
+                    }}
+                  >
+                    {msg.text}
+                  </div>
+                  <span style={{ fontFamily: FONT_BODY, fontSize: 15, color: '#94A3B8', padding: '0 6px' }}>
+                    {isMe ? 'อ่านแล้ว • ' : ''}
+                    {msg.time || '22:00'}
+                  </span>
+                </div>
+              );
+            })}
+
+            {/* Live Animated "Typing..." indicator right before the next incoming message lands! */}
+            {messages.map((msg, idx) => {
+              if (msg.from !== 'other' || idx === 0) return null;
+              const prevEnd = Math.round(((messages[idx - 1]?.atRatio ?? 0.1) + 0.14) * dur);
+              const msgStart = Math.round((msg.atRatio ?? 0.5) * dur);
+              if (frame < prevEnd || frame >= msgStart) return null;
+              return (
+                <div
+                  key={`typing-${idx}`}
+                  style={{
+                    alignSelf: 'flex-start',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    padding: '12px 20px',
+                    borderRadius: '22px 22px 22px 6px',
+                    backgroundColor: 'rgba(248, 250, 252, 0.14)',
+                    border: '1px solid rgba(248, 250, 252, 0.22)',
+                  }}
+                >
+                  <span style={{ fontFamily: FONT_BODY, fontSize: 19, color: '#CBD5E1', fontWeight: 600 }}>
+                    {msg.senderName || insert.sender || 'อีกฝ่าย'} กำลังพิมพ์
+                  </span>
+                  <div style={{ display: 'flex', gap: 5 }}>
+                    {[0, 1, 2].map((dot) => {
+                      const bounce = Math.sin(frame * 0.45 - dot * 0.9) * 4;
+                      return (
+                        <div
+                          key={dot}
+                          style={{
+                            width: 8,
+                            height: 8,
+                            borderRadius: '50%',
+                            backgroundColor: '#38BDF8',
+                            transform: `translateY(${bounce.toFixed(1)}px)`,
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 2. WALL CLOCK INSERT (Dramatic Time Tick 21:59 -> 22:00!) ====================
+  if (insert.type === 'wall_clock') {
+    const flipped = progress >= 0.48;
+    const snap = flipped
+      ? spring({ frame: Math.max(0, frame - Math.round(dur * 0.48)), fps, config: { damping: 10, stiffness: 260 } })
+      : 0;
+    const minDeg = interpolate(progress, [0, 0.48, 0.54, 1], [354, 359, 360, 360.5]);
+    const secDeg = interpolate(progress, [0, 0.48, 1], [330, 360, 378]);
+
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          background: 'radial-gradient(circle at 50% 45%, rgba(15, 23, 42, 0.72) 0%, rgba(2, 6, 16, 0.94) 100%)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 28,
+            transform: `scale(${(1 + snap * 0.06).toFixed(3)}) translateY(${isVertical ? -90 : -20}px)`,
+          }}
+        >
+          <svg width={isVertical ? 440 : 380} height={isVertical ? 440 : 380} viewBox="0 0 400 400">
+            <circle cx={200} cy={200} r={176} fill="#F8FAFC" stroke="#0F172A" strokeWidth={18} />
+            <circle cx={200} cy={200} r={156} fill="none" stroke="#CBD5E1" strokeWidth={4} />
+            {Array.from({ length: 12 }).map((_, i) => {
+              const a = (i * 30 * Math.PI) / 180;
+              return (
+                <line
+                  key={i}
+                  x1={200 + Math.sin(a) * 126}
+                  y1={200 - Math.cos(a) * 126}
+                  x2={200 + Math.sin(a) * 148}
+                  y2={200 - Math.cos(a) * 148}
+                  stroke="#0F172A"
+                  strokeWidth={i % 3 === 0 ? 10 : 5}
+                  strokeLinecap="round"
+                />
+              );
+            })}
+            {/* Hour hand */}
+            <line x1={200} y1={200} x2={128} y2={156} stroke="#0F172A" strokeWidth={12} strokeLinecap="round" />
+            {/* Minute hand snapping to 12 */}
+            <line
+              x1={200}
+              y1={200}
+              x2={200 + Math.sin((minDeg * Math.PI) / 180) * 118}
+              y2={200 - Math.cos((minDeg * Math.PI) / 180) * 118}
+              stroke="#0F172A"
+              strokeWidth={8}
+              strokeLinecap="round"
+            />
+            {/* Red Second hand */}
+            <line
+              x1={200}
+              y1={200}
+              x2={200 + Math.sin((secDeg * Math.PI) / 180) * 134}
+              y2={200 - Math.cos((secDeg * Math.PI) / 180) * 134}
+              stroke="#EF4444"
+              strokeWidth={5}
+              strokeLinecap="round"
+            />
+            <circle cx={200} cy={200} r={11} fill="#EF4444" />
+          </svg>
+
+          <div
+            style={{
+              padding: '12px 34px',
+              borderRadius: 14,
+              backgroundColor: flipped ? 'rgba(239, 68, 68, 0.22)' : 'rgba(15, 23, 42, 0.85)',
+              border: `2px solid ${flipped ? '#EF4444' : '#38BDF8'}`,
+              fontFamily: FONT_HEADING,
+              fontSize: isVertical ? 64 : 58,
+              fontWeight: 900,
+              letterSpacing: '0.08em',
+              color: flipped ? '#FCA5A5' : '#E0F2FE',
+              boxShadow: `0 0 36px ${flipped ? 'rgba(239,68,68,0.4)' : 'rgba(56,189,248,0.25)'}`,
+            }}
+          >
+            {flipped ? insert.clockTo || '22:00' : insert.clockFrom || '21:59'}
+          </div>
+          {insert.subtext && (
+            <div style={{ fontFamily: FONT_BODY, fontSize: 28, color: '#CBD5E1', fontWeight: 600 }}>
+              {insert.subtext}
+            </div>
+          )}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 3. LAPTOP SLIDE / RESIGNATION / EMAIL INSERT ====================
+  if (insert.type === 'laptop_slide' || insert.type === 'bank_balance') {
+    const isBank = insert.type === 'bank_balance';
+    const pop = spring({ frame, fps, config: { damping: 14, stiffness: 160 } });
+    const cursorOn = Math.floor(frame / 8) % 2 === 0;
+    const typedText = insert.headline || (isBank ? '฿ 342.50' : 'เรื่อง: ขอลาออกมีผลทันที');
+    const visibleChars = Math.max(
+      2,
+      Math.floor(interpolate(progress, [0.02, 0.34], [1, typedText.length], { extrapolateRight: 'clamp' }))
+    );
+
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          background: 'radial-gradient(ellipse at 50% 50%, rgba(15, 23, 42, 0.65) 0%, rgba(2, 6, 16, 0.92) 100%)',
+        }}
+      >
+        <div
+          style={{
+            width: isVertical ? 840 : 1120,
+            padding: isVertical ? '44px 40px' : '50px 58px',
+            borderRadius: 26,
+            backgroundColor: isBank ? '#071B26' : '#0F172A',
+            border: `3px solid ${accent}`,
+            boxShadow: `0 28px 90px rgba(0,0,0,0.88), 0 0 55px ${accent}44`,
+            transform: `scale(${interpolate(pop, [0, 1], [0.88, 1]).toFixed(3)}) translateY(${isVertical ? -90 : -24}px)`,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 20,
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+        >
+          {/* Animated Glass Specular Reflection Sweep across laptop/banking card */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background:
+                'linear-gradient(112deg, transparent 36%, rgba(255,255,255,0.13) 50%, transparent 64%)',
+              transform: `translateX(${interpolate(progress, [0, 1], [-120, 140]).toFixed(1)}%)`,
+              pointerEvents: 'none',
+            }}
+          />
+          {/* Window chrome */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <div style={{ width: 15, height: 15, borderRadius: '50%', backgroundColor: '#EF4444' }} />
+              <div style={{ width: 15, height: 15, borderRadius: '50%', backgroundColor: '#F59E0B' }} />
+              <div style={{ width: 15, height: 15, borderRadius: '50%', backgroundColor: '#22C55E' }} />
+            </div>
+            <span style={{ fontFamily: FONT_HEADING, fontSize: 20, color: accent, fontWeight: 700, letterSpacing: '0.1em' }}>
+              {insert.title || (isBank ? 'MOBILE BANKING // คงเหลือ' : 'MAIL DRAFT // ส่งถึง HR & CEO')}
+            </span>
+          </div>
+
+          <div
+            style={{
+              height: 2,
+              backgroundColor: 'rgba(148, 163, 184, 0.2)',
+            }}
+          />
+
+          <div
+            style={{
+              fontFamily: FONT_HEADING,
+              fontSize: isVertical ? 54 : 62,
+              fontWeight: 900,
+              color: '#FFFFFF',
+              lineHeight: 1.2,
+              textShadow: `0 0 24px ${accent}55`,
+            }}
+          >
+            {isBank ? typedText : typedText.slice(0, visibleChars)}
+            {!isBank && cursorOn && <span style={{ color: accent }}>|</span>}
+          </div>
+
+          {insert.subtext && (
+            <div
+              style={{
+                fontFamily: FONT_BODY,
+                fontSize: isVertical ? 30 : 30,
+                color: '#CBD5E1',
+                lineHeight: 1.45,
+                fontWeight: 600,
+              }}
+            >
+              {insert.subtext}
+            </div>
+          )}
+
+          {insert.badge && (
+            <div
+              style={{
+                alignSelf: 'flex-end',
+                marginTop: 10,
+                padding: '12px 30px',
+                borderRadius: 12,
+                backgroundColor: accent,
+                color: '#030712',
+                fontFamily: FONT_HEADING,
+                fontSize: 26,
+                fontWeight: 900,
+                boxShadow: `0 0 28px ${accent}`,
+                transform: `scale(${progress > 0.65 ? 1.06 : 1})`,
+              }}
+            >
+              {insert.badge}
+            </div>
+          )}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 4. v7 ANIME EYE-STRIP CUT-IN (Real Painted Character Eyes — Persona 5 / JJK Style!) ====================
+  if (insert.type === 'eye_flash') {
+    const slashOpen = interpolate(frame, [0, 5], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.exp),
+    });
+    const paintedSlideX = interpolate(frame, [0, 8, Math.max(16, dur)], [-140, 0, 26], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    });
+    const paintedZoom = interpolate(frame, [0, Math.max(16, dur)], [1.14, 1.28], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const glintSweep = interpolate(frame, [2, 16], [-110, 130], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const starPulse = interpolate(frame, [3, 8, 16], [0, 1.35, 0.72], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+
+    // Resolve real high-res painted eye-strip from v7 Rig Manifest!
+    const eyeSpriteCandidate =
+      primaryActor?.spriteRig?.expressions?.scheming_glasses ||
+      primaryActor?.spriteRig?.expressions?.shock_wide ||
+      primaryActor?.spriteRig?.defaultSprite;
+    const v7Rig = lookupV7Rig(eyeSpriteCandidate);
+    const eyeStripUrl = v7Rig?.parts.eyeStrip
+      ? staticFile(v7Rig.parts.eyeStrip.replace(/^\/+/, ''))
+      : null;
+
+    if (eyeStripUrl) {
+      const bandH = Math.round((isVertical ? 360 : 310) * slashOpen);
+      return (
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(2, 6, 16, 0.88)' }}>
+          {/* Razor-sharp diagonal Persona 5 / JJK character eye cut-in band */}
+          <div
+            style={{
+              width: '112%',
+              height: bandH,
+              backgroundColor: '#090D16',
+              borderTop: `9px solid ${accent}`,
+              borderBottom: `9px solid ${accent}`,
+              overflow: 'hidden',
+              position: 'relative',
+              transform: 'rotate(-2.8deg)',
+              boxShadow: `0 0 90px ${accent}99, inset 0 0 40px rgba(0,0,0,0.75)`,
+            }}
+          >
+            {/* Real High-Res Painted Character Eye Strip sliding & zooming dramatically! */}
+            <Img
+              src={eyeStripUrl}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: '50% 48%',
+                transform: `translate3d(${paintedSlideX.toFixed(1)}px, 0, 0) scale(${paintedZoom.toFixed(3)})`,
+                filter: 'contrast(1.16) saturate(1.14)',
+              }}
+            />
+            {/* Dramatic crimson/gold cinema edge vignette inside the slash */}
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background:
+                  'linear-gradient(90deg, rgba(2,6,18,0.78) 0%, transparent 22%, transparent 78%, rgba(2,6,18,0.78) 100%)',
+                pointerEvents: 'none',
+              }}
+            />
+            {/* High-speed anime slash streak lines + razor glint sweep */}
+            <svg width={width} height={380} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+              {Array.from({ length: 14 }).map((_, i) => (
+                <line
+                  key={i}
+                  x1={0}
+                  y1={18 + i * 26}
+                  x2={width}
+                  y2={18 + i * 26}
+                  stroke={i % 3 === 0 ? accent : '#FFFFFF'}
+                  strokeWidth={i % 4 === 0 ? 3.5 : 1.4}
+                  opacity={0.24}
+                />
+              ))}
+              {/* Sparkling Anime Eye / Glasses Glint Flare! */}
+              <g transform={`translate(${width * 0.54}, ${bandH * 0.48}) scale(${starPulse.toFixed(2)})`}>
+                <path
+                  d="M 0 -58 L 9 -9 L 58 0 L 9 9 L 0 58 L -9 9 L -58 0 L -9 -9 Z"
+                  fill="#FFFFFF"
+                  style={{ filter: `drop-shadow(0 0 16px ${accent})` }}
+                />
+              </g>
+            </svg>
+            {/* Sweeping diagonal specular gleam */}
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background:
+                  'linear-gradient(108deg, transparent 36%, rgba(255,255,255,0.48) 50%, transparent 64%)',
+                transform: `translateX(${glintSweep.toFixed(1)}%)`,
+                mixBlendMode: 'screen',
+                pointerEvents: 'none',
+              }}
+            />
+          </div>
+        </AbsoluteFill>
+      );
+    }
+
+    const pupilShrink = interpolate(frame, [4, 16], [26, 13], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const jitter = (frame % 3 === 0 ? 3 : -2);
+    const skin = primaryActor?.skinTone || '#F2C6A0';
+    const hair = primaryActor?.hairColor || '#0B1120';
+
+    return (
+      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(2, 6, 16, 0.86)' }}>
+        <div
+          style={{
+            width: '108%',
+            height: Math.round((isVertical ? 420 : 340) * slashOpen),
+            backgroundColor: skin,
+            borderTop: `8px solid ${accent}`,
+            borderBottom: `8px solid ${accent}`,
+            overflow: 'hidden',
+            position: 'relative',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            transform: 'rotate(-2.4deg)',
+            boxShadow: `0 0 70px ${accent}88`,
+          }}
+        >
+          {/* Fallback SVG eye cut-in when no painted eye strip exists */}
+          <svg
+            width={width}
+            height={440}
+            viewBox={`0 0 ${width} 440`}
+            style={{ position: 'absolute', inset: 0 }}
+          >
+            {Array.from({ length: 18 }).map((_, i) => (
+              <line
+                key={i}
+                x1={0}
+                y1={24 + i * 22}
+                x2={width}
+                y2={24 + i * 22 + (i % 2 === 0 ? 4 : -4)}
+                stroke={i % 3 === 0 ? accent : '#090D16'}
+                strokeWidth={i % 4 === 0 ? 3 : 1.5}
+                opacity={0.18}
+              />
+            ))}
+            <rect x={0} y={0} width={width} height={152} fill="#0F172A" opacity={0.28} />
+            <path
+              d={`M ${width / 2 - 260} 118 Q ${width / 2} 148 ${width / 2 + 250} 92`}
+              fill="none"
+              stroke={hair}
+              strokeWidth={24}
+              strokeLinecap="round"
+            />
+            <g transform={`translate(${width / 2 + jitter}, 228)`}>
+              <path d="M -215 4 Q 0 -106 215 -4 Q 0 86 -215 4 Z" fill="#FFFFFF" stroke="#090D16" strokeWidth={12} />
+              <circle cx={0} cy={-2} r={Math.max(22, pupilShrink * 2.5)} fill="#0F172A" />
+              <circle cx={0} cy={-2} r={Math.max(18, pupilShrink * 2.1)} fill={accent} />
+              <circle cx={0} cy={-2} r={Math.max(9, pupilShrink * 0.95)} fill="#020617" />
+              <circle cx={22} cy={-20} r={12} fill="#FFFFFF" />
+              <circle cx={-18} cy={14} r={6} fill="#FFFFFF" opacity={0.85} />
+              <path d="M -232 -8 Q 0 -118 232 -16" fill="none" stroke="#090D16" strokeWidth={22} strokeLinecap="round" />
+            </g>
+            <path
+              d={`M ${width * 0.14} 0 Q ${width * 0.22} 130 ${width * 0.19} 230 Q ${width * 0.28} 125 ${width * 0.31} 0 Z`}
+              fill={hair}
+              opacity={0.94}
+            />
+            <path
+              d={`M ${width * 0.68} 0 Q ${width * 0.72} 120 ${width * 0.78} 224 Q ${width * 0.8} 110 ${width * 0.86} 0 Z`}
+              fill={hair}
+              opacity={0.94}
+            />
+          </svg>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 5. INCOMING CALL / DOOR CREAK FALLBACK CARD ====================
+  return (
+    <AbsoluteFill
+      style={{
+        justifyContent: 'center',
+        alignItems: 'center',
+        background: 'rgba(3, 7, 18, 0.85)',
+      }}
+    >
+      <div
+        style={{
+          padding: '44px 56px',
+          borderRadius: 32,
+          border: `3px solid ${accent}`,
+          backgroundColor: '#0F172A',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 18,
+          boxShadow: `0 0 60px ${accent}44`,
+        }}
+      >
+        <span style={{ fontFamily: FONT_HEADING, fontSize: 22, color: accent, letterSpacing: '0.18em', fontWeight: 800 }}>
+          {insert.title || 'INCOMING CALL'}
+        </span>
+        <span style={{ fontFamily: FONT_HEADING, fontSize: 56, color: '#FFFFFF', fontWeight: 900 }}>
+          {insert.sender || insert.headline || 'สายเข้าด่วน!'}
+        </span>
+        {insert.subtext && (
+          <span style={{ fontFamily: FONT_BODY, fontSize: 28, color: '#94A3B8', fontWeight: 600 }}>
+            {insert.subtext}
+          </span>
+        )}
+      </div>
+    </AbsoluteFill>
+  );
+};

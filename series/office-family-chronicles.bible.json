@@ -1,0 +1,138 @@
+{
+  "seriesId": "office-family-chronicles",
+  "seriesTitle": "เราอยู่กันแบบครอบครัว",
+  "tagline": "ซีรีส์ละครสั้น 2D อนิเมะเสียดสีชีวิตมนุษย์เงินเดือนไทย",
+  "genre": "satire_comedy",
+  "toneRules": [
+    "เปิดทุกตอนด้วย Hook ชีวิตจริงคนทำงานภายใน 2.5 วินาทีแรก (นาฬิกา, แชทเด้ง, สายเข้า)",
+    "ผสมผสานจังหวะคอมเมดี้จิกกัดกับคัตอินอนิเมะ (Reaction Cutaway กลางประโยค, วิญญาณหลุด, แว่นสะท้อนแสง)",
+    "จบทุกตอนด้วยมุกหักมุมที่สะใจคนทำงานและทิ้งปมต่อตอนถัดไป"
+  ],
+  "worldLore": "ออฟฟิศเอเจนซีชั้น 18 ใจกลางกรุงเทพฯ ที่มีบอสชัยผู้ชอบอ้างวลี 'เราอยู่กันแบบครอบครัว' เพื่อสั่งงานโอทีฟรี ต้นพนักงานสายแบกจึงตัดสินใจลาออกและย้ายไปเป็นที่ปรึกษาบริษัทคู่แข่ง ก่อนโชคชะตาจะพากลับมาเจอกันในห้องประชุมใหญ่!",
+  "visualStyleGuide": "Makoto Shinkai painted Bangkok anime environments + cohesive cel-shaded painted 2D character cutout rigs (12fps on-twos) + dynamic mid-shot reaction cutaways + 100% Leonxlnx/earshot 5-stem sound design",
+  "defaultFps": 24,
+  "defaultBgmMode": "earshot_adaptive",
+  "defaultBgmTrack": "upbeat",
+  "defaultVoice": "th-TH-NiwatNeural",
+  "recurringActors": [
+    {
+      "id": "ton",
+      "name": "ต้น",
+      "role": "protagonist",
+      "archetype": "office_worker",
+      "voiceProfile": "young_male_tech",
+      "primaryColor": "#1E293B",
+      "accentColor": "#38BDF8",
+      "hairColor": "#0F172A",
+      "skinTone": "#F3C8A4",
+      "voiceEmotionDefault": "deadpan",
+      "signatureVisual": "เชิ้ตขาวพับแขน เนกไทฟ้าหลวม ขอบตาดำ หน้าตายกวนประสาท",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/ton_tired.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/ton_tired.png",
+          "deadpan": "cinema/office-family/sprites/ton_tired.png",
+          "exhausted": "cinema/office-family/sprites/ton_tired.png",
+          "smug": "cinema/office-family/sprites/ton_tired.png",
+          "forced_smile": "cinema/office-family/sprites/ton_tired.png",
+          "shock_wide": "cinema/office-family/sprites/ton_shock.png",
+          "sweat_panic": "cinema/office-family/sprites/ton_shock.png",
+          "angry_vein": "cinema/office-family/sprites/ton_shock.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.25,
+        "mouthLineY": 0.34
+      }
+    },
+    {
+      "id": "boss_chai",
+      "name": "บอสชัย",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "mature_narrator",
+      "primaryColor": "#172554",
+      "accentColor": "#EF4444",
+      "hairColor": "#1E293B",
+      "skinTone": "#E8B992",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "สูทกรมท่าเนี๊ยบ เนกไทแดง แว่นสะท้อนแสงขาว",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/boss_smug.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/boss_smug.png",
+          "smug": "cinema/office-family/sprites/boss_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/boss_smug.png",
+          "shock_wide": "cinema/office-family/sprites/boss_panic.png",
+          "sweat_panic": "cinema/office-family/sprites/boss_panic.png",
+          "angry_vein": "cinema/office-family/sprites/boss_panic.png",
+          "heartbreak": "cinema/office-family/sprites/boss_panic.png"
+        },
+        "naturalFacing": "left",
+        "eyeLineY": 0.23,
+        "mouthLineY": 0.33
+      }
+    },
+    {
+      "id": "may",
+      "name": "เมย์",
+      "role": "ally",
+      "archetype": "cafe_girl",
+      "voiceProfile": "pro_female_expert",
+      "primaryColor": "#92400E",
+      "accentColor": "#FACC15",
+      "hairColor": "#271812",
+      "skinTone": "#F6D1B3",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "คาร์ดิแกนสีมัสตาร์ด ผมมัดหางม้า พูดตรงแทงใจ",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/may_smug.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/may_smug.png",
+          "smug": "cinema/office-family/sprites/may_smug.png",
+          "deadpan": "cinema/office-family/sprites/may_smug.png",
+          "forced_smile": "cinema/office-family/sprites/may_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/may_serious.png",
+          "angry_vein": "cinema/office-family/sprites/may_serious.png",
+          "shock_wide": "cinema/office-family/sprites/may_serious.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.27,
+        "mouthLineY": 0.36
+      }
+    }
+  ],
+  "activePlotThreads": [
+    "บอสชัยจะยอมจ่ายค่าที่ปรึกษา 4,999 บาทต่อชั่วโมงให้ต้นหรือไม่",
+    "CEO จะรู้ความจริงเรื่องบอสชัยบริหารงานพังจนต้องจ้างต้นกลับมาช่วยหรือเปล่า",
+    "CEO จะชวนต้นกลับมานั่งตำแหน่งแทนบอสชัยหรือไม่"
+  ],
+  "episodes": [
+    {
+      "episodeNumber": 1,
+      "slug": "thai-office-ot-drama-v4",
+      "title": "เราอยู่กันแบบครอบครัว — EP.1: สี่ทุ่มคืนวันศุกร์",
+      "summary": "ต้นกำลังจะปิดคอมกลับบ้านตอนสี่ทุ่มคืนวันศุกร์ แต่เจอบอสชัยทักไลน์ขอแก้งานด่วนพร้อมวลี 'เราอยู่กันแบบครอบครัว' ต้นจึงกดส่งอีเมลลาออกทันทีแล้วเดินออกจากตึกอย่างผู้ชนะ",
+      "cliffhanger": "บอสชัยโทรตามง้อให้ต้นกลับมาพร้อมเสนอขึ้นเงินเดือนให้สามร้อยบาท!",
+      "resolvedPlotThreads": [],
+      "newPlotThreads": [
+        "บอสชัยจะรับมือพรีเซนต์ใหญ่เช้าวันจันทร์โดยไม่มีต้นได้ยังไง"
+      ],
+      "createdAt": "2026-12-02T07:08:00.000Z"
+    },
+    {
+      "episodeNumber": 2,
+      "slug": "thai-office-ot-drama-ep2",
+      "title": "เราอยู่กันแบบครอบครัว — EP.2: ค่าที่ปรึกษาคนในครอบครัว",
+      "summary": "เช้าวันจันทร์บอสชัยโทรตามต้น 14 สายเพราะเปิดรหัสไฟล์พรีเซนต์บอร์ดไม่ได้ สุดท้ายออฟฟิศต้องยอมทุ่มงบจ้างที่ปรึกษานอก ซึ่งผู้เชี่ยวชาญที่เดินเข้าห้องประชุมก็คือต้นในค่าตัวชั่วโมงละ 4,999 บาท!",
+      "cliffhanger": "ต้นลดราคาให้ 1 บาทเพราะเห็นว่าเป็นครอบครัว แต่ CEO ที่นั่งดูอยู่ข้างหลังกลับยิ้มแล้วหันมามองต้นอย่างสนใจ!",
+      "resolvedPlotThreads": [
+        "บอสชัยจะรับมือพรีเซนต์ใหญ่เช้าวันจันทร์โดยไม่มีต้นได้ยังไง"
+      ],
+      "newPlotThreads": [
+        "CEO จะชวนต้นกลับมานั่งตำแหน่งแทนบอสชัยหรือไม่"
+      ],
+      "createdAt": "2026-12-02T08:31:16.182Z"
+    }
+  ],
+  "updatedAt": "2026-12-02T08:31:16.184Z"
+}

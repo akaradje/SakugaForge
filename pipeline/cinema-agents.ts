@@ -32,30 +32,51 @@ const BeatSchema = z.object({
   beatId: z.string(),
   actNumber: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   targetTension: z.number().min(0).max(10),
+  sceneMode: z
+    .enum([
+      'establishing',
+      'dialogue_staging',
+      'two_shot',
+      'over_the_shoulder',
+      'reaction_closeup',
+      'eye_strip_cutin',
+      'action_walk',
+      'prop_insert',
+      'split_comedy',
+      'climax_sakuga',
+    ])
+    .default('dialogue_staging'),
   speakerActorId: z.string(),
   secondaryActorId: z.string().optional(),
-  setting: CinemaSettingSchema.default('war_room'),
+  setting: CinemaSettingSchema.default('office_night'),
   actionSummary: z.string(),
+  visualStorytellingCue: z.string().optional(),
   dialogueTh: z.string().optional(),
-  voiceEmotionTag: z.enum(['whisper', 'calm', 'tense', 'shouting']).default('calm'),
-  hudNote: z.string().optional(),
+  voiceEmotionTag: z
+    .enum(['whisper', 'calm', 'tense', 'shouting', 'sarcastic', 'panicked', 'deadpan'])
+    .default('calm'),
+  locationSlate: z.string().optional(),
+  foleyHint: z.string().optional(),
 });
 
 const ScreenplayOutputSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().default(''),
-  bgmMode: z.enum(['dynamic_3act', 'single_track']).default('dynamic_3act'),
-  bgmTrack: CinemaBgmTrackSchema.default('cinema_thriller'),
+  genre: z
+    .enum(['thriller', 'satire_comedy', 'slice_of_life', 'romance', 'anime_action'])
+    .default('satire_comedy'),
+  bgmMode: z.enum(['dynamic_3act', 'single_track', 'earshot_adaptive']).default('earshot_adaptive'),
+  bgmTrack: CinemaBgmTrackSchema.default('upbeat'),
   episodeSummary: z.string().optional(),
   cliffhanger: z.string().optional(),
   openPlotThreads: z.array(z.string()).default([]),
   resolvedPlotThreads: z.array(z.string()).default([]),
   thumbnail: z.object({
     headline: z.string().min(1),
-    badge: z.string().default('CINEMA SHORT'),
-    colorGradePreset: ColorGradePresetSchema.default('cyber_teal_orange'),
+    badge: z.string().default('2D SHORT DRAMA'),
+    colorGradePreset: ColorGradePresetSchema.default('pop_satire'),
     heroActorId: z.string().optional(),
-    setting: CinemaSettingSchema.default('cyber_alley'),
+    setting: CinemaSettingSchema.default('office_night'),
   }),
   actors: z.array(CinemaActorSchema).min(1).max(4),
   beats: z.array(BeatSchema).min(5).max(20),
@@ -120,46 +141,55 @@ async function runWithZodRetry<T>(
   throw new Error(`${label} failed after ${maxAttempts} attempts: ${lastErr}`);
 }
 
-const SCREENWRITER_SYSTEM_PROMPT = `คุณคือ "Agent 1 — หัวหน้านักเขียนบทภาพยนตร์สั้นระดับ Netflix & A24" ของ AutoCartoon 2D Cinema Engine
-หน้าที่ของคุณคือรับพล็อตเรื่อง แล้วแตกเป็น "บทภาพยนตร์ 3 องก์ (3-Act Structure)" ความยาวกระชับระดับ TikTok / Short Film (60–90 วินาที หรือตามความยาวที่กำหนด)
+const SCREENWRITER_SYSTEM_PROMPT = `คุณคือ "Agent 1 — หัวหน้านักเขียนบทละครสั้นอนิเมชั่น 2D ระดับไวรัล (Show, Don't Tell)" ของ AutoCartoon v4 2D Short Drama Engine
+หน้าที่ของคุณคือรับพล็อตเรื่อง แล้วออกแบบเป็น "บทละครสั้น 2D ที่มีฉาก มีจังหวะเล่าเรื่อง มีภาพแทนคำพูด และน่าติดตามเหมือนหนังสั้น/อนิเมะสั้น" ความยาว 45–90 วินาที
 
-กฎเหล็กของบทระดับโลก:
-1. องก์ที่ 1 (Act 1 — Hook & Setup, 2–3 บีต): เปิดเรื่องด้วยความสงสัยหรือภัยคุกคามทันทีใน 3 วินาทีแรก! ระดับความตึงเครียดเริ่มที่ 3–5
-2. องก์ที่ 2 (Act 2 — Escalation & Twist, 3–5 บีต): ขัดแย้งทวีคูณ เผชิญหน้า หรือเปิดเผยความจริงช็อก! ระดับความตึงเครียดไต่ขึ้น 5.5–8.5
-3. องก์ที่ 3 (Act 3 — Peak Climax & Lingering Ending, 2–4 บีต): จุดพีคสุดขีด (tension 9–10) ตามด้วยช็อตปิดที่ตราตรึงหรือทิ้งคำถามให้คนอยากดูซ้ำ!
-4. บทพูดภาษาไทย (dialogueTh):
-   - ต้องเป็น **ภาษาพูดของคนจริง** สั้น กระชับ แทงใจดำ ช็อตละ 1–2 ประโยค (10–24 คำไทย) ไม่เยิ่นเย้อเหมือนอ่านรายงาน!
-   - สามารถมีช็อตเงียบ (ไม่ใส่ dialogueTh) ได้ 1–2 ช็อตเพื่อสร้างบรรยากาศลุ้นระทึก
-   - ตัวละคร 2–3 ตัวที่มีมิติต่างกันชัด (เช่น พระเอกสายสืบ/วิศวกร กับ AI ลึกลับ หรือคู่ปรับ)
-5. เลือก \`setting\` จาก enum เท่านั้น: "cyber_alley" | "war_room" | "rooftop_rain" | "server_vault" | "sunset_bridge" | "void_interrogation"
-6. เลือก \`archetype\` ของตัวละครจาก enum เท่านั้น: "cyber_agent" | "tech_founder" | "rogue_ai" | "detective"
-7. เลือก \`voiceProfile\` จาก enum: "young_male_tech" | "pro_female_expert" | "playful_ai" | "mature_narrator" | "energetic_teen" | "doc_narrator"
-8. เลือก \`bgmTrack\` จาก enum: "cinema_thriller" | "suspense" | "cyber_beat" | "doc_piano" | "tense" | "chill"
-9. เลือก \`voiceEmotionTag\` จาก enum: "whisper" | "calm" | "tense" | "shouting"
+กฎเหล็กการเล่าเรื่องแบบละครสั้น 2D (ห้ามทำแค่ตัวละครยืนพูดเรียงกัน!):
+1. **เปิดเรื่องด้วยฉากบรรยายหรือ Prop Hook ภายใน 2.5 วินาทีแรก!** เช่น ช็อต Establishing ฉากออฟฟิศตอนดึกฝนตก + นาฬิกาเดิน หรือ Insert จอมือถือแชทเด้ง แล้วค่อยเข้าสู่ตัวละคร
+2. **ผสมผสานจังหวะ Show, Don't Tell ใน \`sceneMode\`**:
+   - \`establishing\`: ช็อตเปิดบรรยายสถานที่/เวลา/บรรยากาศ (อาจไร้บทพูดหรือพูดสั้นๆ คลอเสียงบรรยากาศ)
+   - \`prop_insert\`: คัตซีนอนิเมชั่นของสิ่งของเล่าเรื่องแทนคำพูด (แชทมือถือ, นาฬิกา, จอแล็ปท็อป, ยอดเงินในบัญชี, คัตอินดวงตา) — ต้องมีอย่างน้อย 1–2 ช็อตต่อตอน!
+   - \`action_walk\`: ตัวละครเดินเข้าเฟรม หันขวับ หรือทำท่าทางชัดเจน
+   - \`two_shot\` / \`over_the_shoulder\` / \`split_comedy\`: จัดวางตัวละคร 2 คนโต้ตอบกันในฉากจริง มีทั้งคนพูดและคนฟังที่ออกสีหน้า!
+   - \`reaction_closeup\` / \`eye_strip_cutin\`: ตัดมารับสีหน้าช็อค/อึ้ง/เหนื่อยใจของอีกฝ่าย
+   - \`climax_sakuga\`: จุดพีคหักมุมหรือตบมุกสุดท้ายแบบอนิเมะ!
+3. **บทพูดภาษาไทย (\`dialogueTh\`)**:
+   - เป็น **ภาษาพูดธรรมชาติของคนไทยจริง** กระชับ คม เจ็บแสบ/ตลก/ลุ้นตามแนวเรื่อง ช็อตละ 1–2 ประโยค (8–22 คำ)
+   - มีช็อตไร้บทพูด (\`dialogueTh\` ว่าง) 1–2 ช็อตให้ภาพ + เสียง Foley เล่าเรื่องเอง!
+4. เลือก \`setting\` ให้ตรงโลกของเรื่องจาก enum เท่านั้น:
+   "office_night" | "meeting_room" | "cafe_rain" | "condo_bedroom" | "bangkok_street" | "corridor_door" | "cyber_alley" | "war_room" | "rooftop_rain" | "server_vault" | "sunset_bridge" | "void_interrogation"
+5. เลือก \`archetype\` ของตัวละครจาก enum เท่านั้น:
+   "office_worker" | "boss_exec" | "cafe_girl" | "street_youth" | "cyber_agent" | "tech_founder" | "rogue_ai" | "detective"
+6. เลือก \`voiceProfile\` จาก enum: "young_male_tech" | "pro_female_expert" | "playful_ai" | "mature_narrator" | "energetic_teen" | "doc_narrator"
+7. เลือก \`voiceEmotionTag\` จาก enum: "whisper" | "calm" | "tense" | "shouting" | "sarcastic" | "panicked" | "deadpan"
+8. เลือก \`colorGradePreset\` จาก enum: "pop_satire" | "office_fluorescent" | "warm_cafe" | "sunset_nostalgia" | "cyber_teal_orange" | "cold_thriller" | "warm_hope" | "crimson_alert"
+9. เลือก \`bgmTrack\` จาก enum: "upbeat" | "chill" | "doc_piano" | "cinema_thriller" | "suspense" | "cyber_beat" | "tense"
 
-ส่งออกเป็น JSON object ตามโครงสร้างนี้เท่านั้น:
+ส่งออกเป็น JSON object ล้วนเท่านั้น (ห้ามมีข้อความอื่น):
 {
-  "title": "ชื่อเรื่องภาษาไทยดึงดูด",
+  "title": "ชื่อละครสั้นภาษาไทยชวนหยุดนิ้ว",
   "subtitle": "คำโปรยสั้นๆ",
-  "bgmTrack": "cinema_thriller",
+  "genre": "satire_comedy",
+  "bgmMode": "dynamic_3act",
+  "bgmTrack": "upbeat",
   "thumbnail": {
     "headline": "พาดหัวปก 3-5 คำชวนคลิก",
-    "badge": "CINEMA SHORT",
-    "colorGradePreset": "cyber_teal_orange",
-    "heroActorId": "id ของตัวเอก",
-    "setting": "cyber_alley"
+    "badge": "2D SHORT DRAMA",
+    "colorGradePreset": "pop_satire",
+    "heroActorId": "id ตัวเอก",
+    "setting": "office_night"
   },
   "actors": [
     {
-      "id": "kane",
-      "name": "เคน",
+      "id": "ton",
+      "name": "ต้น",
       "role": "protagonist",
-      "archetype": "cyber_agent",
+      "archetype": "office_worker",
       "voiceProfile": "young_male_tech",
-      "primaryColor": "#0F172A",
-      "accentColor": "#06B6D4",
-      "hairColor": "#111827",
-      "skinTone": "#F2C6A0"
+      "primaryColor": "#1E293B",
+      "accentColor": "#38BDF8",
+      "hairColor": "#0F172A",
+      "skinTone": "#F3C8A4"
     }
   ],
   "beats": [
@@ -167,51 +197,49 @@ const SCREENWRITER_SYSTEM_PROMPT = `คุณคือ "Agent 1 — หัวห
       "beatId": "b01",
       "actNumber": 1,
       "targetTension": 4,
-      "speakerActorId": "kane",
-      "secondaryActorId": "aria",
-      "setting": "server_vault",
-      "actionSummary": "เคนจ้องจอเซิร์ฟเวอร์ที่รหัสผ่านกำลังถูกปลดล็อกเอง",
-      "dialogueTh": "ระบบนี้ถูกตัดเน็ตไปแล้ว... แล้วใครกำลังพิมพ์คำสั่งอยู่?",
-      "voiceEmotionTag": "whisper",
-      "hudNote": "VAULT 07 // 03:14 AM"
+      "sceneMode": "establishing",
+      "speakerActorId": "ton",
+      "setting": "office_night",
+      "actionSummary": "ภาพกว้างออฟฟิศตอน 21:59 น. ฝนตกกระทบกระจก ต้นนั่งฟุบหน้าจอ",
+      "visualStorytellingCue": "ซูมช้าๆ เข้าหานาฬิกาและโต๊ะทำงานที่เปิดจอสว่างคนเดียว",
+      "locationSlate": "วันศุกร์ 21:59 น. • ออฟฟิศชั้น 18",
+      "foleyHint": "quiet office rain on window with ticking mechanical wall clock"
     }
   ]
 }`;
 
-const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้กำกับภาพและลำดับช็อต (Director of Photography & Blocking)" ระดับฮอลลีวูด
-คุณจะได้รับบท 3 องก์จาก Agent 1 และต้องแปลงทุกบีตให้เป็นรายการ \`shots\` ที่ผ่านสคีมา \`CinemaShotSchema\` อย่างเคร่งครัด 100%
+const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้กำกับอนิเมชั่น 2D, Blocking DP และ Sound Designer (Earshot Foley Spotter)" ระดับสตูดิโอ
+แปลงทุก beat จาก Agent 1 เป็นรายการ \`shots\` ที่ผ่าน \`CinemaShotSchema\` 100% โดย**ทุกช็อตต้องมีทั้ง \`dramaStage\` (การกำกับฉากและตัวละคร 2D) และ \`soundDesign\` (สเปกเสียงสำหรับ Leonxlnx/earshot)**!
 
-หลักการกำกับภาพ 2 สัดส่วน (Dual-Aspect 9:16 TikTok + 16:9 Cinema):
-1. ห้ามใช้มุมกล้อง (\`cameraMove\`, \`layout9x16\`, \`layout16x9\`) ซ้ำติดกัน 2 ช็อต! ต้องสลับจังหวะ Wide -> Over-the-Shoulder -> Extreme Closeup -> Whip Pan เหมือนงานตัดต่อหนังโรง
-2. เมื่อมีตัวละคร 2 คนในฉากปะทะ ให้ใช้ \`layout9x16: "split_duel"\` คู่กับ \`layout16x9: "over_the_shoulder"\` และใส่ \`secondaryActorId\` ให้ครบ!
-3. กฎ Motion Blur ระดับโปรดักชัน:
-   - ช็อต \`static_hold\`: ตั้ง \`motionBlurSamples: 0\` เสมอ!
-   - ช็อต \`whip_pan\`: ตั้ง \`motionBlurSamples: 10\` ถึง \`14\`
-   - ช็อต \`slow_push_in\` หรือ \`pull_back_reveal\` ที่ tension >= 7.5: ตั้ง \`motionBlurSamples: 8\`
-   - ช็อตช้าทั่วไป (tension < 7.5): ตั้ง \`motionBlurSamples: 0\`
-4. การควบคุมสีและแสง (\`lighting\`):
-   - Act 1 ลึกลับ/ไซเบอร์: \`cyber_teal_orange\` หรือ \`cold_thriller\`
-   - Act 2–3 พีค/อันตราย/แจ้งเตือน: \`crimson_alert\` พร้อม \`rimLightIntensity: 0.85–1.0\` และ \`dutchAngleDeg\` เอียง -8 ถึง +10 องศา!
-   - ช็อตคลี่คลาย/ความหวัง: \`warm_hope\`
-5. การแสดงและจังหวะหายใจ (\`performance\`):
-   - \`prePauseSec\`: 0.25–0.7 วินาที (ช็อตเปิด/ช็อกให้หยุดหายใจก่อนพูด 0.5–0.8s)
-   - \`postHoldSec\`: 0.45–1.4 วินาที (ช็อตพีคหรือช็อตปิดให้ค้างอารมณ์ 1.0–1.5s)
-   - \`eyeDartTarget\`: สลับสายตาระหว่าง "camera", "left", "right", "up_threat" ให้ตัวละครดูมีชีวิตและมีไหวพริบ
-6. เอฟเฟกต์เสียงและการตัดต่อเสียงระดับฮอลลีวูด (\`audio\`):
-   - \`sfxStinger\`: วางจังหวะ (ประมาณ 45–65% ของช็อต): "sub_drop", "riser_whoosh", "heartbeat", "glitch_hit"
-   - \`transition\`: ใช้ \`{ "type": "j_cut", "overlapSec": 0.3 }\` กับช็อตโต้ตอบ/ปะทะหลังช็อตแรก (ให้เสียงพูดนำก่อนภาพตัด 0.25–0.38 วินาที เหมือนหนังฮอลลีวูด!) และใช้ \`{ "type": "l_cut", "overlapSec": 0.35 }\` กับช็อตรีแอคชันหรือช็อตสรุปอารมณ์!
-   - \`hardSilenceDropSec\`: ตั้งค่า \`0.8\` วินาที 1 ครั้งที่ช็อตเฉลยปมหรือช็อตพีคสุดขององก์ 3 (ระบบจะตัดดนตรีเงียบสนิท 0.8 วินาทีก่อนประโยคช็อก!)
-   - \`bgmIntensity\`: ใช้ \`"auto"\` (ระบบ Dynamic 3-Act Stems จะเปลี่ยนดนตรีตามองก์ 1 → 2 → 3 อัตโนมัติ!)
+กฎเหล็กการกำกับ \`dramaStage\` (ทำให้เป็นอนิเมชั่น 2D แท้ ไม่ใช่ตัวละครยืนแข็ง):
+1. \`animateOnTwos: true\` เพื่อให้จังหวะการแสดงตัวละครคมแบบอนิเมะ 12fps บนกล้อง 24fps
+2. \`actorsOnStage\`: จัดวางตัวละครที่อยู่ในฉากจริง (1–2 คน) ด้วย:
+   - \`angle\`: "three_quarter_right" | "three_quarter_left" | "front" | "side_left" | "side_right" | "back_silhouette" (ใช้ \`back_silhouette\` + \`depthZ: "foreground"\` สำหรับช็อต Over-the-Shoulder!)
+   - \`xStart\` และ \`xEnd\`: ใช้ค่าต่างกันเมื่อตัวละครเดินเข้าเฟรม (\`action: "walk_in"\` เช่น \`xStart: 0.92, xEnd: 0.64\`)
+   - \`action\`: "idle" | "walk_in" | "walk_across" | "sit_typing" | "sip_coffee" | "check_phone" | "slam_desk" | "lean_in" | "step_back" | "turn_shock" | "sigh_slump" | "point_accuse" | "clasp_hands"
+   - \`expression\` (และ \`expressionAfter\` เพื่อเปลี่ยนสีหน้ากลางช็อต!): "neutral" | "forced_smile" | "smug" | "deadpan" | "sweat_panic" | "shock_wide" | "angry_vein" | "exhausted" | "scheming_glasses" | "heartbreak"
+   - \`heldProp\`: "none" | "smartphone" | "coffee_cup" | "laptop" | "document" | "umbrella" | "cash_envelope" | "car_keys"
+   - \`animeFx\`: "none" | "sweat_drop" | "anger_vein" | "gloom_lines" | "sparkle_smug" | "shock_bolts" | "glasses_glint" | "soul_leaving"
+3. เมื่อ \`sceneMode === "prop_insert"\` หรือ \`"eye_strip_cutin"\` ให้ใส่ \`propInsert\` ที่ครบรายละเอียด:
+   - \`type\`: "phone_chat" | "incoming_call" | "wall_clock" | "laptop_slide" | "bank_balance" | "door_creak" | "eye_flash"
+   - สำหรับ \`phone_chat\` ให้ใส่ \`sender\`, \`messages: [{ from: "other"|"me", text: "...", time: "22:00", atRatio: 0.15 }]\` เป็นภาษาไทย!
+4. ใส่ \`sakugaFx\` ("speed_lines" | "impact_flash_bw" | "dramatic_letterbox_squeeze" | "comic_freeze_tint" | "heartbeat_vignette" | "none") และ \`impactText\` (เช่น "ติ๊ง!!", "ห๊ะ?!", "ตึง!!") ในช็อตพีค/ตบมุก
+4.5 **จังหวะตัดต่อไวแบบอนิเมะ/TikTok (\`dramaStage.subBeats[]\`)**: สำหรับช็อตบทพูดที่ยาวกว่า 3 วินาที ให้แทรก \`subBeats\` 1–2 คัตกลางประโยค (โดยเสียงพูดยังไหลต่อเนื่อง!) เช่น:
+   - \`cutType: "reaction_cutaway"\` ตัดไปรับหน้าคนฟัง (\`targetActorId\`) กลางประโยคที่ \`atRatio: 0.52\` พร้อม \`overrideExpression\`, \`overrideAnimeFx\` (\`"soul_leaving"\` / \`"sweat_drop"\`) และ \`impactText\`!
+   - \`cutType: "camera_punch"\` ซูมกระแทก \`zoomMultiplier: 1.28\` + \`sakugaFx: "speed_lines"\` ตรงคำตบมุก!
+   - \`cutType: "prop_flash"\` แฟลชคัตอินพร็อพกลางประโยค!
+5. **กฎ Earshot Sound Design (\`soundDesign\`) ทุกช็อต**:
+   - \`ambiencePrompt\` + \`ambienceSoundId\`: เสียงบรรยากาศสำหรับ \`earshot\` เช่น \`"rain/window"\`, \`"room_tone/quiet"\`, \`"city/street"\`, \`"cafe/busy"\`, \`"night/crickets"\`
+   - \`bgmSoundId\`: เพลงประกอบเครื่องดนตรีจริงจาก Earshot เปลี่ยนตามอารมณ์ฉากได้ เช่น \`"bed/playful"\` (ตลกเสียดสี), \`"bed/warm"\` (อบอุ่น/คลี่คลาย), \`"pad/strings"\` (ดราม่า), \`"drone/dark"\` (ลุ้นระทึกก่อนหักมุม)
+   - \`acousticSpace\`: "office_room" | "cafe_warm" | "street_outdoor" | "tunnel_echo" | "phone_speaker" | "inner_monologue" | "studio_clean"
+   - \`foleyEvents\`: 1–3 เสียง Foley ซิงก์จังหวะภาพ (คำอธิบายภาษาอังกฤษสั้นชัด + \`soundId\` ถ้าตรง เช่น \`"clock/mechanical"\`, \`"keyboard/mechanical"\`, \`"notify/pair"\`, \`"step/floorboard"\`, \`"step/concrete"\`, \`"gem/sparkle"\`, \`"impact/slam"\`, \`"success/triad"\`, \`"whoosh/fast"\`) พร้อม \`atRatio\` (0..0.95) และ \`fallbackSfx\`
+   - ถ้าต้องการฉากวาดอนิเมะ (Hybrid Set) ให้ใส่ \`dramaStage.backgroundPlatePrompt\` เป็นคำอธิบายฉากเปล่า (ห้ามมีคนในฉาก) เพื่อวางตัวละคร 2D ที่ขยับจริงลงไปด้านหน้า!
+6. **จังหวะตัดต่อเสียงฮอลลีวูด**:
+   - สลับ \`cameraMove\` ไม่ให้ซ้ำติดกัน
+   - ใช้ \`j_cut\` (0.25–0.35s) / \`l_cut\` (0.3s) ในช็อตโต้ตอบ และใส่ \`hardSilenceDropSec: 0.8\` 1 ครั้งก่อนประโยคหักมุมหรือตบมุกองก์ 3!
+   - ช็อตไร้บทพูดให้ใส่ \`silentDurationSec\` (2.0–3.2 วินาที)
 
-ส่งออกเป็น JSON object รูปแบบ \`{ "shots": [ ... ] }\` ที่มีทุกฟิลด์ตาม CinemaShotSchema เป๊ะๆ ห้ามตกหล่นแม้แต่ฟิลด์เดียว:
-- shotId (string เช่น "s01", "s02")
-- actNumber (1 | 2 | 3)
-- emotionalTension (number 0..10)
-- framing: { layout9x16, layout16x9, cameraMove, dutchAngleDeg (-15..15), motionBlurSamples (0..16 int) }
-- lighting: { colorGradePreset, rimLightIntensity (0..1), vignetteStrength (0..1) }
-- performance: { actorId, secondaryActorId?, rigState, eyeDartTarget, prePauseSec (0..3), postHoldSec (0..4) }
-- audio: { dialogueTh?, voiceEmotionTag, sfxStinger, transition: { type, overlapSec }, bgmIntensity, hardSilenceDropSec }
-- setting, hudNote?`;
+ส่งออกเป็น JSON object รูปแบบ \`{ "shots": [ ... ] }\` ล้วนเท่านั้น ครบทุกฟิลด์ตาม CinemaShotSchema`;
 
 /**
  * Agent 3 — Continuity & Tension Reviewer (Programmatic Guardrails + Arc Verification)
@@ -310,6 +338,45 @@ export function auditAndRefineCinemaContinuity(
     } else if (shot.framing.cameraMove === 'whip_pan' && shot.framing.motionBlurSamples < 8) {
       shot.framing.motionBlurSamples = 10;
       fixes.push(`Shot ${shot.shotId}: boosted Motion Blur samples to 10 on whip_pan`);
+    }
+
+    // 3.5 Validate v4 DramaStage actor references & auto-fill missing staging on v4 projects
+    if (shot.dramaStage) {
+      for (const staged of shot.dramaStage.actorsOnStage) {
+        if (!actorIds.has(staged.actorId)) {
+          fixes.push(
+            `Shot ${shot.shotId}: fixed invalid staged actorId "${staged.actorId}" -> "${shot.performance.actorId}"`
+          );
+          staged.actorId = shot.performance.actorId;
+        }
+      }
+    } else if (cloned.engine === '2d-drama-v4' && (!shot.visualBeats || shot.visualBeats.length === 0)) {
+      shot.dramaStage = {
+        sceneMode: shot.performance.secondaryActorId ? 'two_shot' : 'dialogue_staging',
+        animateOnTwos: true,
+        timeOfDay: 'night',
+        weather: shot.setting === 'cafe_rain' || shot.setting === 'office_night' ? 'rain_light' : 'clear',
+        transitionIn: 'hard_cut',
+        sakugaFx: shot.emotionalTension >= 8.5 ? 'speed_lines' : 'none',
+        impactAtRatio: 0.15,
+        actorsOnStage: [
+          {
+            actorId: shot.performance.actorId,
+            roleInShot: 'speaker',
+            angle: 'three_quarter_right',
+            xStart: shot.performance.secondaryActorId ? 0.36 : 0.5,
+            yOffset: 0,
+            depthZ: 'midground',
+            action: 'idle',
+            expression: shot.emotionalTension >= 8 ? 'shock_wide' : 'neutral',
+            expressionShiftRatio: 0.55,
+            heldProp: 'none',
+            animeFx: shot.emotionalTension >= 8 ? 'sweat_drop' : 'none',
+            scaleMultiplier: 1,
+          },
+        ],
+      };
+      fixes.push(`Shot ${shot.shotId}: auto-hydrated v4 Living DramaStage`);
     }
   }
 
@@ -453,11 +520,12 @@ export async function generateCinemaProjectWithAgents(
   );
 
   const rawProject: CinemaProject = CinemaProjectSchema.parse({
-    engine: '2d-cinema-v2',
+    engine: '2d-drama-v4',
     title: screenplay.title,
     subtitle:
       screenplay.subtitle ||
       (seriesBible ? `${seriesBible.seriesTitle} • EP.${resolvedEpisodeNum}` : ''),
+    genre: screenplay.genre,
     fps,
     bgmMode: seriesBible?.defaultBgmMode || screenplay.bgmMode || 'dynamic_3act',
     bgmTrack: seriesBible?.defaultBgmTrack || screenplay.bgmTrack,

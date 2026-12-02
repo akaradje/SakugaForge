@@ -113,7 +113,13 @@ app.post('/api/series', (req, res) => {
 });
 
 app.get('/api/cinema/sample', (_req, res) => {
-  const samplePath = path.resolve(process.cwd(), 'episodes', 'cinema-demo.json');
+  const ep2Sample = path.resolve(process.cwd(), 'episodes', 'thai-office-ot-drama-ep2.json');
+  const dramaSample = path.resolve(process.cwd(), 'episodes', 'thai-office-ot-drama-v4.json');
+  const samplePath = fs.existsSync(ep2Sample)
+    ? ep2Sample
+    : fs.existsSync(dramaSample)
+      ? dramaSample
+      : path.resolve(process.cwd(), 'episodes', 'cinema-demo.json');
   if (fs.existsSync(samplePath)) {
     res.type('application/json').send(fs.readFileSync(samplePath, 'utf-8'));
     return;

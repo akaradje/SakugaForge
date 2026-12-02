@@ -1,7 +1,7 @@
 {
-  "name": "autocartoon-studio",
-  "version": "1.0.0",
-  "description": "AutoCartoon Studio - Pure-Code 2D Vector Cartoon Video Production System",
+  "name": "sakugaforge",
+  "version": "7.0.0",
+  "description": "SakugaForge — Studio-Grade 2D Anime Short Drama Engine (Live2D Articulated Cutout Rigs, Living 2.5D Sets, Mid-Shot Cut-Ins & Earshot 5-Stem Audio)",
   "private": true,
   "scripts": {
     "studio": "tsx dashboard/server.ts",

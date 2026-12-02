@@ -18,13 +18,85 @@ export const CameraMoveSchema = z.enum([
   'slow_push_in',
   'pull_back_reveal',
   'whip_pan',
+  'pan_left',
+  'pan_right',
+  'tilt_down',
+  'tilt_up',
+  'handheld_stalk',
+  'crash_zoom',
 ]);
+
+export const CinemaOverlayEffectSchema = z.enum([
+  'none',
+  'rain_heavy',
+  'rain_mist',
+  'pulse_radar',
+  'hologram_scan',
+  'red_alarm_strobe',
+  'golden_flare',
+  'dust_motes',
+]);
+
+export const CinemaVisualBeatSchema = z.object({
+  beatId: z.string().min(1),
+  /** Fraction [0..0.95] of the shot duration when this visual cut begins */
+  atRatio: z.number().min(0).max(0.95).default(0),
+  /** Visual plate kind: painted cinema still, diegetic evidence/casefile insert, or fallback vector stage */
+  kind: z.enum(['illustrated', 'casefile_insert', 'vector_stage']).default('illustrated'),
+  /** Prompt for Gemini ImageGen (Nano Banana 2.1) when generating missing dual-aspect plates */
+  imagePrompt: z.string().optional(),
+  /** Relative path under public/ for 16:9 widescreen cinema still */
+  still16x9: z.string().optional(),
+  /** Relative path under public/ for 9:16 vertical cinema still */
+  still9x16: z.string().optional(),
+  /** Camera choreography specific to this visual cut */
+  cameraMove: CameraMoveSchema.default('slow_push_in'),
+  /** Normalized focal point [x, y] in [0..1] for push-in/zoom locking */
+  focalPoint: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).default([0.5, 0.45]),
+  /** Optional base zoom multiplier (e.g. 1.55 for dramatic macro eyes-closeup or 2.2 for deep vault door reveal) */
+  baseScale: z.number().min(1).max(2.8).optional(),
+  /** Optional backlit mystery silhouette emerging inside a golden doorway reveal */
+  silhouetteReveal: z.boolean().optional(),
+  /** Cut transition style entering this beat */
+  cutStyle: z.enum(['hard_cut', 'flash_cut', 'dissolve', 'whip_cut']).default('hard_cut'),
+  /** Atmospheric living overlay composited over the painted still */
+  fxOverlay: CinemaOverlayEffectSchema.default('none'),
+  /** Optional diegetic insert metadata (casefile stamp, biometric lock, live ECG BPM) */
+  insertMeta: z
+    .object({
+      tag: z.string().optional(),
+      stamp: z.string().optional(),
+      subtext: z.string().optional(),
+      ecgBpm: z.number().min(30).max(200).optional(),
+    })
+    .optional(),
+});
+
+export const CinemaShotTypeSchema = z.enum([
+  'dialogue',
+  'action_silent',
+  'insert_evidence',
+  'reveal_climax',
+]);
+
+export const CinemaVisualStyleSchema = z.object({
+  artDirection: z.string().min(1),
+  characterSheetPrompt: z.string().optional(),
+  negativePrompt: z.string().optional(),
+  referenceImagePath: z.string().optional(),
+  imageModel: z.string().default('gemini-nano-banana-2.1'),
+  imageSize: z.enum(['512', '1K', '2K']).default('2K'),
+});
 
 export const ColorGradePresetSchema = z.enum([
   'cyber_teal_orange',
   'cold_thriller',
   'warm_hope',
   'crimson_alert',
+  'warm_cafe',
+  'office_fluorescent',
+  'pop_satire',
+  'sunset_nostalgia',
 ]);
 
 export const RigStateSchema = z.enum([
@@ -46,6 +118,9 @@ export const VoiceEmotionTagSchema = z.enum([
   'calm',
   'tense',
   'shouting',
+  'sarcastic',
+  'panicked',
+  'deadpan',
 ]);
 
 export const SfxStingerSchema = z.enum([
@@ -54,6 +129,13 @@ export const SfxStingerSchema = z.enum([
   'riser_whoosh',
   'heartbeat',
   'glitch_hit',
+  'pop',
+  'whoosh_hit',
+  'tick',
+  'alert',
+  'ding',
+  'fail',
+  'success',
 ]);
 
 export const AudioTransitionTypeSchema = z.enum([
@@ -77,6 +159,13 @@ export const CinemaSettingSchema = z.enum([
   'server_vault',
   'sunset_bridge',
   'void_interrogation',
+  // v4 Everyday / Viral Thai Short Drama Living Sets
+  'office_night',
+  'cafe_rain',
+  'condo_bedroom',
+  'bangkok_street',
+  'meeting_room',
+  'corridor_door',
 ]);
 
 export const CinemaActorArchetypeSchema = z.enum([
@@ -84,6 +173,11 @@ export const CinemaActorArchetypeSchema = z.enum([
   'tech_founder',
   'rogue_ai',
   'detective',
+  // v4 Everyday Thai Drama Archetypes
+  'office_worker',
+  'boss_exec',
+  'cafe_girl',
+  'street_youth',
 ]);
 
 export const CinemaBgmTrackSchema = z.enum([
@@ -96,7 +190,277 @@ export const CinemaBgmTrackSchema = z.enum([
   'doc_piano',
   'tense',
   'chill',
+  'upbeat',
 ]);
+
+// ==================== v4 HYBRID 2D SHORT DRAMA & EARSHOT SOUND DESIGN SCHEMAS ====================
+
+export const DramaSceneModeSchema = z.enum([
+  'establishing',
+  'dialogue_staging',
+  'two_shot',
+  'over_the_shoulder',
+  'reaction_closeup',
+  'eye_strip_cutin',
+  'action_walk',
+  'prop_insert',
+  'split_comedy',
+  'climax_sakuga',
+]);
+
+export const DramaTimeOfDaySchema = z.enum([
+  'day',
+  'sunset',
+  'night',
+  'late_night',
+]);
+
+export const DramaWeatherSchema = z.enum([
+  'clear',
+  'rain_light',
+  'rain_heavy',
+  'wind_leaves',
+  'dust_shafts',
+  'steam_cozy',
+]);
+
+export const DramaActorAngleSchema = z.enum([
+  'front',
+  'three_quarter_left',
+  'three_quarter_right',
+  'side_left',
+  'side_right',
+  'back_silhouette',
+]);
+
+export const DramaActorActionSchema = z.enum([
+  'idle',
+  'walk_in',
+  'walk_across',
+  'sit_typing',
+  'sip_coffee',
+  'check_phone',
+  'slam_desk',
+  'lean_in',
+  'step_back',
+  'turn_shock',
+  'sigh_slump',
+  'point_accuse',
+  'clasp_hands',
+]);
+
+export const DramaActorExpressionSchema = z.enum([
+  'neutral',
+  'forced_smile',
+  'smug',
+  'deadpan',
+  'sweat_panic',
+  'shock_wide',
+  'angry_vein',
+  'exhausted',
+  'scheming_glasses',
+  'heartbreak',
+]);
+
+export const DramaHeldPropSchema = z.enum([
+  'none',
+  'smartphone',
+  'coffee_cup',
+  'laptop',
+  'document',
+  'umbrella',
+  'cash_envelope',
+  'car_keys',
+]);
+
+export const DramaAnimeFxSchema = z.enum([
+  'none',
+  'sweat_drop',
+  'anger_vein',
+  'gloom_lines',
+  'sparkle_smug',
+  'shock_bolts',
+  'glasses_glint',
+  'soul_leaving',
+]);
+
+export const DramaStagedActorSchema = z.object({
+  actorId: z.string().min(1),
+  roleInShot: z.enum(['speaker', 'listener', 'background_passerby']).default('speaker'),
+  angle: DramaActorAngleSchema.default('three_quarter_right'),
+  /** Normalized horizontal position [0..1] across stage */
+  xStart: z.number().min(-0.2).max(1.2).default(0.5),
+  xEnd: z.number().min(-0.2).max(1.2).optional(),
+  /** Vertical offset in pixels (+ down, - up) relative to grounded stage plane */
+  yOffset: z.number().min(-300).max(300).default(0),
+  depthZ: z.enum(['background', 'midground', 'foreground']).default('midground'),
+  action: DramaActorActionSchema.default('idle'),
+  expression: DramaActorExpressionSchema.default('neutral'),
+  /** Optional expression shift mid-shot (e.g. forced_smile -> shock_wide at 55%!) */
+  expressionAfter: DramaActorExpressionSchema.optional(),
+  expressionShiftRatio: z.number().min(0.1).max(0.95).default(0.55),
+  heldProp: DramaHeldPropSchema.default('none'),
+  animeFx: DramaAnimeFxSchema.default('none'),
+  scaleMultiplier: z.number().min(0.4).max(2.2).default(1),
+});
+
+export const DramaInsertMessageSchema = z.object({
+  from: z.enum(['other', 'me', 'system']).default('other'),
+  senderName: z.string().optional(),
+  text: z.string().min(1),
+  time: z.string().optional(),
+  /** Fraction [0..0.9] of shot when this message pops in */
+  atRatio: z.number().min(0).max(0.9).default(0.12),
+});
+
+export const DramaPropInsertSchema = z.object({
+  type: z.enum([
+    'phone_chat',
+    'incoming_call',
+    'wall_clock',
+    'laptop_slide',
+    'bank_balance',
+    'door_creak',
+    'eye_flash',
+  ]),
+  title: z.string().optional(),
+  sender: z.string().optional(),
+  headline: z.string().optional(),
+  subtext: z.string().optional(),
+  badge: z.string().optional(),
+  clockFrom: z.string().optional(),
+  clockTo: z.string().optional(),
+  accentColor: z.string().optional(),
+  messages: z.array(DramaInsertMessageSchema).optional(),
+});
+
+export const DramaTransitionInSchema = z.enum([
+  'hard_cut',
+  'whip_pan',
+  'flash_impact',
+  'shutter_wipe',
+  'dissolve',
+  'iris_in',
+  'freeze_record_scratch',
+]);
+
+export const DramaSakugaFxSchema = z.enum([
+  'none',
+  'speed_lines',
+  'impact_flash_bw',
+  'dramatic_letterbox_squeeze',
+  'comic_freeze_tint',
+  'heartbeat_vignette',
+]);
+
+export const DramaSubBeatSchema = z.object({
+  beatId: z.string().min(1),
+  /** Normalized start ratio [0.05..0.92] inside the shot when this dynamic camera cut-in activates */
+  atRatio: z.number().min(0.05).max(0.92),
+  /** Optional normalized end ratio [0.15..1.0]; if omitted, holds until next subBeat or shot end */
+  endRatio: z.number().min(0.15).max(1.0).optional(),
+  cutType: z
+    .enum(['camera_punch', 'reaction_cutaway', 'prop_flash', 'split_clash'])
+    .default('reaction_cutaway'),
+  /** Actor to cut to (e.g. listener reacting mid-sentence while speaker keeps talking!) */
+  targetActorId: z.string().optional(),
+  targetAngle: DramaActorAngleSchema.optional(),
+  overrideExpression: DramaActorExpressionSchema.optional(),
+  overrideAnimeFx: DramaAnimeFxSchema.optional(),
+  overrideAction: DramaActorActionSchema.optional(),
+  overrideCameraMove: CameraMoveSchema.optional(),
+  zoomMultiplier: z.number().min(1.0).max(2.2).optional(),
+  transition: z.enum(['hard_cut', 'flash_impact', 'whip_pan']).default('hard_cut'),
+  sakugaFx: DramaSakugaFxSchema.optional(),
+  impactText: z.string().optional(),
+  /** Optional mid-shot cutaway insert (e.g. flashing a phone notification or anime eye-strip mid-sentence!) */
+  propInsert: DramaPropInsertSchema.optional(),
+});
+
+export const PaintedSpriteRigSchema = z.object({
+  /** Default transparent painted anime PNG path under public/ */
+  defaultSprite: z.string().min(1),
+  /** Expression -> transparent painted PNG path map (e.g. deadpan, shock_wide, smug, scheming_glasses) */
+  expressions: z.record(z.string(), z.string()).default({}),
+  /** Natural horizontal facing of the base painted sprite so Remotion mirrors cleanly when needed */
+  naturalFacing: z.enum(['right', 'left', 'front']).default('right'),
+  /** Normalized [0..1] eye-line height on sprite for anchoring anime FX (sweat_drop, anger_vein, soul_leaving) */
+  eyeLineY: z.number().min(0.1).max(0.6).default(0.27),
+  /** Normalized [0..1] mouth height on sprite for anchoring audio-reactive speech pulse & soul_leaving */
+  mouthLineY: z.number().min(0.15).max(0.7).default(0.36),
+});
+
+export const DramaStageSchema = z.object({
+  sceneMode: DramaSceneModeSchema.default('dialogue_staging'),
+  /** Authentic 2D anime "on-twos" (12fps) character acting cadence over smooth 24fps camera! */
+  animateOnTwos: z.boolean().default(true),
+  timeOfDay: DramaTimeOfDaySchema.default('night'),
+  weather: DramaWeatherSchema.default('clear'),
+  /** Optional hybrid painted matte plate underneath live 2D actors & animated foregrounds */
+  backgroundPlate16x9: z.string().optional(),
+  backgroundPlate9x16: z.string().optional(),
+  /** Optional prompt to auto-generate an EMPTY painted anime background set via Gemini ImageGen */
+  backgroundPlatePrompt: z.string().optional(),
+  /** Optional clean filmic time/location slate (e.g. "วันศุกร์ 21:59 น. • ออฟฟิศชั้น 18") */
+  locationSlate: z.string().optional(),
+  /** Optional comic/anime onomatopoeia stamp (e.g. "ติ๊ง!", "ตึง!!", "ช็อค!") */
+  impactText: z.string().optional(),
+  impactAtRatio: z.number().min(0).max(0.95).default(0.15),
+  transitionIn: DramaTransitionInSchema.default('hard_cut'),
+  sakugaFx: DramaSakugaFxSchema.default('none'),
+  /** Staged 2D actors inhabiting the scene simultaneously */
+  actorsOnStage: z.array(DramaStagedActorSchema).default([]),
+  /** Optional animated 2D prop cutaway insert (LINE chat, wall clock, laptop, bank screen, etc.) */
+  propInsert: DramaPropInsertSchema.optional(),
+  /** v6 Dynamic Mid-Shot Camera Cut-ins & Listener Reaction Beats (cuts visually mid-sentence while dialogue flows!) */
+  subBeats: z.array(DramaSubBeatSchema).optional(),
+});
+
+export const AcousticSpaceSchema = z.enum([
+  'studio_clean',
+  'office_room',
+  'cafe_warm',
+  'street_outdoor',
+  'tunnel_echo',
+  'phone_speaker',
+  'inner_monologue',
+]);
+
+export const EarshotFoleyEventSchema = z.object({
+  id: z.string().min(1),
+  /** Descriptive English sound prompt for Leonxlnx/earshot (e.g. "smartphone vibrating on wooden desk") */
+  prompt: z.string().min(1),
+  /** Optional exact Earshot catalogue ID (e.g. "keyboard/mechanical", "notify/pair", "step/concrete") */
+  soundId: z.string().optional(),
+  /** Timing inside the shot: normalized fraction [0..0.98] OR explicit seconds via atSec */
+  atRatio: z.number().min(0).max(0.98).optional(),
+  atSec: z.number().min(0).max(30).optional(),
+  /** Gain multiplier (0.1..1.6) */
+  volume: z.number().min(0.05).max(1.6).default(0.85),
+  /** Optional max duration trim in seconds */
+  maxDurationSec: z.number().min(0.1).max(12).optional(),
+  /** Optional legacy SFX fallback if earshot is unavailable offline */
+  fallbackSfx: SfxStingerSchema.optional(),
+});
+
+export const CinemaSoundDesignSchema = z.object({
+  /** Continuous scene ambience bed prompt for Earshot (e.g. "rain on office window glass ambience loop") */
+  ambiencePrompt: z.string().optional(),
+  /** Optional exact Earshot ambience catalogue ID (e.g. "rain/window", "city/street", "cafe/busy", "room_tone/quiet") */
+  ambienceSoundId: z.string().optional(),
+  ambienceVolume: z.number().min(0).max(1).default(0.24),
+  /** Optional Earshot physical-instrument BGM bed for this shot/scene (e.g. "bed/playful", "bed/warm", "pad/strings", "drone/dark") */
+  bgmPrompt: z.string().optional(),
+  bgmSoundId: z.string().optional(),
+  /** Spatial acoustic treatment applied to dialogue voice so characters sound INSIDE the scene */
+  acousticSpace: AcousticSpaceSchema.default('studio_clean'),
+  /** Frame-accurate diegetic foley events synced to visual animation beats */
+  foleyEvents: z.array(EarshotFoleyEventSchema).default([]),
+  /** Optional custom Earshot prompt for transition/impact stinger */
+  stingerPrompt: z.string().optional(),
+  stingerSoundId: z.string().optional(),
+  stingerVolume: z.number().min(0.1).max(1.5).default(0.85),
+});
 
 /**
  * Engine 1 — Master Timeline Contract (CinemaShotSchema v2.2)
@@ -144,8 +508,25 @@ export const CinemaShotSchema = z.object({
     hardSilenceDropSec: z.number().min(0).max(2.0).default(0),
   }),
   // Scene stage & diegetic overlay
+  shotType: CinemaShotTypeSchema.optional(),
   setting: CinemaSettingSchema.default('war_room'),
   hudNote: z.string().optional(),
+  /** Optional explicit duration (seconds) for wordless action/insert/title shots */
+  silentDurationSec: z.number().min(0.8).max(8).optional(),
+  /** Optional sleek end/title card overlay (used on cold opens or cliffhanger closers) */
+  titleCard: z
+    .object({
+      eyebrow: z.string().optional(),
+      headline: z.string().min(1),
+      subline: z.string().optional(),
+    })
+    .optional(),
+  /** Cinema Engine v3: Multi-Cut AI-Illustrated visual beats (renders painted cinema plates + living FX instead of talking-head SVGs) */
+  visualBeats: z.array(CinemaVisualBeatSchema).optional(),
+  /** Cinema Engine v4: Hybrid 2D Short Drama Living Stage (multi-plane 2.5D sets + live multi-pose acting + animated inserts + 12fps cel cadence) */
+  dramaStage: DramaStageSchema.optional(),
+  /** Cinema Engine v4: Leonxlnx/earshot Spatial Sound Design (Scene Ambience + Frame-Synced Foley + Room Acoustics) */
+  soundDesign: CinemaSoundDesignSchema.optional(),
   // Audio-First Hydrated Timeline fields (populated automatically by Engine 4)
   audioPath: z.string().optional(),
   audioDurationSec: z.number().min(0).optional(),
@@ -153,6 +534,8 @@ export const CinemaShotSchema = z.object({
   /** Exact offset of voice relative to shot frame 0: positive = pause after cut, NEGATIVE = J-Cut audio lead before cut! */
   voiceOffsetSec: z.number().optional(),
   captions: z.array(CaptionChunkSchema).optional(),
+  /** Dedicated mobile-shaped Thai captions (max ~20 glyphs/phrase, 1-2 lines) for 9:16 TikTok/Reels */
+  captions9x16: z.array(CaptionChunkSchema).optional(),
   voiceEnvelope: z.array(z.number()).optional(),
 });
 
@@ -176,6 +559,8 @@ export const CinemaActorSchema = z.object({
   riveArtboard: z.string().optional(),
   /** Optional mapping from RigState / MouthViseme to Rive linear animation names */
   riveAnimationMap: z.record(z.string(), z.string()).optional(),
+  /** v6 Studio Anime Painted Layered Sprite Rig (Live2D-style cutout sprites with expression switching & procedural motion!) */
+  spriteRig: PaintedSpriteRigSchema.optional(),
 });
 
 export const ContinuityReportSchema = z.object({
@@ -186,15 +571,19 @@ export const ContinuityReportSchema = z.object({
 });
 
 export const CinemaProjectSchema = z.object({
-  engine: z.literal('2d-cinema-v2').default('2d-cinema-v2'),
+  engine: z.enum(['2d-cinema-v2', '2d-cinema-v3', '2d-drama-v4']).default('2d-drama-v4'),
   title: z.string().min(1),
   subtitle: z.string().default(''),
   slug: z.string().optional(),
   fps: z.number().int().min(24).max(60).default(24),
-  /** dynamic_3act crossfades Act 1 ambient -> Act 2 pulse -> Act 3 climax stems automatically! */
-  bgmMode: z.enum(['dynamic_3act', 'single_track']).default('dynamic_3act'),
+  /** earshot_adaptive = Earshot physical-instrument per-scene score; dynamic_3act = 3-act stems; single_track = 1 BGM */
+  bgmMode: z.enum(['dynamic_3act', 'single_track', 'earshot_adaptive']).default('dynamic_3act'),
   bgmTrack: CinemaBgmTrackSchema.default('cinema_thriller'),
   voice: z.string().default('th-TH-NiwatNeural'),
+  /** Optional genre hint for v4 Short Drama Director & BGM/Color defaults */
+  genre: z.enum(['thriller', 'satire_comedy', 'slice_of_life', 'romance', 'anime_action']).optional(),
+  // Optional Cinema v3 Visual Style Bible (locks art direction & Gemini ImageGen model)
+  visualStyle: CinemaVisualStyleSchema.optional(),
   // Optional Serialized Mini-Series Metadata (linked to Series Bible JSON)
   seriesId: z.string().optional(),
   episodeNumber: z.number().int().min(1).optional(),
@@ -209,6 +598,9 @@ export const CinemaProjectSchema = z.object({
       colorGradePreset: ColorGradePresetSchema.default('cyber_teal_orange'),
       heroActorId: z.string().optional(),
       setting: CinemaSettingSchema.default('cyber_alley'),
+      imagePrompt: z.string().optional(),
+      still16x9: z.string().optional(),
+      still9x16: z.string().optional(),
     })
     .optional(),
   actors: z.array(CinemaActorSchema).min(1),
@@ -219,6 +611,10 @@ export const CinemaProjectSchema = z.object({
 export type Layout9x16 = z.infer<typeof Layout9x16Schema>;
 export type Layout16x9 = z.infer<typeof Layout16x9Schema>;
 export type CameraMove = z.infer<typeof CameraMoveSchema>;
+export type CinemaOverlayEffect = z.infer<typeof CinemaOverlayEffectSchema>;
+export type CinemaVisualBeat = z.infer<typeof CinemaVisualBeatSchema>;
+export type CinemaShotType = z.infer<typeof CinemaShotTypeSchema>;
+export type CinemaVisualStyle = z.infer<typeof CinemaVisualStyleSchema>;
 export type ColorGradePreset = z.infer<typeof ColorGradePresetSchema>;
 export type RigState = z.infer<typeof RigStateSchema>;
 export type EyeDartTarget = z.infer<typeof EyeDartTargetSchema>;
@@ -233,6 +629,25 @@ export type CinemaShot = z.infer<typeof CinemaShotSchema>;
 export type CinemaActor = z.infer<typeof CinemaActorSchema>;
 export type ContinuityReport = z.infer<typeof ContinuityReportSchema>;
 export type CinemaProject = z.infer<typeof CinemaProjectSchema>;
+export type DramaSceneMode = z.infer<typeof DramaSceneModeSchema>;
+export type DramaTimeOfDay = z.infer<typeof DramaTimeOfDaySchema>;
+export type DramaWeather = z.infer<typeof DramaWeatherSchema>;
+export type DramaActorAngle = z.infer<typeof DramaActorAngleSchema>;
+export type DramaActorAction = z.infer<typeof DramaActorActionSchema>;
+export type DramaActorExpression = z.infer<typeof DramaActorExpressionSchema>;
+export type DramaHeldProp = z.infer<typeof DramaHeldPropSchema>;
+export type DramaAnimeFx = z.infer<typeof DramaAnimeFxSchema>;
+export type DramaStagedActor = z.infer<typeof DramaStagedActorSchema>;
+export type DramaInsertMessage = z.infer<typeof DramaInsertMessageSchema>;
+export type DramaPropInsert = z.infer<typeof DramaPropInsertSchema>;
+export type DramaTransitionIn = z.infer<typeof DramaTransitionInSchema>;
+export type DramaSakugaFx = z.infer<typeof DramaSakugaFxSchema>;
+export type DramaSubBeat = z.infer<typeof DramaSubBeatSchema>;
+export type PaintedSpriteRig = z.infer<typeof PaintedSpriteRigSchema>;
+export type DramaStage = z.infer<typeof DramaStageSchema>;
+export type AcousticSpace = z.infer<typeof AcousticSpaceSchema>;
+export type EarshotFoleyEvent = z.infer<typeof EarshotFoleyEventSchema>;
+export type CinemaSoundDesign = z.infer<typeof CinemaSoundDesignSchema>;
 
 /**
  * Production rule: Only enable costly multi-sample CameraMotionBlur on genuinely
@@ -261,13 +676,17 @@ export function getCinemaShotDurationInFrames(shot: CinemaShot, fps = 24): numbe
   if (shot.durationInFrames && shot.durationInFrames >= 12) {
     return shot.durationInFrames;
   }
+  const hasDialogue = Boolean(shot.audio.dialogueTh && shot.audio.dialogueTh.trim().length > 0);
+  if (!hasDialogue && shot.silentDurationSec) {
+    return Math.max(24, Math.ceil(shot.silentDurationSec * fps));
+  }
   const offset = shot.voiceOffsetSec ?? shot.performance.prePauseSec ?? 0.4;
   const post = shot.performance.postHoldSec ?? 1.0;
   const audioSec =
     shot.audioDurationSec ??
-    (shot.audio.dialogueTh && shot.audio.dialogueTh.trim().length > 0
-      ? Math.max(1.2, shot.audio.dialogueTh.trim().length / 11)
-      : 0.8);
+    (hasDialogue
+      ? Math.max(1.2, shot.audio.dialogueTh!.trim().length / 11)
+      : 1.6);
   return Math.max(24, Math.ceil((Math.max(-0.5, offset) + audioSec + post) * fps));
 }
 

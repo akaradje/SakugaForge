@@ -16,8 +16,10 @@ import {
   type CinemaShot,
 } from '../../shared/cinema-schema';
 import { FONT_HEADING } from '../fonts';
+import { DramaLivingStage } from '../drama/DramaLivingStage';
 import { CinemaCameraRig } from './CinemaCameraRig';
 import { CinemaCaptions } from './CinemaCaptions';
+import { CinemaIllustratedStage } from './CinemaIllustratedStage';
 import { COLOR_GRADE_PALETTES, CinemaLighting } from './CinemaLighting';
 
 export interface CinemaShotCompProps {
@@ -64,14 +66,30 @@ const ShotFrame: React.FC<{
   const prePauseFrames = Math.max(0, Math.round(voiceOffsetSec * fps));
   const startFromFrames = voiceOffsetSec < 0 ? Math.round(Math.abs(voiceOffsetSec) * fps) : 0;
 
+  const hasDramaStage = Boolean(shot.dramaStage);
+  const hasIllustratedPlates = Boolean(
+    !hasDramaStage &&
+      shot.visualBeats &&
+      shot.visualBeats.some((b) => b.kind !== 'vector_stage' && (b.still16x9 || b.still9x16))
+  );
+
+  // Use character-coded accent for speaker eyebrow clarity (e.g. cyan for Kin, amber for VELA-CORE)
+  const speakerAccent = primaryActor.accentColor || palette.subtitleAccent;
+
   return (
     <AbsoluteFill style={{ backgroundColor: '#03050A' }}>
-      {/* 2.5D 4-Plane Camera Rig + Conditional Motion Blur + Procedural Rig */}
-      <CinemaCameraRig
-        shot={shot}
-        primaryActor={primaryActor}
-        secondaryActor={secondaryActor}
-      />
+      {/* Engine v4: Hybrid 2D Short Drama Living Stage -> v3 Illustrated Stage -> v2 2.5D Vector Rig */}
+      {hasDramaStage ? (
+        <DramaLivingStage project={project} shot={shot} />
+      ) : hasIllustratedPlates ? (
+        <CinemaIllustratedStage shot={shot} primaryActor={primaryActor} />
+      ) : (
+        <CinemaCameraRig
+          shot={shot}
+          primaryActor={primaryActor}
+          secondaryActor={secondaryActor}
+        />
+      )}
 
       {/* Cinema Color Grading LUT, Rim Bloom, Vignette, Film Grain & Anamorphic Bars */}
       <CinemaLighting
@@ -80,36 +98,41 @@ const ShotFrame: React.FC<{
         vignetteStrength={shot.lighting.vignetteStrength}
         emotionalTension={shot.emotionalTension}
         isVertical={isVertical}
+        isIllustrated={hasIllustratedPlates || hasDramaStage}
       />
 
-      {/* Minimal Diegetic Cinema Slate / Location Note (TikTok Safe-Zone Compliant!) */}
-      {shot.hudNote && (
+      {/* Minimal Diegetic Cinema Slate / Location Note (Suppressed when v4 locationSlate owns top-left!) */}
+      {shot.hudNote && !shot.titleCard && !shot.dramaStage?.locationSlate && (
         <div
           style={{
             position: 'absolute',
-            top: isVertical ? 250 : 88,
-            left: isVertical ? 44 : 64,
+            top: isVertical ? 148 : 96,
+            left: isVertical ? 44 : 62,
             display: 'flex',
             alignItems: 'center',
-            gap: 12,
+            gap: 10,
             opacity: hudOpacity,
             pointerEvents: 'none',
+            padding: '6px 14px 6px 10px',
+            borderRadius: 8,
+            backgroundColor: hasIllustratedPlates ? 'rgba(3, 8, 16, 0.52)' : 'transparent',
+            backdropFilter: hasIllustratedPlates ? 'blur(5px)' : undefined,
           }}
         >
           <div
             style={{
-              width: 4,
-              height: 30,
+              width: 3.5,
+              height: 28,
               borderRadius: 2,
               backgroundColor: palette.rimLight,
-              boxShadow: `0 0 12px ${palette.rimLight}`,
+              boxShadow: `0 0 10px ${palette.rimLight}`,
             }}
           />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
             <span
               style={{
                 fontFamily: FONT_HEADING,
-                fontSize: isVertical ? 18 : 16,
+                fontSize: isVertical ? 15 : 14,
                 fontWeight: 700,
                 letterSpacing: '0.16em',
                 color: palette.rimLight,
@@ -120,11 +143,11 @@ const ShotFrame: React.FC<{
             <span
               style={{
                 fontFamily: FONT_HEADING,
-                fontSize: isVertical ? 23 : 20,
+                fontSize: isVertical ? 20 : 18,
                 fontWeight: 600,
                 letterSpacing: '0.08em',
                 color: '#F8FAFC',
-                textShadow: '0 2px 10px rgba(0,0,0,0.9)',
+                textShadow: '0 2px 10px rgba(0,0,0,0.95)',
               }}
             >
               {shot.hudNote}
@@ -133,12 +156,13 @@ const ShotFrame: React.FC<{
         </div>
       )}
 
-      {/* Frame-Driven Silky Thai Cinema Captions */}
+      {/* Frame-Driven Silky Thai Cinema Captions (dual-shaped for 16:9 & 9:16!) */}
       <CinemaCaptions
         dialogue={shot.audio.dialogueTh}
         captions={shot.captions}
+        captions9x16={shot.captions9x16}
         speakerName={primaryActor.name}
-        accentColor={palette.subtitleAccent}
+        accentColor={speakerAccent}
         prePauseSec={shot.performance.prePauseSec}
       />
 

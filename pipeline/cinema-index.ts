@@ -19,6 +19,7 @@ import {
   renderCinemaProject,
   type RenderCinemaResult,
 } from './cinema-renderer';
+import { hydrateCinemaVisuals } from './cinema-visuals';
 import { recordEpisodeIntoSeriesBible } from './series-manager';
 
 export interface CinemaPipelineEvent {
@@ -129,6 +130,25 @@ export async function runCinemaPipeline(
     `ล็อก Master Timeline เรียบร้อย: "${project.title}" (${project.shots.length} ช็อต | ${project.fps}fps)`
   );
 
+  const formats: VideoFormat[] =
+    options.formats && options.formats.length > 0 ? options.formats : ['9:16', '16:9'];
+
+  // ==================== STEP 1.5: ENGINE v3 HYBRID VISUAL HYDRATION ====================
+  const visualHydration = await hydrateCinemaVisuals(project, {
+    slug,
+    formats,
+    onProgress: (msg) => emit('agents', 1, 30, msg),
+  });
+  project = visualHydration.project;
+  if (visualHydration.totalBeats > 0) {
+    emit(
+      'agents',
+      1,
+      32,
+      `Hybrid Visual Plates พร้อมแล้ว (${visualHydration.cachedPlates} แคช | ${visualHydration.generatedPlates} สร้างใหม่ | ${visualHydration.totalBeats} คีย์บีต)`
+    );
+  }
+
   // ==================== STEP 2: ENGINE 4 (AUDIO-FIRST + FFMPEG SIDECHAIN -14 LUFS) ====================
   const audioMaster = await buildCinemaAudioMaster(project, {
     slug,
@@ -148,9 +168,7 @@ export async function runCinemaPipeline(
     `มาสเตอร์เสียงภาพยนตร์สำเร็จ (${audioMaster.totalDurationSec.toFixed(1)}s | Sidechain Ducking + -14 LUFS)`
   );
 
-  // ==================== STEP 3 & 4: ENGINES 2, 3 & 5 (2.5D RIG + CACHE + DUAL EXPORT) ====================
-  const formats: VideoFormat[] =
-    options.formats && options.formats.length > 0 ? options.formats : ['9:16', '16:9'];
+  // ==================== STEP 3 & 4: ENGINES 2, 3 & 5 (HYBRID STAGE + CACHE + DUAL EXPORT) ====================
 
   const render = await renderCinemaProject({
     slug,

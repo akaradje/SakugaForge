@@ -33,7 +33,7 @@ export const SeriesBibleSchema = z.object({
       'A24 neon noir mixed with Spider-Verse chiaroscuro lighting, high-contrast rim lights, dark cyber palettes'
     ),
   defaultFps: z.number().int().min(24).max(60).default(24),
-  defaultBgmMode: z.enum(['dynamic_3act', 'single_track']).default('dynamic_3act'),
+  defaultBgmMode: z.enum(['dynamic_3act', 'single_track', 'earshot_adaptive']).default('earshot_adaptive'),
   defaultBgmTrack: CinemaBgmTrackSchema.default('cinema_thriller'),
   defaultVoice: z.string().default('th-TH-NiwatNeural'),
   recurringActors: z.array(CinemaActorSchema).min(1),

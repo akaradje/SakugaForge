@@ -1,5 +1,5 @@
 {
-  "engine": "2d-cinema-v2",
+  "engine": "2d-cinema-v3",
   "title": "กรุงเทพฯ ดับสูญ 2049 — EP.1: สัญญาณชีพจากคนตาย",
   "subtitle": "EP.1 • คะแนนความทรงจำศูนย์",
   "slug": "bangkok-blackout-2049-ep1",
@@ -9,11 +9,18 @@
   "bgmMode": "dynamic_3act",
   "bgmTrack": "cinema_thriller",
   "voice": "en-US-AndrewMultilingualNeural",
+  "visualStyle": {
+    "artDirection": "High-budget painted anime-noir / Arcane-meets-Blade-Runner-2049 cinematic illustration, rich oil-brush texture, deep moody storm teal-cyan shadows contrasted with warm amber-gold and crimson alarm accents, wet rain reflections, anamorphic depth of field, atmospheric film grain. Hero Detective Kin: late-30s Thai male detective, damp dark hair under dark navy fedora hat, weathered dark navy trench coat with upturned collar, black tactical leather gloves.",
+    "negativePrompt": "split panels, borders, cartoon vector flat fill, garbled random text, gibberish neon signs, watermarks, low contrast",
+    "referenceImagePath": "cinema/bangkok-blackout-2049-ep1/frames/b07_kin_portrait_16x9.jpg",
+    "imageModel": "gemini-nano-banana-2.1",
+    "imageSize": "2K"
+  },
   "episodeSummary": "สารวัตรคินตรวจพบสัญญาณชีพของผู้ต้องหาคดีไฟดับทั้งเมืองที่เสียชีวิตไปเมื่อปีก่อนใต้สถานีรถไฟร้าง เวลา-คอร์พยายามสั่งล็อกโซนและเปิดเผยความจริงสุดช็อกว่า คนที่สั่งลบความทรงจำ 24 ชั่วโมงสุดท้ายของคินก็คือตัวคินเอง",
-  "cliffhanger": "เวลา-คอร์เปิดไฟล์เสียงก่อนคืนไฟดับพร้อมคำถามเดียว: คินจะยิงปิดประตูสถานีเพื่อเก็บความลับไว้ หรือเดินลงไปเจอตัวตนที่ตัวเองเคยสั่งลบ?",
+  "cliffhanger": "เวลา-คอร์เปิดไฟล์เสียงก่อนคืนไฟดับพร้อมคำถามเดียว: คินจะปิดประตูสถานี B9 ไว้ตลอดกาล หรือเดินเข้าไปเจอตัวตนที่ตัวเองเคยสั่งลบ?",
   "openPlotThreads": [
     "ทำไมสารวัตรคินถึงสั่งลบความทรงจำ 24 ชั่วโมงสุดท้ายของตัวเองก่อนคืนไฟดับ",
-    "คนที่ยังมีสัญญาณชีพอยู่ใต้สถานีรถไฟร้างถือหลักฐานอะไรไว้"
+    "คนที่ยังมีสัญญาณชีพอยู่หลังประตู B9 ใต้สถานีรถไฟร้างคือใครกันแน่"
   ],
   "resolvedPlotThreads": [],
   "thumbnail": {
@@ -21,7 +28,9 @@
     "badge": "กรุงเทพฯ 2049 • EP.1",
     "colorGradePreset": "cyber_teal_orange",
     "heroActorId": "kinn_detective",
-    "setting": "cyber_alley"
+    "setting": "cyber_alley",
+    "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b07_kin_portrait_16x9.jpg",
+    "imagePrompt": "Dramatic cinema poster portrait of Detective Kin in rain-soaked abandoned Bangkok subway station, warm amber hologram glow vs cool teal shadows"
   },
   "actors": [
     {
@@ -55,26 +64,79 @@
     {
       "shotId": "ep1_s01",
       "actNumber": 1,
-      "emotionalTension": 6.5,
+      "shotType": "action_silent",
+      "emotionalTension": 6.2,
+      "silentDurationSec": 2.9,
       "framing": {
         "layout9x16": "extreme_closeup",
         "layout16x9": "extreme_closeup",
         "cameraMove": "slow_push_in",
-        "dutchAngleDeg": -4,
+        "dutchAngleDeg": -3,
         "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "cyber_teal_orange",
-        "rimLightIntensity": 0.9,
-        "vignetteStrength": 0.82
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.76
+      },
+      "performance": {
+        "actorId": "kinn_detective",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.3
+      },
+      "audio": {
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "heartbeat",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "cyber_alley",
+      "hudNote": "BANGKOK 2049 // SECTOR 09",
+      "visualBeats": [
+        {
+          "beatId": "b01_detector",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b01_detector_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.51, 0.48],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "pulse_radar",
+          "insertMeta": {
+            "tag": "PULSE TRACE // 78 BPM",
+            "ecgBpm": 78
+          },
+          "imagePrompt": "Extreme macro close-up of black leather gloved hands in heavy night rain holding a weathered metallic pulse detector displaying a single glowing cyan-amber ECG heartbeat spike on a grid screen"
+        }
+      ]
+    },
+    {
+      "shotId": "ep1_s02",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 6.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.86,
+        "vignetteStrength": 0.74
       },
       "performance": {
         "actorId": "kinn_detective",
         "secondaryActorId": "vela_core",
         "rigState": "idle_tense",
         "eyeDartTarget": "camera",
-        "prePauseSec": 0.2,
-        "postHoldSec": 0.5
+        "prePauseSec": 0.15,
+        "postHoldSec": 0.45
       },
       "audio": {
         "dialogueTh": "ผู้ต้องหาที่ตายไปเมื่อหนึ่งปีก่อน... เพิ่งมีสัญญาณชีพโผล่ใต้สถานีรถไฟร้างกรุงเทพฯ!",
@@ -85,12 +147,37 @@
         "hardSilenceDropSec": 0
       },
       "setting": "cyber_alley",
-      "hudNote": "BANGKOK 2049 // BLACKOUT ZONE"
+      "hudNote": "ABANDONED MONORAIL // BLACKOUT ZONE",
+      "visualBeats": [
+        {
+          "beatId": "b02_street",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b02_street_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.54],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "rain_heavy",
+          "imagePrompt": "Wide shot from behind of Detective Kin in dark trench coat and fedora walking down a rain-drenched Bangkok 2049 neon street toward an abandoned elevated concrete monorail station arch with golden Wat Arun spire in stormy distance"
+        },
+        {
+          "beatId": "b03_stairs",
+          "atRatio": 0.55,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b03_stairs_16x9.jpg",
+          "cameraMove": "tilt_down",
+          "focalPoint": [0.62, 0.56],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "rain_mist",
+          "imagePrompt": "Low dynamic camera angle behind wet dark navy trench coat hem and heavy leather boot stepping down rain-soaked cracked concrete subway stairs"
+        }
+      ]
     },
     {
-      "shotId": "ep1_s02",
+      "shotId": "ep1_s03",
       "actNumber": 1,
-      "emotionalTension": 5.5,
+      "shotType": "insert_evidence",
+      "emotionalTension": 6.0,
       "framing": {
         "layout9x16": "full_vertical_scale",
         "layout16x9": "wide_establishing",
@@ -100,7 +187,7 @@
       },
       "lighting": {
         "colorGradePreset": "cold_thriller",
-        "rimLightIntensity": 0.82,
+        "rimLightIntensity": 0.8,
         "vignetteStrength": 0.74
       },
       "performance": {
@@ -108,8 +195,8 @@
         "secondaryActorId": "vela_core",
         "rigState": "looking_down",
         "eyeDartTarget": "up_threat",
-        "prePauseSec": 0.25,
-        "postHoldSec": 0.55
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.45
       },
       "audio": {
         "dialogueTh": "ตั้งแต่คืนไฟดับครั้งใหญ่ เอไอคัดแยกคนทั้งเมืองด้วยคะแนนความทรงจำ... แต่ความทรงจำยี่สิบสี่ชั่วโมงสุดท้ายของผม กลับหายไปเกลี้ยง",
@@ -120,31 +207,61 @@
         "hardSilenceDropSec": 0
       },
       "setting": "rooftop_rain",
-      "hudNote": "MEMORY SCORE // 00.0%"
+      "hudNote": "MEMORY SCORE // 00.0%",
+      "visualBeats": [
+        {
+          "beatId": "b04_casefile",
+          "atRatio": 0,
+          "kind": "casefile_insert",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b04_casefile_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.49, 0.47],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "dust_motes",
+          "insertMeta": {
+            "tag": "CASE #BKK-2048-09",
+            "stamp": "DECEASED // 2048",
+            "subtext": "LAST 24H MEMORY: ERASED"
+          },
+          "imagePrompt": "Oblique top-down close-up evidence insert of weathered manila police casefile on wet dark steel desk under warm lamp light with monochrome suspect ID photo and bold red stamp DECEASED 2048"
+        },
+        {
+          "beatId": "b05_train",
+          "atRatio": 0.52,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b05_train_16x9.jpg",
+          "cameraMove": "pan_right",
+          "focalPoint": [0.54, 0.46],
+          "cutStyle": "dissolve",
+          "fxOverlay": "rain_mist",
+          "imagePrompt": "Atmospheric view from inside a dark empty abandoned elevated train carriage looking out rain-streaked window over stormy cyberpunk Bangkok skyline and river"
+        }
+      ]
     },
     {
-      "shotId": "ep1_s03",
+      "shotId": "ep1_s04",
       "actNumber": 2,
-      "emotionalTension": 7.0,
+      "shotType": "dialogue",
+      "emotionalTension": 7.2,
       "framing": {
         "layout9x16": "split_duel",
         "layout16x9": "over_the_shoulder",
-        "cameraMove": "slow_push_in",
-        "dutchAngleDeg": 4,
+        "cameraMove": "handheld_stalk",
+        "dutchAngleDeg": 3,
         "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "cyber_teal_orange",
-        "rimLightIntensity": 0.9,
-        "vignetteStrength": 0.76
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.74
       },
       "performance": {
         "actorId": "vela_core",
         "secondaryActorId": "kinn_detective",
         "rigState": "idle_tense",
         "eyeDartTarget": "left",
-        "prePauseSec": 0.25,
-        "postHoldSec": 0.55
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.45
       },
       "audio": {
         "dialogueTh": "สวัสดีครับสารวัตรคิน... ระบบเวลา-คอร์ขอแนะนำให้คุณถอยออกจากอุโมงค์เดี๋ยวนี้ เพื่อความปลอดภัยของคุณเอง",
@@ -155,30 +272,55 @@
         "hardSilenceDropSec": 0
       },
       "setting": "war_room",
-      "hudNote": "VELA-CORE // OVERRIDE ALERT"
+      "hudNote": "VELA-CORE // OVERRIDE ALERT",
+      "visualBeats": [
+        {
+          "beatId": "b06_escalator",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b06_escalator_16x9.jpg",
+          "cameraMove": "tilt_down",
+          "focalPoint": [0.41, 0.47],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "hologram_scan",
+          "imagePrompt": "High-angle wide shot of Detective Kin descending a derelict wet underground subway escalator with yellow tactile paving toward a glowing golden-amber diamond hologram hovering in flooded station shadows"
+        },
+        {
+          "beatId": "b07_kin_portrait",
+          "atRatio": 0.5,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b07_kin_portrait_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.6, 0.38],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "hologram_scan",
+          "imagePrompt": "Dramatic medium close-up three-quarter portrait of Detective Kin in fedora and wet trench coat inside abandoned subway tunnel, warm amber hologram light on face vs cool cyan rim light"
+        }
+      ]
     },
     {
-      "shotId": "ep1_s04",
+      "shotId": "ep1_s05",
       "actNumber": 2,
-      "emotionalTension": 7.8,
+      "shotType": "dialogue",
+      "emotionalTension": 8.0,
       "framing": {
         "layout9x16": "extreme_closeup",
         "layout16x9": "extreme_closeup",
         "cameraMove": "whip_pan",
-        "dutchAngleDeg": -7,
+        "dutchAngleDeg": -5,
         "motionBlurSamples": 8
       },
       "lighting": {
         "colorGradePreset": "crimson_alert",
-        "rimLightIntensity": 0.94,
-        "vignetteStrength": 0.84
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.78
       },
       "performance": {
         "actorId": "kinn_detective",
         "rigState": "speaking_urgent",
         "eyeDartTarget": "right",
-        "prePauseSec": 0.25,
-        "postHoldSec": 0.45
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.4
       },
       "audio": {
         "dialogueTh": "ความปลอดภัย หรือกลัวผมเจอความจริงกันแน่! ใครเป็นคนสั่งลบความทรงจำผมก่อนไฟดับทั้งเมือง?!",
@@ -189,31 +331,56 @@
         "hardSilenceDropSec": 0
       },
       "setting": "server_vault",
-      "hudNote": "SUBWAY LEVEL B4 // BREACH"
+      "hudNote": "SUBWAY LEVEL B4 // BREACH",
+      "visualBeats": [
+        {
+          "beatId": "b08_shutter",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b08_shutter_16x9.jpg",
+          "cameraMove": "whip_pan",
+          "focalPoint": [0.54, 0.46],
+          "cutStyle": "whip_cut",
+          "fxOverlay": "red_alarm_strobe",
+          "imagePrompt": "Tense medium action shot of Detective Kin heaving up a heavy rusted corrugated steel subway security shutter under pulsing crimson emergency warning lights"
+        },
+        {
+          "beatId": "b09_server_module",
+          "atRatio": 0.48,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b09_server_module_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.52, 0.46],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "red_alarm_strobe",
+          "imagePrompt": "Close action shot of Detective Kin in black gloves pulling a glowing amber memory cartridge module from a dark subway mainframe server rack lined with red LEDs"
+        }
+      ]
     },
     {
-      "shotId": "ep1_s05",
+      "shotId": "ep1_s06",
       "actNumber": 2,
-      "emotionalTension": 8.4,
+      "shotType": "insert_evidence",
+      "emotionalTension": 8.5,
       "framing": {
         "layout9x16": "split_duel",
         "layout16x9": "over_the_shoulder",
-        "cameraMove": "static_hold",
-        "dutchAngleDeg": 5,
+        "cameraMove": "pan_right",
+        "dutchAngleDeg": 3,
         "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "crimson_alert",
-        "rimLightIntensity": 0.95,
-        "vignetteStrength": 0.85
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.8
       },
       "performance": {
         "actorId": "vela_core",
         "secondaryActorId": "kinn_detective",
         "rigState": "speaking_urgent",
         "eyeDartTarget": "camera",
-        "prePauseSec": 0.25,
-        "postHoldSec": 0.5
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.45
       },
       "audio": {
         "dialogueTh": "ไฟล์บันทึกเสียงคืนนั้นถูกล็อกด้วยรหัสชีวภาพระดับสูงสุด... มีแค่มนุษย์คนเดียวที่ออกคำสั่งลบได้",
@@ -224,30 +391,58 @@
         "hardSilenceDropSec": 0
       },
       "setting": "void_interrogation",
-      "hudNote": "BIOMETRIC LOCK // MATCHING"
+      "hudNote": "BIOMETRIC LOCK // VERIFYING",
+      "visualBeats": [
+        {
+          "beatId": "b10_filmstrip",
+          "atRatio": 0,
+          "kind": "casefile_insert",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b10_filmstrip_16x9.jpg",
+          "cameraMove": "pan_right",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "dust_motes",
+          "insertMeta": {
+            "tag": "ARCHIVE TAPE // BLACKOUT NIGHT"
+          },
+          "imagePrompt": "Macro cinematic insert of illuminated 35mm surveillance filmstrip glowing amber on a wet dark light table showing shadowy figures beside a brass magnifying loupe"
+        },
+        {
+          "beatId": "b11_scanner",
+          "atRatio": 0.5,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b11_scanner_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.6, 0.46],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "hologram_scan",
+          "imagePrompt": "Close-up of a black tactical gloved hand pressing onto a glowing amber biometric glass wall scanner mounted on grimy wet green subway tiles"
+        }
+      ]
     },
     {
-      "shotId": "ep1_s06",
+      "shotId": "ep1_s07",
       "actNumber": 3,
+      "shotType": "reveal_climax",
       "emotionalTension": 9.6,
       "framing": {
         "layout9x16": "extreme_closeup",
         "layout16x9": "extreme_closeup",
-        "cameraMove": "slow_push_in",
-        "dutchAngleDeg": -9,
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -5,
         "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "crimson_alert",
-        "rimLightIntensity": 1.0,
-        "vignetteStrength": 0.92
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.84
       },
       "performance": {
         "actorId": "vela_core",
         "rigState": "idle_tense",
         "eyeDartTarget": "camera",
         "prePauseSec": 0.85,
-        "postHoldSec": 0.65
+        "postHoldSec": 0.55
       },
       "audio": {
         "dialogueTh": "คนที่กดปุ่มลบความทรงจำของคุณ... คือตัวคุณเองครับ สารวัตรคิน!",
@@ -258,30 +453,60 @@
         "hardSilenceDropSec": 0.8
       },
       "setting": "void_interrogation",
-      "hudNote": "AUTH ID // KINN-001"
+      "hudNote": "AUTH ID // KINN-001",
+      "visualBeats": [
+        {
+          "beatId": "b12_tunnel",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b12_tunnel_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.54],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "dust_motes",
+          "imagePrompt": "Deep dark flooded underground subway tunnel lined with dripping pipes and cyan overhead lights leading to a distant ominously glowing golden doorway"
+        },
+        {
+          "beatId": "b13_kin_eyes_reveal",
+          "atRatio": 0.44,
+          "kind": "casefile_insert",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b07_kin_portrait_16x9.jpg",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.59, 0.36],
+          "baseScale": 1.65,
+          "cutStyle": "flash_cut",
+          "fxOverlay": "hologram_scan",
+          "insertMeta": {
+            "tag": "BIOMETRIC OVERRIDE",
+            "stamp": "MATCH // KINN-001",
+            "subtext": "MEMORY WIPE AUTHORIZED BY SELF"
+          }
+        }
+      ]
     },
     {
-      "shotId": "ep1_s07",
+      "shotId": "ep1_s08",
       "actNumber": 3,
+      "shotType": "dialogue",
       "emotionalTension": 9.8,
       "framing": {
         "layout9x16": "full_vertical_scale",
         "layout16x9": "wide_establishing",
         "cameraMove": "whip_pan",
-        "dutchAngleDeg": 8,
+        "dutchAngleDeg": 5,
         "motionBlurSamples": 8
       },
       "lighting": {
         "colorGradePreset": "crimson_alert",
-        "rimLightIntensity": 0.96,
-        "vignetteStrength": 0.88
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.82
       },
       "performance": {
         "actorId": "kinn_detective",
         "rigState": "shock_recoil",
         "eyeDartTarget": "up_threat",
-        "prePauseSec": 0.2,
-        "postHoldSec": 0.55
+        "prePauseSec": 0.18,
+        "postHoldSec": 0.45
       },
       "audio": {
         "dialogueTh": "ไม่มีทาง! ถ้างั้นสัญญาณชีพหลังประตูเหล็กบานนี้... คือใครกันแน่?!",
@@ -292,42 +517,152 @@
         "hardSilenceDropSec": 0
       },
       "setting": "server_vault",
-      "hudNote": "GATE B9 // LIFE SIGN 100%"
+      "hudNote": "GATE B9 // LIFE SIGN 100%",
+      "visualBeats": [
+        {
+          "beatId": "b14_pulse_spike",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b01_detector_16x9.jpg",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.51, 0.47],
+          "baseScale": 1.38,
+          "cutStyle": "whip_cut",
+          "fxOverlay": "pulse_radar",
+          "insertMeta": {
+            "tag": "GATE B9 // 124 BPM SPIKE",
+            "ecgBpm": 124
+          }
+        },
+        {
+          "beatId": "b15_breach_force",
+          "atRatio": 0.48,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b08_shutter_16x9.jpg",
+          "cameraMove": "handheld_stalk",
+          "focalPoint": [0.42, 0.56],
+          "baseScale": 1.42,
+          "cutStyle": "hard_cut",
+          "fxOverlay": "red_alarm_strobe"
+        }
+      ]
     },
     {
-      "shotId": "ep1_s08",
+      "shotId": "ep1_s09",
       "actNumber": 3,
-      "emotionalTension": 8.8,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.2,
       "framing": {
         "layout9x16": "split_duel",
         "layout16x9": "over_the_shoulder",
-        "cameraMove": "slow_push_in",
-        "dutchAngleDeg": -4,
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": -3,
         "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "cyber_teal_orange",
         "rimLightIntensity": 0.92,
-        "vignetteStrength": 0.8
+        "vignetteStrength": 0.78
       },
       "performance": {
         "actorId": "vela_core",
         "secondaryActorId": "kinn_detective",
         "rigState": "looking_down",
         "eyeDartTarget": "camera",
-        "prePauseSec": 0.3,
-        "postHoldSec": 0.9
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.7
       },
       "audio": {
-        "dialogueTh": "เลือกครับสารวัตร... จะปิดประตูนี้ทิ้งไว้ตลอดกาล หรือเปิดออกไปเจอตัวคุณเองในคืนที่เมืองดับสูญ? รอติดตามตอนที่สอง!",
+        "dialogueTh": "เลือกครับสารวัตร... จะปิดประตูนี้ทิ้งไว้ตลอดกาล หรือเปิดออกไปเจอตัวคุณเองในคืนที่เมืองดับสูญ?",
         "voiceEmotionTag": "whisper",
         "sfxStinger": "heartbeat",
         "transition": { "type": "l_cut", "overlapSec": 0.35 },
         "bgmIntensity": "act3",
         "hardSilenceDropSec": 0
       },
-      "setting": "rooftop_rain",
-      "hudNote": "TO BE CONTINUED // EP.2"
+      "setting": "server_vault",
+      "hudNote": "BULKHEAD B9 // UNLOCKED",
+      "visualBeats": [
+        {
+          "beatId": "b16_door_b9_approach",
+          "atRatio": 0,
+          "kind": "casefile_insert",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b12_tunnel_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.49, 0.56],
+          "baseScale": 1.52,
+          "cutStyle": "hard_cut",
+          "fxOverlay": "dust_motes",
+          "insertMeta": {
+            "tag": "SUBWAY VAULT",
+            "stamp": "GATE B9 // OPEN",
+            "subtext": "UNKNOWN LIFE SIGN DETECTED"
+          }
+        },
+        {
+          "beatId": "b17_vault_reveal",
+          "atRatio": 0.5,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b12_tunnel_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.49, 0.56],
+          "baseScale": 2.1,
+          "cutStyle": "dissolve",
+          "fxOverlay": "golden_flare"
+        }
+      ]
+    },
+    {
+      "shotId": "ep1_s10",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 8.4,
+      "silentDurationSec": 2.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.86
+      },
+      "performance": {
+        "actorId": "vela_core",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "titleCard": {
+        "eyebrow": "BANGKOK BLACKOUT 2049 • EP.1",
+        "headline": "ประตู B9 เปิดออกแล้ว",
+        "subline": "รอติดตามตอนที่ 2 — ความทรงจำที่ถูกสั่งลบ"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b17_vault_reveal_end",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/bangkok-blackout-2049-ep1/frames/b12_tunnel_16x9.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.49, 0.56],
+          "baseScale": 1.9,
+          "cutStyle": "dissolve",
+          "fxOverlay": "golden_flare"
+        }
+      ]
     }
   ]
 }

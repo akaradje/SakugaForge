@@ -6,6 +6,11 @@ import { promisify } from 'node:util';
 import ffmpegStatic from 'ffmpeg-static';
 import { alignSceneAudio, analyzeAudioWaveform } from '../connectors/aligner';
 import {
+  measureMasterAudioWithEarshot,
+  synthesizeEarshotBatch,
+  type EarshotSoundJob,
+} from '../connectors/earshot';
+import {
   buildKineticCaptions,
   createTTSProvider,
   probeAudioDuration,
@@ -14,6 +19,7 @@ import {
   type TTSResultItem,
 } from '../connectors/tts';
 import type {
+  AcousticSpace,
   BgmIntensity,
   CinemaActor,
   CinemaProject,
@@ -29,6 +35,8 @@ export interface CinemaAudioMasterResult {
   audioDir: string;
   voiceMasterPath: string;
   bgmScorePath: string;
+  ambienceBedPath?: string;
+  foleyLayerPath?: string;
   sfxLayerPath: string;
   masterAudioPath: string;
   totalDurationSec: number;
@@ -47,6 +55,14 @@ export interface CinemaAudioMasterResult {
   jCutCount: number;
   lCutCount: number;
   silenceDropCount: number;
+  earshotStats?: {
+    available: boolean;
+    generated: number;
+    cached: number;
+    foleyPlaced: number;
+    ambienceSpans: number;
+    auditLufs?: number;
+  };
   cachedMaster: boolean;
 }
 
@@ -99,6 +115,37 @@ const EMOTION_SPEECH_CONFIG: Record<
     directive:
       'Speak with explosive emotional climax power, forceful urgent projection, dramatic shock and confrontation',
   },
+  sarcastic: {
+    delivery: 'playful_quip',
+    rateDelta: 1,
+    pitchDelta: 0,
+    directive:
+      'Speak in a witty, dry sarcastic Thai comedy-drama tone with crisp comedic timing and subtle smugness',
+  },
+  panicked: {
+    delivery: 'hook_intense',
+    rateDelta: 10,
+    pitchDelta: 2,
+    directive:
+      'Speak in flustered comedic panic, slightly rushed breathless Thai dialogue like an overworked employee in shock',
+  },
+  deadpan: {
+    delivery: 'serious_dramatic',
+    rateDelta: -4,
+    pitchDelta: -1,
+    directive:
+      'Speak in utterly exhausted flat deadpan Thai monotone, drained soul energy, comedic understatement',
+  },
+};
+
+const ACOUSTIC_SPACE_FILTERS: Record<AcousticSpace, string> = {
+  studio_clean: '',
+  office_room: ',aecho=0.85:0.75:16:0.10',
+  cafe_warm: ',equalizer=f=240:t=q:w=1.2:g=1.8,aecho=0.85:0.78:24:0.13',
+  street_outdoor: ',highpass=f=115',
+  tunnel_echo: ',highpass=f=120,aecho=0.8:0.86:72|136:0.30|0.16',
+  phone_speaker: ',highpass=f=320,lowpass=f=3400,acompressor=threshold=-20dB:ratio=4',
+  inner_monologue: ',highpass=f=90,lowpass=f=6800,aecho=0.82:0.88:52|104:0.22|0.12',
 };
 
 const ACTOR_VOICE_MAP: Record<
@@ -432,8 +479,9 @@ export async function buildCinemaAudioMaster(
 
   const shotTimings: CinemaAudioMasterResult['shotTimings'] = [];
   const rawCaptionsByShot = new Map<string, CaptionChunk[]>();
+  const rawCaptions9x16ByShot = new Map<string, CaptionChunk[]>();
 
-  // First extract base captions & waveform envelopes for every voiced shot
+  // First extract base captions (both 16:9 cinema & 9:16 mobile shaped!) & waveform envelopes for every voiced shot
   for (let i = 0; i < cloned.shots.length; i++) {
     const shot = cloned.shots[i];
     const res = resolvedResults.get(shot.shotId);
@@ -442,6 +490,7 @@ export async function buildCinemaAudioMaster(
       shot.audioPath = '';
       shot.audioDurationSec = 0;
       shot.captions = [];
+      shot.captions9x16 = [];
       shot.voiceEnvelope = [];
       continue;
     }
@@ -460,15 +509,29 @@ export async function buildCinemaAudioMaster(
           isVertical: false,
         })
       );
+      rawCaptions9x16ByShot.set(
+        shot.shotId,
+        buildKineticCaptions(dialogue, res.duration, res.timings, {
+          isCinemaMode: true,
+          isVertical: true,
+        })
+      );
     } else {
-      const aligned = await alignSceneAudio(res.output, dialogue, {
+      const aligned16 = await alignSceneAudio(res.output, dialogue, {
         fps,
         isCinemaMode: true,
         isVertical: false,
         useGeminiTranscribe: false,
       });
-      rawCaptionsByShot.set(shot.shotId, aligned.captions);
-      shot.voiceEnvelope = aligned.voiceEnvelope;
+      const aligned9 = await alignSceneAudio(res.output, dialogue, {
+        fps,
+        isCinemaMode: true,
+        isVertical: true,
+        useGeminiTranscribe: false,
+      });
+      rawCaptionsByShot.set(shot.shotId, aligned16.captions);
+      rawCaptions9x16ByShot.set(shot.shotId, aligned9.captions);
+      shot.voiceEnvelope = aligned16.voiceEnvelope;
     }
   }
 
@@ -532,11 +595,11 @@ export async function buildCinemaAudioMaster(
       );
     }
 
-    // 3) Compute exact frame-locked visual duration for this shot
+    // 3) Compute exact frame-locked visual duration for this shot (respecting silentDurationSec for wordless action/insert beats!)
     const rawVisualSec =
       voiceDur > 0
         ? Math.max(1.0, voiceOffsetSec + voiceDur + postHold - lCutTrimSec)
-        : Math.max(1.0, prePause + postHold);
+        : Math.max(1.0, shot.silentDurationSec ?? prePause + postHold);
 
     const durationInFrames = Math.max(24, Math.ceil(rawVisualSec * fps));
     const durationSec = durationInFrames / fps;
@@ -561,11 +624,13 @@ export async function buildCinemaAudioMaster(
       }
     }
 
-    // Hydrate shot with exact voiceOffsetSec & synchronized captions
+    // Hydrate shot with exact voiceOffsetSec & dual-shaped synchronized captions (16:9 & 9:16)
     shot.voiceOffsetSec = voiceOffsetSec;
     shot.durationInFrames = durationInFrames;
     const baseCaps = rawCaptionsByShot.get(shot.shotId) || [];
+    const baseCaps9x16 = rawCaptions9x16ByShot.get(shot.shotId) || baseCaps;
     shot.captions = offsetCaptions(baseCaps, voiceOffsetSec);
+    shot.captions9x16 = offsetCaptions(baseCaps9x16, voiceOffsetSec);
 
     shotTimings.push({
       shotId: shot.shotId,
@@ -590,19 +655,80 @@ export async function buildCinemaAudioMaster(
 
   const voiceMasterPath = path.join(outputAudioDir, 'voice_master.wav');
   const bgmScorePath = path.join(outputAudioDir, 'bgm_score.wav');
+  const ambienceBedPath = path.join(outputAudioDir, 'ambience_bed.wav');
+  const foleyLayerPath = path.join(outputAudioDir, 'foley_layer.wav');
   const sfxLayerPath = path.join(outputAudioDir, 'sfx_layer.wav');
   const masterAudioPath = path.join(outputAudioDir, 'episode_audio_master.m4a');
   const masterHashPath = path.join(outputAudioDir, 'audio_master_hash.txt');
 
-  // Content hash of all audio inputs + J-Cut/L-Cut offsets + 3-Act stems + Silence Drops
+  // ==================== EARSHOT BATCH SOUND DESIGN SYNTHESIS (BGM + AMBIENCE + FOLEY + STINGERS) ====================
+  const earshotJobs: EarshotSoundJob[] = [];
+  for (let i = 0; i < cloned.shots.length; i++) {
+    const shot = cloned.shots[i];
+    const sd = shot.soundDesign;
+    if (!sd) continue;
+
+    if (sd.ambiencePrompt?.trim() || sd.ambienceSoundId?.trim()) {
+      earshotJobs.push({
+        id: `amb_${shot.shotId}`,
+        want: sd.ambiencePrompt?.trim() || sd.ambienceSoundId!.trim(),
+        sound: sd.ambienceSoundId?.trim() || undefined,
+        dur: 10.0,
+        loop: true,
+        lufs: -20,
+        seed: 0, // Shared deterministic seed so contiguous shots merge into one seamless ambience bed!
+      });
+    }
+    if (sd.bgmPrompt?.trim() || sd.bgmSoundId?.trim()) {
+      earshotJobs.push({
+        id: `bgm_${shot.shotId}`,
+        want: sd.bgmPrompt?.trim() || sd.bgmSoundId!.trim(),
+        sound: sd.bgmSoundId?.trim() || undefined,
+        dur: 16.0,
+        loop: true,
+        lufs: -18,
+        seed: 0,
+      });
+    }
+    if (sd.stingerPrompt?.trim() || sd.stingerSoundId?.trim()) {
+      earshotJobs.push({
+        id: `stinger_${shot.shotId}`,
+        want: sd.stingerPrompt?.trim() || sd.stingerSoundId!.trim(),
+        sound: sd.stingerSoundId?.trim() || undefined,
+        lufs: -14,
+        seed: i + 11,
+      });
+    }
+    for (let fIdx = 0; fIdx < (sd.foleyEvents || []).length; fIdx++) {
+      const ev = sd.foleyEvents[fIdx];
+      earshotJobs.push({
+        id: `foley_${shot.shotId}_${ev.id}_${fIdx}`,
+        want: ev.prompt.trim(),
+        sound: ev.soundId?.trim() || undefined,
+        dur: ev.maxDurationSec,
+        lufs: -15,
+        seed: i * 7 + fIdx,
+      });
+    }
+  }
+
+  const earshotBatch =
+    earshotJobs.length > 0
+      ? await synthesizeEarshotBatch(earshotJobs, {
+          onProgress: (msg) => options.onProgress?.('stems', msg),
+        })
+      : { available: true, generatedCount: 0, cachedCount: 0, results: new Map() };
+
+  // Content hash of all audio inputs + J-Cut/L-Cut offsets + 3-Act stems + Earshot Foley/Ambience + Silence Drops
   const masterSignature = crypto
     .createHash('sha256')
     .update(
       JSON.stringify({
-        v: '2.2-hollywood-jcut-3act',
+        v: '5.0-earshot-adaptive-bgm',
         bgmMode: cloned.bgmMode || 'dynamic_3act',
         bgmTrack: cloned.bgmTrack,
         totalDurationSec,
+        earshotAvailable: earshotBatch.available,
         shots: cloned.shots.map((s, idx) => ({
           id: s.shotId,
           act: s.actNumber,
@@ -611,6 +737,7 @@ export async function buildCinemaAudioMaster(
           bgmIntensity: s.audio.bgmIntensity,
           silenceDrop: shotTimings[idx].silenceDropWindow,
           sfxStinger: s.audio.sfxStinger,
+          soundDesign: s.soundDesign,
           audioHash: s.audioPath
             ? hashFileSha256(path.resolve(process.cwd(), 'public', s.audioPath))
             : 'silent',
@@ -626,13 +753,15 @@ export async function buildCinemaAudioMaster(
   ) {
     options.onProgress?.(
       'mastering',
-      `FFmpeg Cinema Master ตรงกับแคช (${totalDurationSec.toFixed(2)}s | J-Cut:${jCutCount} | SilenceDrop:${silenceDropCount} | -14 LUFS)`
+      `FFmpeg 5-Stem Cinema Master ตรงกับแคช (${totalDurationSec.toFixed(2)}s | J-Cut:${jCutCount} | SilenceDrop:${silenceDropCount} | -14 LUFS)`
     );
     return {
       project: cloned,
       audioDir: outputAudioDir,
       voiceMasterPath,
       bgmScorePath,
+      ambienceBedPath,
+      foleyLayerPath,
       sfxLayerPath,
       masterAudioPath,
       totalDurationSec,
@@ -641,17 +770,24 @@ export async function buildCinemaAudioMaster(
       jCutCount,
       lCutCount,
       silenceDropCount,
+      earshotStats: {
+        available: earshotBatch.available,
+        generated: earshotBatch.generatedCount,
+        cached: earshotBatch.cachedCount,
+        foleyPlaced: earshotJobs.filter((j) => j.id.startsWith('foley_')).length,
+        ambienceSpans: earshotJobs.filter((j) => j.id.startsWith('amb_')).length,
+      },
       cachedMaster: true,
     };
   }
 
-  // ==================== STEM 1: voice_master.wav (with J-Cut & L-Cut Cross-Shot Overlaps!) ====================
+  // ==================== STEM 1: voice_master.wav (J-Cut/L-Cut + Spatial Room Acoustics!) ====================
   options.onProgress?.(
     'stems',
-    `กำลังประกอบ 3 แทร็กภาพยนตร์ (J-Cut:${jCutCount}, L-Cut:${lCutCount}, Dynamic 3-Act BGM, SilenceDrop:${silenceDropCount})...`
+    `กำลังประกอบ 5 แทร็กภาพยนตร์ (Dialogue + Earshot Ambience + Earshot Foley + Stingers + BGM)...`
   );
 
-  const voiceInputs: Array<{ file: string; delayMs: number }> = [];
+  const voiceInputs: Array<{ file: string; delayMs: number; acousticSpace: AcousticSpace }> = [];
   for (let i = 0; i < cloned.shots.length; i++) {
     const shot = cloned.shots[i];
     if (!shot.audioPath) continue;
@@ -660,6 +796,7 @@ export async function buildCinemaAudioMaster(
       voiceInputs.push({
         file: absVoice,
         delayMs: Math.max(0, Math.round(shotTimings[i].voiceStartSec * 1000)),
+        acousticSpace: shot.soundDesign?.acousticSpace || 'studio_clean',
       });
     }
   }
@@ -689,8 +826,9 @@ export async function buildCinemaAudioMaster(
     voiceInputs.forEach((v, idx) => {
       const inIdx = idx + 1;
       args.push('-i', v.file);
+      const roomFx = ACOUSTIC_SPACE_FILTERS[v.acousticSpace] || '';
       filters.push(
-        `[${inIdx}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${v.delayMs}|${v.delayMs}[v${inIdx}]`
+        `[${inIdx}:a]aresample=48000,aformat=channel_layouts=stereo${roomFx},adelay=${v.delayMs}|${v.delayMs}[v${inIdx}]`
       );
       mixInputs.push(`[v${inIdx}]`);
     });
@@ -726,8 +864,12 @@ export async function buildCinemaAudioMaster(
       return `volume=enable='between(t,${w.startSec.toFixed(3)},${w.endSec.toFixed(3)})':volume=0`;
     });
 
-  if (bgmMode === 'dynamic_3act') {
-    // Group contiguous shots sharing the same Act music stem, preserving exact 120 BPM phase via `-ss`
+  const hasEarshotBgm = cloned.shots.some(
+    (s) => Boolean(earshotBatch.results.get(`bgm_${s.shotId}`)?.ok)
+  );
+
+  if (bgmMode === 'dynamic_3act' || bgmMode === 'earshot_adaptive' || hasEarshotBgm) {
+    // Group contiguous shots sharing the same Act or Earshot physical-instrument BGM stem!
     interface ActSpan {
       stemPath: string;
       startSec: number;
@@ -737,7 +879,11 @@ export async function buildCinemaAudioMaster(
     for (let i = 0; i < cloned.shots.length; i++) {
       const shot = cloned.shots[i];
       const timing = shotTimings[i];
-      const stemPath = resolveStemTrackForShot(shot, cloned.bgmTrack);
+      const earshotBgm = earshotBatch.results.get(`bgm_${shot.shotId}`);
+      const stemPath =
+        earshotBgm?.ok && earshotBgm.file
+          ? earshotBgm.file
+          : resolveStemTrackForShot(shot, cloned.bgmTrack);
       const spanEnd = timing.startSec + timing.durationSec;
       const last = spans[spans.length - 1];
       if (last && last.stemPath === stemPath) {
@@ -875,10 +1021,197 @@ export async function buildCinemaAudioMaster(
     );
   }
 
-  // ==================== STEM 3: sfx_layer.wav ====================
+  // ==================== STEM 3: ambience_bed.wav (Earshot Continuous Scene Atmosphere!) ====================
+  interface AmbienceSpan {
+    file: string;
+    startSec: number;
+    endSec: number;
+    volume: number;
+  }
+  const ambSpans: AmbienceSpan[] = [];
+  for (let i = 0; i < cloned.shots.length; i++) {
+    const shot = cloned.shots[i];
+    const timing = shotTimings[i];
+    const renderedAmb = earshotBatch.results.get(`amb_${shot.shotId}`);
+    if (!renderedAmb?.ok || !renderedAmb.file) continue;
+
+    const spanEnd = timing.startSec + timing.durationSec;
+    const vol = shot.soundDesign?.ambienceVolume ?? 0.24;
+    const last = ambSpans[ambSpans.length - 1];
+    if (last && last.file === renderedAmb.file && Math.abs(last.endSec - timing.startSec) < 0.08) {
+      last.endSec = spanEnd;
+      last.volume = Math.max(last.volume, vol);
+    } else {
+      ambSpans.push({
+        file: renderedAmb.file,
+        startSec: timing.startSec,
+        endSec: spanEnd,
+        volume: vol,
+      });
+    }
+  }
+
+  if (ambSpans.length === 0) {
+    await execFileAsync(ffmpegPath, [
+      '-y',
+      '-f',
+      'lavfi',
+      '-i',
+      `anullsrc=r=48000:cl=stereo:d=${totalDurationSec}`,
+      '-c:a',
+      'pcm_s16le',
+      ambienceBedPath,
+    ]);
+  } else {
+    const args: string[] = [
+      '-y',
+      '-f',
+      'lavfi',
+      '-i',
+      `anullsrc=r=48000:cl=stereo:d=${totalDurationSec}`,
+    ];
+    const filters: string[] = [];
+    const mixInputs: string[] = ['[0:a]'];
+
+    ambSpans.forEach((span, idx) => {
+      const inIdx = idx + 1;
+      const spanDur = Math.max(0.4, span.endSec - span.startSec);
+      const fadeD = Math.min(0.35, spanDur * 0.25);
+      const fadeOutSt = Math.max(0, spanDur - fadeD);
+      const delayMs = Math.max(0, Math.round(span.startSec * 1000));
+      args.push('-stream_loop', '-1', '-t', spanDur.toFixed(3), '-i', span.file);
+      filters.push(
+        `[${inIdx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${span.volume.toFixed(3)},afade=t=in:st=0:d=${fadeD.toFixed(3)},afade=t=out:st=${fadeOutSt.toFixed(3)}:d=${fadeD.toFixed(3)},adelay=${delayMs}|${delayMs}[amb${inIdx}]`
+      );
+      mixInputs.push(`[amb${inIdx}]`);
+    });
+
+    filters.push(
+      `${mixInputs.join('')}amix=inputs=${mixInputs.length}:duration=first:normalize=0:dropout_transition=0,atrim=0:${totalDurationSec}[amb_out]`
+    );
+
+    args.push(
+      '-filter_complex',
+      filters.join(';'),
+      '-map',
+      '[amb_out]',
+      '-c:a',
+      'pcm_s16le',
+      '-ar',
+      '48000',
+      '-ac',
+      '2',
+      ambienceBedPath
+    );
+    await execFileAsync(ffmpegPath, args, { maxBuffer: 20 * 1024 * 1024 });
+  }
+
+  // ==================== STEM 4: foley_layer.wav (Frame-Synced Earshot Diegetic Foley!) ====================
+  const foleyInputs: Array<{ file: string; delayMs: number; gain: number; maxDur?: number }> = [];
+  for (let i = 0; i < cloned.shots.length; i++) {
+    const shot = cloned.shots[i];
+    const timing = shotTimings[i];
+    const events = shot.soundDesign?.foleyEvents || [];
+    for (let fIdx = 0; fIdx < events.length; fIdx++) {
+      const ev = events[fIdx];
+      const rendered = earshotBatch.results.get(`foley_${shot.shotId}_${ev.id}_${fIdx}`);
+      let chosenFile = rendered?.ok && rendered.file ? rendered.file : undefined;
+      if (!chosenFile && ev.fallbackSfx && ev.fallbackSfx !== 'none') {
+        const fb = path.resolve(process.cwd(), 'public', 'assets', 'sfx', `${ev.fallbackSfx}.wav`);
+        if (fs.existsSync(fb)) chosenFile = fb;
+      }
+      if (!chosenFile) continue;
+
+      const relOffsetSec =
+        ev.atSec !== undefined
+          ? ev.atSec
+          : (ev.atRatio ?? 0.1) * timing.durationSec;
+      const onsetTrim = rendered?.onsetSec && rendered.onsetSec > 0.02 ? Math.min(0.12, rendered.onsetSec) : 0;
+      const absTimeSec = Math.max(0, timing.startSec + relOffsetSec - onsetTrim);
+
+      foleyInputs.push({
+        file: chosenFile,
+        delayMs: Math.round(absTimeSec * 1000),
+        gain: ev.volume ?? 0.85,
+        maxDur: ev.maxDurationSec,
+      });
+    }
+  }
+
+  if (foleyInputs.length === 0) {
+    await execFileAsync(ffmpegPath, [
+      '-y',
+      '-f',
+      'lavfi',
+      '-i',
+      `anullsrc=r=48000:cl=stereo:d=${totalDurationSec}`,
+      '-c:a',
+      'pcm_s16le',
+      foleyLayerPath,
+    ]);
+  } else {
+    const args: string[] = [
+      '-y',
+      '-f',
+      'lavfi',
+      '-i',
+      `anullsrc=r=48000:cl=stereo:d=${totalDurationSec}`,
+    ];
+    const filters: string[] = [];
+    const mixInputs: string[] = ['[0:a]'];
+
+    foleyInputs.forEach((f, idx) => {
+      const inIdx = idx + 1;
+      args.push('-i', f.file);
+      const trimPart = f.maxDur
+        ? `,atrim=0:${f.maxDur.toFixed(3)},afade=t=out:st=${Math.max(0, f.maxDur - 0.08).toFixed(3)}:d=0.08`
+        : '';
+      filters.push(
+        `[${inIdx}:a]aresample=48000,aformat=channel_layouts=stereo${trimPart},volume=${f.gain.toFixed(3)},adelay=${f.delayMs}|${f.delayMs}[fol${inIdx}]`
+      );
+      mixInputs.push(`[fol${inIdx}]`);
+    });
+
+    filters.push(
+      `${mixInputs.join('')}amix=inputs=${mixInputs.length}:duration=first:normalize=0:dropout_transition=0,atrim=0:${totalDurationSec}[fol_out]`
+    );
+
+    args.push(
+      '-filter_complex',
+      filters.join(';'),
+      '-map',
+      '[fol_out]',
+      '-c:a',
+      'pcm_s16le',
+      '-ar',
+      '48000',
+      '-ac',
+      '2',
+      foleyLayerPath
+    );
+    await execFileAsync(ffmpegPath, args, { maxBuffer: 20 * 1024 * 1024 });
+  }
+
+  // ==================== STEM 5: sfx_layer.wav (Earshot Custom Stingers + Legacy Stingers) ====================
   const sfxInputs: Array<{ file: string; delayMs: number; gain: number }> = [];
   for (let i = 0; i < cloned.shots.length; i++) {
     const shot = cloned.shots[i];
+    const timing = shotTimings[i];
+
+    // Prefer custom Earshot stinger prompt when specified!
+    const customEarshotStinger = earshotBatch.results.get(`stinger_${shot.shotId}`);
+    if (customEarshotStinger?.ok && customEarshotStinger.file) {
+      const stingerTimeSec = timing.silenceDropWindow
+        ? Math.max(timing.startSec, timing.voiceStartSec - 0.05)
+        : timing.startSec;
+      sfxInputs.push({
+        file: customEarshotStinger.file,
+        delayMs: Math.max(0, Math.round(stingerTimeSec * 1000)),
+        gain: shot.soundDesign?.stingerVolume ?? 0.85,
+      });
+      continue;
+    }
+
     if (!shot.audio.sfxStinger || shot.audio.sfxStinger === 'none') continue;
     const sfxFile = path.resolve(
       process.cwd(),
@@ -889,7 +1222,6 @@ export async function buildCinemaAudioMaster(
     );
     if (fs.existsSync(sfxFile)) {
       // If shot has a Hard Silence Drop, fire impact stinger right as the revelation hits!
-      const timing = shotTimings[i];
       const stingerTimeSec =
         timing.silenceDropWindow &&
         (shot.audio.sfxStinger === 'sub_drop' || shot.audio.sfxStinger === 'glitch_hit')
@@ -955,16 +1287,17 @@ export async function buildCinemaAudioMaster(
     await execFileAsync(ffmpegPath, args, { maxBuffer: 20 * 1024 * 1024 });
   }
 
-  // ==================== ENGINE 4 MASTERING: SIDECHAIN DUCKING + -14 LUFS ====================
+  // ==================== ENGINE 4 v4 MASTERING: 5-STEM SIDECHAIN DUCKING + -14 LUFS ====================
   options.onProgress?.(
     'mastering',
-    `FFmpeg Cinema Mastering: Sidechain Ducking + Dynamic 3-Act Stems + Loudnorm -14 LUFS...`
+    `FFmpeg 5-Stem Cinema Mastering: Voice + Earshot Ambience + Earshot Foley + BGM Sidechain + -14 LUFS...`
   );
 
   const masteringFilterComplex = [
-    `[0:a]highpass=f=85,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,asplit=2[vo_clean][vo_key]`,
-    `[1:a][vo_key]sidechaincompress=threshold=0.03:ratio=6:attack=25:release=600[bgm_ducked]`,
-    `[vo_clean][bgm_ducked][2:a]amix=inputs=3:weights='1.0 0.45 0.75':normalize=0[raw_mix]`,
+    `[0:a]highpass=f=85,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,asplit=3[vo_clean][vo_key_bgm][vo_key_amb]`,
+    `[1:a][vo_key_bgm]sidechaincompress=threshold=0.03:ratio=6:attack=25:release=600[bgm_ducked]`,
+    `[2:a][vo_key_amb]sidechaincompress=threshold=0.04:ratio=2.5:attack=35:release=500[amb_ducked]`,
+    `[vo_clean][bgm_ducked][amb_ducked][3:a][4:a]amix=inputs=5:weights='1.0 0.38 0.55 0.90 0.78':normalize=0[raw_mix]`,
     `[raw_mix]loudnorm=I=-14:TP=-1.5:LRA=11[final_cinema_audio]`,
   ].join(';');
 
@@ -976,6 +1309,10 @@ export async function buildCinemaAudioMaster(
       voiceMasterPath,
       '-i',
       bgmScorePath,
+      '-i',
+      ambienceBedPath,
+      '-i',
+      foleyLayerPath,
       '-i',
       sfxLayerPath,
       '-filter_complex',
@@ -999,11 +1336,52 @@ export async function buildCinemaAudioMaster(
 
   fs.writeFileSync(masterHashPath, masterSignature, 'utf-8');
 
+  // Objective acoustic audit via Earshot worker (decodes AAC -> temp WAV via ffmpeg-static so audit succeeds 100% on Windows!)
+  let auditLufs: number | undefined;
+  if (earshotBatch.available) {
+    const tempAuditWav = path.join(outputAudioDir, '_audit_master.wav');
+    try {
+      await execFileAsync(ffmpegPath, [
+        '-y',
+        '-i',
+        masterAudioPath,
+        '-ar',
+        '48000',
+        '-ac',
+        '2',
+        '-c:a',
+        'pcm_s16le',
+        tempAuditWav,
+      ]);
+      const audit = await measureMasterAudioWithEarshot(tempAuditWav);
+      if (audit.ok && audit.measurement) {
+        fs.writeFileSync(
+          path.join(outputAudioDir, 'earshot_audit.json'),
+          JSON.stringify(audit.measurement, null, 2),
+          'utf-8'
+        );
+        const m = audit.measurement as Record<string, unknown>;
+        const lufsVal = Number(m.lufs_integrated ?? m.lufs ?? m.lufs_estimated ?? NaN);
+        if (Number.isFinite(lufsVal)) auditLufs = lufsVal;
+      }
+    } catch {
+      // non-fatal audit failure
+    } finally {
+      try {
+        if (fs.existsSync(tempAuditWav)) fs.unlinkSync(tempAuditWav);
+      } catch {
+        // ignore
+      }
+    }
+  }
+
   return {
     project: cloned,
     audioDir: outputAudioDir,
     voiceMasterPath,
     bgmScorePath,
+    ambienceBedPath,
+    foleyLayerPath,
     sfxLayerPath,
     masterAudioPath,
     totalDurationSec,
@@ -1012,6 +1390,14 @@ export async function buildCinemaAudioMaster(
     jCutCount,
     lCutCount,
     silenceDropCount,
+    earshotStats: {
+      available: earshotBatch.available,
+      generated: earshotBatch.generatedCount,
+      cached: earshotBatch.cachedCount,
+      foleyPlaced: foleyInputs.length,
+      ambienceSpans: ambSpans.length,
+      auditLufs,
+    },
     cachedMaster: false,
   };
 }
