@@ -7,6 +7,7 @@ import {
   type CinemaProject,
 } from '../shared/cinema-schema';
 import type { VideoFormat } from '../shared/schema';
+import type { DirectorStyleId } from '../shared/writers-room-schema';
 import {
   auditAndRefineCinemaContinuity,
   generateCinemaProjectWithAgents,
@@ -39,6 +40,13 @@ export interface RunCinemaPipelineOptions {
   /** Optional Series Bible ID (e.g. "zero-day-chronicles") for multi-episode continuity & cliffhangers */
   seriesId?: string;
   episodeNumber?: number;
+  /** v9 Auteur Director DNA style (Hollywood/Pixar, Bong/GDH, A24/Shinkai, Sorkin, Satoshi Kon, Micro-Drama, Hybrid) */
+  directorStyle?: DirectorStyleId;
+  /** Optional secondary director style to blend with primary */
+  secondaryStyle?: DirectorStyleId;
+  /** Automatically trigger Stage 4 Script Doctor Rewrite if critic score < minScriptScore (default true) */
+  enableRewritePass?: boolean;
+  minScriptScore?: number;
   slug?: string;
   targetSeconds?: number;
   fps?: number;
@@ -99,17 +107,32 @@ export async function runCinemaPipeline(
     const parsed = CinemaProjectSchema.parse(raw);
     project = auditAndRefineCinemaContinuity(parsed).project;
   } else if (options.concept && options.concept.trim()) {
-    emit('agents', 1, 5, 'เริ่มกองถ่าย AI 3 เอเจนต์ (Screenwriter → Cinematographer → Continuity Reviewer)...');
+    emit('agents', 1, 4, 'เริ่ม Auteur Writers’ Room v9 (Story Architect → Screenwriter → Script Doctor → Cinematographer → Continuity)...');
     project = await generateCinemaProjectWithAgents({
       concept: options.concept.trim(),
       seriesId: options.seriesId,
       episodeNumber: options.episodeNumber,
+      directorStyle: options.directorStyle,
+      secondaryStyle: options.secondaryStyle,
+      enableRewritePass: options.enableRewritePass,
+      minScriptScore: options.minScriptScore,
       targetSeconds: options.targetSeconds ?? 60,
       fps: options.fps ?? 24,
       voice: options.voice,
       llm: options.llm,
       onAgentProgress: (agent, msg) => {
-        const p = agent === 'screenwriter' ? 12 : agent === 'cinematographer' ? 20 : 26;
+        const p =
+          agent === 'architect'
+            ? 8
+            : agent === 'screenwriter'
+              ? 13
+              : agent === 'critic'
+                ? 17
+                : agent === 'rewrite'
+                  ? 20
+                  : agent === 'cinematographer'
+                    ? 24
+                    : 27;
         emit('agents', 1, p, msg);
       },
     });

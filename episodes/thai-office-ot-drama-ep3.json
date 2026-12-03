@@ -1,0 +1,1266 @@
+{
+  "engine": "2d-drama-v4",
+  "title": "บอสใหม่ในครอบครัวเก่า — EP.3: ใบสั่งปลดคนในครอบครัว",
+  "subtitle": "เมื่อคนที่เคยถูกเหยียบ ถือปากกาชี้ชะตาคนที่เคยอ้างคำว่าครอบครัว",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "upbeat",
+  "voice": "th-TH-NiwatNeural",
+  "genre": "satire_comedy",
+  "seriesId": "office-family-chronicles",
+  "episodeNumber": 3,
+  "episodeSummary": "ต้นรับงานที่ปรึกษาค่าตัว 4,999 บาทให้บริษัทเดิม แต่บอสชัยกลับแอบใส่ร้ายว่าต้นเป็นคนล็อกไฟล์ระบบ บอสชัยจึงโดนต้นงัด Server Audit Log ย้อนศรจนหลักฐานมัดตัวแน่น แต่ CEO กลับพลิกเกมด้วยการยื่นเก้าอี้หัวหน้าให้ต้น โดยมีเงื่อนไขว่าต้นต้องเป็นคนเซ็นไล่บอสชัยออกเอง ก่อนที่เมย์จะส่งแชทลับเตือนสติว่า CEO คือผู้อนุมัติงบซ้ำซ้อนตัวจริง",
+  "cliffhanger": "ปลายปากกาห่างกระดาษ 1 มิลลิเมตร มือถือต้นสั่นพร้อมแชทลับจากเมย์: 'อย่าเพิ่งเซ็น! งบซ้ำซ้อนชั้น 18F คนอนุมัติคือ CEO!' จบด้วยสายตาต้นที่เงยขึ้นสบตา CEO ด้วยความระทึก",
+  "openPlotThreads": [
+    "ต้นจะตัดสินใจเซ็นไล่บอสชัยออกเพื่อแลกเก้าอี้ผู้จัดการหรือไม่",
+    "ความจริงเรื่องงบซ้ำซ้อนชั้น 18F ที่เชื่อมโยงถึง CEO จะถูกเปิดโปงอย่างไรใน EP.4",
+    "บทบาทที่แท้จริงของเมย์ในฐานะผู้กุมความลับของ CEO คืออะไรกันแน่"
+  ],
+  "resolvedPlotThreads": [
+    "บอสชัยจนมุมด้วยหลักฐาน Server Audit Log ชัดเจนจนดิ้นไม่หลุด",
+    "ข้อกล่าวหาเรื่องต้นล็อกไฟล์ระบบถูกล้างมลทินกลางห้องประชุมใหญ่",
+    "เก้าอี้ผู้จัดการฝ่ายของบอสชัยถูกถอดถอนอย่างเป็นทางการ"
+  ],
+  "thumbnail": {
+    "headline": "เซ็นหรือไม่เซ็น? เมื่อเหยื่อต้องถือปากกาฆ่าบอสตัวเอง!",
+    "badge": "2D SHORT DRAMA",
+    "colorGradePreset": "pop_satire",
+    "setting": "office_night"
+  },
+  "actors": [
+    {
+      "id": "ton",
+      "name": "ต้น",
+      "role": "protagonist",
+      "archetype": "office_worker",
+      "voiceProfile": "young_male_tech",
+      "primaryColor": "#1E293B",
+      "accentColor": "#38BDF8",
+      "hairColor": "#0F172A",
+      "skinTone": "#F3C8A4",
+      "voiceEmotionDefault": "deadpan",
+      "signatureVisual": "เชิ้ตขาวพับแขน เนกไทฟ้าหลวม ขอบตาดำ หน้าตายกวนประสาท ถือแก้วกาแฟขาวคู่ใจ",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/ton_tired.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/ton_tired.png",
+          "deadpan": "cinema/office-family/sprites/ton_tired.png",
+          "exhausted": "cinema/office-family/sprites/ton_tired.png",
+          "smug": "cinema/office-family/sprites/ton_tired.png",
+          "forced_smile": "cinema/office-family/sprites/ton_tired.png",
+          "shock_wide": "cinema/office-family/sprites/ton_shock.png",
+          "sweat_panic": "cinema/office-family/sprites/ton_shock.png",
+          "angry_vein": "cinema/office-family/sprites/ton_shock.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.25,
+        "mouthLineY": 0.34
+      },
+      "psychology": {
+        "externalWant": "ทำงานให้ได้ค่าตอบแทนที่เป็นธรรมและมีชีวิตหลังเลิกงานเป็นของตัวเอง",
+        "internalNeed": "กล้าตั้งขอบเขตและเห็นคุณค่าตัวเองโดยไม่ต้องรอให้ใครยอมรับก่อน",
+        "ghostWound": "เคยทุ่มเททำโอทีฟรี 3 ปีจนชวดโอกาสดูแลครอบครัวจริง และถูกบอสเคลมผลงานไปหน้าตาเฉย",
+        "theLie": "ถ้าอดทนเงียบๆ แล้วทำงานให้เก่งที่สุด สักวันระบบจะตอบแทนคนขยันเอง",
+        "fatalFlaw": "ใจอ่อนเมื่อเห็นเพื่อนร่วมงานเดือดร้อน และมักเก็บข้อมูลเงียบๆ ไม่ค่อยพูดความรู้สึกตรงๆ",
+        "moralLine": "เอาคืนเฉพาะคนที่เอาเปรียบ แต่จะไม่ทำลายชีวิตพนักงานตัวเล็กๆ ที่ไม่เกี่ยวข้อง",
+        "speechPattern": "น้ำเสียงนิ่งเรียบหน้าตาย (Deadpan) สุภาพลงท้ายครับทุกคำ แต่แฝงตรรกะตัวเลขและการประชดนิ่มๆ ที่แทงทะลุเกราะ",
+        "catchphrase": "เห็นว่าเราอยู่กันแบบครอบครัว... เดี๋ยวผมคิดเรตพิเศษให้ครับ",
+        "visualSignatureProp": "แก้วกาแฟเซรามิกสีขาวและบัตรพนักงานที่ห้อยเอียงๆ",
+        "secretOrHiddenCard": "ต้นเก็บ Log บันทึกทุกไฟล์ที่ตัวเองเป็นคนสร้างจริงตลอด 3 ปีไว้ครบ — หลักฐานชิ้นเดียวพอบีบให้บอสชัยจนมุมต่อหน้าบอร์ด!",
+        "arcStage": "escalation"
+      }
+    },
+    {
+      "id": "boss_chai",
+      "name": "บอสชัย",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "mature_narrator",
+      "primaryColor": "#172554",
+      "accentColor": "#EF4444",
+      "hairColor": "#1E293B",
+      "skinTone": "#E8B992",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "สูทกรมท่าเนี๊ยบ เนกไทแดง แว่นสะท้อนแสงขาว ผมเสยเรียบ",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/boss_smug.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/boss_smug.png",
+          "smug": "cinema/office-family/sprites/boss_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/boss_smug.png",
+          "shock_wide": "cinema/office-family/sprites/boss_panic.png",
+          "sweat_panic": "cinema/office-family/sprites/boss_panic.png",
+          "angry_vein": "cinema/office-family/sprites/boss_panic.png",
+          "heartbreak": "cinema/office-family/sprites/boss_panic.png"
+        },
+        "naturalFacing": "left",
+        "eyeLineY": 0.23,
+        "mouthLineY": 0.33
+      },
+      "psychology": {
+        "externalWant": "รักษาเก้าอี้ผู้จัดการฝ่ายและเอาหน้าต่อ CEO โดยใช้งบน้อยที่สุด",
+        "internalNeed": "ยอมรับความจริงว่าตัวเองไม่เข้าใจงานเทคนิคยุคใหม่และหัดเคารพลูกน้อง",
+        "ghostWound": "เคยถูกผู้บริหารรุ่นเก่ากดขี่และเกือบถูกเลย์ออฟ จึงหวาดกลัวการสูญเสียอำนาจและหน้าตา",
+        "theLie": "ผู้บริหารเก่งๆ ไม่ต้องทำงานเอง แค่พูดจูงใจเรื่องบุญคุณและภาพลักษณ์ให้คนอื่นยอมแบกก็พอ",
+        "fatalFlaw": "หลงตัวเอง ประเมินคนเงียบๆ ต่ำเกินไป และสติแตกทันทีเมื่อไม่มีใครคอยแก้ปัญหาให้",
+        "moralLine": "ไม่กล้าทำผิดกฎหมายตรงๆ แต่พร้อมโยนความผิดและเคลมเครดิตทุกอย่างในพื้นที่สีเทา",
+        "speechPattern": "สลับ 2 โหมดสุดขั้ว: โหมดคุมเกมจะพูดจานุ่มนวลเรียก 'พี่/น้อง/ครอบครัว' พร้อมรอยยิ้ม แต่โหมดจนมุมจะโวยวายลนลาน",
+        "catchphrase": "เราอยู่กันแบบครอบครัว ช่วยๆ กันหน่อยนะน้อง!",
+        "visualSignatureProp": "แว่นกรอบเหลี่ยมสะท้อนแสงและแฟ้มพรีเซนต์เปล่าๆ ที่ไม่เคยเปิดเอง",
+        "secretOrHiddenCard": "แอบเอาโบนัสทีมไปจัดทริปสร้างภาพผู้บริหาร และเคยเซ็นอนุมัติงบซ้ำซ้อนโดยไม่ตรวจไฟล์ของต้น",
+        "arcStage": "cracking"
+      }
+    },
+    {
+      "id": "may",
+      "name": "เมย์",
+      "role": "ally",
+      "archetype": "cafe_girl",
+      "voiceProfile": "pro_female_expert",
+      "primaryColor": "#92400E",
+      "accentColor": "#FACC15",
+      "hairColor": "#271812",
+      "skinTone": "#F6D1B3",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "คาร์ดิแกนสีมัสตาร์ด ผมมัดหางม้า พูดตรงแทงใจ ชี้นิ้ววิเคราะห์เกมขาด",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/may_smug.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/may_smug.png",
+          "smug": "cinema/office-family/sprites/may_smug.png",
+          "deadpan": "cinema/office-family/sprites/may_smug.png",
+          "forced_smile": "cinema/office-family/sprites/may_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/may_serious.png",
+          "angry_vein": "cinema/office-family/sprites/may_serious.png",
+          "shock_wide": "cinema/office-family/sprites/may_serious.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.27,
+        "mouthLineY": 0.36
+      },
+      "psychology": {
+        "externalWant": "ปลุกให้ต้นเลิกยอมคนและวางแผนดึงตัวต้นมาร่วมทีมที่ปรึกษาระดับท็อป",
+        "internalNeed": "เชื่อใจคนอื่นได้อีกครั้งหลังเคยถูกเพื่อนร่วมงานหักหลังในออฟฟิศเก่า",
+        "ghostWound": "เคยเป็นพนักงานดีเด่นที่ถูกบีบออกเพราะรู้ทันการทุจริตของหัวหน้า จึงย้ายมาอยู่สายที่ปรึกษาอิสระ",
+        "theLie": "ในโลกการทำงานไม่มีคำว่ามิตรแท้ มีแค่ผลประโยชน์กับใครถือไพ่เหนือกว่า",
+        "fatalFlaw": "ชอบแหย่และจุดไฟสงครามประสาทให้เรื่องบานปลายเพื่อความสะใจ จนบางครั้งผลักต้นเข้าสถานการณ์เสี่ยง",
+        "moralLine": "ไม่เคยหักหลังเพื่อนที่ไว้ใจ และพร้อมเปิดโปงหัวหน้าจอมปลอมทุกราย",
+        "speechPattern": "ฉับไว ฉลาดแกมหยอก ชอบโยนข้อเท็จจริงตัวเลขชัดๆ พร้อมน้ำเสียงยิ้มมุมปากแบบคนอ่านเกมขาด",
+        "catchphrase": "รักกันแบบครอบครัว ก็ต้องคิดบิลแบบมืออาชีพสิ!",
+        "visualSignatureProp": "แก้วกาแฟคาเฟ่และนิ้วชี้จังหวะเปิดไพ่ความจริง",
+        "secretOrHiddenCard": "เมย์รู้จักกับ CEO ของบริษัทเก่าต้นเป็นการส่วนตัว และเป็นคนแอบส่งโปรไฟล์ของต้นให้ถึงโต๊ะ CEO!",
+        "arcStage": "escalation"
+      }
+    },
+    {
+      "id": "ceo",
+      "name": "คุณธนา (CEO)",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "mature_narrator",
+      "primaryColor": "#0F172A",
+      "accentColor": "#06B6D4",
+      "hairColor": "#0B1120",
+      "skinTone": "#F4C9A8",
+      "psychology": {
+        "externalWant": "กำจัดบอสชัยและดึงต้นมาคุมเกมแทนโดยให้ต้นเปื้อนเลือดเอง",
+        "internalNeed": "ควบคุมความลับเรื่องงบซ้ำซ้อนชั้น 18F",
+        "ghostWound": "สร้างอาณาจักรด้วยภาพลักษณ์ใจดีแต่แบกแรงกดดันนักลงทุน",
+        "theLie": "ทุกคนมีราคาที่ซื้อได้และตำแหน่งคือเหยื่อล่อที่ดีที่สุด",
+        "fatalFlaw": "ประเมินความสัมพันธ์ระหว่างต้นกับเมย์ต่ำเกินไป",
+        "moralLine": "ไม่ลงมือเองแต่มียืดมีดให้คนอื่นจัดการ",
+        "speechPattern": "นุ่มลึก สุขุม เหมือนผู้ใหญ่ใจดีแต่แฝงคำสั่งทดสอบ",
+        "catchphrase": "บริษัทเราต้องการคนที่กล้าตัดสินใจเพื่อครอบครัวใหญ่",
+        "visualSignatureProp": "ปากกาหมึกซึมสีทองและแฟ้มใบเลิกจ้าง",
+        "arcStage": "status_quo"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01",
+      "actNumber": 1,
+      "emotionalTension": 5.5,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.75,
+        "vignetteStrength": 0.35
+      },
+      "performance": {
+        "actorId": "ton",
+        "secondaryActorId": "ceo",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.3,
+        "postHoldSec": 0.6
+      },
+      "audio": {
+        "dialogueTh": "ลดให้บาทนึง... เพราะเห็นว่าเป็นคนในครอบครัวครับ",
+        "voiceEmotionTag": "deadpan",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "j_cut",
+          "overlapSec": 0.3
+        },
+        "bgmIntensity": "auto",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมกระจกชั้น 18 • วันจันทร์ 10:15 น.",
+        "impactText": "ติ๊ง!!",
+        "impactAtRatio": 0.15,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "ton",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "sip_coffee",
+            "expression": "deadpan",
+            "expressionAfter": "smug",
+            "expressionShiftRatio": 0.7,
+            "heldProp": "coffee_cup",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          }
+        ],
+        "propInsert": {
+          "type": "phone_chat",
+          "sender": "ระบบบัญชี",
+          "messages": [
+            {
+              "from": "me",
+              "text": "ค่าที่ปรึกษา: 4,999 บาท (-1 บาท ส่วนลดครอบครัว)",
+              "time": "10:15",
+              "atRatio": 0.2
+            }
+          ]
+        },
+        "subBeats": [
+          {
+            "beatId": "s01_sb1",
+            "atRatio": 0.55,
+            "cutType": "reaction_cutaway",
+            "targetActorId": "ceo",
+            "overrideExpression": "smug",
+            "overrideAnimeFx": "none",
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "quiet tense office boardroom air conditioner hum",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "bed/playful",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "f01",
+            "prompt": "ceramic mug placed down softly on table",
+            "soundId": "impact/slam",
+            "atRatio": 0.25,
+            "volume": 0.7,
+            "fallbackSfx": "pop"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "s02",
+      "actNumber": 1,
+      "emotionalTension": 7,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 5,
+        "motionBlurSamples": 1
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.4
+      },
+      "performance": {
+        "actorId": "boss_chai",
+        "secondaryActorId": "ton",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "คุณต้นต่างหากที่แอบล็อกไฟล์ระบบเมื่อคืนวันศุกร์... เพื่อจะกลับมาเรียกเงินพวกเราใช่ไหมครับท่าน CEO!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมกระจกชั้น 18 • วันจันทร์ 10:16 น.",
+        "impactText": "ห๊ะ?!",
+        "impactAtRatio": 0.2,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "speed_lines",
+        "actorsOnStage": [
+          {
+            "actorId": "boss_chai",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.2,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "point_accuse",
+            "expression": "sweat_panic",
+            "expressionAfter": "shock_wide",
+            "expressionShiftRatio": 0.6,
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1.05
+          },
+          {
+            "actorId": "ton",
+            "roleInShot": "listener",
+            "angle": "back_silhouette",
+            "xStart": 0.8,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "deadpan",
+            "expressionShiftRatio": 0.55,
+            "heldProp": "coffee_cup",
+            "animeFx": "none",
+            "scaleMultiplier": 0.95
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "s02_sb1",
+            "atRatio": 0.5,
+            "cutType": "camera_punch",
+            "targetActorId": "boss_chai",
+            "overrideExpression": "shock_wide",
+            "overrideAnimeFx": "shock_bolts",
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "tense office murmur background aircon",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.25,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "f02",
+            "prompt": "palm slamming sharply on meeting table",
+            "soundId": "impact/slam",
+            "atRatio": 0.18,
+            "volume": 0.85,
+            "fallbackSfx": "none"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "s03",
+      "actNumber": 1,
+      "emotionalTension": 7.5,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "static_hold",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.6,
+        "vignetteStrength": 0.5
+      },
+      "performance": {
+        "actorId": "boss_chai",
+        "secondaryActorId": "ceo",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.4,
+        "postHoldSec": 0.7
+      },
+      "audio": {
+        "dialogueTh": "เราอยู่กันแบบครอบครัว... แต่น้องกลับหักหลังพี่ได้ลงคอแบบนี้เลยเหรอ",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "l_cut",
+          "overlapSec": 0.3
+        },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "reaction_closeup",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมกระจกชั้น 18 • วันจันทร์ 10:16 น.",
+        "impactText": "ฮึือก..",
+        "impactAtRatio": 0.3,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "heartbeat_vignette",
+        "actorsOnStage": [
+          {
+            "actorId": "boss_chai",
+            "roleInShot": "speaker",
+            "angle": "front",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "clasp_hands",
+            "expression": "forced_smile",
+            "expressionAfter": "sweat_panic",
+            "expressionShiftRatio": 0.5,
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1.1
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "s03_sb1",
+            "atRatio": 0.6,
+            "cutType": "reaction_cutaway",
+            "targetActorId": "ton",
+            "overrideExpression": "deadpan",
+            "overrideAnimeFx": "none",
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "heavy low drone air conditioning hum in boardroom",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.3,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "f03",
+            "prompt": "deep low frequency bass rumble building up tension",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.1,
+            "volume": 0.6,
+            "fallbackSfx": "none"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "s04",
+      "actNumber": 2,
+      "emotionalTension": 8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.3
+      },
+      "performance": {
+        "actorId": "ton",
+        "secondaryActorId": "boss_chai",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.3,
+        "postHoldSec": 0.8
+      },
+      "audio": {
+        "dialogueTh": "ผมเลยบันทึกทุกความทรงจำของครอบครัวไว้... ไม่ให้ตกหล่นเลยครับ",
+        "voiceEmotionTag": "deadpan",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมกระจกชั้น 18 • วันจันทร์ 10:17 น.",
+        "impactText": "ปัง!!",
+        "impactAtRatio": 0.25,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "impact_flash_bw",
+        "actorsOnStage": [
+          {
+            "actorId": "ton",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "slam_desk",
+            "expression": "deadpan",
+            "expressionAfter": "smug",
+            "expressionShiftRatio": 0.4,
+            "heldProp": "laptop",
+            "animeFx": "none",
+            "scaleMultiplier": 1.05
+          }
+        ],
+        "propInsert": {
+          "type": "laptop_slide",
+          "sender": "System_Audit",
+          "messages": [
+            {
+              "from": "me",
+              "text": "SERVER LOGS UPLOADED: 100%",
+              "time": "10:17",
+              "atRatio": 0.2
+            }
+          ]
+        },
+        "subBeats": [
+          {
+            "beatId": "s04_sb1",
+            "atRatio": 0.55,
+            "cutType": "prop_flash",
+            "targetActorId": "boss_chai",
+            "overrideExpression": "shock_wide",
+            "overrideAnimeFx": "shock_bolts",
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "office electronic equipment humming",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.2,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "f04",
+            "prompt": "heavy laptop slam and usb plug insertion click",
+            "soundId": "impact/slam",
+            "atRatio": 0.22,
+            "volume": 0.9,
+            "fallbackSfx": "none"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "s05",
+      "actNumber": 2,
+      "emotionalTension": 8.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": -3,
+        "motionBlurSamples": 1
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.8,
+        "vignetteStrength": 0.35
+      },
+      "performance": {
+        "actorId": "ton",
+        "secondaryActorId": "boss_chai",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.6
+      },
+      "audio": {
+        "dialogueTh": "เวลาเปลี่ยนรหัสจริงคือตีหนึ่งสิบสี่นาที... จากไอพีห้องพี่ชัย และโฟลเดอร์ลับอันนี้น่าสนใจมากนะครับ",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "j_cut",
+          "overlapSec": 0.3
+        },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "split_comedy",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมกระจกชั้น 18 • วันจันทร์ 10:18 น.",
+        "impactText": "โป๊ะเช้ง!!",
+        "impactAtRatio": 0.3,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "comic_freeze_tint",
+        "actorsOnStage": [
+          {
+            "actorId": "ton",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.3,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "lean_in",
+            "expression": "smug",
+            "expressionAfter": "smug",
+            "expressionShiftRatio": 0.5,
+            "heldProp": "laptop",
+            "animeFx": "sparkle_smug",
+            "scaleMultiplier": 1
+          },
+          {
+            "actorId": "boss_chai",
+            "roleInShot": "listener",
+            "angle": "three_quarter_right",
+            "xStart": 0.7,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "turn_shock",
+            "expression": "shock_wide",
+            "expressionAfter": "sweat_panic",
+            "expressionShiftRatio": 0.4,
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "s05_sb1",
+            "atRatio": 0.65,
+            "cutType": "reaction_cutaway",
+            "targetActorId": "boss_chai",
+            "overrideExpression": "sweat_panic",
+            "overrideAnimeFx": "sweat_drop",
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "clean office interior hum",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.2,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "f05",
+            "prompt": "keyboard mechanical typing and success chime",
+            "soundId": "success/triad",
+            "atRatio": 0.35,
+            "volume": 0.8,
+            "fallbackSfx": "ding"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "s06",
+      "actNumber": 2,
+      "emotionalTension": 8.5,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.7,
+        "vignetteStrength": 0.4
+      },
+      "performance": {
+        "actorId": "ceo",
+        "secondaryActorId": "ton",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.3,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "พอแค่นี้ก่อนครับคุณต้น... เรื่องระบบเดี๋ยวค่อยเคลียร์กันหลังประชุม",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "reaction_closeup",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมกระจกชั้น 18 • วันจันทร์ 10:19 น.",
+        "impactText": "พรึบ!",
+        "impactAtRatio": 0.4,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "dramatic_letterbox_squeeze",
+        "actorsOnStage": [
+          {
+            "actorId": "ceo",
+            "roleInShot": "speaker",
+            "angle": "front",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "idle",
+            "expression": "neutral",
+            "expressionAfter": "scheming_glasses",
+            "expressionShiftRatio": 0.5,
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1.1
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "s06_sb1",
+            "atRatio": 0.5,
+            "cutType": "camera_punch",
+            "targetActorId": "ceo",
+            "overrideExpression": "scheming_glasses",
+            "overrideAnimeFx": "glasses_glint",
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "room tone quiet tense board room",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.25,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "f06",
+            "prompt": "projector remote click and power down sound",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.45,
+            "volume": 0.7,
+            "fallbackSfx": "none"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "s07",
+      "actNumber": 3,
+      "emotionalTension": 9.3,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.4
+      },
+      "performance": {
+        "actorId": "ceo",
+        "secondaryActorId": "ton",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.4,
+        "postHoldSec": 0.8
+      },
+      "audio": {
+        "dialogueTh": "บริษัทเราต้องการคนรุ่นใหม่ที่กล้าตัดสินใจ... เซ็นใบไล่ออกนี่แทนพี่สิ แล้วเก้าอี้ผู้จัดการฝ่ายเป็นของเธอ",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "l_cut",
+          "overlapSec": 0.3
+        },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0.8
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมกระจกชั้น 18 • วันจันทร์ 10:20 น.",
+        "impactText": "ยื่นคำขาด!!",
+        "impactAtRatio": 0.3,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "heartbeat_vignette",
+        "actorsOnStage": [
+          {
+            "actorId": "ceo",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.3,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "lean_in",
+            "expression": "scheming_glasses",
+            "expressionAfter": "smug",
+            "expressionShiftRatio": 0.5,
+            "heldProp": "document",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 1.05
+          },
+          {
+            "actorId": "ton",
+            "roleInShot": "listener",
+            "angle": "three_quarter_right",
+            "xStart": 0.7,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "deadpan",
+            "expressionAfter": "neutral",
+            "expressionShiftRatio": 0.7,
+            "heldProp": "coffee_cup",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "s07_sb1",
+            "atRatio": 0.55,
+            "cutType": "reaction_cutaway",
+            "targetActorId": "ton",
+            "overrideExpression": "deadpan",
+            "overrideAnimeFx": "none",
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "silent tense boardroom atmosphere",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.15,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "f07",
+            "prompt": "leather document folder sliding smoothly across glass table",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.25,
+            "volume": 0.8,
+            "fallbackSfx": "none"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "s08",
+      "actNumber": 3,
+      "emotionalTension": 9.6,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 4,
+        "motionBlurSamples": 1
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.45
+      },
+      "performance": {
+        "actorId": "boss_chai",
+        "secondaryActorId": "ton",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.3,
+        "postHoldSec": 0.7
+      },
+      "audio": {
+        "dialogueTh": "ต้น... น้องต้นครับ พี่ขอร้อง... เราครอบครัวเดียวกันนะ ปล่อยพี่ไปเถอะ!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมกระจกชั้น 18 • วันจันทร์ 10:21 น.",
+        "impactText": "อ้อนวอน!",
+        "impactAtRatio": 0.2,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "speed_lines",
+        "actorsOnStage": [
+          {
+            "actorId": "boss_chai",
+            "roleInShot": "speaker",
+            "angle": "front",
+            "xStart": 0.4,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "clasp_hands",
+            "expression": "sweat_panic",
+            "expressionAfter": "heartbreak",
+            "expressionShiftRatio": 0.6,
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1.15
+          },
+          {
+            "actorId": "ton",
+            "roleInShot": "listener",
+            "angle": "back_silhouette",
+            "xStart": 0.8,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "deadpan",
+            "expressionShiftRatio": 0.55,
+            "heldProp": "document",
+            "animeFx": "none",
+            "scaleMultiplier": 0.95
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "s08_sb1",
+            "atRatio": 0.6,
+            "cutType": "camera_punch",
+            "targetActorId": "boss_chai",
+            "overrideExpression": "heartbreak",
+            "overrideAnimeFx": "sweat_drop",
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "intense heavy room tone heartbeat atmosphere",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.3,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "f08",
+            "prompt": "heavy breathing and dramatic orchestral swell",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.15,
+            "volume": 0.85,
+            "fallbackSfx": "none"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "s09",
+      "actNumber": 3,
+      "emotionalTension": 10,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 2
+      },
+      "lighting": {
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.95,
+        "vignetteStrength": 0.6
+      },
+      "performance": {
+        "actorId": "ton",
+        "secondaryActorId": "ceo",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.5,
+        "postHoldSec": 1.5
+      },
+      "audio": {
+        "dialogueTh": "",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "meeting_room",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "ห้องประชุมกระจกชั้น 18 • วันจันทร์ 10:22 น.",
+        "impactText": "ตึงงงง!!",
+        "impactAtRatio": 0.1,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "heartbeat_vignette",
+        "actorsOnStage": [
+          {
+            "actorId": "ton",
+            "roleInShot": "speaker",
+            "angle": "front",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "foreground",
+            "action": "idle",
+            "expression": "shock_wide",
+            "expressionAfter": "deadpan",
+            "expressionShiftRatio": 0.7,
+            "heldProp": "smartphone",
+            "animeFx": "shock_bolts",
+            "scaleMultiplier": 1.1
+          }
+        ],
+        "propInsert": {
+          "type": "phone_chat",
+          "sender": "เมย์",
+          "messages": [
+            {
+              "from": "other",
+              "text": "อย่าเพิ่งเซ็น! งบซ้ำซ้อนชั้น 18F คนอนุมัติคือ CEO!",
+              "time": "10:22",
+              "atRatio": 0.3
+            }
+          ]
+        },
+        "subBeats": [
+          {
+            "beatId": "s09_sb1",
+            "atRatio": 0.5,
+            "cutType": "prop_flash",
+            "targetActorId": "ceo",
+            "overrideExpression": "shock_wide",
+            "overrideAnimeFx": "shock_bolts",
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambiencePrompt": "dead silence with ticking clock and fast smartphone vibration",
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.1,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "f09",
+            "prompt": "smartphone continuous vibration buzz and mechanical clock ticking",
+            "soundId": "notify/pair",
+            "atRatio": 0.2,
+            "volume": 0.95,
+            "fallbackSfx": "none"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    }
+  ],
+  "directorStyle": "hybrid_viral_auteur",
+  "storyArchitecture": {
+    "directorStyle": "hybrid_viral_auteur",
+    "logline": "เมื่ออดีตลูกน้องสายแบกถูกเจ้านายท็อกซิกใส่ร้ายกลางห้องประชุมใหญ่ว่าวางยาล็อกไฟล์เรียกค่าไถ่ เขาจึงงัดหลักฐาน Log ย้อนศรจนเจ้านายพังพินาศ แต่กลับถูก CEO บีบให้เซ็นไล่ออกเองเพื่อแลกเก้าอี้หัวหน้า—ก่อนแชทลับจะเฉลยว่าเกมนี้มีบอสตัวจริงที่อันตรายกว่าซ่อนอยู่",
+    "themeQuestion": "ถ้าคุณได้ถือปากกาทำลายคนที่เคยกดขี่คุณ คุณจะกลายเป็นระบบแบบเดียวกับเขาหรือไม่?",
+    "openingHook": {
+      "type": "in_media_res",
+      "first2SecVisual": "โคลสอัพหน้าจอแท็บเล็ตโชว์บิลค่าที่ปรึกษา '4,999 บาท (-1 บาท ส่วนลดครอบครัว)' ข้างแก้วกาแฟขาวของต้น ก่อนแพนไวไปที่ CEO ที่โน้มตัวมาข้างหน้าแล้วยิ้มมุมปากอย่างสนใจกลางห้องประชุมกระจกชั้น 18",
+      "hookLineTh": "ลดให้บาทนึง... เพราะเห็นว่าเป็นคนในครอบครัวครับ"
+    },
+    "dramaticIrony": "คนดูและต้นรู้อยู่แล้วว่าต้นเก็บ System Log ย้อนหลังไว้ครบ 3 ปีเต็ม ในขณะที่บอสชัยมั่นใจสุดขีดว่าไม่มีใครตรวจย้อนรอยเวลาตีหนึ่งสิบสี่นาทีได้ ส่วนต้นเองก็ยังไม่รู้จนกระทั่งวินาทีสุดท้ายว่าเมย์กำลังสืบเจอเบาะแสที่เชื่อมตรงไปยังตัว CEO",
+    "moralDilemma": "ต้นต้องเลือกระหว่างความยุติธรรมและการปลดแอกตัวเองด้วยการเซ็นไล่บอสชัยออกต่อหน้าทุกคนเพื่อขึ้นเป็นหัวหน้า หรือระงับปากกาไว้เมื่อรู้ว่าตัวเองกำลังถูกใช้เป็นหุ่นเชิดกลบความลับงบซ้ำซ้อนของ CEO",
+    "spatialOrVisualMetaphor": "โต๊ะประชุมกระจกใสชั้น 18 ที่กั้นระหว่างแสงฟ้าเย็นเยือกฝั่งต้นกับเงาสะท้อนแดงฉานบนแว่นตาบอสชัย และใบสั่งปลดพนักงานที่วางทับอยู่บนโต๊ะข้างแก้วกาแฟขาวของต้น—สะท้อนว่าในออฟฟิศนี้ความสัมพันธ์แบบ 'ครอบครัว' ถูกวัดค่าเป็นเพียงกระดาษและตัวเลข",
+    "setupPayoffs": [
+      {
+        "id": "sp1",
+        "setupBeatId": "b01",
+        "setupCue": "ตัวเลขส่วนลด '4,999 - 1 บาท' และแก้วกาแฟขาวที่ต้นวางข้างแฟ้มเอกสารอย่างใจเย็น",
+        "payoffBeatId": "b07",
+        "payoffTwist": "CEO ยื่นปากกาและแฟ้มใบเลิกจ้างวางทับตำแหน่งเดียวกับแก้วกาแฟ แล้วถามคืนว่า 'ลดให้ครอบครัวได้ 1 บาท งั้นเซ็นไล่ครอบครัวออก 1 ลายเซ็น คงไม่ยากใช่ไหม?'"
+      },
+      {
+        "id": "sp2",
+        "setupBeatId": "b02",
+        "setupCue": "บอสชัยกล่าวหาเสียงสั่นว่าต้นแอบล็อกไฟล์เมื่อคืนวันศุกร์ตอน 22:00 น. พร้อมชี้หน้าฟ้อง CEO",
+        "payoffBeatId": "b05",
+        "payoffTwist": "ต้นฉาย Server Audit Log ขึ้นจอยักษ์กลางห้อง เผยเวลาเปลี่ยนรหัสจริงคือ 01:14 น. จากไอพีห้องผู้บริหาร พร้อมชื่อโฟลเดอร์ลับ 'TRIP_18F_BUDGET' ของบอสชัยเอง"
+      }
+    ],
+    "subtextHighlights": [
+      "บอสชัยพูดว่า 'พี่เห็นน้องเหมือนคนในครอบครัว แต่คนในครอบครัวไม่หักหลังกันแบบนี้' — ความหมายจริง: กูต้องป้ายสีมึงให้ตาย ไม่งั้นเก้าอี้กูหลุด!",
+      "ต้นตอบเรียบๆ ว่า 'ผมเลยบันทึกทุกความทรงจำของครอบครัวไว้ไม่ให้ตกหล่นเลยครับ' — ความหมายจริง: ผมเก็บหลักฐานความเน่าของบอสไว้ครบทุกบรรทัดแล้ว",
+      "CEO ยิ้มพลางพูดว่า 'บริษัทเราต้องการคนรุ่นใหม่ที่กล้าตัดสินใจเพื่อครอบครัวใหญ่' — ความหมายจริง: กูอยากเห็นมึงฆ่าคนเก่าให้ดูก่อน จะได้รู้ว่ามึงเชื่องและใช้งานได้จริงไหม"
+    ],
+    "rejectedClicheNote": "ตัดพล็อตแนวต้นด่าประจานบอสชัยเสียงดังแล้วรับตำแหน่งทันทีแบบฮีโร่ละครคุณธรรมทิ้ง เพราะแบนและจบง่ายเกินไป เปลี่ยนเป็นเกมจิตวิทยาที่ CEO โยนบทเพชฌฆาตให้ต้นเซ็นเอง แล้วหักมุมซ้อนว่า CEO อาจเป็นบอสตัวจริงเบื้องหลังงบซ้ำซ้อน เพื่อให้ความสะใจกลายเป็นความระทึกที่ต้องตามต่อ"
+  },
+  "viralFandomKit": {
+    "zeigarnikCliffhangerType": "binary_choice",
+    "pinnedCommentBaitTh": "ถ้าคุณเป็นต้น... วินาทีที่บอสชัยก้มหัวอ้างคำว่าครอบครัว คุณจะ 'กดเซ็นไล่ออก' เลย หรือ 'ชะงักตามคำเตือนของเมย์' เพื่อขุดความลับ CEO? คอมเมนต์เลือกฝั่งเลย! 👇",
+    "quotableAudioHookTh": "ผมไม่เคยล็อกไฟล์ครับ... ผมแค่ล็อกหลักฐานไว้รอวันที่พี่ลืมว่าตัวเองทำอะไรไว้!",
+    "hiddenLoreEasterEgg": "ในสไลด์ Audit Log ของต้นช่วงกลางตอน มีบรรทัดโค้ดรหัสไฟล์ '18F_AUTH_CEO_09' และตัวเลขยอดเงินโอนซ้ำซ้อน 499,900 บาทโผล่แวบเดียว ก่อนที่แชทเมย์จะเฉลยปมตอนท้าย!",
+    "thumbnailPsychology": "ภาพครึ่งหน้าต้นถือปากกาจ่อเหนือใบเลิกจ้างสีขาวตัดกับเงาบอสชัยที่ก้มหัวหน้าซีดและสายตาเย็นชาของ CEO ด้านหลัง กระตุ้นอารมณ์อยากรู้ว่าใครจะรอดและคำถามชวนคลิกว่า 'เซ็นไม่เซ็น?'",
+    "socialCaptionTh": "EP.3 มาแล้ว! เคยอ้างว่า 'เราอยู่กันแบบครอบครัว' นักใช่ไหม... งั้นวันนี้ขอเซ็นไล่คนในครอบครัวออกด้วยมือตัวเองเลยละกัน! 🔥☕ #เราอยู่กันแบบครอบครัว #ชีวิตคนทำงาน #ละครสั้น2D",
+    "hashtags": [
+      "#เราอยู่กันแบบครอบครัว",
+      "#ละครสั้น2D",
+      "#อนิเมะไทย",
+      "#มนุษย์เงินเดือน",
+      "#ตลกร้ายออฟฟิศ"
+    ]
+  },
+  "scriptScorecard": {
+    "overallScore": 88,
+    "grade": "S",
+    "passedGreenlight": true,
+    "rewriteRoundsPerformed": 0,
+    "pillars": {
+      "hookPower": {
+        "score": 90,
+        "note": "เปิดด้วย Prop สัญญะสูงอย่างบิล 4,999 บาท หักลบ 1 บาทค่าครอบครัว และคำพูดนิ่งๆ ดึงคนดูให้อยู่หมัดตั้งแต่ 2.5 วินาทีแรกตามตำรา Micro-Drama"
+      },
+      "causalityTightness": {
+        "score": 88,
+        "note": "โครงสร้างเหตุและผลแน่นหนา 100% ทุกฉากเชื่อมด้วย But และ Therefore ไร้รอยต่อ ไม่มีฉากฟุ่มเฟือย"
+      },
+      "characterDepth": {
+        "score": 86,
+        "note": "มิติตัวละครครบถ้วน Want/Need/Ghost ชัดเจน บอสชัยมีคาแรคเตอร์สติแตกสมจริง ต้นมีความนิ่งแบบหุ่นยนต์ที่ซ่อนปมแค้น"
+      },
+      "subtextShowDontTell": {
+        "score": 85,
+        "note": "ใช้แก้วกาแฟ แฟ้มเอกสาร และ Server Audit Log เล่าเรื่องแทนการอธิบายคำพูดได้ทรงพลัง โดยเฉพาะการเอาหลักฐานตบหน้าแทนการด่ากราด"
+      },
+      "emotionalPacingAndWhiplash": {
+        "score": 89,
+        "note": "จังหวะอารมณ์ไต่ระดับจากความอึดอัด พีคด้วยการแฉหลักฐาน และหักมุมด้วยข้อเสนอของ CEO ทันทีแบบ Whiplash สมบูรณ์แบบ"
+      },
+      "dialogueCraftThai": {
+        "score": 88,
+        "note": "ภาษาไทยธรรมชาติ คมกริบ เสียดสีวัฒนธรรมองค์กรไทยได้อย่างเจ็บแสบและไร้กลิ่นแปลภาษา ไดอะล็อกสั้นกระชับเหมาะกับแพลตฟอร์มแนวตั้ง"
+      },
+      "cliffhangerZeigarnik": {
+        "score": 92,
+        "note": "ใช้ปลายปากกาห่างกระดาษ 1 มิลลิเมตร ตัดเข้าแชทลับของเมย์ สร้าง Mental Itch ขั้นสุดยอด อยากกดดู EP.4 ทันที"
+      },
+      "viralShareAndFandom": {
+        "score": 90,
+        "note": "มี Audio Hook ชวนแชร์ ประโยคตลกร้ายเรื่องครอบครัว และ Easter Egg ใน Log โค้ดที่เชื้อเชิญให้คนดูแคปจอมาถกเถียงกันในคอมเมนต์"
+      }
+    },
+    "deterministicChecks": [
+      "✓ โครงสร้าง 3 องก์ครบถ้วน (9 บีต)",
+      "✓ Show, Don't Tell แข็งแรง (3 บีตที่ใช้ภาพ/Prop/ความเงียบเล่าเรื่อง)",
+      "✓ กฎ But / Therefore ผ่าน (100% ของการเชื่อมฉากเป็นเหตุเป็นผล)",
+      "✓ กราฟอารมณ์ไต่ระดับดี (Act 1 เฉลี่ย 6.7 → Act 3 พีค 10.0)",
+      "✓ ความยาวบทพูดทุกช็อตกระชับเหมาะกับจังหวะหนังสั้น 60–90 วิ",
+      "✓ มี Chekhov's Gun Setup → Payoff ชัดเจน (2 คู่)",
+      "✓ ตัวละครมีมิติจิตวิทยา Want/Need/Ghost/Lie ครบ (4 ตัวละคร)",
+      "✓ ครบสูตร Viral Fandom (Zeigarnik Cliffhanger + Pinned Comment Bait + Audio Hook)"
+    ],
+    "strengths": [
+      "การใช้ Setup/Payoff ของแก้วกาแฟและแฟ้มเอกสารทำได้อย่างคมคายและไร้ที่ติ",
+      "การหักมุมซ้อนหักมุมในองก์ที่ 3 (จากผู้ชนะกลายเป็นหุ่นเชิดของ CEO) ยกระดับบทจากละครคุณธรรมดาๆ ให้กลายเป็น Satire ระดับสูง"
+    ],
+    "weaknesses": [
+      "ใน beatId b06 จังหวะที่ CEO สั่งปิดจอโปรเจกต์เตอร์ฉับพลันยังขาดรีแอคชันที่ชัดเจนกว่านี้ของตัวละครรอบข้างเพื่อให้เห็นความพิรุธที่เด่นชัดขึ้นในเสี้ยววินาที"
+    ],
+    "rewriteDirectives": [
+      "เพิ่มแอคชันใน beatId b06 ให้ CEO แสดงอาการนิ้วกระตุกหรือเหงื่อตกเล็กน้อยก่อนสั่งปิดจอ เพื่อเน้นย้ำความกลัวเรื่องไฟล์ 18F ให้คนดูจับพิรุธได้เนียนขึ้น"
+    ],
+    "verdictTh": "นี่คือบทหนังสั้น 2D Hybrid Viral ที่ผสมผสานความสะใจของละครกระแสหลักเข้ากับชั้นเชิงการเล่าเรื่องแบบจิตวิทยาได้อย่างยอดเยี่ยม ดีไซน์บีทและไคลแมซ์แม่นยำระดับท็อปฟอร์ม"
+  },
+  "continuityReport": {
+    "passed": true,
+    "fixesApplied": [
+      "Shot s02: broke repeated cameraMove/layout9x16 -> pull_back_reveal + extreme_closeup",
+      "Shot s03: broke 3x repeated layout16x9 -> extreme_closeup",
+      "Shot s05: broke repeated cameraMove/layout9x16 -> pull_back_reveal + extreme_closeup",
+      "Shot s06: broke 3x repeated layout16x9 -> extreme_closeup",
+      "Shot s07: broke repeated cameraMove/layout9x16 -> pull_back_reveal + extreme_closeup",
+      "Shot s09: broke repeated cameraMove/layout9x16 -> pull_back_reveal + extreme_closeup",
+      "Shot s09: broke 3x repeated layout16x9 -> extreme_closeup"
+    ],
+    "tensionCurve": [
+      5.5,
+      7,
+      7.5,
+      8,
+      8.8,
+      8.5,
+      9.3,
+      9.6,
+      10
+    ],
+    "reviewerNotes": "ตรวจสอบและปรับจูนอัตโนมัติ 7 จุด เพื่อให้มุมกล้องลื่นไหลและประหยัดเวลาเรนเดอร์ Motion Blur"
+  }
+}

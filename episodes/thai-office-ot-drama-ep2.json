@@ -655,9 +655,9 @@
             "yOffset": 0,
             "depthZ": "midground",
             "action": "walk_in",
-            "expression": "smug",
+            "expression": "deadpan",
             "heldProp": "coffee_cup",
-            "animeFx": "sparkle_smug",
+            "animeFx": "none",
             "scaleMultiplier": 1.04
           },
           {
@@ -770,9 +770,9 @@
             "yOffset": 0,
             "depthZ": "midground",
             "action": "sip_coffee",
-            "expression": "smug",
+            "expression": "deadpan",
             "heldProp": "coffee_cup",
-            "animeFx": "sparkle_smug",
+            "animeFx": "none",
             "scaleMultiplier": 1.0
           },
           {

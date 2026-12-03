@@ -3,8 +3,11 @@
   "width": 863,
   "height": 1184,
   "aspect": 0.7289,
+  "facing": "left",
+  "mouthStyle": "smug",
   "parts": {
     "eyeStrip": "cinema/office-family/sprites/v7_rig/boss_smug/eye_strip.png",
+    "mouthClean": "cinema/office-family/sprites/v7_rig/boss_smug/mouth_clean.png",
     "head": "cinema/office-family/sprites/v7_rig/boss_smug/head.png",
     "body": "cinema/office-family/sprites/v7_rig/boss_smug/body.png"
   },
@@ -12,33 +15,35 @@
     "x": 0.44,
     "y": 0.358
   },
-  "maxHeadRotDeg": 5.5,
+  "maxHeadRotDeg": 5.0,
   "ponytailPivot": null,
   "gestureArmPivot": null,
   "leftEye": {
-    "cx": 0.334,
-    "cy": 0.228,
+    "cx": 0.332,
+    "cy": 0.22,
     "w": 0.056,
     "h": 0.02
   },
   "rightEye": {
-    "cx": 0.456,
-    "cy": 0.228,
+    "cx": 0.454,
+    "cy": 0.219,
     "w": 0.064,
     "h": 0.02
   },
   "hasGlasses": true,
+  "hasPaintedSweat": false,
   "mouth": {
-    "cx": 0.402,
-    "cy": 0.296,
-    "w": 0.094,
-    "h": 0.024,
-    "baseOpen": false
+    "cx": 0.408,
+    "cy": 0.298,
+    "w": 0.112,
+    "h": 0.028,
+    "baseOpen": false,
+    "tiltDeg": -4.0
   },
   "colors": {
-    "mouthSkin": "#E4B98F",
-    "mouthShadow": "#E3B68D",
+    "mouthSkin": "#E4B88F",
+    "mouthShadow": "#C59873",
     "eyeSkin": "#E5B992",
-    "eyeShadow": "#E3B790"
+    "eyeShadow": "#C69976"
   }
 }

@@ -24,6 +24,7 @@ export interface ChatMessage {
 interface ProviderPreset {
   baseUrl: string;
   defaultModel: string;
+  fallbackModels?: string[];
   envKey: string;
   requiresKey: boolean;
 }
@@ -32,6 +33,7 @@ const PROVIDER_PRESETS: Record<LLMProviderName, ProviderPreset> = {
   gemini: {
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
     defaultModel: 'gemini-4-hydrogen',
+    fallbackModels: ['gemini-2.5-flash', 'gemini-2.5-pro'],
     envKey: 'GEMINI_API_KEY',
     requiresKey: true,
   },
@@ -44,6 +46,7 @@ const PROVIDER_PRESETS: Record<LLMProviderName, ProviderPreset> = {
   openai: {
     baseUrl: 'https://api.openai.com/v1',
     defaultModel: 'gpt-4o-mini',
+    fallbackModels: ['gpt-4.1-mini'],
     envKey: 'OPENAI_API_KEY',
     requiresKey: true,
   },
@@ -85,15 +88,22 @@ export function resolveLLMConfig(overrides?: Partial<LLMConfig>): LLMConfig {
   const model =
     overrides?.model || process.env.LLM_MODEL || preset.defaultModel;
 
+  const defaultMaxTokens =
+    provider === 'gemini' ? 32768 : provider === 'openai' ? 16384 : 8192;
+
   return {
     provider,
     apiKey,
     baseUrl,
     model,
     temperature: overrides?.temperature ?? 0.7,
-    maxTokens: overrides?.maxTokens ?? 8192,
+    maxTokens: overrides?.maxTokens ?? defaultMaxTokens,
   };
 }
+
+const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+/** Process-local cooldown (ms epoch) when a primary model is overloaded (503/429) so multi-stage pipelines skip repeated failures */
+const modelCooldownUntil = new Map<string, number>();
 
 export class LLMAdapter {
   private config: LLMConfig;
@@ -125,41 +135,138 @@ export class LLMAdapter {
       headers.Authorization = `Bearer ${this.config.apiKey}`;
     }
 
-    const body: Record<string, unknown> = {
-      model: this.config.model,
-      messages,
-      temperature: this.config.temperature,
-      max_tokens: this.config.maxTokens,
-    };
+    const envFallbacks = (process.env.LLM_FALLBACK_MODELS || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const allCandidates = Array.from(
+      new Set([
+        this.config.model,
+        ...envFallbacks,
+        ...(preset.fallbackModels || []),
+      ])
+    );
 
-    // Most OpenAI-compatible endpoints (OpenAI, DeepSeek, Gemini OpenAI compat, Ollama) support json_object
-    if (this.config.provider !== 'custom') {
-      body.response_format = { type: 'json_object' };
+    // Put non-cooled-down models first so subsequent pipeline stages hit healthy fallback immediately!
+    const now = Date.now();
+    const healthyCandidates = allCandidates.filter(
+      (m) => (modelCooldownUntil.get(`${this.config.provider}:${m}`) ?? 0) <= now
+    );
+    const candidateModels =
+      healthyCandidates.length > 0 ? healthyCandidates : allCandidates;
+
+    let lastError: Error | null = null;
+
+    for (let mIdx = 0; mIdx < candidateModels.length; mIdx++) {
+      const activeModel = candidateModels[mIdx];
+      const maxAttempts = 2;
+
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        const body: Record<string, unknown> = {
+          model: activeModel,
+          messages,
+          temperature: this.config.temperature,
+          max_tokens: this.config.maxTokens,
+        };
+
+        // Most OpenAI-compatible endpoints (OpenAI, DeepSeek, Gemini OpenAI compat, Ollama) support json_object
+        if (this.config.provider !== 'custom') {
+          body.response_format = { type: 'json_object' };
+        }
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(body),
+          });
+
+          if (!res.ok) {
+            const errText = await res.text().catch(() => '');
+            lastError = new Error(
+              `LLM API request failed (${res.status} ${res.statusText}) [${this.config.provider}/${activeModel}]: ${errText.slice(0, 400)}`
+            );
+
+            if (RETRYABLE_STATUSES.has(res.status)) {
+              if (attempt < maxAttempts) {
+                const waitMs = 1200 * attempt;
+                console.warn(
+                  `[LLM] ${activeModel} returned ${res.status}, retrying in ${waitMs}ms (attempt ${attempt}/${maxAttempts})...`
+                );
+                await new Promise((r) => setTimeout(r, waitMs));
+                continue;
+              }
+              modelCooldownUntil.set(
+                `${this.config.provider}:${activeModel}`,
+                Date.now() + 90_000
+              );
+              if (mIdx + 1 < candidateModels.length) {
+                console.warn(
+                  `[LLM] ${activeModel} unavailable (${res.status}), falling back to ${candidateModels[mIdx + 1]} (cooldown 90s)...`
+                );
+                break;
+              }
+            }
+            if (res.status === 404 && mIdx + 1 < candidateModels.length) {
+              modelCooldownUntil.set(
+                `${this.config.provider}:${activeModel}`,
+                Date.now() + 300_000
+              );
+              console.warn(
+                `[LLM] Model ${activeModel} returned 404, falling back to ${candidateModels[mIdx + 1]}...`
+              );
+              break;
+            }
+            throw lastError;
+          }
+
+          const data = (await res.json()) as {
+            choices?: Array<{ message?: { content?: string } }>;
+          };
+
+          const content = data.choices?.[0]?.message?.content;
+          if (!content) {
+            lastError = new Error(
+              `LLM [${this.config.provider}/${activeModel}] returned an empty response.`
+            );
+            if (attempt < maxAttempts) {
+              await new Promise((r) => setTimeout(r, 800));
+              continue;
+            }
+            break;
+          }
+
+          return extractJsonString(content);
+        } catch (err) {
+          lastError = err instanceof Error ? err : new Error(String(err));
+          const isNetworkErr =
+            !lastError.message.includes('LLM API request failed') &&
+            attempt < maxAttempts;
+          if (isNetworkErr) {
+            const waitMs = 1200 * attempt;
+            console.warn(
+              `[LLM] Network glitch on ${activeModel}: ${lastError.message}. Retrying in ${waitMs}ms...`
+            );
+            await new Promise((r) => setTimeout(r, waitMs));
+            continue;
+          }
+          if (
+            mIdx + 1 < candidateModels.length &&
+            (lastError.message.includes('(503') ||
+              lastError.message.includes('(429') ||
+              lastError.message.includes('(500') ||
+              lastError.message.includes('(404'))
+          ) {
+            break;
+          }
+          if (attempt >= maxAttempts && mIdx + 1 >= candidateModels.length) {
+            throw lastError;
+          }
+        }
+      }
     }
 
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(body),
-    });
-
-    if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      throw new Error(
-        `LLM API request failed (${res.status} ${res.statusText}) [${this.config.provider}/${this.config.model}]: ${errText.slice(0, 400)}`
-      );
-    }
-
-    const data = (await res.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    };
-
-    const content = data.choices?.[0]?.message?.content;
-    if (!content) {
-      throw new Error('LLM returned an empty response.');
-    }
-
-    return extractJsonString(content);
+    throw lastError || new Error('LLM request failed after all retries and fallbacks.');
   }
 }
 

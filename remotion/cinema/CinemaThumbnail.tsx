@@ -229,8 +229,8 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
           <div
             style={{
               position: 'absolute',
-              left: isVertical ? (rival ? -10 : '50%') : undefined,
-              right: isVertical ? undefined : rival ? 390 : 120,
+              left: isVertical ? (rival ? -18 : '50%') : undefined,
+              right: isVertical ? undefined : rival ? 345 : 110,
               bottom: hero.spriteRig ? (isVertical ? -20 : 56) : undefined,
               top: hero.spriteRig ? undefined : isVertical ? 600 : 100,
               transform: isVertical && !rival ? 'translateX(-50%)' : 'none',
@@ -243,13 +243,13 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
               action="check_phone"
               expression="shock_wide"
               heldProp="smartphone"
-              animeFx="sweat_drop"
+              animeFx={hero.spriteRig ? 'none' : 'sweat_drop'}
               rimLightColor={palette.rimLight}
               rimLightIntensity={1.0}
               setting={thumb.setting}
               actFrame={10}
               shotProgress={0.5}
-              scale={hero.spriteRig ? (isVertical ? 1.88 : 1.32) : isVertical ? 1.85 : 1.48}
+              scale={hero.spriteRig ? (isVertical ? 1.84 : 1.24) : isVertical ? 1.85 : 1.48}
             />
           </div>
         </AbsoluteFill>
@@ -336,19 +336,30 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
 
       <CinemaLighting
         colorGradePreset={thumb.colorGradePreset}
-        rimLightIntensity={0.95}
-        vignetteStrength={0.85}
+        rimLightIntensity={0.85}
+        vignetteStrength={0.78}
         emotionalTension={9}
         isVertical={isVertical}
+        isIllustrated={Boolean(isV4 && hybridBg)}
+      />
+
+      {/* Poster Text Readability Scrim so headline pops cleanly without clashing with background */}
+      <AbsoluteFill
+        style={{
+          background: isVertical
+            ? 'linear-gradient(180deg, rgba(2,6,14,0.82) 0%, rgba(2,6,14,0.44) 28%, transparent 52%)'
+            : 'linear-gradient(90deg, rgba(2,6,14,0.82) 0%, rgba(2,6,14,0.48) 38%, transparent 62%)',
+          pointerEvents: 'none',
+        }}
       />
 
       {/* Poster Headline & Badge Typography */}
       <div
         style={{
           position: 'absolute',
-          left: isVertical ? 60 : 88,
-          right: isVertical ? 60 : '49%',
-          top: isVertical ? 230 : '50%',
+          left: isVertical ? 60 : 84,
+          right: isVertical ? 60 : '52%',
+          top: isVertical ? 195 : '50%',
           transform: isVertical ? 'none' : 'translateY(-50%)',
           display: 'flex',
           flexDirection: 'column',

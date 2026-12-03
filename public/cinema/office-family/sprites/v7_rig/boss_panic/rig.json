@@ -3,8 +3,11 @@
   "width": 874,
   "height": 1183,
   "aspect": 0.7388,
+  "facing": "left",
+  "mouthStyle": "shock",
   "parts": {
     "eyeStrip": "cinema/office-family/sprites/v7_rig/boss_panic/eye_strip.png",
+    "mouthClean": "cinema/office-family/sprites/v7_rig/boss_panic/mouth_clean.png",
     "body": "cinema/office-family/sprites/boss_panic.png",
     "head": null
   },
@@ -16,29 +19,31 @@
   "ponytailPivot": null,
   "gestureArmPivot": null,
   "leftEye": {
-    "cx": 0.365,
-    "cy": 0.228,
-    "w": 0.052,
-    "h": 0.032
+    "cx": 0.376,
+    "cy": 0.214,
+    "w": 0.056,
+    "h": 0.03
   },
   "rightEye": {
-    "cx": 0.478,
-    "cy": 0.228,
-    "w": 0.06,
-    "h": 0.034
+    "cx": 0.486,
+    "cy": 0.214,
+    "w": 0.062,
+    "h": 0.032
   },
   "hasGlasses": true,
+  "hasPaintedSweat": true,
   "mouth": {
-    "cx": 0.422,
-    "cy": 0.318,
-    "w": 0.114,
+    "cx": 0.442,
+    "cy": 0.316,
+    "w": 0.094,
     "h": 0.064,
-    "baseOpen": true
+    "baseOpen": true,
+    "tiltDeg": -2.0
   },
   "colors": {
-    "mouthSkin": "#E0B48B",
-    "mouthShadow": "#B67D6C",
-    "eyeSkin": "#C5A187",
-    "eyeShadow": "#A5785F"
+    "mouthSkin": "#DEB289",
+    "mouthShadow": "#B57664",
+    "eyeSkin": "#DEB38B",
+    "eyeShadow": "#AE8063"
   }
 }

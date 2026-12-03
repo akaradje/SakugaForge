@@ -59,29 +59,29 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
     const vibRot = Math.cos(frame * 3.1) * (vibAmp * 0.25);
     const enter = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
     const phoneY = interpolate(enter, [0, 1], [110, 0]);
-    const phoneW = isVertical ? 690 : 540;
-    const phoneH = isVertical ? 1120 : 810;
+    const phoneW = isVertical ? 720 : 540;
+    const phoneH = isVertical ? 880 : 760;
 
     return (
       <AbsoluteFill
         style={{
           justifyContent: 'center',
           alignItems: 'center',
-          background: 'radial-gradient(ellipse at 50% 45%, rgba(14, 165, 233, 0.18) 0%, rgba(2, 6, 18, 0.72) 76%)',
+          background: 'radial-gradient(ellipse at 50% 45%, rgba(14, 165, 233, 0.16) 0%, rgba(2, 6, 18, 0.72) 76%)',
         }}
       >
         <div
           style={{
             width: phoneW,
             height: phoneH,
-            borderRadius: 54,
+            borderRadius: 50,
             backgroundColor: '#0B1220',
-            border: '10px solid #1E293B',
-            boxShadow: `0 30px 90px rgba(0,0,0,0.85), 0 0 65px rgba(56, 189, 248, 0.28)`,
+            border: '9px solid #1E293B',
+            boxShadow: `0 30px 90px rgba(0,0,0,0.85), 0 0 60px rgba(56, 189, 248, 0.24)`,
             overflow: 'hidden',
             display: 'flex',
             flexDirection: 'column',
-            transform: `translate3d(${vibX.toFixed(1)}px, ${(phoneY - (isVertical ? 80 : 12)).toFixed(1)}px, 0) rotate(${(-2 + vibRot).toFixed(2)}deg)`,
+            transform: `translate3d(${vibX.toFixed(1)}px, ${(phoneY - (isVertical ? 36 : 8)).toFixed(1)}px, 0) rotate(${(-1.6 + vibRot).toFixed(2)}deg)`,
           }}
         >
           {/* Phone Top Notch + Chat Header */}
@@ -264,6 +264,49 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
               );
             })}
           </div>
+          {/* Realistic modern chat composer footer bar (prevents empty dead void at bottom of phone!) */}
+          <div
+            style={{
+              padding: '16px 22px 24px',
+              backgroundColor: '#0E1729',
+              borderTop: '1px solid rgba(148,163,184,0.16)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+            }}
+          >
+            <div
+              style={{
+                flex: 1,
+                padding: '12px 18px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(30, 41, 59, 0.85)',
+                border: '1px solid rgba(148,163,184,0.2)',
+                fontFamily: FONT_BODY,
+                fontSize: 18,
+                color: '#64748B',
+              }}
+            >
+              พิมพ์ข้อความ...
+            </div>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: '50%',
+                backgroundColor: accent,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontFamily: FONT_HEADING,
+                fontSize: 20,
+                fontWeight: 900,
+                color: '#030712',
+              }}
+            >
+              ➤
+            </div>
+          </div>
         </div>
       </AbsoluteFill>
     );
@@ -432,10 +475,12 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
           <div
             style={{
               fontFamily: FONT_HEADING,
-              fontSize: isVertical ? 54 : 62,
+              fontSize: isVertical ? 46 : 58,
               fontWeight: 900,
               color: '#FFFFFF',
-              lineHeight: 1.2,
+              lineHeight: 1.24,
+              wordBreak: 'keep-all',
+              textWrap: 'balance',
               textShadow: `0 0 24px ${accent}55`,
             }}
           >
@@ -493,7 +538,7 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
       extrapolateRight: 'clamp',
       easing: Easing.out(Easing.cubic),
     });
-    const paintedZoom = interpolate(frame, [0, Math.max(16, dur)], [1.14, 1.28], {
+    const paintedZoom = interpolate(frame, [0, Math.max(16, dur)], [isVertical ? 1.04 : 1.12, isVertical ? 1.16 : 1.26], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
@@ -570,12 +615,12 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
                   opacity={0.24}
                 />
               ))}
-              {/* Sparkling Anime Eye / Glasses Glint Flare! */}
-              <g transform={`translate(${width * 0.54}, ${bandH * 0.48}) scale(${starPulse.toFixed(2)})`}>
+              {/* Sparkling Anime Eye / Glasses Corner Glint Flare! */}
+              <g transform={`translate(${width * (isVertical ? 0.65 : 0.60)}, ${bandH * 0.42}) scale(${(starPulse * 0.72).toFixed(2)})`}>
                 <path
-                  d="M 0 -58 L 9 -9 L 58 0 L 9 9 L 0 58 L -9 9 L -58 0 L -9 -9 Z"
+                  d="M 0 -46 L 6 -6 L 46 0 L 6 6 L 0 46 L -6 6 L -46 0 L -6 -6 Z"
                   fill="#FFFFFF"
-                  style={{ filter: `drop-shadow(0 0 16px ${accent})` }}
+                  style={{ filter: `drop-shadow(0 0 14px ${accent})` }}
                 />
               </g>
             </svg>

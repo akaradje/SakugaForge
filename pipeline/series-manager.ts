@@ -59,6 +59,13 @@ export function saveSeriesBible(bible: SeriesBible): string {
   return filePath;
 }
 
+export function deleteSeriesBible(seriesId: string): boolean {
+  const filePath = getSeriesBiblePath(seriesId);
+  if (!fs.existsSync(filePath)) return false;
+  fs.unlinkSync(filePath);
+  return true;
+}
+
 export function getNextEpisodeNumber(bible: SeriesBible): number {
   if (bible.episodes.length === 0) return 1;
   return Math.max(...bible.episodes.map((e) => e.episodeNumber)) + 1;
@@ -77,14 +84,55 @@ export function buildSeriesContextPrompt(bible: SeriesBible, nextEpNumber?: numb
       : null;
 
   const castLines = bible.recurringActors
-    .map(
-      (a) =>
+    .map((a) => {
+      let line =
         `  - id="${a.id}" | ชื่อ="${a.name}" | role=${a.role} | archetype=${a.archetype} | voiceProfile=${a.voiceProfile}` +
         `${a.voiceEmotionDefault ? ` | defaultEmotion=${a.voiceEmotionDefault}` : ''}` +
         ` | สีชุด=${a.primaryColor} / แสงเน้น=${a.accentColor}` +
-        `${a.signatureVisual ? ` | เอกลักษณ์=${a.signatureVisual}` : ''}`
-    )
+        `${a.signatureVisual ? ` | เอกลักษณ์=${a.signatureVisual}` : ''}`;
+      if (a.psychology) {
+        const p = a.psychology;
+        line +=
+          `\n      • Want: ${p.externalWant} | Need: ${p.internalNeed}` +
+          `\n      • Ghost: ${p.ghostWound} | The Lie: ${p.theLie} | Flaw: ${p.fatalFlaw}` +
+          `\n      • สไตล์การพูดไทย: ${p.speechPattern}` +
+          `${p.catchphrase ? ` | วลีเด็ด: "${p.catchphrase}"` : ''}` +
+          `${p.secretOrHiddenCard ? ` | ไพ่ลับ: ${p.secretOrHiddenCard}` : ''}`;
+      }
+      return line;
+    })
     .join('\n');
+
+  const relationshipBlock =
+    bible.relationships && bible.relationships.length > 0
+      ? `\nตารางความสัมพันธ์และ Subtext (Relationship Tension Matrix):\n` +
+        bible.relationships
+          .map(
+            (r) =>
+              `  - ${r.fromActorId} → ${r.toActorId} [${r.powerBalance}, trust=${r.trustLevel}]: ฉากหน้า="${r.surfaceDynamic}" | ความจริงใต้น้ำ(Subtext)="${r.hiddenSubtext}"`
+          )
+          .join('\n') +
+        '\n'
+      : '';
+
+  const plannedEp = bible.seasonArc?.find((s) => s.episodeNumber === epNum);
+  const seasonArcBlock = plannedEp
+    ? `\nแผน Season Arc สำหรับ EP.${epNum} ("${plannedEp.workingTitle}" — ${plannedEp.arcFunction}):\n` +
+      `  - ความขัดแย้งหลัก: ${plannedEp.coreConflict}\n` +
+      `  - จุดหักมุม / Payoff: ${plannedEp.keyTwistOrPayoff}\n` +
+      `  - เมล็ดพันธุ์ Cliffhanger: ${plannedEp.cliffhangerSeed}\n`
+    : '';
+
+  const fandomBlock = bible.fandomStrategy
+    ? `\nกลยุทธ์สร้างแฟนคลับประจำซีรีส์ (Fandom Engine):\n` +
+      `  - อารมณ์หลักที่คนดูโหยหา: ${bible.fandomStrategy.coreEmotionalFantasy}\n` +
+      (bible.fandomStrategy.recurringMotifs.length > 0
+        ? `  - Motif ภาพ/วัตถุซ้ำ: ${bible.fandomStrategy.recurringMotifs.join(' / ')}\n`
+        : '') +
+      (bible.fandomStrategy.easterEggSystem
+        ? `  - ระบบ Easter Egg: ${bible.fandomStrategy.easterEggSystem}\n`
+        : '')
+    : '';
 
   const toneRuleLines =
     bible.toneRules && bible.toneRules.length > 0
@@ -116,7 +164,7 @@ export function buildSeriesContextPrompt(bible: SeriesBible, nextEpNumber?: numb
 ${toneRuleLines}
 ตัวละครหลักที่ถูกล็อกถาวร (ห้ามเปลี่ยน id, ชื่อ, archetype, voiceProfile, หรือสีชุด!):
 ${castLines}
-
+${relationshipBlock}${seasonArcBlock}${fandomBlock}
 ประวัติตอนก่อนหน้า:
 ${historyLines}
 

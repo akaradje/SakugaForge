@@ -450,10 +450,94 @@ function needsSpaceBetween(a: string, b: string, sourceText: string): boolean {
   const bLatin = /^[A-Za-z0-9]/.test(b);
   if (aLatin && bLatin) return true;
   if (aLatin !== bLatin) return true;
-  // Preserve intentional spaces that existed in the original Thai narration!
-  const escapedA = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Preserve intentional spaces (including after punctuation like "... ", "! ", "? ") in original Thai narration!
+  const cleanA = a.replace(/[!?,.:;…]+$/, '');
+  const escapedA = cleanA.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const escapedB = b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`${escapedA}\\s+${escapedB}`).test(sourceText);
+  if (!escapedA) return false;
+  return new RegExp(`${escapedA}(?:\\.{2,3}|[!?,:;…])*\\s+${escapedB}`).test(sourceText);
+}
+
+interface RehydratedTiming extends RawWordTiming {
+  spaceAfterSource: boolean;
+  endsPunctuation: boolean;
+}
+
+/**
+ * Walks verbatim `cleanText` alongside Edge-TTS `rawTimings` so EVERY ellipsis (`...`),
+ * exclamation (`!`), question mark (`?`), and intentional Thai clause space is restored 100%!
+ */
+function rehydrateTimingsFromSource(
+  rawTimings: RawWordTiming[],
+  cleanText: string
+): RehydratedTiming[] {
+  const out: RehydratedTiming[] = [];
+  let cursor = 0;
+
+  for (let i = 0; i < rawTimings.length; i++) {
+    const raw = rawTimings[i];
+    const nextRaw = rawTimings[i + 1];
+    let text = raw.text;
+    let spaceAfterSource = false;
+    let endsPunctuation = /(?:\.{2,3}|[!?…])$/.test(text);
+
+    // Search for this word near current cursor in cleanText
+    const searchSlice = cleanText.slice(cursor, cursor + 40);
+    let relIdx = searchSlice.indexOf(raw.text);
+    if (relIdx === -1) {
+      relIdx = searchSlice.toLowerCase().indexOf(raw.text.toLowerCase());
+    }
+
+    if (relIdx !== -1) {
+      let endPos = cursor + relIdx + raw.text.length;
+      // Attach immediate trailing punctuation (`...`, `!`, `?`, `…`, `,`, `:`, closing quotes)
+      // unless the next WordBoundary token literally starts with that character.
+      const afterSlice = cleanText.slice(endPos);
+      const punctMatch = afterSlice.match(/^(?:\.{2,3}|[!?…,:;”’"')]+)/);
+      if (punctMatch) {
+        const punct = punctMatch[0];
+        if (!nextRaw || !nextRaw.text.startsWith(punct[0])) {
+          // Avoid duplicating punctuation if token already ended with it
+          if (!text.endsWith(punct)) {
+            text += punct;
+          }
+          endPos += punct.length;
+          if (/(?:\.{2,3}|[!?…])/.test(punct)) {
+            endsPunctuation = true;
+          }
+        }
+      }
+
+      // Check whether original narration has intentional whitespace after this word/punctuation
+      const wsMatch = cleanText.slice(endPos).match(/^\s+/);
+      if (wsMatch) {
+        spaceAfterSource = true;
+        endPos += wsMatch[0].length;
+      }
+      cursor = endPos;
+    } else if (nextRaw) {
+      spaceAfterSource = needsSpaceBetween(text, nextRaw.text, cleanText);
+    }
+
+    out.push({
+      text,
+      startSec: raw.startSec,
+      endSec: raw.endSec,
+      spaceAfterSource,
+      endsPunctuation,
+    });
+  }
+
+  // Restore any final trailing exclamation/question/ellipsis at the end of the source sentence
+  if (out.length > 0 && cursor < cleanText.length) {
+    const tail = cleanText.slice(cursor).trim();
+    if (/^(?:\.{2,3}|[!?…]+)$/.test(tail) && !out[out.length - 1].text.endsWith(tail)) {
+      out[out.length - 1].text += tail;
+      out[out.length - 1].endsPunctuation = true;
+    }
+  }
+
+  return out;
 }
 
 /**
@@ -475,24 +559,31 @@ export function buildKineticCaptions(
 
   const isCinema = Boolean(options?.isCinemaMode);
   const isVertical = Boolean(options?.isVertical);
-  // Target readable chunk size:
-  // - 16:9 Cinema: crisp 1-2 Netflix/A24 lines (~38-42 Thai glyphs max), never whole paragraphs
-  // - 9:16 TikTok/Reels: punchy 1-2 short natural Thai phrases (~26-28 glyphs max, never splitting mid-compound!)
-  const softClauseChars = isVertical ? 13 : isCinema ? 18 : 18;
-  const maxPhraseChars = isVertical ? 28 : isCinema ? 42 : 44;
-  const maxPhraseWords = isVertical ? 8 : isCinema ? 13 : 12;
-  const STICKY_PREFIX_RE = /^(เพื่อ|ความ|การ|ครั้ง|ยี่|ทั้ง|ของ|ใน|ที่|จะ|ไม่|คือ|ตัว|กับ|และ|หรือ|แต่|ได้|ระบบ|คะแนน)$/;
+  const visualGlyphLen = (s: string) => s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\s.!?,…]/g, '').length;
 
-  // === PATH A: TRUE REAL SPEECH WORD TIMESTAMPS (ZERO DRIFT!) ===
+  // Target readable chunk size:
+  // - 16:9 Cinema: crisp 1-2 Netflix/A24 lines (~36-42 Thai base glyphs max)
+  // - 9:16 TikTok/Reels: punchy 1-2 natural Thai clauses (~26-30 base glyphs max, zero mid-compound breaks!)
+  const softClauseChars = isVertical ? 11 : isCinema ? 16 : 16;
+  const maxPhraseChars = isVertical ? 28 : isCinema ? 42 : 44;
+  const maxPhraseWords = isVertical ? 9 : isCinema ? 14 : 13;
+  const STICKY_PREFIX_RE =
+    /^(เพื่อ|ความ|การ|ครั้ง|ยี่|ทั้ง|ของ|ใน|ที่|จะ|ไม่|คือ|ตัว|กับ|และ|หรือ|แต่|ได้|ระบบ|คะแนน|เพิ่ง|ตั้ง|กำลัง|ต้อง|ขอ|ช่วย|รับ|เซ็น|ให้|เป็น|เข้า|ออก|บริษัท|อัตรา|ล็อก|ที่ปรึกษา)$/;
+  const TRAILING_PARTICLE_RE =
+    /^(ครับ|ค่ะ|คะ|นะครับ|นะคะ|บอส|ครับบอส|เอง|หมด|ที|เลย|นะ|ด้วย|กัน|มาก|ด่วน|เข้ามา)[!?.…]*$/;
+
+  // === PATH A: TRUE REAL SPEECH WORD TIMESTAMPS (ZERO DRIFT + FULL PUNCTUATION!) ===
   if (rawTimings && rawTimings.length >= 2) {
+    const hydrated = rehydrateTimingsFromSource(rawTimings, cleanText);
     const phrases: CaptionChunk[] = [];
     let curWords: Array<{
       text: string;
       startSec: number;
       endSec: number;
       spaceAfter: boolean;
+      endsPunctuation?: boolean;
     }> = [];
-    let curCharLen = 0;
+    let curGlyphs = 0;
 
     const flush = () => {
       if (curWords.length === 0) return;
@@ -510,73 +601,86 @@ export function buildKineticCaptions(
         startSec: curWords[0].startSec,
         endSec: curWords[curWords.length - 1].endSec,
         emphasis,
-        words: curWords,
+        words: curWords.map(({ text, startSec, endSec, spaceAfter }) => ({
+          text,
+          startSec,
+          endSec,
+          spaceAfter,
+        })),
       });
       curWords = [];
-      curCharLen = 0;
+      curGlyphs = 0;
     };
 
-    for (let i = 0; i < rawTimings.length; i++) {
-      const w = rawTimings[i];
-      const next = rawTimings[i + 1];
+    for (let i = 0; i < hydrated.length; i++) {
+      const w = hydrated[i];
+      const next = hydrated[i + 1];
       const prev = curWords[curWords.length - 1];
+      const wGlyphs = visualGlyphLen(w.text);
 
-      // Determine spacing BEFORE deciding whether to break cleanly at a Thai clause boundary
       const hasIntentionalSpace = prev
-        ? needsSpaceBetween(prev.text, w.text, cleanText)
+        ? prev.spaceAfter || needsSpaceBetween(prev.text, w.text, cleanText)
         : false;
       const acousticGap = prev ? w.startSec - prev.endSec : 0;
 
-      // 1. Prefer breaking cleanly on natural speaker breath/pause (>= 0.22s)
-      if (prev && acousticGap >= 0.22 && curCharLen >= 10) {
+      // 1. Prefer breaking cleanly after sentence/clause punctuation:
+      //    - Strong exclamation/question (`!`, `?`) breaks at >= 5 base glyphs (e.g. "ซวยแล้ว!")
+      //    - Ellipsis (`...`, `…`) breaks at >= 7 base glyphs (keeps short vocative "ต้น..." attached to clause!)
+      const prevEndedStrongBang = prev ? /[!?]$/.test(prev.text) : false;
+      if (
+        prev &&
+        prev.endsPunctuation &&
+        curGlyphs >= (prevEndedStrongBang ? 5 : 7)
+      ) {
         flush();
       }
-      // 2. Or break cleanly on an intentional Thai clause space once we have a solid readable phrase
+      // 2. Break cleanly on natural speaker breath/pause (>= 0.22s)
+      else if (prev && acousticGap >= 0.22 && curGlyphs >= 10) {
+        flush();
+      }
+      // 3. Or break cleanly on an intentional Thai clause space once we have a solid readable phrase
       else if (
         prev &&
         hasIntentionalSpace &&
         !/[A-Za-z0-9]$/.test(prev.text) &&
         !/^[A-Za-z0-9]/.test(w.text) &&
-        curCharLen >= softClauseChars
+        curGlyphs >= softClauseChars
       ) {
         flush();
       }
 
-      const prevInCur = curWords[curWords.length - 1];
-      if (prevInCur) {
-        prevInCur.spaceAfter = needsSpaceBetween(
-          prevInCur.text,
-          w.text,
-          cleanText
-        );
-      }
-
-      // 3. Hard ceiling so a single phrase never exceeds 2 lines on mobile (avoid breaking mid-compound Thai words!)
+      // 4. Hard ceiling so a single phrase never exceeds 2 lines on mobile — never split trailing particles or mid-compound words!
+      const allowSlightOverflowForParticle =
+        TRAILING_PARTICLE_RE.test(w.text) && curGlyphs + wGlyphs <= maxPhraseChars + 6;
       if (
         curWords.length > 0 &&
-        (curCharLen + w.text.length > maxPhraseChars ||
-          curWords.length >= maxPhraseWords)
+        !allowSlightOverflowForParticle &&
+        (curGlyphs + wGlyphs > maxPhraseChars || curWords.length >= maxPhraseWords)
       ) {
-        // Look back up to 5 words for a cleaner clause break (space or Thai conjunction, never trailing sticky prefixes)
         let splitAt = -1;
         if (curWords.length >= 3) {
+          // Priority 1: Split right after a punctuation or intentional source space inside buffer
           for (let k = curWords.length - 1; k >= Math.max(2, curWords.length - 5); k--) {
-            if (curWords[k - 1].spaceAfter) {
+            if (curWords[k - 1].endsPunctuation || curWords[k - 1].spaceAfter) {
               splitAt = k;
               break;
             }
           }
+          // Priority 2: Split before a Thai conjunction/clause starter (avoiding sticky prefixes)
           if (splitAt === -1) {
-            for (let k = curWords.length - 1; k >= Math.max(2, curWords.length - 4); k--) {
+            for (let k = curWords.length - 1; k >= Math.max(2, curWords.length - 5); k--) {
               if (
                 !STICKY_PREFIX_RE.test(curWords[k - 1].text) &&
-                /^(ที่|และ|แต่|จาก|เพื่อ|จน|หรือ|เพราะ|ด้วย|ใน|ของ|กลับ|คือ)$/.test(curWords[k].text)
+                /^(ที่|และ|แต่|จาก|เพื่อ|จน|หรือ|เพราะ|ด้วย|ใน|ของ|กลับ|คือ|ซึ่ง|ไม่งั้น|เดี๋ยว|ไม่เจอกัน|คิดถึง)$/.test(
+                  curWords[k].text
+                )
               ) {
                 splitAt = k;
                 break;
               }
             }
           }
+          // Priority 3: Pull a dangling sticky prefix (e.g. "เพิ่ง", "ตั้ง", "อัตรา", "ล็อก") into the next phrase!
           if (splitAt === -1 && STICKY_PREFIX_RE.test(curWords[curWords.length - 1].text)) {
             splitAt = curWords.length - 1;
           }
@@ -586,50 +690,60 @@ export function buildKineticCaptions(
           curWords = curWords.slice(0, splitAt);
           flush();
           curWords = carry;
-          curCharLen = carry.reduce(
-            (s, cw) => s + cw.text.length + (cw.spaceAfter ? 1 : 0),
-            0
-          );
+          curGlyphs = carry.reduce((s, cw) => s + visualGlyphLen(cw.text), 0);
         } else {
           flush();
         }
+      }
+
+      const prevInCur = curWords[curWords.length - 1];
+      if (prevInCur && !prevInCur.spaceAfter) {
+        prevInCur.spaceAfter = needsSpaceBetween(prevInCur.text, w.text, cleanText);
       }
 
       curWords.push({
         text: w.text,
         startSec: w.startSec,
         endSec: w.endSec,
-        spaceAfter: false,
+        spaceAfter: w.spaceAfterSource,
+        endsPunctuation: w.endsPunctuation,
       });
-      curCharLen += w.text.length + (curWords.length > 1 && curWords[curWords.length - 2].spaceAfter ? 1 : 0);
+      curGlyphs += wGlyphs;
 
-      // Break cleanly after sentence punctuation (?, !, …)
-      if (/[!?…]$/.test(w.text) && curCharLen >= 12) {
+      // Flush cleanly right after sentence punctuation if clause is already meaty
+      const wEndedStrongBang = /[!?]$/.test(w.text);
+      if (w.endsPunctuation && curGlyphs >= (wEndedStrongBang ? 5 : 8)) {
         flush();
-      } else if (next && next.startSec - w.endSec >= 0.32 && curCharLen >= 12) {
+      } else if (next && next.startSec - w.endSec >= 0.30 && curGlyphs >= 10) {
         flush();
       }
     }
     flush();
 
-    // Rebalance tiny Thai orphan tails (e.g. lone "ครับ!", "เอง", "?!"): merge into previous phrase if compact
-    const visualGlyphLen = (s: string) => s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\s]/g, '').length;
+    // Rebalance tiny Thai orphan tails (<= 7 base glyphs) into the preceding phrase if compact
     for (let i = phrases.length - 1; i >= 1; i--) {
       const cur = phrases[i];
       const prev = phrases[i - 1];
       const curGlyphs = visualGlyphLen(cur.text);
       const mergedGlyphs = visualGlyphLen(prev.text) + curGlyphs;
-      if (curGlyphs <= 6 && mergedGlyphs <= maxPhraseChars + 7) {
+      const prevEndedStrong = /[!?.…]$/.test(prev.text);
+      if (
+        curGlyphs <= 7 &&
+        mergedGlyphs <= maxPhraseChars + 6 &&
+        (!prevEndedStrong || curGlyphs <= 4)
+      ) {
         const prevWords = prev.words ? [...prev.words] : [];
         const curWordsList = cur.words ? [...cur.words] : [];
         if (prevWords.length > 0 && curWordsList.length > 0) {
           prevWords[prevWords.length - 1] = {
             ...prevWords[prevWords.length - 1],
-            spaceAfter: needsSpaceBetween(
-              prevWords[prevWords.length - 1].text,
-              curWordsList[0].text,
-              cleanText
-            ),
+            spaceAfter:
+              prevEndedStrong ||
+              needsSpaceBetween(
+                prevWords[prevWords.length - 1].text,
+                curWordsList[0].text,
+                cleanText
+              ),
           };
         }
         const mergedWords = [...prevWords, ...curWordsList];

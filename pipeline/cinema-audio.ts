@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import ffmpegStatic from 'ffmpeg-static';
-import { alignSceneAudio, analyzeAudioWaveform } from '../connectors/aligner';
+import { alignScriptToSpeechIslands, analyzeAudioWaveform } from '../connectors/aligner';
 import {
   measureMasterAudioWithEarshot,
   synthesizeEarshotBatch,
@@ -517,21 +517,23 @@ export async function buildCinemaAudioMaster(
         })
       );
     } else {
-      const aligned16 = await alignSceneAudio(res.output, dialogue, {
-        fps,
-        isCinemaMode: true,
-        isVertical: false,
-        useGeminiTranscribe: false,
-      });
-      const aligned9 = await alignSceneAudio(res.output, dialogue, {
-        fps,
-        isCinemaMode: true,
-        isVertical: true,
-        useGeminiTranscribe: false,
-      });
-      rawCaptionsByShot.set(shot.shotId, aligned16.captions);
-      rawCaptions9x16ByShot.set(shot.shotId, aligned9.captions);
-      shot.voiceEnvelope = aligned16.voiceEnvelope;
+      // Analyze PCM waveform ONCE per shot and reuse for BOTH 16:9 & 9:16 caption shaping (2x faster!)
+      const wave = await analyzeAudioWaveform(res.output, fps);
+      rawCaptionsByShot.set(
+        shot.shotId,
+        alignScriptToSpeechIslands(dialogue, wave, {
+          isCinemaMode: true,
+          isVertical: false,
+        })
+      );
+      rawCaptions9x16ByShot.set(
+        shot.shotId,
+        alignScriptToSpeechIslands(dialogue, wave, {
+          isCinemaMode: true,
+          isVertical: true,
+        })
+      );
+      shot.voiceEnvelope = wave.voiceEnvelope;
     }
   }
 
@@ -1400,4 +1402,118 @@ export async function buildCinemaAudioMaster(
     },
     cachedMaster: false,
   };
+}
+
+/**
+ * Single-Line Live Voice Audition for the Studio Web Storyboard Editor.
+ * Synthesizes (and SHA-256 caches) one Thai dialogue line with the character's exact voiceProfile,
+ * voiceEmotionTag rate/pitch, and optional acousticSpace room filter so directors can audition
+ * every shot's acting delivery in <2 seconds BEFORE rendering the full video!
+ */
+export async function auditionCinemaLine(options: {
+  text: string;
+  voiceProfile?: VoiceProfile;
+  voiceEmotionTag?: VoiceEmotionTag;
+  acousticSpace?: AcousticSpace;
+  defaultVoice?: string;
+  customVoiceId?: string;
+  provider?: TTSProviderName;
+}): Promise<{ filePath: string; fileName: string; durationSec: number; cached: boolean }> {
+  const cleanedText = options.text.trim();
+  if (!cleanedText) {
+    throw new Error('กรุณากรอกบทพูดภาษาไทยก่อนกดทดลองฟังเสียงครับ');
+  }
+
+  const provider = createTTSProvider(options.provider);
+  const voiceProfile: VoiceProfile = options.voiceProfile || 'young_male_tech';
+  const emotionTag: VoiceEmotionTag = options.voiceEmotionTag || 'calm';
+  const space: AcousticSpace = options.acousticSpace || 'office_room';
+  const emotion = EMOTION_SPEECH_CONFIG[emotionTag] || EMOTION_SPEECH_CONFIG.calm;
+  const preset = ACTOR_VOICE_MAP[voiceProfile] || ACTOR_VOICE_MAP.young_male_tech;
+
+  const chosenVoice =
+    options.customVoiceId ||
+    (provider.name === 'edge-tts'
+      ? options.defaultVoice && voiceProfile === 'young_male_tech' && options.defaultVoice.includes('Neural')
+        ? options.defaultVoice
+        : preset.edgeVoice
+      : provider.name === 'gemini-tts'
+        ? preset.geminiVoice
+        : preset.openaiVoice);
+
+  const auditionDir = path.resolve(process.cwd(), 'output', '_auditions');
+  fs.mkdirSync(auditionDir, { recursive: true });
+
+  const hash = crypto
+    .createHash('sha256')
+    .update(
+      JSON.stringify({
+        v: 'audition-v1',
+        text: cleanedText,
+        provider: provider.name,
+        voice: chosenVoice,
+        voiceProfile,
+        emotionTag,
+        space,
+      })
+    )
+    .digest('hex')
+    .slice(0, 16);
+
+  const fileName = `aud_${hash}.mp3`;
+  const finalPath = path.join(auditionDir, fileName);
+
+  if (fs.existsSync(finalPath) && fs.statSync(finalPath).size > 512) {
+    const durationSec = await probeAudioDuration(finalPath).catch(() => 2);
+    return { filePath: finalPath, fileName, durationSec, cached: true };
+  }
+
+  const rawPath = path.join(auditionDir, `raw_${hash}.mp3`);
+  const ffmpegPath = resolveFfmpegPath();
+
+  const item: TTSJobItem = {
+    sceneId: `aud_${hash}`,
+    text: cleanedText,
+    output: rawPath,
+    voice: chosenVoice,
+    voiceProfile,
+    delivery: emotion.delivery,
+    stylePrompt: `${preset.persona}. ${emotion.directive}`,
+    rate: formatSigned(emotion.rateDelta, '%'),
+    pitch: formatSigned(emotion.pitchDelta, 'Hz'),
+    humanizePauses: true,
+    ffmpegPath,
+  };
+
+  await provider.synthesizeBatch([item]);
+
+  const spaceFilter = ACOUSTIC_SPACE_FILTERS[space] || '';
+  if (spaceFilter) {
+    try {
+      await execFileAsync(ffmpegPath, [
+        '-y',
+        '-i',
+        rawPath,
+        '-af',
+        `loudnorm=I=-16:TP=-1.5:LRA=11${spaceFilter}`,
+        '-c:a',
+        'libmp3lame',
+        '-b:a',
+        '192k',
+        finalPath,
+      ]);
+      try {
+        fs.unlinkSync(rawPath);
+      } catch {
+        // ignore
+      }
+    } catch {
+      fs.renameSync(rawPath, finalPath);
+    }
+  } else {
+    fs.renameSync(rawPath, finalPath);
+  }
+
+  const durationSec = await probeAudioDuration(finalPath).catch(() => 2);
+  return { filePath: finalPath, fileName, durationSec, cached: false };
 }

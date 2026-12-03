@@ -44,7 +44,7 @@ function renderVisemeMouth(
     );
   }
 
-  if (viseme === 'medium_eh') {
+  if (viseme === 'medium_eh' || viseme === 'smile_ee') {
     return (
       <g transform={`translate(210, ${mouthY})`}>
         {/* Articulate mid-open viseme */}
@@ -56,6 +56,19 @@ function renderVisemeMouth(
         />
         <path d="M -15 -1 Q 0 -3 15 -1 L 13 3 Q 0 2 -13 3 Z" fill="#F8FAFC" />
         <path d="M -8 7 Q 0 4 8 7" fill="#FB7185" opacity={0.75} />
+      </g>
+    );
+  }
+
+  if (viseme === 'slight_mm') {
+    return (
+      <g transform={`translate(210, ${mouthY + 1})`}>
+        <path
+          d="M -13 0 Q 0 -2 13 0 Q 10 4 0 4.5 Q -10 4 -13 0 Z"
+          fill="#310D18"
+          stroke={INK}
+          strokeWidth={2.6}
+        />
       </g>
     );
   }

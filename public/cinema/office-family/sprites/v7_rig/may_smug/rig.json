@@ -3,8 +3,11 @@
   "width": 740,
   "height": 1123,
   "aspect": 0.6589,
+  "facing": "right",
+  "mouthStyle": "smug",
   "parts": {
     "eyeStrip": "cinema/office-family/sprites/v7_rig/may_smug/eye_strip.png",
+    "mouthClean": "cinema/office-family/sprites/v7_rig/may_smug/mouth_clean.png",
     "ponytail": "cinema/office-family/sprites/v7_rig/may_smug/ponytail.png",
     "head": "cinema/office-family/sprites/v7_rig/may_smug/head.png",
     "body": "cinema/office-family/sprites/v7_rig/may_smug/body.png"
@@ -13,7 +16,7 @@
     "x": 0.52,
     "y": 0.395
   },
-  "maxHeadRotDeg": 6.0,
+  "maxHeadRotDeg": 5.5,
   "ponytailPivot": {
     "x": 0.3,
     "y": 0.19
@@ -32,17 +35,19 @@
     "h": 0.034
   },
   "hasGlasses": false,
+  "hasPaintedSweat": false,
   "mouth": {
-    "cx": 0.598,
+    "cx": 0.588,
     "cy": 0.338,
-    "w": 0.074,
-    "h": 0.022,
-    "baseOpen": false
+    "w": 0.096,
+    "h": 0.026,
+    "baseOpen": false,
+    "tiltDeg": -4.5
   },
   "colors": {
     "mouthSkin": "#EDB992",
-    "mouthShadow": "#ECB790",
-    "eyeSkin": "#EBBA96",
-    "eyeShadow": "#DEB08A"
+    "mouthShadow": "#CD9976",
+    "eyeSkin": "#EAB892",
+    "eyeShadow": "#C79576"
   }
 }

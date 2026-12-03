@@ -110,29 +110,42 @@ export function computeCinemaShotHash(
     ? hashFileQuick(path.resolve(process.cwd(), 'public', dramaBgPlate.replace(/^\/+/, '')))
     : 'procedural';
 
-  const spriteHashes = [primaryActor, secondaryActor]
-    .filter(Boolean)
-    .map((a) => {
-      const rig = a!.spriteRig;
-      if (!rig) return 'svg';
-      const paths = [rig.defaultSprite, ...Object.values(rig.expressions || {})];
-      return paths.map((p) => hashFileQuick(path.resolve(process.cwd(), 'public', p.replace(/^\/+/, '')))).join(',');
-    });
+  const stagedIds = new Set<string>([
+    primaryActor.id,
+    ...(secondaryActor ? [secondaryActor.id] : []),
+    ...(shot.dramaStage?.actorsOnStage || []).map((a) => a.actorId),
+  ]);
+  const involvedActors = project.actors.filter((a) => stagedIds.has(a.id));
+
+  const spriteHashes = involvedActors.map((a) => {
+    const rig = a.spriteRig;
+    if (!rig) return 'svg';
+    const paths = [rig.defaultSprite, ...Object.values(rig.expressions || {})];
+    return paths
+      .map((p) => hashFileQuick(path.resolve(process.cwd(), 'public', p.replace(/^\/+/, ''))))
+      .join(',');
+  });
+
+  const rigManifestHash = hashFileQuick(
+    path.resolve(process.cwd(), 'public', 'cinema', 'office-family', 'sprites', 'v7_rig', '_manifest.json')
+  );
 
   return crypto
     .createHash('sha256')
     .update(
       JSON.stringify({
-        engineVersion: '2d-drama-v7-live2d-film-compositing',
+        engineVersion: '2d-drama-v8.1-fast-polish',
         format,
         fps: project.fps || 24,
         shot,
         primaryActor,
         secondaryActor,
+        involvedActors,
         audioFileHash,
         visualBeatHashes,
         dramaBgHash,
         spriteHashes,
+        rigManifestHash,
       })
     )
     .digest('hex')
@@ -233,16 +246,20 @@ export async function renderCinemaProject(
     const thumbPlateHash = thumbPlate
       ? hashFileQuick(path.resolve(process.cwd(), 'public', thumbPlate.replace(/^\/+/, '')))
       : 'vector';
+    const rigManifestThumbHash = hashFileQuick(
+      path.resolve(process.cwd(), 'public', 'cinema', 'office-family', 'sprites', 'v7_rig', '_manifest.json')
+    );
     const thumbHash = crypto
       .createHash('sha256')
       .update(
         JSON.stringify({
-          v: '5.1-solid-poster',
+          v: '8.0-studio-poster',
           format,
           title: project.title,
           subtitle: project.subtitle,
           thumbnail: project.thumbnail,
           thumbPlateHash,
+          rigManifestThumbHash,
           actors: project.actors,
         })
       )

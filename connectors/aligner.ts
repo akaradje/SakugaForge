@@ -330,7 +330,7 @@ export function alignScriptToSpeechIslands(
         !/[A-Za-z0-9]$/.test(prev.text) &&
         !/^[A-Za-z0-9]/.test(w.text) &&
         curLen >= softClauseChars) ||
-        /[!?…]$/.test(prev.text));
+        (/(?:\.{2,3}|[!?…])$/.test(prev.text) && curLen >= 7));
 
     if (prevEndsClause && curClause.length > 0) {
       clauses.push(curClause);

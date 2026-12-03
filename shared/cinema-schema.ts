@@ -1,5 +1,12 @@
 import { z } from 'zod';
 import { CaptionChunkSchema, VoiceProfileSchema } from './schema';
+import {
+  CharacterPsychologySchema,
+  DirectorStyleIdSchema,
+  ScriptScorecardSchema,
+  StoryArchitectureSchema,
+  ViralFandomKitSchema,
+} from './writers-room-schema';
 
 export const Layout9x16Schema = z.enum([
   'full_vertical_scale',
@@ -561,6 +568,8 @@ export const CinemaActorSchema = z.object({
   riveAnimationMap: z.record(z.string(), z.string()).optional(),
   /** v6 Studio Anime Painted Layered Sprite Rig (Live2D-style cutout sprites with expression switching & procedural motion!) */
   spriteRig: PaintedSpriteRigSchema.optional(),
+  /** v9 Hollywood Writers' Room Character Psychology Profile (Want vs Need, Ghost, The Lie, Catchphrase, Secret) */
+  psychology: CharacterPsychologySchema.optional(),
 });
 
 export const ContinuityReportSchema = z.object({
@@ -606,6 +615,11 @@ export const CinemaProjectSchema = z.object({
   actors: z.array(CinemaActorSchema).min(1),
   shots: z.array(CinemaShotSchema).min(1),
   continuityReport: ContinuityReportSchema.optional(),
+  /** v9 Auteur Writers' Room Metadata (Director DNA, But/Therefore Architecture, Viral Fandom Kit & 8-Pillar Scorecard) */
+  directorStyle: DirectorStyleIdSchema.optional(),
+  storyArchitecture: StoryArchitectureSchema.optional(),
+  viralFandomKit: ViralFandomKitSchema.optional(),
+  scriptScorecard: ScriptScorecardSchema.optional(),
 });
 
 export type Layout9x16 = z.infer<typeof Layout9x16Schema>;

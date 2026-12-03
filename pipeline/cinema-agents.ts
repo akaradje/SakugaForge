@@ -1,102 +1,57 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { z } from 'zod';
 import { LLMAdapter, type ChatMessage, type LLMConfig } from '../connectors/llm';
 import {
-  CinemaActorSchema,
-  CinemaBgmTrackSchema,
   CinemaProjectSchema,
-  CinemaSettingSchema,
   CinemaShotSchema,
-  ColorGradePresetSchema,
+  DramaStageSchema,
   type CameraMove,
   type CinemaProject,
-  type CinemaShot,
   type ContinuityReport,
   type Layout16x9,
   type Layout9x16,
 } from '../shared/cinema-schema';
+import type { DirectorStyleId } from '../shared/writers-room-schema';
+import { buildDirectorCinematographyBlock } from './director-styles';
 import {
-  buildSeriesContextPrompt,
   getNextEpisodeNumber,
   loadSeriesBible,
 } from './series-manager';
+import { punchUpExistingScreenplay, runAuteurWritersRoom } from './writers-room';
 
 /**
- * Engine 1 — Multi-Agent Cinema Director Crew
+ * Engine 1 (v9) — Multi-Agent Auteur Cinema Director Crew
  * --------------------------------------------------------------------
- * Agent 1: Screenwriter        -> 3-Act dramatic beat sheet (60–90s TikTok / Short Film)
- * Agent 2: Cinematographer     -> Strict Zod-validated CinemaShot[] with Dual 9:16 + 16:9 framing
- * Agent 3: Continuity Reviewer -> Deterministic + Creative Audit for non-repetitive shots & rising tension curve
+ * Agent 1A..1D: Auteur Writers' Room -> Showrunner Architect + Head Screenwriter + Script Doctor Critic + Auto-Rewrite
+ * Agent 2:      Cinematographer      -> Director-style-aware CinemaShot[] with Dual 9:16 + 16:9 framing & Earshot Foley
+ * Agent 3:      Continuity Reviewer  -> Deterministic + Creative Audit for non-repetitive shots & rising tension curve
  */
 
-const BeatSchema = z.object({
-  beatId: z.string(),
-  actNumber: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-  targetTension: z.number().min(0).max(10),
-  sceneMode: z
-    .enum([
-      'establishing',
-      'dialogue_staging',
-      'two_shot',
-      'over_the_shoulder',
-      'reaction_closeup',
-      'eye_strip_cutin',
-      'action_walk',
-      'prop_insert',
-      'split_comedy',
-      'climax_sakuga',
-    ])
-    .default('dialogue_staging'),
-  speakerActorId: z.string(),
-  secondaryActorId: z.string().optional(),
-  setting: CinemaSettingSchema.default('office_night'),
-  actionSummary: z.string(),
-  visualStorytellingCue: z.string().optional(),
-  dialogueTh: z.string().optional(),
-  voiceEmotionTag: z
-    .enum(['whisper', 'calm', 'tense', 'shouting', 'sarcastic', 'panicked', 'deadpan'])
-    .default('calm'),
-  locationSlate: z.string().optional(),
-  foleyHint: z.string().optional(),
+const Agent2ShotSchema = CinemaShotSchema.extend({
+  dramaStage: DramaStageSchema,
 });
-
-const ScreenplayOutputSchema = z.object({
-  title: z.string().min(1),
-  subtitle: z.string().default(''),
-  genre: z
-    .enum(['thriller', 'satire_comedy', 'slice_of_life', 'romance', 'anime_action'])
-    .default('satire_comedy'),
-  bgmMode: z.enum(['dynamic_3act', 'single_track', 'earshot_adaptive']).default('earshot_adaptive'),
-  bgmTrack: CinemaBgmTrackSchema.default('upbeat'),
-  episodeSummary: z.string().optional(),
-  cliffhanger: z.string().optional(),
-  openPlotThreads: z.array(z.string()).default([]),
-  resolvedPlotThreads: z.array(z.string()).default([]),
-  thumbnail: z.object({
-    headline: z.string().min(1),
-    badge: z.string().default('2D SHORT DRAMA'),
-    colorGradePreset: ColorGradePresetSchema.default('pop_satire'),
-    heroActorId: z.string().optional(),
-    setting: CinemaSettingSchema.default('office_night'),
-  }),
-  actors: z.array(CinemaActorSchema).min(1).max(4),
-  beats: z.array(BeatSchema).min(5).max(20),
-});
-
-type ScreenplayOutput = z.infer<typeof ScreenplayOutputSchema>;
 
 const ShotListOutputSchema = z.object({
-  shots: z.array(CinemaShotSchema).min(5).max(24),
+  shots: z.array(Agent2ShotSchema).min(5).max(24),
 });
 
 export interface MultiAgentDirectorOptions {
   concept: string;
   seriesId?: string;
   episodeNumber?: number;
+  directorStyle?: DirectorStyleId;
+  secondaryStyle?: DirectorStyleId;
+  enableRewritePass?: boolean;
+  minScriptScore?: number;
   targetSeconds?: number;
   fps?: number;
   voice?: string;
   llm?: Partial<LLMConfig>;
-  onAgentProgress?: (agent: 'screenwriter' | 'cinematographer' | 'reviewer', message: string) => void;
+  onAgentProgress?: (
+    agent: 'architect' | 'screenwriter' | 'critic' | 'rewrite' | 'cinematographer' | 'reviewer',
+    message: string
+  ) => void;
 }
 
 function extractJsonObject(raw: string): unknown {
@@ -111,12 +66,223 @@ function extractJsonObject(raw: string): unknown {
   return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
 }
 
+function sanitizeEnum(val: unknown, allowed: Set<string>, fallback: string): string {
+  const s = String(val ?? '').trim();
+  return allowed.has(s) ? s : fallback;
+}
+
+const RIG_STATES = new Set(['idle_tense', 'speaking_urgent', 'shock_recoil', 'looking_down']);
+const EYE_DARTS = new Set(['camera', 'left', 'right', 'up_threat']);
+const CAMERA_MOVES = new Set([
+  'static_hold', 'slow_push_in', 'pull_back_reveal', 'whip_pan', 'pan_left', 'pan_right',
+  'tilt_down', 'tilt_up', 'handheld_stalk', 'crash_zoom',
+]);
+const LAYOUTS_9X16 = new Set(['full_vertical_scale', 'split_duel', 'extreme_closeup']);
+const LAYOUTS_16X9 = new Set(['wide_establishing', 'over_the_shoulder', 'extreme_closeup']);
+const COLOR_PRESETS = new Set([
+  'cyber_teal_orange', 'cold_thriller', 'warm_hope', 'crimson_alert', 'warm_cafe',
+  'office_fluorescent', 'pop_satire', 'sunset_nostalgia',
+]);
+const VOICE_EMOTIONS = new Set(['whisper', 'calm', 'tense', 'shouting', 'sarcastic', 'panicked', 'deadpan']);
+const SFX_STINGERS = new Set([
+  'none', 'sub_drop', 'riser_whoosh', 'heartbeat', 'glitch_hit', 'pop', 'whoosh_hit',
+  'tick', 'alert', 'ding', 'fail', 'success',
+]);
+const SCENE_MODES = new Set([
+  'establishing', 'dialogue_staging', 'two_shot', 'over_the_shoulder', 'reaction_closeup',
+  'eye_strip_cutin', 'action_walk', 'prop_insert', 'split_comedy', 'climax_sakuga',
+]);
+const EXPRESSIONS = new Set([
+  'neutral', 'forced_smile', 'smug', 'deadpan', 'sweat_panic', 'shock_wide', 'angry_vein',
+  'exhausted', 'scheming_glasses', 'heartbreak',
+]);
+const ACTIONS = new Set([
+  'idle', 'walk_in', 'walk_across', 'sit_typing', 'sip_coffee', 'check_phone', 'slam_desk',
+  'lean_in', 'step_back', 'turn_shock', 'sigh_slump', 'point_accuse', 'clasp_hands',
+]);
+const HELD_PROPS = new Set([
+  'none', 'smartphone', 'coffee_cup', 'laptop', 'document', 'umbrella', 'cash_envelope', 'car_keys',
+]);
+const ANIME_FX = new Set([
+  'none', 'sweat_drop', 'anger_vein', 'gloom_lines', 'sparkle_smug', 'shock_bolts', 'glasses_glint', 'soul_leaving',
+]);
+const ANGLES = new Set([
+  'three_quarter_right', 'three_quarter_left', 'front', 'side_left', 'side_right', 'back_silhouette',
+]);
+const TRANSITIONS_IN = new Set([
+  'hard_cut', 'whip_pan', 'flash_impact', 'shutter_wipe', 'dissolve', 'iris_in', 'freeze_record_scratch',
+]);
+const SAKUGA_FX = new Set([
+  'none', 'speed_lines', 'impact_flash_bw', 'dramatic_letterbox_squeeze', 'comic_freeze_tint', 'heartbeat_vignette',
+]);
+const ACOUSTIC_SPACES = new Set([
+  'office_room', 'cafe_warm', 'street_outdoor', 'tunnel_echo', 'phone_speaker', 'inner_monologue', 'studio_clean',
+]);
+const EARSHOT_BGM_IDS = new Set(['bed/playful', 'bed/warm', 'pad/strings', 'drone/dark']);
+const EARSHOT_AMBIENCE_IDS = new Set([
+  'room_tone/quiet', 'rain/window', 'city/street', 'cafe/busy', 'night/crickets',
+]);
+const TIME_OF_DAY = new Set(['morning', 'day', 'sunset', 'night', 'late_night']);
+const WEATHERS = new Set(['clear', 'rain_light', 'rain_heavy', 'neon_mist']);
+const PROP_INSERT_TYPES = new Set([
+  'phone_chat', 'incoming_call', 'wall_clock', 'laptop_slide', 'bank_balance', 'door_creak', 'eye_flash',
+]);
+
+function coerceEarshotBgm(val: unknown): string {
+  const s = String(val ?? '').trim().toLowerCase();
+  if (EARSHOT_BGM_IDS.has(s)) return s;
+  if (s.includes('thrill') || s.includes('dark') || s.includes('susp') || s.includes('tens') || s.includes('drone')) return 'drone/dark';
+  if (s.includes('string') || s.includes('dram') || s.includes('sad') || s.includes('piano')) return 'pad/strings';
+  if (s.includes('warm') || s.includes('chill') || s.includes('hope') || s.includes('cafe')) return 'bed/warm';
+  return 'bed/playful';
+}
+
+function coerceEarshotAmbience(val: unknown): string {
+  const s = String(val ?? '').trim().toLowerCase();
+  if (EARSHOT_AMBIENCE_IDS.has(s)) return s;
+  if (s.includes('rain')) return 'rain/window';
+  if (s.includes('cafe') || s.includes('coffee')) return 'cafe/busy';
+  if (s.includes('street') || s.includes('city') || s.includes('traffic')) return 'city/street';
+  if (s.includes('cricket') || s.includes('night')) return 'night/crickets';
+  return 'room_tone/quiet';
+}
+
+function coerceRigState(val: unknown): string {
+  const s = String(val ?? '').trim().toLowerCase();
+  if (RIG_STATES.has(s)) return s;
+  if (s.includes('panic') || s.includes('shock') || s.includes('recoil') || s.includes('scare')) return 'shock_recoil';
+  if (s.includes('speak') || s.includes('shout') || s.includes('urg') || s.includes('angry')) return 'speaking_urgent';
+  if (s.includes('down') || s.includes('sad') || s.includes('slump') || s.includes('defeat')) return 'looking_down';
+  return 'idle_tense';
+}
+
+function coerceExpression(val: unknown): string {
+  const s = String(val ?? '').trim().toLowerCase();
+  if (EXPRESSIONS.has(s)) return s;
+  if (s.includes('panic') || s.includes('sweat') || s.includes('nerv')) return 'sweat_panic';
+  if (s.includes('shock') || s.includes('surpris')) return 'shock_wide';
+  if (s.includes('angry') || s.includes('mad') || s.includes('fury')) return 'angry_vein';
+  if (s.includes('smug') || s.includes('smirk') || s.includes('confid')) return 'smug';
+  if (s.includes('dead') || s.includes('flat') || s.includes('calm')) return 'deadpan';
+  if (s.includes('exhaust') || s.includes('tired')) return 'exhausted';
+  if (s.includes('glass') || s.includes('schem')) return 'scheming_glasses';
+  if (s.includes('smile') || s.includes('fake')) return 'forced_smile';
+  if (s.includes('sad') || s.includes('heart') || s.includes('cry')) return 'heartbreak';
+  return 'neutral';
+}
+
+function sanitizeAgent2ShotsRaw(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object') return raw;
+  const root = raw as Record<string, unknown>;
+  if (!Array.isArray(root.shots)) return root;
+
+  root.shots = root.shots.map((item: unknown) => {
+    if (!item || typeof item !== 'object') return item;
+    const shot = { ...(item as Record<string, unknown>) };
+
+    if (shot.framing && typeof shot.framing === 'object') {
+      const f = { ...(shot.framing as Record<string, unknown>) };
+      f.layout9x16 = sanitizeEnum(f.layout9x16, LAYOUTS_9X16, 'full_vertical_scale');
+      f.layout16x9 = sanitizeEnum(f.layout16x9, LAYOUTS_16X9, 'wide_establishing');
+      f.cameraMove = sanitizeEnum(f.cameraMove, CAMERA_MOVES, 'slow_push_in');
+      shot.framing = f;
+    }
+    if (shot.lighting && typeof shot.lighting === 'object') {
+      const l = { ...(shot.lighting as Record<string, unknown>) };
+      l.colorGradePreset = sanitizeEnum(l.colorGradePreset, COLOR_PRESETS, 'pop_satire');
+      shot.lighting = l;
+    }
+    if (shot.performance && typeof shot.performance === 'object') {
+      const p = { ...(shot.performance as Record<string, unknown>) };
+      p.rigState = coerceRigState(p.rigState);
+      p.eyeDartTarget = sanitizeEnum(p.eyeDartTarget, EYE_DARTS, 'camera');
+      shot.performance = p;
+    }
+    if (shot.audio && typeof shot.audio === 'object') {
+      const a = { ...(shot.audio as Record<string, unknown>) };
+      a.voiceEmotionTag = sanitizeEnum(a.voiceEmotionTag, VOICE_EMOTIONS, 'calm');
+      a.sfxStinger = sanitizeEnum(a.sfxStinger, SFX_STINGERS, 'none');
+      shot.audio = a;
+    }
+    if (shot.soundDesign && typeof shot.soundDesign === 'object') {
+      const sd = { ...(shot.soundDesign as Record<string, unknown>) };
+      sd.acousticSpace = sanitizeEnum(sd.acousticSpace, ACOUSTIC_SPACES, 'office_room');
+      if (sd.bgmSoundId !== undefined) {
+        sd.bgmSoundId = coerceEarshotBgm(sd.bgmSoundId);
+      }
+      if (sd.ambienceSoundId !== undefined) {
+        sd.ambienceSoundId = coerceEarshotAmbience(sd.ambienceSoundId);
+      }
+      if (Array.isArray(sd.foleyEvents)) {
+        sd.foleyEvents = sd.foleyEvents.map((fe: unknown) => {
+          if (!fe || typeof fe !== 'object') return fe;
+          const ev = { ...(fe as Record<string, unknown>) };
+          ev.fallbackSfx = sanitizeEnum(ev.fallbackSfx, SFX_STINGERS, 'none');
+          return ev;
+        });
+      }
+      shot.soundDesign = sd;
+    }
+    if (shot.dramaStage && typeof shot.dramaStage === 'object') {
+      const ds = { ...(shot.dramaStage as Record<string, unknown>) };
+      ds.sceneMode = sanitizeEnum(ds.sceneMode, SCENE_MODES, 'dialogue_staging');
+      ds.timeOfDay = sanitizeEnum(ds.timeOfDay, TIME_OF_DAY, 'day');
+      ds.weather = sanitizeEnum(ds.weather, WEATHERS, 'clear');
+      ds.transitionIn = sanitizeEnum(ds.transitionIn, TRANSITIONS_IN, 'hard_cut');
+      ds.sakugaFx = sanitizeEnum(ds.sakugaFx, SAKUGA_FX, 'none');
+      if (ds.propInsert && typeof ds.propInsert === 'object') {
+        const pi = { ...(ds.propInsert as Record<string, unknown>) };
+        pi.type = sanitizeEnum(pi.type, PROP_INSERT_TYPES, 'laptop_slide');
+        ds.propInsert = pi;
+      }
+      if (Array.isArray(ds.actorsOnStage)) {
+        ds.actorsOnStage = ds.actorsOnStage.map((ac: unknown) => {
+          if (!ac || typeof ac !== 'object') return ac;
+          const a = { ...(ac as Record<string, unknown>) };
+          a.angle = sanitizeEnum(a.angle, ANGLES, 'three_quarter_right');
+          a.action = sanitizeEnum(a.action, ACTIONS, 'idle');
+          a.expression = coerceExpression(a.expression);
+          if (a.expressionAfter !== undefined) {
+            a.expressionAfter = coerceExpression(a.expressionAfter);
+          }
+          a.heldProp = sanitizeEnum(a.heldProp, HELD_PROPS, 'none');
+          a.animeFx = sanitizeEnum(a.animeFx, ANIME_FX, 'none');
+          return a;
+        });
+      }
+      if (Array.isArray(ds.subBeats)) {
+        ds.subBeats = ds.subBeats.map((sb: unknown) => {
+          if (!sb || typeof sb !== 'object') return sb;
+          const b = { ...(sb as Record<string, unknown>) };
+          if (b.targetAngle !== undefined) b.targetAngle = sanitizeEnum(b.targetAngle, ANGLES, 'front');
+          if (b.overrideExpression !== undefined) b.overrideExpression = coerceExpression(b.overrideExpression);
+          if (b.overrideAnimeFx !== undefined) b.overrideAnimeFx = sanitizeEnum(b.overrideAnimeFx, ANIME_FX, 'none');
+          if (b.overrideAction !== undefined) b.overrideAction = sanitizeEnum(b.overrideAction, ACTIONS, 'idle');
+          if (b.overrideCameraMove !== undefined) b.overrideCameraMove = sanitizeEnum(b.overrideCameraMove, CAMERA_MOVES, 'slow_push_in');
+          if (b.sakugaFx !== undefined) b.sakugaFx = sanitizeEnum(b.sakugaFx, SAKUGA_FX, 'none');
+          if (b.propInsert && typeof b.propInsert === 'object') {
+            const pi = { ...(b.propInsert as Record<string, unknown>) };
+            pi.type = sanitizeEnum(pi.type, PROP_INSERT_TYPES, 'laptop_slide');
+            b.propInsert = pi;
+          }
+          return b;
+        });
+      }
+      shot.dramaStage = ds;
+    }
+    return shot;
+  });
+
+  return root;
+}
+
 async function runWithZodRetry<T>(
   adapter: LLMAdapter,
   messages: ChatMessage[],
   schema: z.ZodType<T, z.ZodTypeDef, unknown>,
   label: string,
-  maxAttempts = 3
+  maxAttempts = 3,
+  normalize?: (raw: unknown) => unknown
 ): Promise<T> {
   const history: ChatMessage[] = [...messages];
   let lastErr = '';
@@ -125,7 +291,8 @@ async function runWithZodRetry<T>(
     const raw = await adapter.completeJSON(history);
     try {
       const parsed = extractJsonObject(raw);
-      return schema.parse(parsed);
+      const normalized = normalize ? normalize(parsed) : parsed;
+      return schema.parse(normalized);
     } catch (err) {
       lastErr = err instanceof Error ? err.message : String(err);
       history.push({ role: 'assistant', content: raw.slice(0, 3500) });
@@ -141,73 +308,6 @@ async function runWithZodRetry<T>(
   throw new Error(`${label} failed after ${maxAttempts} attempts: ${lastErr}`);
 }
 
-const SCREENWRITER_SYSTEM_PROMPT = `คุณคือ "Agent 1 — หัวหน้านักเขียนบทละครสั้นอนิเมชั่น 2D ระดับไวรัล (Show, Don't Tell)" ของ AutoCartoon v4 2D Short Drama Engine
-หน้าที่ของคุณคือรับพล็อตเรื่อง แล้วออกแบบเป็น "บทละครสั้น 2D ที่มีฉาก มีจังหวะเล่าเรื่อง มีภาพแทนคำพูด และน่าติดตามเหมือนหนังสั้น/อนิเมะสั้น" ความยาว 45–90 วินาที
-
-กฎเหล็กการเล่าเรื่องแบบละครสั้น 2D (ห้ามทำแค่ตัวละครยืนพูดเรียงกัน!):
-1. **เปิดเรื่องด้วยฉากบรรยายหรือ Prop Hook ภายใน 2.5 วินาทีแรก!** เช่น ช็อต Establishing ฉากออฟฟิศตอนดึกฝนตก + นาฬิกาเดิน หรือ Insert จอมือถือแชทเด้ง แล้วค่อยเข้าสู่ตัวละคร
-2. **ผสมผสานจังหวะ Show, Don't Tell ใน \`sceneMode\`**:
-   - \`establishing\`: ช็อตเปิดบรรยายสถานที่/เวลา/บรรยากาศ (อาจไร้บทพูดหรือพูดสั้นๆ คลอเสียงบรรยากาศ)
-   - \`prop_insert\`: คัตซีนอนิเมชั่นของสิ่งของเล่าเรื่องแทนคำพูด (แชทมือถือ, นาฬิกา, จอแล็ปท็อป, ยอดเงินในบัญชี, คัตอินดวงตา) — ต้องมีอย่างน้อย 1–2 ช็อตต่อตอน!
-   - \`action_walk\`: ตัวละครเดินเข้าเฟรม หันขวับ หรือทำท่าทางชัดเจน
-   - \`two_shot\` / \`over_the_shoulder\` / \`split_comedy\`: จัดวางตัวละคร 2 คนโต้ตอบกันในฉากจริง มีทั้งคนพูดและคนฟังที่ออกสีหน้า!
-   - \`reaction_closeup\` / \`eye_strip_cutin\`: ตัดมารับสีหน้าช็อค/อึ้ง/เหนื่อยใจของอีกฝ่าย
-   - \`climax_sakuga\`: จุดพีคหักมุมหรือตบมุกสุดท้ายแบบอนิเมะ!
-3. **บทพูดภาษาไทย (\`dialogueTh\`)**:
-   - เป็น **ภาษาพูดธรรมชาติของคนไทยจริง** กระชับ คม เจ็บแสบ/ตลก/ลุ้นตามแนวเรื่อง ช็อตละ 1–2 ประโยค (8–22 คำ)
-   - มีช็อตไร้บทพูด (\`dialogueTh\` ว่าง) 1–2 ช็อตให้ภาพ + เสียง Foley เล่าเรื่องเอง!
-4. เลือก \`setting\` ให้ตรงโลกของเรื่องจาก enum เท่านั้น:
-   "office_night" | "meeting_room" | "cafe_rain" | "condo_bedroom" | "bangkok_street" | "corridor_door" | "cyber_alley" | "war_room" | "rooftop_rain" | "server_vault" | "sunset_bridge" | "void_interrogation"
-5. เลือก \`archetype\` ของตัวละครจาก enum เท่านั้น:
-   "office_worker" | "boss_exec" | "cafe_girl" | "street_youth" | "cyber_agent" | "tech_founder" | "rogue_ai" | "detective"
-6. เลือก \`voiceProfile\` จาก enum: "young_male_tech" | "pro_female_expert" | "playful_ai" | "mature_narrator" | "energetic_teen" | "doc_narrator"
-7. เลือก \`voiceEmotionTag\` จาก enum: "whisper" | "calm" | "tense" | "shouting" | "sarcastic" | "panicked" | "deadpan"
-8. เลือก \`colorGradePreset\` จาก enum: "pop_satire" | "office_fluorescent" | "warm_cafe" | "sunset_nostalgia" | "cyber_teal_orange" | "cold_thriller" | "warm_hope" | "crimson_alert"
-9. เลือก \`bgmTrack\` จาก enum: "upbeat" | "chill" | "doc_piano" | "cinema_thriller" | "suspense" | "cyber_beat" | "tense"
-
-ส่งออกเป็น JSON object ล้วนเท่านั้น (ห้ามมีข้อความอื่น):
-{
-  "title": "ชื่อละครสั้นภาษาไทยชวนหยุดนิ้ว",
-  "subtitle": "คำโปรยสั้นๆ",
-  "genre": "satire_comedy",
-  "bgmMode": "dynamic_3act",
-  "bgmTrack": "upbeat",
-  "thumbnail": {
-    "headline": "พาดหัวปก 3-5 คำชวนคลิก",
-    "badge": "2D SHORT DRAMA",
-    "colorGradePreset": "pop_satire",
-    "heroActorId": "id ตัวเอก",
-    "setting": "office_night"
-  },
-  "actors": [
-    {
-      "id": "ton",
-      "name": "ต้น",
-      "role": "protagonist",
-      "archetype": "office_worker",
-      "voiceProfile": "young_male_tech",
-      "primaryColor": "#1E293B",
-      "accentColor": "#38BDF8",
-      "hairColor": "#0F172A",
-      "skinTone": "#F3C8A4"
-    }
-  ],
-  "beats": [
-    {
-      "beatId": "b01",
-      "actNumber": 1,
-      "targetTension": 4,
-      "sceneMode": "establishing",
-      "speakerActorId": "ton",
-      "setting": "office_night",
-      "actionSummary": "ภาพกว้างออฟฟิศตอน 21:59 น. ฝนตกกระทบกระจก ต้นนั่งฟุบหน้าจอ",
-      "visualStorytellingCue": "ซูมช้าๆ เข้าหานาฬิกาและโต๊ะทำงานที่เปิดจอสว่างคนเดียว",
-      "locationSlate": "วันศุกร์ 21:59 น. • ออฟฟิศชั้น 18",
-      "foleyHint": "quiet office rain on window with ticking mechanical wall clock"
-    }
-  ]
-}`;
-
 const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้กำกับอนิเมชั่น 2D, Blocking DP และ Sound Designer (Earshot Foley Spotter)" ระดับสตูดิโอ
 แปลงทุก beat จาก Agent 1 เป็นรายการ \`shots\` ที่ผ่าน \`CinemaShotSchema\` 100% โดย**ทุกช็อตต้องมีทั้ง \`dramaStage\` (การกำกับฉากและตัวละคร 2D) และ \`soundDesign\` (สเปกเสียงสำหรับ Leonxlnx/earshot)**!
 
@@ -219,7 +319,7 @@ const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้
    - \`action\`: "idle" | "walk_in" | "walk_across" | "sit_typing" | "sip_coffee" | "check_phone" | "slam_desk" | "lean_in" | "step_back" | "turn_shock" | "sigh_slump" | "point_accuse" | "clasp_hands"
    - \`expression\` (และ \`expressionAfter\` เพื่อเปลี่ยนสีหน้ากลางช็อต!): "neutral" | "forced_smile" | "smug" | "deadpan" | "sweat_panic" | "shock_wide" | "angry_vein" | "exhausted" | "scheming_glasses" | "heartbreak"
    - \`heldProp\`: "none" | "smartphone" | "coffee_cup" | "laptop" | "document" | "umbrella" | "cash_envelope" | "car_keys"
-   - \`animeFx\`: "none" | "sweat_drop" | "anger_vein" | "gloom_lines" | "sparkle_smug" | "shock_bolts" | "glasses_glint" | "soul_leaving"
+   - \`animeFx\`: "none" | "sweat_drop" | "anger_vein" | "gloom_lines" | "sparkle_smug" | "shock_bolts" | "glasses_glint" | "soul_leaving" (ใช้เท่าที่เข้ากับอารมณ์จริง: ห้ามใส่ \`sparkle_smug\` กับตัวละครหน้าตาย/เหนื่อย/ตึงเครียด — ใช้ "none" เป็นค่าตั้งต้นและใส่ FX เฉพาะจังหวะพีคหรือตบมุก!)
 3. เมื่อ \`sceneMode === "prop_insert"\` หรือ \`"eye_strip_cutin"\` ให้ใส่ \`propInsert\` ที่ครบรายละเอียด:
    - \`type\`: "phone_chat" | "incoming_call" | "wall_clock" | "laptop_slide" | "bank_balance" | "door_creak" | "eye_flash"
    - สำหรับ \`phone_chat\` ให้ใส่ \`sender\`, \`messages: [{ from: "other"|"me", text: "...", time: "22:00", atRatio: 0.15 }]\` เป็นภาษาไทย!
@@ -238,6 +338,61 @@ const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้
    - สลับ \`cameraMove\` ไม่ให้ซ้ำติดกัน
    - ใช้ \`j_cut\` (0.25–0.35s) / \`l_cut\` (0.3s) ในช็อตโต้ตอบ และใส่ \`hardSilenceDropSec: 0.8\` 1 ครั้งก่อนประโยคหักมุมหรือตบมุกองก์ 3!
    - ช็อตไร้บทพูดให้ใส่ \`silentDurationSec\` (2.0–3.2 วินาที)
+7. **กฎเหล็กห้ามละทิ้งบทพูด (\`audio.dialogueTh\`)**:
+   - สำหรับทุก beat ที่มี \`dialogueTh\` ต้องคัดลอกข้อความภาษาไทยลงใน \`shot.audio.dialogueTh\` และคัดลอกอารมณ์เสียงลง \`shot.audio.voiceEmotionTag\` ให้ครบ 100% ห้ามลบหรือทำหายเด็ดขาด!
+
+โครงสร้างตัวอย่างของแต่ละช็อตใน \`{ "shots": [ ... ] }\`:
+{
+  "shotId": "s01",
+  "actNumber": 1,
+  "emotionalTension": 4.5,
+  "setting": "meeting_room",
+  "framing": {
+    "layout9x16": "full_vertical_scale",
+    "layout16x9": "over_the_shoulder",
+    "cameraMove": "slow_push_in",
+    "dutchAngleDeg": 0,
+    "motionBlurSamples": 0
+  },
+  "lighting": { "colorGradePreset": "pop_satire", "rimLightIntensity": 0.75, "vignetteStrength": 0.35 },
+  "performance": { "actorId": "ton", "secondaryActorId": "boss_chai", "rigState": "idle_tense", "eyeDartTarget": "camera", "prePauseSec": 0.35, "postHoldSec": 0.9 },
+  "audio": {
+    "dialogueTh": "คัดลอกบทพูดภาษาไทยจาก beat.dialogueTh เป๊ะๆ (เว้นว่างเฉพาะช็อตเงียบ)",
+    "voiceEmotionTag": "deadpan",
+    "sfxStinger": "none",
+    "transition": { "type": "j_cut", "overlapSec": 0.3 },
+    "bgmIntensity": "auto",
+    "hardSilenceDropSec": 0
+  },
+  "dramaStage": {
+    "sceneMode": "over_the_shoulder",
+    "animateOnTwos": true,
+    "timeOfDay": "day",
+    "weather": "clear",
+    "locationSlate": "วันจันทร์ 10:15 น. • ห้องประชุมชั้น 20",
+    "impactText": "ตึง!!",
+    "impactAtRatio": 0.2,
+    "transitionIn": "hard_cut",
+    "sakugaFx": "none",
+    "actorsOnStage": [
+      { "actorId": "boss_chai", "roleInShot": "listener", "angle": "back_silhouette", "xStart": 0.22, "yOffset": 0, "depthZ": "foreground", "action": "idle", "expression": "sweat_panic", "heldProp": "none", "animeFx": "none", "scaleMultiplier": 1.15 },
+      { "actorId": "ton", "roleInShot": "speaker", "angle": "three_quarter_left", "xStart": 0.68, "yOffset": 0, "depthZ": "midground", "action": "sip_coffee", "expression": "deadpan", "expressionAfter": "smug", "expressionShiftRatio": 0.65, "heldProp": "coffee_cup", "animeFx": "none", "scaleMultiplier": 1.0 }
+    ],
+    "subBeats": [
+      { "beatId": "s01_sb1", "atRatio": 0.58, "cutType": "reaction_cutaway", "targetActorId": "boss_chai", "overrideExpression": "shock_wide", "overrideAnimeFx": "sweat_drop", "transition": "hard_cut" }
+    ]
+  },
+  "soundDesign": {
+    "ambiencePrompt": "quiet tense office boardroom air conditioner hum",
+    "ambienceSoundId": "room_tone/quiet",
+    "ambienceVolume": 0.22,
+    "bgmSoundId": "bed/playful",
+    "acousticSpace": "office_room",
+    "foleyEvents": [
+      { "id": "f01", "prompt": "ceramic mug placed down softly on table", "soundId": "impact/slam", "atRatio": 0.25, "volume": 0.7, "fallbackSfx": "pop" }
+    ]
+  }
+}
 
 ส่งออกเป็น JSON object รูปแบบ \`{ "shots": [ ... ] }\` ล้วนเท่านั้น ครบทุกฟิลด์ตาม CinemaShotSchema`;
 
@@ -442,9 +597,9 @@ export function auditAndRefineCinemaContinuity(
 }
 
 /**
- * Full 3-Agent Cinema Director Pipeline:
- * 1) Screenwriter Agent -> 3-Act dramatic script + cast
- * 2) Cinematographer Agent -> Strict CinemaShotSchema timeline
+ * Full v9 Auteur Cinema Director Pipeline:
+ * 1) Auteur Writers' Room (Showrunner Story Architect -> Screenwriter -> Script Doctor Critic -> Conditional Rewrite!)
+ * 2) Cinematographer Agent -> Director-style-matched CinemaShotSchema timeline (Dual 9:16 + 16:9 + Earshot Foley)
  * 3) Continuity & Tension Reviewer -> Deterministic + arc polish
  */
 export async function generateCinemaProjectWithAgents(
@@ -452,7 +607,6 @@ export async function generateCinemaProjectWithAgents(
 ): Promise<CinemaProject> {
   const adapter = new LLMAdapter(options.llm);
   const targetSeconds = Math.max(25, Math.min(120, options.targetSeconds ?? 65));
-  const targetShots = Math.max(6, Math.min(16, Math.round(targetSeconds / 6.5)));
 
   // Load Series Bible memory when generating a serialized episode (EP.1 -> EP.2 -> EP.3)
   const seriesBible = options.seriesId ? loadSeriesBible(options.seriesId) : null;
@@ -460,48 +614,52 @@ export async function generateCinemaProjectWithAgents(
     ? (options.episodeNumber ?? getNextEpisodeNumber(seriesBible))
     : options.episodeNumber;
   const fps = options.fps ?? seriesBible?.defaultFps ?? 24;
-  const seriesPromptBlock = seriesBible
-    ? `\n\n${buildSeriesContextPrompt(seriesBible, resolvedEpisodeNum)}`
-    : '';
+  const effectiveDirectorStyle: DirectorStyleId =
+    options.directorStyle || seriesBible?.directorStyle || 'hybrid_viral_auteur';
 
-  // --- AGENT 1: SCREENWRITER ---
+  // --- STAGE 1..4: AUTEUR WRITERS' ROOM (ARCHITECT -> SCREENWRITER -> CRITIC -> REWRITE) ---
+  const { screenplay, scorecard } = await runAuteurWritersRoom({
+    concept: options.concept,
+    seriesId: options.seriesId,
+    episodeNumber: resolvedEpisodeNum,
+    targetSeconds,
+    directorStyle: effectiveDirectorStyle,
+    secondaryStyle: options.secondaryStyle,
+    enableRewritePass: options.enableRewritePass ?? true,
+    minPassScore: options.minScriptScore ?? 85,
+    llm: options.llm,
+    onProgress: (stage, msg) => options.onAgentProgress?.(stage, msg),
+  });
+
   options.onAgentProgress?.(
-    'screenwriter',
-    seriesBible
-      ? `Agent 1 (Screenwriter): กำลังเขียน ${seriesBible.seriesTitle} EP.${resolvedEpisodeNum} ต่อจาก Series Bible (~${targetSeconds}s)...`
-      : `Agent 1 (Screenwriter): กำลังแตกโครงเรื่อง 3 องก์ (~${targetSeconds}s / ${targetShots} ช็อต)...`
-  );
-  const screenplay: ScreenplayOutput = await runWithZodRetry(
-    adapter,
-    [
-      { role: 'system', content: SCREENWRITER_SYSTEM_PROMPT },
-      {
-        role: 'user',
-        content:
-          `พล็อตเรื่อง / หัวข้อ: "${options.concept}"\n` +
-          `ความยาวเป้าหมาย: ประมาณ ${targetSeconds} วินาที (จำนวนประมาณ ${targetShots} บีต แบ่งเป็น Act 1 / Act 2 / Act 3 ครบถ้วน)\n` +
-          `ออกแบบตัวละคร 2–3 ตัวที่มีบุคลิกตัดกันชัดเจนและสร้างบทพูดภาษาไทยที่เป็นธรรมชาติ น่าติดตามตั้งแต่วินาทีแรก!` +
-          seriesPromptBlock,
-      },
-    ],
-    ScreenplayOutputSchema,
-    'Agent 1 (Screenwriter)'
+    'critic',
+    `Script Doctor Greenlight: ${scorecard.overallScore}/100 (Grade ${scorecard.grade}${scorecard.rewriteRoundsPerformed > 0 ? ` | ปรับบทแล้ว ${scorecard.rewriteRoundsPerformed} รอบ` : ''}) — ${scorecard.verdictTh}`
   );
 
-  // Preserve locked recurring cast identity (voices, colors, archetypes, Rive assets) from Series Bible!
+  // Preserve locked recurring cast identity (voices, colors, archetypes, spriteRig, Rive) while enriching psychology!
   const mergedActors = seriesBible
     ? [
-        ...seriesBible.recurringActors,
+        ...seriesBible.recurringActors.map((ra) => {
+          const fromScript = screenplay.actors.find((a) => a.id === ra.id);
+          return {
+            ...ra,
+            psychology: ra.psychology || fromScript?.psychology,
+          };
+        }),
         ...screenplay.actors.filter(
           (a) => !seriesBible.recurringActors.some((ra) => ra.id === a.id)
         ),
       ]
     : screenplay.actors;
 
-  // --- AGENT 2: CINEMATOGRAPHER / SHOT DIRECTOR ---
+  // --- AGENT 2: CINEMATOGRAPHER / SHOT DIRECTOR (AWARE OF AUTEUR STYLE & SUBTEXT!) ---
+  const directingBlock = buildDirectorCinematographyBlock(
+    effectiveDirectorStyle,
+    options.secondaryStyle
+  );
   options.onAgentProgress?.(
     'cinematographer',
-    `Agent 2 (Cinematographer): กำลังกำกับมุมกล้อง Dual 9:16 + 16:9, J-Cut/L-Cut และ Hard Silence Drop ให้ครบ ${screenplay.beats.length} ช็อต...`
+    `Agent 2 (Cinematographer): กำลังกำกับมุมกล้อง Dual 9:16 + 16:9, Blocking ตาม Subtext, J-Cut/L-Cut และ Earshot Foley ให้ครบ ${screenplay.beats.length} ช็อต...`
   );
   const shotOutput = await runWithZodRetry(
     adapter,
@@ -510,14 +668,70 @@ export async function generateCinemaProjectWithAgents(
       {
         role: 'user',
         content:
-          `นี่คือ Cast และบท 3 องก์จาก Agent 1 (Screenwriter):\n` +
+          `${directingBlock}\n\n` +
+          `นี่คือ Cast (พร้อมจิตวิทยา), Story Architecture และบท 3 องก์ที่ผ่าน Greenlight (${scorecard.overallScore}/100) จาก Writers' Room:\n` +
           `${JSON.stringify({ ...screenplay, actors: mergedActors }, null, 2)}\n\n` +
-          `จงแปลงทุก beat เป็นรายการ shots ที่มีจำนวนเท่ากับ beats (${screenplay.beats.length} ช็อต) โดยใช้ actorId จาก actors ที่มีเท่านั้น!`,
+          `จงแปลงทุก beat เป็นรายการ shots ที่มีจำนวนเท่ากับ beats (${screenplay.beats.length} ช็อต) โดยใช้ actorId จาก actors ที่มีเท่านั้น! ` +
+          `และสะท้อน subtextIntent + visualStorytellingCue ผ่านการวางมุมกล้อง, สีหน้าเปลี่ยนกลางช็อต (expressionAfter), subBeats และเสียง Earshot Foley อย่างแม่นยำ!`,
       },
     ],
     ShotListOutputSchema,
-    'Agent 2 (Cinematographer)'
+    'Agent 2 (Cinematographer)',
+    3,
+    sanitizeAgent2ShotsRaw
   );
+
+  // Discover any existing painted background set folder for this series (e.g. public/cinema/office-family/sets/)
+  const candidateSetDirs: string[] = [];
+  if (seriesBible?.seriesId) {
+    candidateSetDirs.push(`cinema/${seriesBible.seriesId}/sets`);
+  }
+  for (const actor of mergedActors) {
+    const spr = actor.spriteRig?.defaultSprite;
+    if (spr && spr.includes('/sprites/')) {
+      const baseDir = spr.split('/sprites/')[0];
+      if (!candidateSetDirs.includes(`${baseDir}/sets`)) {
+        candidateSetDirs.push(`${baseDir}/sets`);
+      }
+    }
+  }
+
+  // Deterministic Writers' Room -> Cinematographer Fidelity Guard:
+  // Guarantees 100% preservation of greenlit Thai dialogue, voice emotion tags, locationSlates,
+  // and auto-attaches existing painted series sets when available!
+  const hydratedShots = shotOutput.shots.map((shot, idx) => {
+    const beat = screenplay.beats[idx];
+    const nextAudio = { ...shot.audio };
+    const nextDramaStage = { ...shot.dramaStage };
+
+    if (beat) {
+      if (beat.dialogueTh && beat.dialogueTh.trim().length > 0 && !nextAudio.dialogueTh?.trim()) {
+        nextAudio.dialogueTh = beat.dialogueTh.trim();
+        nextAudio.voiceEmotionTag = beat.voiceEmotionTag || nextAudio.voiceEmotionTag;
+      }
+      if (beat.locationSlate && !nextDramaStage.locationSlate) {
+        nextDramaStage.locationSlate = beat.locationSlate;
+      }
+    }
+
+    if (!nextDramaStage.backgroundPlate16x9) {
+      const settingSlug = shot.setting === 'war_room' ? 'meeting_room' : shot.setting;
+      for (const relSetDir of candidateSetDirs) {
+        const relFile = `${relSetDir}/${settingSlug}_16x9.jpg`;
+        const absFile = path.resolve(process.cwd(), 'public', relFile);
+        if (fs.existsSync(absFile)) {
+          nextDramaStage.backgroundPlate16x9 = relFile;
+          break;
+        }
+      }
+    }
+
+    return {
+      ...shot,
+      audio: nextAudio,
+      dramaStage: nextDramaStage,
+    };
+  });
 
   const rawProject: CinemaProject = CinemaProjectSchema.parse({
     engine: '2d-drama-v4',
@@ -527,7 +741,7 @@ export async function generateCinemaProjectWithAgents(
       (seriesBible ? `${seriesBible.seriesTitle} • EP.${resolvedEpisodeNum}` : ''),
     genre: screenplay.genre,
     fps,
-    bgmMode: seriesBible?.defaultBgmMode || screenplay.bgmMode || 'dynamic_3act',
+    bgmMode: seriesBible?.defaultBgmMode || screenplay.bgmMode || 'earshot_adaptive',
     bgmTrack: seriesBible?.defaultBgmTrack || screenplay.bgmTrack,
     voice: options.voice || seriesBible?.defaultVoice || process.env.TTS_VOICE || 'th-TH-NiwatNeural',
     seriesId: seriesBible?.seriesId,
@@ -538,7 +752,11 @@ export async function generateCinemaProjectWithAgents(
     resolvedPlotThreads: screenplay.resolvedPlotThreads,
     thumbnail: screenplay.thumbnail,
     actors: mergedActors,
-    shots: shotOutput.shots,
+    shots: hydratedShots,
+    directorStyle: effectiveDirectorStyle,
+    storyArchitecture: screenplay.storyArchitecture,
+    viralFandomKit: screenplay.viralFandomKit,
+    scriptScorecard: scorecard,
   });
 
   // --- AGENT 3: CONTINUITY & TENSION REVIEWER ---
@@ -554,4 +772,151 @@ export async function generateCinemaProjectWithAgents(
   );
 
   return reviewedProject;
+}
+
+/**
+ * End-to-End 1-Click Surgical Punch-Up for ANY existing CinemaProject JSON!
+ * Runs Script Doctor Audit -> Surgical Rewrite -> Re-Score -> Agent 2 Cinematographer (with full
+ * Fidelity Guard & locked spriteRig / painted set preservation) -> Agent 3 Continuity Reviewer.
+ */
+export async function punchUpCinemaProjectEndToEnd(
+  existingProject: CinemaProject,
+  options?: {
+    directorStyle?: DirectorStyleId;
+    secondaryStyle?: DirectorStyleId;
+    minScriptScore?: number;
+    llm?: Partial<LLMConfig>;
+    onAgentProgress?: (
+      agent: 'critic' | 'rewrite' | 'cinematographer' | 'reviewer',
+      message: string
+    ) => void;
+  }
+): Promise<{
+  project: CinemaProject;
+  beforeScorecard: NonNullable<CinemaProject['scriptScorecard']>;
+  afterScorecard: NonNullable<CinemaProject['scriptScorecard']>;
+  improved: boolean;
+}> {
+  const adapter = new LLMAdapter(options?.llm);
+  const effectiveDirectorStyle: DirectorStyleId =
+    options?.directorStyle || existingProject.directorStyle || 'hybrid_viral_auteur';
+
+  const { screenplay, beforeScorecard, afterScorecard, improved } =
+    await punchUpExistingScreenplay(existingProject, {
+      directorStyle: effectiveDirectorStyle,
+      secondaryStyle: options?.secondaryStyle,
+      minPassScore: options?.minScriptScore ?? 85,
+      llm: options?.llm,
+      onProgress: (stage, msg) => options?.onAgentProgress?.(stage, msg),
+    });
+
+  // Preserve original spriteRigs, customVoiceIds, and painted background plates!
+  const mergedActors: CinemaProject['actors'] = existingProject.actors.map((orig) => {
+    const updated = screenplay.actors.find((a) => a.id === orig.id);
+    return {
+      ...orig,
+      psychology: updated?.psychology || orig.psychology,
+    };
+  });
+  for (const extra of screenplay.actors) {
+    if (!mergedActors.some((a) => a.id === extra.id)) {
+      mergedActors.push(extra);
+    }
+  }
+
+  options?.onAgentProgress?.(
+    'cinematographer',
+    `Agent 2 (Cinematographer): กำลังกำกับภาพ/Blocking/Earshot Foley ใหม่ให้ครบ ${screenplay.beats.length} ช็อต (คะแนน ${beforeScorecard.overallScore} → ${afterScorecard.overallScore})...`
+  );
+
+  const directingBlock = buildDirectorCinematographyBlock(
+    effectiveDirectorStyle,
+    options?.secondaryStyle
+  );
+  const shotOutput = await runWithZodRetry(
+    adapter,
+    [
+      { role: 'system', content: CINEMATOGRAPHER_SYSTEM_PROMPT },
+      {
+        role: 'user',
+        content:
+          `${directingBlock}\n\n` +
+          `นี่คือบทฉบับผ่าตัดเกลาใหม่ (${afterScorecard.overallScore}/100):\n` +
+          `${JSON.stringify({ ...screenplay, actors: mergedActors }, null, 2)}\n\n` +
+          `จงแปลงทุก beat เป็นรายการ shots ที่มีจำนวนเท่ากับ beats (${screenplay.beats.length} ช็อต) โดยรักษา audio.dialogueTh จากทุก beat ครบ 100%!`,
+      },
+    ],
+    ShotListOutputSchema,
+    'Agent 2 (Punch-Up Cinematographer)',
+    3,
+    sanitizeAgent2ShotsRaw
+  );
+
+  const candidateSetDirs: string[] = [];
+  if (existingProject.seriesId) candidateSetDirs.push(`cinema/${existingProject.seriesId}/sets`);
+  for (const actor of mergedActors) {
+    const spr = actor.spriteRig?.defaultSprite;
+    if (spr && spr.includes('/sprites/')) {
+      const baseDir = spr.split('/sprites/')[0];
+      if (!candidateSetDirs.includes(`${baseDir}/sets`)) candidateSetDirs.push(`${baseDir}/sets`);
+    }
+  }
+
+  const hydratedShots = shotOutput.shots.map((shot, idx) => {
+    const beat = screenplay.beats[idx];
+    const nextAudio = { ...shot.audio };
+    const nextDramaStage = { ...shot.dramaStage };
+    if (beat) {
+      if (beat.dialogueTh?.trim() && !nextAudio.dialogueTh?.trim()) {
+        nextAudio.dialogueTh = beat.dialogueTh.trim();
+        nextAudio.voiceEmotionTag = beat.voiceEmotionTag || nextAudio.voiceEmotionTag;
+      }
+      if (beat.locationSlate && !nextDramaStage.locationSlate) {
+        nextDramaStage.locationSlate = beat.locationSlate;
+      }
+    }
+    if (!nextDramaStage.backgroundPlate16x9) {
+      const settingSlug = shot.setting === 'war_room' ? 'meeting_room' : shot.setting;
+      for (const relSetDir of candidateSetDirs) {
+        const relFile = `${relSetDir}/${settingSlug}_16x9.jpg`;
+        if (fs.existsSync(path.resolve(process.cwd(), 'public', relFile))) {
+          nextDramaStage.backgroundPlate16x9 = relFile;
+          break;
+        }
+      }
+    }
+    return { ...shot, audio: nextAudio, dramaStage: nextDramaStage };
+  });
+
+  const rawProject: CinemaProject = CinemaProjectSchema.parse({
+    ...existingProject,
+    title: screenplay.title,
+    subtitle: screenplay.subtitle || existingProject.subtitle,
+    genre: screenplay.genre,
+    episodeSummary: screenplay.episodeSummary,
+    cliffhanger: screenplay.cliffhanger,
+    openPlotThreads: screenplay.openPlotThreads,
+    resolvedPlotThreads: screenplay.resolvedPlotThreads,
+    thumbnail: screenplay.thumbnail,
+    actors: mergedActors,
+    shots: hydratedShots,
+    directorStyle: effectiveDirectorStyle,
+    storyArchitecture: screenplay.storyArchitecture,
+    viralFandomKit: screenplay.viralFandomKit,
+    scriptScorecard: afterScorecard,
+  });
+
+  options?.onAgentProgress?.('reviewer', 'Agent 3 (Continuity Reviewer): กำลังตรวจสอบความต่อเนื่องหลังผ่าตัดบท...');
+  const { project: reviewedProject, report } = auditAndRefineCinemaContinuity(rawProject);
+  options?.onAgentProgress?.(
+    'reviewer',
+    `Agent 3 ตรวจผ่านแล้ว (${report.fixesApplied.length} การปรับจูน | Tension Curve: ${report.tensionCurve.join(' → ')})`
+  );
+
+  return {
+    project: reviewedProject,
+    beforeScorecard,
+    afterScorecard,
+    improved,
+  };
 }

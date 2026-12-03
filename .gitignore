@@ -15,3 +15,4 @@ episodes/*-voice/
 __pycache__/
 *.pyc
 .venv/
+series/_studio_settings.json

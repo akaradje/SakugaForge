@@ -4,6 +4,7 @@ import type { LLMProviderName } from '../connectors/llm';
 import type { TTSProviderName } from '../connectors/tts';
 import { runCinemaPipeline } from '../pipeline/cinema-index';
 import type { VideoFormat } from '../shared/schema';
+import type { DirectorStyleId } from '../shared/writers-room-schema';
 
 function parseArgs(argv: string[]) {
   const args: Record<string, string> = {};
@@ -36,6 +37,8 @@ async function main() {
   const ttsProvider = args['tts-provider'] as TTSProviderName | undefined;
   const provider = args.provider as LLMProviderName | undefined;
   const model = args.model;
+  const directorStyle = args.style as DirectorStyleId | undefined;
+  const secondaryStyle = args['secondary-style'] as DirectorStyleId | undefined;
   const concurrency = args.concurrency ? Number(args.concurrency) : 2;
 
   // --formats=both | 9:16 | 16:9 | 9:16,16:9
@@ -86,6 +89,8 @@ Options:
     scriptPath,
     seriesId,
     episodeNumber,
+    directorStyle,
+    secondaryStyle,
     slug,
     targetSeconds,
     fps,

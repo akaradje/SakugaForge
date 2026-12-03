@@ -329,11 +329,18 @@ function renderDramaMouth(
       </g>
     );
   }
-  if (viseme === 'medium_eh') {
+  if (viseme === 'medium_eh' || viseme === 'smile_ee') {
     return (
       <g transform={`translate(${mouthX}, ${mouthY})`}>
         <path d="M -13 -1 Q 0 -3.5 13 -1 Q 12 7 0 8 Q -12 7 -13 -1 Z" fill="#3B0D18" stroke={INK} strokeWidth={2.5} />
         <path d="M -9 -1 Q 0 -2 9 -1 L 8 2 Q 0 1 -8 2 Z" fill="#F8FAFC" />
+      </g>
+    );
+  }
+  if (viseme === 'slight_mm') {
+    return (
+      <g transform={`translate(${mouthX}, ${mouthY + 1})`}>
+        <path d="M -9 0 Q 0 -1.5 9 0 Q 7 3.5 0 4 Q -7 3.5 -9 0 Z" fill="#3B0D18" stroke={INK} strokeWidth={2.2} />
       </g>
     );
   }

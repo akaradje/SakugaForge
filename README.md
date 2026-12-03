@@ -6,12 +6,12 @@
 
 สร้างละครสั้น 2D อนิเมะระดับสตูดิโอที่ **ตัวละครพูดขยับปาก-กะพริบตา-หัวเอียงแยกไหล่จริง**, แสงสีกลืนฉากระดับฟิล์มอนิเมะ, ตัดสลับมุมกล้องกลางประโยค และมาสเตอร์เสียง 5 แทร็กจาก **1 Audio-First Timeline** ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
 
-[![Version](https://img.shields.io/badge/Release-v7.0.0_SakugaForge-F59E0B?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v7.0.0)
+[![Version](https://img.shields.io/badge/Release-v9.5.0_SakugaForge-F59E0B?style=for-the-badge)](https://github.com/akaradje/SakugaForge)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Remotion](https://img.shields.io/badge/Remotion-4.0_24fps-0B84F3?style=for-the-badge)](https://www.remotion.dev/)
 [![Earshot](https://img.shields.io/badge/Audio-Leonxlnx%2Fearshot_5--Stem-10B981?style=for-the-badge)](https://github.com/Leonxlnx/earshot)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg--14_LUFS_Sidechain-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
-[![Rive](https://img.shields.io/badge/Rive-@remotion%2Frive-FF2D55?style=for-the-badge)](https://rive.app/)
+[![MCP App](https://img.shields.io/badge/Antigravity-Native_MCP_App-FF6B35?style=for-the-badge)](https://github.com/modelcontextprotocol/ext-apps)
 
 <br/>
 
@@ -46,6 +46,17 @@
 | **4. Dynamic Mid-Shot Cut-Ins (`subBeats[]`) & Real Painted Eye Cut-In** | `remotion/drama/DramaLivingStage.tsx` + `DramaPropInserts.tsx` + `shared/cinema-schema.ts` | ตัดสลับมุมกล้อง/รีแอคชัน **กลางประโยคพูดภายในช็อตเดียว** (`camera_punch`, `reaction_cutaway`, `prop_flash`, `split_clash`) โดยเสียงพากย์ไหลต่อเนื่อง + คัตอิน **แถบตาภาพวาดจริงสไตล์ Persona 5 / JJK** + อินเสิร์ตแชทไทย/จอ Offer พิมพ์สด (`localFrame`) |
 | **5. Leonxlnx/earshot 5-Stem Audio + Studio Acoustic Auto-Critique** | `connectors/earshot.ts` + `scripts/earshot_worker.py` + `pipeline/cinema-audio.ts` + `.mcp.earshot.example.json` | สังเคราะห์เสียงกายภาพบน CPU ล้วนไม่ต้องใช้ GPU ครบ 5 แทร็ก: **Dialogue + Room Acoustics**, **Earshot Adaptive BGM** (`earshot_adaptive`), **Continuous Ambience Bed**, **Frame-Synced Foley**, **Stingers** พร้อม J-Cut/L-Cut, Hard Silence Drop `0.8s`, Dual Sidechain Ducking `-14 LUFS` และตรวจคุณภาพเสียงอัตโนมัติลง `earshot_audit.json` + รองรับ **Earshot MCP** |
 | **6. Multi-Agent Director, Series Bible & SHA-256 Shot Cache** | `pipeline/cinema-agents.ts` + `series-manager.ts` + `cinema-renderer.ts` | กองถ่าย 3 เอเจนต์ล็อกสเปกด้วย Zod + ระบบ **Series Bible JSON** ล็อกตัวละคร/สไปรต์/เสียง/ปมเรื่องข้ามตอน (`EP.1 → EP.2 → EP.3`) + แคชระดับช็อตและเสียงด้วย SHA-256 (**แก้เฉพาะจุดเรนเดอร์ซ้ำไวขึ้น 4x–10x**) |
+
+---
+
+## 🧠 ใหม่ใน SakugaForge v9.5 — Auteur Writers' Room, Web Studio Command Center & Antigravity Integration
+
+| ฟีเจอร์ใหม่ใน v8.1 – v9.5 | ไฟล์หลัก | รายละเอียดความสามารถ |
+| :--- | :--- | :--- |
+| **Auteur Writers' Room v9 (5 ขั้นตอน + 7 Director DNA)** | `pipeline/writers-room.ts`, `pipeline/director-styles.ts`, `shared/writers-room-schema.ts` | สังเคราะห์สูตร **Pixar × Dan Harmon × Vince Gilligan × Aaron Sorkin × Bong Joon-ho × A24 × GDH × Satoshi Kon × Micro-Drama** — บังคับกฎ **But/Therefore**, **Chekhov's Gun**, จิตวิทยาตัวละคร (**Want/Need/Ghost/Lie**), **8-Pillar Script Doctor Scorecard (0–100)** และ **Auto Surgical Punch-Up Rewrite** |
+| **v8.1 Visual, Lip-Sync & Subtitle Overhaul** | `scripts/build_v7_rigs.py`, `remotion/drama/PaintedAnimeActor.tsx`, `connectors/aligner.ts` | ปิดปากเดิมด้วย **Laplace Inpainting (`mouth_clean.png`)** + **6-Viseme Thai Lip-Sync** ไร้รอยด่าง, **Unified Head-Body Lighting**, **OTS Back-Silhouette** และกู้เครื่องหมายวรรคตอนไทยในซับไตเติ้ลครบ 100% |
+| **SakugaForge Web Command Center (6 หน้าหลัก)** | `dashboard/server.ts`, `dashboard/public/*`, `pipeline/studio-settings.ts` | เว็บควบคุมครบวงจรที่ `http://localhost:3456`: **Overview & Unified SSE Queue**, **ห้องเขียนบท AI สด**, **Series Bible Studio (CRUD)**, **Storyboard Editor + ทดลองฟังเสียงพากย์รายช็อต (`POST /api/audio/audition`)**, **Dual 9:16/16:9 Gallery + Copy Viral Kit**, และ **System Health & Asset Browser** |
+| **Native Antigravity MCP Server & Embedded UI App** | `mcp/sakugaforge-mcp.ts`, `mcp/ui/studio-app.ts`, `mcp/dist/studio-app.html` | ทำงานร่วมกับ **Antigravity** แบบ 2 ทิศทาง: เปิดจอ **SakugaForge Studio** ใน Sidebar / Side Pane ของ Antigravity (`ui://sakugaforge/studio.html`), สั่งงานผ่าน **11 MCP Tools (`sakugaforge_*`)** และสั่งงานกลับจากหน้าเว็บเข้า Antigravity ผ่าน `ConversationService` |
 
 ---
 
@@ -116,28 +127,35 @@ cp .env.example .env
 ```
 *(เสริมตัวฟังวิเคราะห์ & MCP Server ของ Earshot: `pip install "earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot"` แล้วคัดลอกการตั้งค่าจาก `.mcp.earshot.example.json`)*
 
-### 2. รันผลิตละครสั้น 2D ระดับสตูดิโอ (ส่งออกคู่ `9:16` + `16:9`)
+### 2. ห้องเขียนบท AI (Writers' Room v9) และเรนเดอร์ละครสั้น 2D (ส่งออกคู่ `9:16` + `16:9`)
 ```bash
-# เรนเดอร์ EP.2 Flagship v7 (Live2D Rigs + Living Sets + Mid-Shot SubBeats + Earshot 5-Stem — ฟรี 100%)
-npm run cinema -- --script episodes/thai-office-ot-drama-ep2.json --formats both --fps 24 --concurrency 3
+# ดูเลนส์ผู้กำกับทั้ง 7 สไตล์ (Hollywood × Indie × Viral)
+npm run writers-room -- --mode styles
 
-# เรนเดอร์ EP.1 ต้นแบบ
-npm run cinema -- --script episodes/thai-office-ot-drama-v4.json --formats both --fps 24 --concurrency 3
+# สร้างจักรวาลซีรีส์ใหม่ + 3 ตัวละครเชิงจิตวิทยา + ผังซีซั่น 5 ตอน จาก 1 ประโยค
+npm run writers-room -- --mode series --concept "พนักงานร้านสะดวกซื้อกะดึกพบว่าลูกค้าตีสามมาจากอนาคต" --style a24_indie_subtext --secondary-style satoshi_kon_mindbender
 
-# สั่งกองถ่าย AI เขียนและกำกับตอนใหม่ต่อจาก Series Bible อัตโนมัติ
-npm run cinema -- --series office-family-chronicles --concept "CEO เรียกต้นเข้าห้องส่วนตัวและเสนอตำแหน่งหัวหน้าแทนบอสชัย" --seconds 55 --formats both
+# ประชุมห้องเขียนบท 5 ขั้นตอน (Architect -> Screenwriter -> Script Doctor 8 ด้าน -> Auto Punch-Up -> Director)
+npm run writers-room -- --mode episode --series office-family-chronicles --concept "พล็อตตอนใหม่" --style hybrid_viral_auteur --save episodes/new-ep.json
+
+# ตรวจสุขภาพบทที่มีอยู่ด้วย Script Doctor 8 ด้าน
+npm run writers-room -- --mode audit --script episodes/thai-office-ot-drama-ep3.json
+
+# เรนเดอร์ EP.3 / EP.2 ส่งออกพร้อมกันทั้ง 9:16 + 16:9
+npm run cinema -- --script episodes/thai-office-ot-drama-ep3.json --formats both --fps 24 --concurrency 3
 ```
 
-### 3. เครื่องมือสายภาพวาด (Asset & Rig Pipeline)
+### 3. เปิด Web Studio Command Center, Asset Pipeline & Antigravity MCP Server
 ```bash
-# ไดคัทสไปรต์ตัวละครอนิเมะใหม่จากพื้นเขียวเป็น PNG พื้นใสไร้ขอบเขียว
-python scripts/chroma_cutout.py --input raw_sprite.jpg --output public/cinema/office-family/sprites/char_pose.png
-
-# แยกสไปรต์เป็นเลเยอร์ Live2D (head/body/ponytail/gesture_arm/eye_strip) + คาลิเบรตจุดตา-ปาก-สีผิว
-python scripts/build_v7_rigs.py
-
-# เปิด Studio Web UI (http://localhost:3456)
+# เปิด SakugaForge Web Command Center (http://localhost:3456 — ควบคุมครบ 6 หน้า + เชื่อม Antigravity)
 npm run studio
+
+# Build single-file MCP App UI & รัน SakugaForge MCP Server สำหรับ Antigravity
+npm run build:mcp-app
+npm run mcp
+
+# แยกสไปรต์เป็นเลเยอร์ Live2D + Laplace Mouth-Clean Patch + คาลิเบรตจุดตา-ปาก-สีผิว
+python scripts/build_v7_rigs.py
 ```
 
 ---

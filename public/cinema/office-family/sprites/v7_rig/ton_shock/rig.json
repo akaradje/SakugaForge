@@ -3,8 +3,11 @@
   "width": 770,
   "height": 1152,
   "aspect": 0.6684,
+  "facing": "right",
+  "mouthStyle": "shock",
   "parts": {
     "eyeStrip": "cinema/office-family/sprites/v7_rig/ton_shock/eye_strip.png",
+    "mouthClean": "cinema/office-family/sprites/v7_rig/ton_shock/mouth_clean.png",
     "head": "cinema/office-family/sprites/v7_rig/ton_shock/head.png",
     "body": "cinema/office-family/sprites/v7_rig/ton_shock/body.png"
   },
@@ -12,33 +15,35 @@
     "x": 0.545,
     "y": 0.386
   },
-  "maxHeadRotDeg": 5.5,
+  "maxHeadRotDeg": 5.0,
   "ponytailPivot": null,
   "gestureArmPivot": null,
   "leftEye": {
-    "cx": 0.528,
-    "cy": 0.244,
+    "cx": 0.534,
+    "cy": 0.24,
     "w": 0.086,
-    "h": 0.042
+    "h": 0.038
   },
   "rightEye": {
-    "cx": 0.655,
-    "cy": 0.246,
-    "w": 0.072,
-    "h": 0.04
+    "cx": 0.658,
+    "cy": 0.242,
+    "w": 0.068,
+    "h": 0.036
   },
   "hasGlasses": false,
+  "hasPaintedSweat": true,
   "mouth": {
     "cx": 0.598,
-    "cy": 0.333,
-    "w": 0.096,
-    "h": 0.05,
-    "baseOpen": true
+    "cy": 0.332,
+    "w": 0.088,
+    "h": 0.048,
+    "baseOpen": true,
+    "tiltDeg": -1.0
   },
   "colors": {
-    "mouthSkin": "#E5B483",
-    "mouthShadow": "#D9B07F",
-    "eyeSkin": "#E1B386",
-    "eyeShadow": "#CCA57E"
+    "mouthSkin": "#E4B382",
+    "mouthShadow": "#C58069",
+    "eyeSkin": "#DDB184",
+    "eyeShadow": "#B78D6A"
   }
 }

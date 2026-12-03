@@ -392,6 +392,7 @@ const DramaViewportContent: React.FC<{
       prePauseSec: shot.performance.prePauseSec,
       voiceOffsetSec: shot.voiceOffsetSec ?? shot.performance.prePauseSec,
       voiceEnvelope: isSpeaker ? shot.voiceEnvelope : undefined,
+      captions: isSpeaker ? (shot.captions && shot.captions.length > 0 ? shot.captions : shot.captions9x16) : undefined,
       isSecondaryActor: !isSpeaker,
     });
 
@@ -400,11 +401,20 @@ const DramaViewportContent: React.FC<{
     const walkEase = Easing.out(Easing.cubic)(Math.min(1, progress / 0.72));
     let normX = interpolate(walkEase, [0, 1], [staged.xStart, xEnd]);
 
+    const isOtsSilhouette = staged.depthZ === 'foreground' && staged.angle === 'back_silhouette';
+
     // Smart Dual-Aspect Reframing:
     // - In `two_shot` on 9:16, preserve clean side-by-side separation so painted actors never stack on top of each other!
-    // - In other wide modes on 9:16, gently pull inward so nobody clips off narrow phone edges.
-    if (isVertical && effectiveSceneMode !== 'over_the_shoulder') {
-      if (effectiveSceneMode === 'two_shot') {
+    // - In `over_the_shoulder` on 9:16, tuck the foreground OTS shoulder cleanly to the corner so it frames without eating half the screen!
+    if (isVertical) {
+      if (effectiveSceneMode === 'over_the_shoulder') {
+        if (isOtsSilhouette) {
+          normX = normX < 0.5 ? 0.08 : 0.92;
+        } else {
+          // Give main speaker crisp rule-of-thirds breathing room away from OTS corner!
+          normX = Math.max(0.38, Math.min(0.64, normX));
+        }
+      } else if (effectiveSceneMode === 'two_shot') {
         normX = Math.max(0.24, Math.min(0.76, 0.5 + (normX - 0.5) * 1.18));
       } else {
         normX = 0.5 + (normX - 0.5) * 0.68;
@@ -430,11 +440,15 @@ const DramaViewportContent: React.FC<{
     const depthScale =
       staged.depthZ === 'background'
         ? 0.75
-        : staged.depthZ === 'foreground'
-          ? hasPaintedSprite
-            ? 1.26
-            : 1.34
-          : 1.0;
+        : isOtsSilhouette
+          ? isVertical
+            ? 0.92
+            : 1.12
+          : staged.depthZ === 'foreground'
+            ? hasPaintedSprite
+              ? 1.22
+              : 1.30
+            : 1.0;
 
     const baseAspectScale = hasPaintedSprite
       ? isVertical
@@ -453,26 +467,26 @@ const DramaViewportContent: React.FC<{
         ? staged.expressionAfter
         : staged.expression;
 
-    // v7 Dynamic Cinema Rack-Focus: subtly soften silent listener in two-shots while speaker stays razor sharp!
+    // v8 Dynamic Cinema Rack-Focus: subtly soften silent listener in two-shots while speaker stays razor sharp!
     const isSilentListener =
       staged.roleInShot === 'listener' &&
       !isSpeaker &&
       (effectiveSceneMode === 'dialogue_staging' || effectiveSceneMode === 'two_shot');
 
     const blurPx =
-      staged.depthZ === 'foreground' && staged.angle === 'back_silhouette'
-        ? 4.5
+      isOtsSilhouette
+        ? 4.8
         : staged.depthZ === 'background'
-          ? 1.8
+          ? 1.6
           : isSilentListener
-            ? 1.4
+            ? 0.9
             : 0;
 
     const dimFactor =
-      staged.depthZ === 'foreground' && staged.angle === 'back_silhouette'
-        ? 0.58
+      isOtsSilhouette
+        ? 0.62
         : isSilentListener
-          ? 0.88
+          ? 0.90
           : 1.02;
 
     const leftPx = normX * width;
@@ -483,13 +497,17 @@ const DramaViewportContent: React.FC<{
           position: 'absolute',
           left: leftPx,
           bottom:
-            (isVertical
-              ? effectiveSceneMode === 'reaction_closeup'
-                ? -80
-                : -24
-              : effectiveSceneMode === 'reaction_closeup'
-                ? -64
-                : 52) - (staged.yOffset || 0),
+            (isOtsSilhouette
+              ? isVertical
+                ? -110
+                : -30
+              : isVertical
+                ? effectiveSceneMode === 'reaction_closeup'
+                  ? -80
+                  : -24
+                : effectiveSceneMode === 'reaction_closeup'
+                  ? -64
+                  : 52) - (staged.yOffset || 0),
           transform: 'translateX(-50%)',
           zIndex: depthRank[staged.depthZ] * 10 + (isSpeaker ? 5 : 2),
         }
@@ -600,10 +618,12 @@ const DramaViewportContent: React.FC<{
               objectFit: 'cover',
               filter:
                 effectivePropInsert || effectiveSceneMode === 'reaction_closeup'
-                  ? 'blur(4px) brightness(0.76) contrast(1.06)'
+                  ? 'blur(4.2px) brightness(0.76) contrast(1.06)'
                   : effectiveSceneMode === 'split_comedy'
-                    ? 'blur(2.5px) brightness(0.84) contrast(1.05)'
-                    : 'brightness(0.92) contrast(1.05)',
+                    ? 'blur(2.8px) brightness(0.84) contrast(1.05)'
+                    : sortedActors.length > 0
+                      ? 'blur(1.6px) brightness(0.90) contrast(1.05)'
+                      : 'brightness(0.92) contrast(1.05)',
             }}
           />
           {/* Subtle animated fluorescent / city atmospheric breathing wash over painted set */}
@@ -730,11 +750,11 @@ const DramaViewportContent: React.FC<{
                 xStart: isVertical ? 0.5 : 0.26,
                 scaleMultiplier:
                   isVertical && actorMap.get(sortedActors[0].actorId)?.spriteRig
-                    ? (sortedActors[0].scaleMultiplier || 1) * 0.66
+                    ? (sortedActors[0].scaleMultiplier || 1) * 0.78
                     : sortedActors[0].scaleMultiplier,
                 yOffset: isVertical
                   ? actorMap.get(sortedActors[0].actorId)?.spriteRig
-                    ? -885
+                    ? -830
                     : -190
                   : 10,
               },
@@ -757,11 +777,11 @@ const DramaViewportContent: React.FC<{
                 xStart: isVertical ? 0.5 : 0.74,
                 scaleMultiplier:
                   isVertical && actorMap.get(sortedActors[1].actorId)?.spriteRig
-                    ? (sortedActors[1].scaleMultiplier || 1) * 0.72
+                    ? (sortedActors[1].scaleMultiplier || 1) * 0.78
                     : sortedActors[1].scaleMultiplier,
                 yOffset: isVertical
                   ? actorMap.get(sortedActors[1].actorId)?.spriteRig
-                    ? 24
+                    ? 12
                     : 300
                   : 10,
               },
@@ -836,15 +856,15 @@ const DramaViewportContent: React.FC<{
         <div
           style={{
             position: 'absolute',
-            top: isVertical ? 280 : 150,
-            right: isVertical ? 76 : 120,
-            transform: `scale(${impactPop.toFixed(3)}) rotate(-9deg)`,
+            top: isVertical ? (effectivePropInsert?.type === 'phone_chat' ? 196 : 265) : 145,
+            right: isVertical ? 54 : 112,
+            transform: `scale(${impactPop.toFixed(3)}) rotate(-8deg)`,
             fontFamily: FONT_HEADING,
-            fontSize: isVertical ? 88 : 82,
+            fontSize: isVertical ? 80 : 78,
             fontWeight: 900,
             color: '#FDE047',
             WebkitTextStroke: '4px #090D16',
-            textShadow: `0 10px 0 #090D16, 0 0 36px ${palette.accentGlow}`,
+            textShadow: `0 8px 0 #090D16, 0 0 32px ${palette.accentGlow}`,
             letterSpacing: '0.04em',
             pointerEvents: 'none',
           }}
@@ -898,7 +918,7 @@ const DramaViewportContent: React.FC<{
             background:
               'radial-gradient(ellipse at 50% 50%, rgba(2,6,14,0.48) 0%, rgba(2,6,14,0.88) 100%)',
             padding: isVertical ? '0 64px' : '0 160px',
-            opacity: interpolate(frame, [4, 16], [0, 1], {
+            opacity: interpolate(frame, [0, 10], [0, 1], {
               extrapolateLeft: 'clamp',
               extrapolateRight: 'clamp',
             }),
