@@ -1,201 +1,263 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SakugaForge Studio v9.5 — ศูนย์ควบคุมผลิตหนังสั้น 2D &amp; ห้องเขียนบท AI</title>
+  <title>SakugaForge Studio: ศูนย์ผลิตหนังสั้นอนิเมะ 2D และคลิปความรู้</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23C93B14'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3ESF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Kanit:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Left Navigation Rail -->
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-mark">SF</div>
-        <div class="brand-text">
-          <h1>SakugaForge</h1>
-          <span>Studio Command v9.5</span>
-        </div>
+  <a href="#mainContent" class="skip-link">ข้ามไปเนื้อหาหลัก</a>
+
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Studio Navigation Rail -->
+    <aside class="sidebar" id="sidebar" aria-label="แถบนำทางสตูดิโอ">
+      <div class="pegbar-motif" aria-hidden="true">
+        <span class="peg-hole-round"></span>
+        <span class="peg-hole-slot"></span>
+        <span class="peg-hole-round"></span>
       </div>
 
-      <nav class="sidebar-nav" role="navigation">
-        <button type="button" class="nav-item active" data-view="overview">
-          <span class="nav-icon">📊</span>
-          <span class="nav-label">ภาพรวม &amp; คิวงาน</span>
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">SF</div>
+        <div class="brand-text">
+          <span class="brand-title">SakugaForge</span>
+          <span class="brand-sub">STUDIO v9.8</span>
+        </div>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="ย่อหรือขยายแถบเมนู" aria-expanded="true">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="เมนูหลักสตูดิโอ">
+        <div class="nav-group-label">โต๊ะงาน</div>
+        <button type="button" class="nav-item active" data-view="overview" aria-current="page" title="ภาพรวมและคิวงาน (กด 1)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          <span class="nav-label">ภาพรวมและคิวงาน</span>
           <span class="nav-badge hidden" id="navRunningBadge">0</span>
         </button>
-        <button type="button" class="nav-item" data-view="writers">
-          <span class="nav-icon">🧠</span>
-          <span class="nav-label">ห้องเขียนบท AI</span>
+
+        <div class="nav-group-label">เตรียมการผลิต</div>
+        <button type="button" class="nav-item" data-view="writers" title="ห้องเขียนบท (กด 2)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="nav-label">ห้องเขียนบท</span>
         </button>
-        <button type="button" class="nav-item" data-view="series">
-          <span class="nav-icon">📚</span>
-          <span class="nav-label">จักรวาลซีรีส์ &amp; ตัวละคร</span>
+        <button type="button" class="nav-item" data-view="knowledge" title="เล่าเรื่องให้ความรู้ (กด 3)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>
+          <span class="nav-label">เล่าเรื่องให้ความรู้</span>
+          <span class="nav-badge" id="navKnowledgeBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="series" title="คัมภีร์ซีรีส์และตัวละคร (กด 4)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><circle cx="17" cy="8" r="2.5"/><path d="M21 20v-1a4 4 0 0 0-3-3.8"/></svg>
+          <span class="nav-label">คัมภีร์ซีรีส์และตัวละคร</span>
           <span class="nav-badge" id="navSeriesBadge">0</span>
         </button>
-        <button type="button" class="nav-item" data-view="storyboard">
-          <span class="nav-icon">🎞️</span>
-          <span class="nav-label">กองถ่าย &amp; แก้บทช็อต</span>
+
+        <div class="nav-group-label">กองถ่ายและโรงฉาย</div>
+        <button type="button" class="nav-item" data-view="storyboard" title="กองถ่ายและแก้บทช็อต (กด 5)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="2" y1="10" x2="7" y2="10"/><line x1="2" y1="14" x2="7" y2="14"/><line x1="17" y1="10" x2="22" y2="10"/><line x1="17" y1="14" x2="22" y2="14"/></svg>
+          <span class="nav-label">กองถ่ายและแก้บทช็อต</span>
           <span class="nav-badge" id="navScriptsBadge">0</span>
         </button>
-        <button type="button" class="nav-item" data-view="gallery">
-          <span class="nav-icon">🎬</span>
-          <span class="nav-label">คลังวิดีโอ &amp; แจกจ่าย</span>
+        <button type="button" class="nav-item" data-view="gallery" title="โรงฉายและแจกจ่าย (กด 6)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span class="nav-label">โรงฉายและแจกจ่าย</span>
           <span class="nav-badge" id="navEpisodesBadge">0</span>
         </button>
-        <button type="button" class="nav-item" data-view="system">
-          <span class="nav-icon">⚙️</span>
-          <span class="nav-label">ตั้งค่าระบบ &amp; Asset</span>
+
+        <div class="nav-group-label">ระบบ</div>
+        <button type="button" class="nav-item" data-view="system" title="ตั้งค่าระบบและคลังภาพ (กด 7)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+          <span class="nav-label">ตั้งค่าระบบและคลังภาพ</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="sys-mini-pill" id="sidebarLlmStatus">
-          <span class="dot dot-warn"></span>
-          <span>กำลังตรวจระบบ...</span>
+        <div class="sys-mini-pill" id="sidebarLlmStatus" title="สถานะโมเดลภาษา">
+          <span class="dot dot-warn" aria-hidden="true"></span>
+          <span class="sys-mini-text">กำลังตรวจระบบ...</span>
         </div>
-        <button type="button" class="btn-ghost btn-sm" id="globalRefreshBtn" style="width:100%;margin-top:8px;">
-          🔄 รีเฟรชข้อมูลทั้งหมด
+        <button type="button" class="btn-ghost btn-sm sidebar-footer-extra" id="globalRefreshBtn" style="width:100%;">
+          รีเฟรชข้อมูลทั้งหมด
         </button>
       </div>
     </aside>
 
-    <!-- Main Workspace Area -->
+    <!-- Main Workspace -->
     <div class="workspace">
-      <!-- Top Bar + Live Activity Dock -->
       <header class="topbar">
-        <div class="topbar-title">
-          <h2 id="viewHeading">ภาพรวมสตูดิโอ &amp; คิวงานสด</h2>
-          <p id="viewSubheading">ศูนย์ควบคุม SakugaForge Auteur Writers' Room v9.5 + 2D Studio Anime Engine v8.1</p>
+        <div class="topbar-left">
+          <button type="button" class="btn-ghost mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดแถบเมนูนำทาง" aria-expanded="false" aria-controls="sidebar">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>เมนู</span>
+          </button>
+          <div class="topbar-title">
+            <h1 id="viewHeading">ภาพรวมสตูดิโอและคิวงาน</h1>
+            <p id="viewSubheading">ทำงานต่อจากบทล่าสุด สั่งสร้างตอนใหม่ หรือติดตามคิวเรนเดอร์</p>
+          </div>
         </div>
         <div class="topbar-actions">
-          <div id="liveJobPill" class="live-job-pill hidden" title="คลิกเพื่อดูความคืบหน้างานที่กำลังรัน">
-            <span class="spinner-dot"></span>
+          <button type="button" id="liveJobPill" class="live-job-btn hidden" title="เปิดดูคิวงานที่กำลังรัน">
+            <span class="dot dot-warn" aria-hidden="true"></span>
             <span id="liveJobPillText">กำลังทำงาน...</span>
-            <strong id="liveJobPillPct">0%</strong>
-          </div>
-          <button type="button" class="btn-accent" id="quickNewEpisodeBtn">✍️ คิดบทตอนใหม่</button>
-          <button type="button" class="btn-primary" id="quickRenderBtn">🚀 เปิดกองถ่าย</button>
+            <strong class="mono" id="liveJobPillPct">0%</strong>
+          </button>
+          <button type="button" class="cmd-trigger-btn" id="openCmdPaletteBtn" aria-label="เปิดหน้าต่างค้นหาด่วน (Ctrl+K)">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>ค้นหาด่วน</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="btn-ghost btn-sm" id="themeToggleBtn" aria-label="สลับโหมดสีหน้าจอระหว่างห้องมืดและโต๊ะไฟ">
+            โหมดโต๊ะไฟ
+          </button>
+          <button type="button" class="btn-secondary btn-sm" id="quickKnowledgeBtn">คลิปให้ความรู้</button>
+          <button type="button" class="btn-primary btn-sm" id="quickNewEpisodeBtn">เขียนบทตอนใหม่</button>
         </div>
       </header>
 
-      <main class="view-container">
-        <!-- ==================== VIEW 1: OVERVIEW & LIVE QUEUE ==================== -->
-        <section id="view-overview" class="view-section">
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-label">📚 จักรวาลซีรีส์</div>
-              <div class="kpi-value" id="kpiSeries">0</div>
-              <div class="kpi-sub">Series Bibles ที่พร้อมต่อตอน</div>
+      <main class="view-container" id="mainContent" tabindex="-1">
+        <!-- ==================== VIEW 1: OVERVIEW (CONTENT-DRIVEN PRODUCTION DESK) ==================== -->
+        <section id="view-overview" class="view-section" aria-label="ภาพรวมสตูดิโอและคิวงาน">
+          <!-- Compact Studio Telemetry Strip (Real Counts, Single Horizontal Row) -->
+          <div class="telemetry-bar">
+            <div class="telemetry-metrics">
+              <button type="button" class="metric-link" data-jump="series">
+                <strong id="kpiSeries">0</strong><span>ซีรีส์</span>
+              </button>
+              <button type="button" class="metric-link" data-jump="storyboard">
+                <strong id="kpiScripts">0</strong><span>ไฟล์บทใน episodes/</span>
+              </button>
+              <button type="button" class="metric-link" data-jump="gallery">
+                <strong id="kpiEpisodes">0</strong><span id="kpiOutputSize">วิดีโอ (0 MB)</span>
+              </button>
+              <button type="button" class="metric-link" data-jump="system">
+                <strong id="kpiAssets">0</strong><span id="kpiAssetsSub">สไปรต์และฉากวาด</span>
+              </button>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-label">🎞️ บทพร้อมถ่ายทำ</div>
-              <div class="kpi-value" id="kpiScripts">0</div>
-              <div class="kpi-sub">ไฟล์ CinemaProject ใน episodes/</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">🎬 วิดีโอที่เรนเดอร์แล้ว</div>
-              <div class="kpi-value" id="kpiEpisodes">0</div>
-              <div class="kpi-sub" id="kpiOutputSize">พื้นที่ใช้งาน 0 MB</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">🎨 ตัวละคร &amp; ฉากวาด</div>
-              <div class="kpi-value" id="kpiAssets">0</div>
-              <div class="kpi-sub" id="kpiAssetsSub">Sprites + Painted Sets</div>
-            </div>
-          </div>
-
-          <div class="card" style="margin-bottom: 18px;">
-            <div class="card-header">
-              <h3>🩺 สถานะเครื่องยนต์สตูดิโอแบบเรียลไทม์</h3>
-              <button type="button" class="btn-ghost btn-sm" id="overviewTestLlmBtn">⚡ ทดสอบเชื่อมต่อ AI</button>
-            </div>
-            <div class="health-strip" id="overviewHealthStrip">
-              <div class="health-chip">กำลังตรวจระบบ...</div>
+            <div class="btn-row">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);" id="overviewHealthTime">กำลังตรวจระบบ</span>
+              <button type="button" class="btn-ghost btn-xs" id="overviewTestLlmBtn">ทดสอบเชื่อมต่อโมเดล</button>
             </div>
           </div>
 
-          <div class="grid-2-wide">
+          <!-- Primary Asymmetric Workspace: Active Production Desk + Live Queue & Engine -->
+          <div class="grid-2-wide" style="margin-bottom: 18px;">
             <div class="card">
               <div class="card-header">
-                <h3>📡 คิวงานและ Log เรียลไทม์ (Unified SSE Queue)</h3>
-                <button type="button" class="btn-ghost btn-sm" id="refreshJobsBtn">รีเฟรชคิว</button>
+                <h2>เริ่มงานหรือทำต่อจากบทล่าสุด</h2>
+                <button type="button" class="btn-ghost btn-xs" data-jump="storyboard">เปิดคลังบททั้งหมด</button>
+              </div>
+
+              <div class="action-strip">
+                <button type="button" class="action-tile" data-jump="writers" data-wmode="episode">
+                  <span class="action-tile-kicker">DRAMA 5-STAGE</span>
+                  <span class="action-tile-title">เขียนบทดราม่าใหม่</span>
+                  <span class="action-tile-desc">วางโครงสร้าง ตรวจ 8 ด้าน และเกลาบท</span>
+                </button>
+                <button type="button" class="action-tile" data-jump="knowledge">
+                  <span class="action-tile-kicker">KNOWLEDGE SHORT</span>
+                  <span class="action-tile-title">สร้างคลิปให้ความรู้</span>
+                  <span class="action-tile-desc">นิทานอุปมาและ 5 การ์ดอินโฟกราฟิก</span>
+                </button>
+                <button type="button" class="action-tile" data-jump="writers" data-wmode="series">
+                  <span class="action-tile-kicker">SERIES BIBLE</span>
+                  <span class="action-tile-title">สร้างจักรวาลซีรีส์</span>
+                  <span class="action-tile-desc">โลก ตัวละครเชิงจิตวิทยา และผัง 5 ตอน</span>
+                </button>
+              </div>
+
+              <div id="overviewRecentScripts" class="resume-list">
+                <div class="empty-state" style="padding:18px;">กำลังโหลดคลังบทใน episodes/...</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>คิวงานสดและสถานะเครื่องยนต์</h2>
+                <div class="btn-row">
+                  <button type="button" class="btn-ghost btn-xs" id="clearDoneJobsBtn">ล้างงานที่จบแล้ว</button>
+                  <button type="button" class="btn-ghost btn-xs" id="refreshJobsBtn">รีเฟรช</button>
+                </div>
+              </div>
+              <div class="health-list" id="overviewHealthStrip" style="margin-bottom: 14px;">
+                <div class="health-chip">กำลังตรวจเครื่องยนต์...</div>
               </div>
               <div id="jobsList" class="jobs-list">
-                <div class="empty-state">ยังไม่มีงานในคิว — เริ่มจากห้องเขียนบท AI หรือเลือกบทในกองถ่ายได้เลยครับ</div>
+                <div class="empty-state" style="padding:20px;">
+                  <h4>ยังไม่มีงานในคิว</h4>
+                  <p>เริ่มสร้างบทจากห้องเขียนบท คลิปให้ความรู้ หรือสั่งเรนเดอร์จากกองถ่าย</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Asymmetric Row: Latest Renders + Antigravity Bridge -->
+          <div class="grid-2-asym">
+            <div class="card">
+              <div class="card-header">
+                <h2>วิดีโอล่าสุดในโรงฉาย</h2>
+                <button type="button" class="btn-ghost btn-xs" data-jump="gallery">เปิดโรงฉายทั้งหมด</button>
+              </div>
+              <div id="overviewRecentEpisodes" class="resume-list">
+                <div class="empty-state" style="padding:18px;">กำลังโหลดวิดีโอจาก output/...</div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h3>🤖 เชื่อมต่อ Antigravity Agent (Two-Way Bridge)</h3>
-                <button type="button" class="btn-ghost btn-sm" id="agyRefreshBtn">🔄 เช็กสถานะ</button>
+                <h2>เชื่อมต่อ Antigravity Agent</h2>
+                <button type="button" class="btn-ghost btn-xs" id="agyRefreshBtn">ตรวจสถานะ</button>
               </div>
               <div id="agyBridgeStatus" style="margin-bottom:10px;font-size:13px;color:var(--muted);">
                 กำลังตรวจสอบการเชื่อมต่อ Antigravity...
               </div>
+              <div class="chip-bar" id="agyQuickChips">
+                <button type="button" class="idea-chip" data-agy-preset="ช่วยเปิด SakugaForge Studio ตรวจบทตอนล่าสุดด้วย Script Doctor 8 ด้าน และเสนอจุดแก้ให้ได้เกรด S">ตรวจบทตอนล่าสุด</button>
+                <button type="button" class="idea-chip" data-agy-preset="ช่วยออกแบบสไปรต์ตัวละครอนิเมะ 2D พื้นใสและ v7 Live2D Rig เพิ่มให้กับซีรีส์ปัจจุบัน">สร้างสไปรต์และ Rig</button>
+                <button type="button" class="idea-chip" data-agy-preset="ช่วยวาดฉากพื้นหลังอนิเมะ 2.5D (Painted Empty Set) เพิ่มเข้า public/cinema/">วาดฉากหลัง 2.5D</button>
+              </div>
               <div class="field">
-                <span>สั่งงาน Antigravity Agent โดยตรงจากหน้าเว็บนี้</span>
-                <textarea id="agyPromptInput" rows="2" placeholder="เช่น: ช่วยเปิด SakugaForge Studio ตรวจบท EP.3 และสร้างสไปรต์ตัวละคร CEO เพิ่มให้หน่อย"></textarea>
+                <label for="agyPromptInput">คำสั่งถึง Antigravity Agent</label>
+                <textarea id="agyPromptInput" rows="2" placeholder="ระบุงานที่ต้องการให้ Antigravity ช่วยทำ เช่น ตรวจบท EP.3 หรือเพิ่มสไปรต์ตัวละคร"></textarea>
               </div>
               <div class="btn-row" style="margin-bottom:12px;">
-                <button type="button" class="btn-primary btn-sm" id="agyDispatchBtn">🤖 ส่งคำสั่งให้ Antigravity ทันที</button>
+                <button type="button" class="btn-primary btn-sm" id="agyDispatchBtn">ส่งคำสั่งให้ Antigravity</button>
               </div>
-              <div id="agyConvList" class="jobs-list" style="max-height:175px;"></div>
-            </div>
-          </div>
-
-          <div class="card" style="margin-top: 18px;">
-            <div class="card-header">
-              <h3>⚡ ทางลัดควบคุมสตูดิโอ</h3>
-            </div>
-            <div class="grid-2">
-              <button type="button" class="shortcut-card" data-jump="writers" data-wmode="series">
-                <strong>🌌 สร้างจักรวาลซีรีส์ใหม่จาก 1 ประโยค</strong>
-                <span>ออกแบบ World Lore + 3 ตัวละครเชิงจิตวิทยา + ผังซีซั่น 5 ตอนอัตโนมัติ</span>
-              </button>
-              <button type="button" class="shortcut-card" data-jump="writers" data-wmode="episode">
-                <strong>🧠 ประชุมห้องเขียนบท 5 ขั้นตอน (Grade S Target)</strong>
-                <span>Showrunner → Screenwriter → Script Doctor 8 ด้าน → Auto Punch-Up → Cinematographer</span>
-              </button>
-              <button type="button" class="shortcut-card" data-jump="storyboard">
-                <strong>🎞️ แก้บททีละช็อต + ทดลองฟังเสียงพากย์ไทย</strong>
-                <span>ปรับบทพูด, กราฟ Tension Curve, ฟังเสียง TTS รายช็อต และสั่งเรนเดอร์ 9:16 + 16:9</span>
-              </button>
-              <button type="button" class="shortcut-card" data-jump="gallery">
-                <strong>🎬 ตรวจวิดีโอ 9:16 / 16:9 &amp; ก๊อปปี้ชุดโพสต์ไวรัล</strong>
-                <span>สลับดูจอมือถือ/จอโรง พร้อมก๊อปปี้แคปชัน, Pinned Comment และ Audio Hook</span>
-              </button>
+              <div id="agyConvList" class="jobs-list" style="max-height:165px;"></div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== VIEW 2: AUTEUR WRITERS' ROOM ==================== -->
-        <section id="view-writers" class="view-section hidden">
-          <div class="subtab-bar">
-            <button type="button" class="subtab-btn active" data-wtab="episode">✍️ เขียนบทตอนใหม่ (5-Stage AI)</button>
-            <button type="button" class="subtab-btn" data-wtab="series">🌌 สร้างจักรวาลซีรีส์ใหม่</button>
-            <button type="button" class="subtab-btn" data-wtab="audit">🩺 ตรวจบท 8 ด้าน / AI ผ่าตัดเกลาบท</button>
+        <!-- ==================== VIEW 2: WRITERS' ROOM ==================== -->
+        <section id="view-writers" class="view-section hidden" aria-label="ห้องเขียนบท">
+          <div class="subtab-bar" role="tablist" aria-label="โหมดห้องเขียนบท">
+            <button type="button" class="subtab-btn active" role="tab" aria-selected="true" data-wtab="episode">เขียนบทตอนใหม่ (5 ขั้นตอน)</button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-wtab="series">สร้างจักรวาลซีรีส์ใหม่</button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-wtab="audit">ตรวจบท 8 ด้าน และเกลาบท</button>
           </div>
 
           <div class="writers-layout">
-            <!-- Left Control Column -->
             <div class="card">
               <div class="card-header">
-                <h3>🎬 เลือกเลนส์ผู้กำกับ (7 Award Director DNA)</h3>
+                <h2>เลือกสไตล์ผู้กำกับ (Director Playbook)</h2>
+                <span class="tag mono" id="wrStyleCountPill">11 Playbooks</span>
               </div>
               <div id="directorStyleCards" class="dna-grid"></div>
+              <div id="dnaInspectorBox" class="dna-inspector"></div>
 
-              <div class="grid-2" style="margin-top: 12px;">
+              <div class="grid-2" style="margin-top: 8px;">
                 <label class="field">
-                  <span>สไตล์หลักที่เลือก (Primary DNA)</span>
+                  <span>สไตล์หลัก (Primary)</span>
                   <select id="wrPrimaryStyle"></select>
                 </label>
                 <label class="field">
-                  <span>ผสมกลิ่นอายเสริม (Secondary Blend)</span>
+                  <span>ผสมสไตล์เสริม (Secondary)</span>
                   <select id="wrSecondaryStyle">
                     <option value="">ไม่ผสม (ใช้สไตล์หลัก 100%)</option>
                   </select>
@@ -205,84 +267,99 @@
               <!-- Subtab A: Episode Generation -->
               <div id="wtab-episode" class="wtab-pane">
                 <label class="field">
-                  <span>เชื่อมคัมภีร์ซีรีส์ (ล็อกตัวละคร/จิตวิทยา/เสียง/ฉากวาด &amp; ต่อจาก Cliffhanger)</span>
+                  <span>เชื่อมคัมภีร์ซีรีส์ (ล็อกตัวละคร เสียง ฉากวาด และปมจากตอนก่อน)</span>
                   <select id="wrSeriesSelect">
-                    <option value="">ตอนเดี่ยวอิสระ (Standalone Short Film)</option>
+                    <option value="">ตอนเดี่ยวอิสระ (Standalone)</option>
                   </select>
                 </label>
-                <label class="field">
-                  <span>พล็อตหรือโจทย์ของตอนนี้</span>
-                  <textarea id="wrConceptInput" rows="4" placeholder="เช่น: บอสชัยแอบใส่ร้ายต้นต่อหน้า CEO ว่าจงใจล็อกรหัสไฟล์ แต่หลักฐาน Log ชี้กลับไปที่บอสชัยเอง ทำให้ CEO ยื่นข้อเสนอให้ต้นเป็นคนเซ็นไล่บอสชัยออกเอง!"></textarea>
-                </label>
+                <div class="field">
+                  <label for="wrConceptInput">พล็อตหรือโจทย์ของตอนนี้</label>
+                  <div class="chip-bar">
+                    <button type="button" class="idea-chip" data-concept-idea="บอสชัยแอบใส่ร้ายต้นต่อหน้า CEO ว่าจงใจล็อกรหัสไฟล์ แต่หลักฐาน Server Audit Log ชี้กลับไปที่บอสชัยเอง ทำให้ CEO ยื่นข้อเสนอให้ต้นเป็นคนเซ็นไล่บอสชัยออกแลกเก้าอี้ผู้จัดการ">หักเหลี่ยมห้องประชุม</button>
+                    <button type="button" class="idea-chip" data-concept-idea="สี่ทุ่มในร้านสะดวกซื้อ พนักงานกะดึกสังเกตว่าลูกค้าประจำจ่ายด้วยธนบัตรปี พ.ศ. 2590 ที่ยังไม่ผลิต ก่อนมือถือร้านดังพร้อมข้อความเตือนไฟดับทั้งกรุงเทพฯ ในอีก 60 วินาที">ไซไฟร้านสะดวกซื้อ</button>
+                    <button type="button" class="idea-chip" data-concept-idea="ในห้องสัมภาษณ์งานเงินเดือนแสนบาท ผู้สัมภาษณ์เปิดแฟ้มลับที่พิสูจน์ว่าผู้สมัครเคยแก้ระบบให้บริษัทคู่แข่ง แต่ผู้สมัครกลับถามกลับว่าทำไมเอกสารนั้นมีลายเซ็นของเขาเอง">ดวลจิตวิทยา 60 วิ</button>
+                  </div>
+                  <textarea id="wrConceptInput" rows="4" placeholder="พิมพ์พล็อตตอน จุดหักมุม หรือความขัดแย้งหลักที่ต้องการเล่า"></textarea>
+                </div>
                 <div class="grid-3">
                   <label class="field">
                     <span>ความยาว (วินาที)</span>
                     <select id="wrDurationSelect">
-                      <option value="45">~45 วิ (กระชับไวรัล)</option>
-                      <option value="65" selected>~65 วิ (3 องก์มาตรฐาน)</option>
-                      <option value="85">~85 วิ (ดราม่าเต็มสูบ)</option>
+                      <option value="45">ประมาณ 45 วิ</option>
+                      <option value="65" selected>ประมาณ 65 วิ (3 องก์)</option>
+                      <option value="85">ประมาณ 85 วิ</option>
                     </select>
                   </label>
                   <label class="field">
-                    <span>เกณฑ์ Greenlight</span>
+                    <span>เกณฑ์ผ่าน (Greenlight)</span>
                     <select id="wrMinScoreSelect">
                       <option value="82">82+ (เกรด A)</option>
-                      <option value="85" selected>85+ (มาตรฐานรางวัล)</option>
-                      <option value="88">88+ (เข้มข้นระดับ S)</option>
+                      <option value="85" selected>85+ (มาตรฐานสตูดิโอ)</option>
+                      <option value="88">88+ (เกรด S)</option>
                     </select>
                   </label>
                   <label class="field">
-                    <span>ตอนที่ (ไม่บังคับ)</span>
+                    <span>เลขตอน (ไม่บังคับ)</span>
                     <input id="wrEpNumInput" type="number" min="1" placeholder="อัตโนมัติ" />
                   </label>
                 </div>
                 <label class="check-row">
                   <input type="checkbox" id="wrAutoRewriteCheck" checked />
-                  <span>เปิดระบบผ่าตัดรีไรต์อัตโนมัติ (Stage 4 Surgical Punch-Up) หากคะแนนต่ำกว่าเกณฑ์</span>
+                  <span>เปิดระบบผ่าตัดรีไรต์อัตโนมัติ (Stage 4) หากคะแนนต่ำกว่าเกณฑ์</span>
                 </label>
                 <button type="button" class="btn-primary btn-lg" id="wrRunEpisodeBtn">
-                  🧠 เริ่มประชุมห้องเขียนบท 5 ขั้นตอน (Live Stream)
+                  เริ่มสร้างบท 5 ขั้นตอน
                 </button>
               </div>
 
               <!-- Subtab B: Series Forge -->
               <div id="wtab-series" class="wtab-pane hidden">
-                <label class="field">
-                  <span>ไอเดียตั้งต้นซีรีส์ (1–2 ประโยค — ระบบจะสร้างโลก, 3 ตัวละครเชิงจิตวิทยา, ความสัมพันธ์ และ Season 1 Arc 5 ตอน)</span>
-                  <textarea id="wrPremiseInput" rows="5" placeholder="เช่น: พนักงานร้านสะดวกซื้อกะดึกในซอยเปลี่ยวกรุงเทพฯ ค้นพบว่าลูกค้าประจำตีสามคือคนจากอนาคตที่มาซื้อของธรรมดาเพื่อแก้ไขอดีตทีละเล็กทีละน้อย"></textarea>
-                </label>
+                <div class="field">
+                  <label for="wrPremiseInput">ไอเดียตั้งต้นซีรีส์ (1 ถึง 2 ประโยค เพื่อสร้างโลก ตัวละคร 3 คน และผัง 5 ตอน)</label>
+                  <div class="chip-bar">
+                    <button type="button" class="idea-chip" data-premise-idea="พนักงานร้านสะดวกซื้อกะดึกในซอยเปลี่ยวกรุงเทพฯ ค้นพบว่าลูกค้าประจำตีสามคือคนจากอนาคตที่มาซื้อของธรรมดาเพื่อแก้ไขอดีตทีละเล็กทีละน้อย">ร้านสะดวกซื้อตีสาม</button>
+                    <button type="button" class="idea-chip" data-premise-idea="ทนายจบใหม่ต้องรับทำคดีให้เอเจนซีโฆษณา แต่พบว่าทุกคดีที่เธอชนะกำลังปิดบังความลับของอดีตอาจารย์ที่เธอเคารพ">คดีลับเอเจนซีกรุงเทพฯ</button>
+                    <button type="button" class="idea-chip" data-premise-idea="กลุ่มนักศึกษาชมรมสร้างเกมอินดี้พบว่าตัวละคร NPC ในเอนจินเก่าของรุ่นพี่ที่หายตัวไป กำลังส่งคำใบ้เกี่ยวกับเหตุการณ์คืนฝนตกเมื่อ 5 ปีก่อน">เกมอินดี้ต้องสาป</button>
+                  </div>
+                  <textarea id="wrPremiseInput" rows="5" placeholder="ระบุแนวคิดโลกและปมหลักของซีรีส์"></textarea>
+                </div>
                 <button type="button" class="btn-primary btn-lg" id="wrRunSeriesBtn">
-                  🌌 สร้างจักรวาลซีรีส์ + คัมภีร์ตัวละครลึกทันที
+                  สร้างคัมภีร์ซีรีส์และตัวละคร
                 </button>
               </div>
 
               <!-- Subtab C: Audit / Punch-Up -->
               <div id="wtab-audit" class="wtab-pane hidden">
                 <label class="field">
-                  <span>เลือกไฟล์บทจากคลัง episodes/ เพื่อส่งตรวจหรือผ่าตัดเกลาบท</span>
+                  <span>เลือกไฟล์บทจาก episodes/</span>
                   <select id="wrAuditScriptSelect">
-                    <option value="">-- หรือวาง JSON เองด้านล่าง --</option>
+                    <option value="">เลือกไฟล์บท หรือวาง JSON ด้านล่าง</option>
                   </select>
                 </label>
-                <textarea id="wrAuditJsonInput" rows="7" class="code-box" placeholder='{"title": "...", "shots": [...]}'></textarea>
+                <div class="field">
+                  <label for="wrAuditJsonInput">ข้อมูล CinemaProject JSON</label>
+                  <textarea id="wrAuditJsonInput" rows="7" class="code-box" placeholder='{"title": "ชื่อตอน", "shots": []}'></textarea>
+                </div>
                 <div class="btn-row" style="margin-top:12px;">
-                  <button type="button" class="btn-accent" id="wrRunAuditBtn" style="flex:1;">🩺 ตรวจคะแนน 8 ด้าน (Script Doctor)</button>
-                  <button type="button" class="btn-primary" id="wrRunPunchUpBtn" style="flex:1;">✨ AI ผ่าตัดเกลาบทให้พุ่ง Grade S (SSE)</button>
+                  <button type="button" class="btn-secondary" id="wrRunAuditBtn" style="flex:1;">ตรวจคะแนน 8 ด้าน</button>
+                  <button type="button" class="btn-primary" id="wrRunPunchUpBtn" style="flex:1;">ผ่าตัดเกลาบท (Punch-Up)</button>
                 </div>
               </div>
             </div>
 
-            <!-- Right Live Progress + Writers' Room Dossier -->
             <div class="writers-output-col">
-              <div id="wrLiveBox" class="card hidden" style="margin-bottom: 16px;">
+              <div id="wrLiveBox" class="card hidden" style="margin-bottom: 16px;" aria-live="polite">
                 <div class="card-header">
-                  <h3 id="wrLiveTitle">📡 ห้องเขียนบทกำลังประชุมสด...</h3>
-                  <span class="pill" id="wrLivePct">0%</span>
+                  <h2 id="wrLiveTitle">กำลังประชุมห้องเขียนบท...</h2>
+                  <div class="btn-row">
+                    <span class="tag mono" id="wrLiveElapsed">00:00</span>
+                    <span class="tag tag-accent mono" id="wrLivePct">0%</span>
+                  </div>
                 </div>
                 <div class="stage-stepper">
                   <div class="st-node" data-st="1"><span>1</span>Architect</div>
-                  <div class="st-node" data-st="2"><span>2</span>Screenwriter</div>
-                  <div class="st-node" data-st="3"><span>3</span>Script Doctor</div>
+                  <div class="st-node" data-st="2"><span>2</span>Writer</div>
+                  <div class="st-node" data-st="3"><span>3</span>Doctor</div>
                   <div class="st-node" data-st="4"><span>4</span>Punch-Up</div>
                   <div class="st-node" data-st="5"><span>5</span>Director</div>
                 </div>
@@ -293,63 +370,222 @@
 
               <div id="wrDossierCard" class="card">
                 <div class="empty-state">
-                  <div class="empty-emoji">🏆</div>
                   <h4>รายงานห้องเขียนบท (Writers' Room Dossier)</h4>
-                  <p>เมื่อประชุมห้องเขียนบท สร้างซีรีส์ หรือตรวจคะแนนเสร็จ รายงาน Scorecard 8 ด้าน, โครงสร้างเรื่อง, จิตวิทยาตัวละคร และชุด Viral Fandom Kit จะแสดงที่นี่ทันที</p>
+                  <p>เมื่อสร้างบท สร้างซีรีส์ หรือตรวจคะแนนเสร็จ ผลคะแนน 8 ด้าน โครงสร้างเรื่อง และชุดโพสต์จะแสดงที่นี่</p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== VIEW 3: SERIES BIBLE & CHARACTER STUDIO ==================== -->
-        <section id="view-series" class="view-section hidden">
+        <!-- ==================== VIEW 3: KNOWLEDGE STORYTELLING STUDIO ==================== -->
+        <section id="view-knowledge" class="view-section hidden" aria-label="สตูดิโอเล่าเรื่องให้ความรู้">
+          <div class="knowledge-banner">
+            <div>
+              <h2>สตูดิโอเล่าเรื่องให้ความรู้และข่าวแบบอนิเมะ 2D</h2>
+              <div class="section-sub">วางข้อความข่าวพร้อมลิงก์ หรือพิมพ์หัวข้อความรู้ AI จะดึงเนื้อหาและค้นคว้าเบื้องหลังเพิ่มเติม แล้วเล่าเป็นอนิเมะ 3 องก์ พร้อมการ์ดอินโฟกราฟิก 5 แบบ</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-accent btn-sm" id="knOpenPqcShowcaseBtn">ตอนตัวอย่างข่าว (แม่กุญแจควอนตัม PQC)</button>
+              <button type="button" class="btn-ghost btn-sm" id="knOpenShowcaseBtn">ตอนตัวอย่าง (บ่อนคาสิโนโดปามีน)</button>
+            </div>
+          </div>
+
+          <div class="writers-layout">
+            <div class="card">
+              <div class="card-header">
+                <h2>รูปแบบการเล่าเรื่องความรู้ (4 แนวทาง)</h2>
+                <span class="tag">News Researcher + 5 การ์ดภาพเคลื่อนไหว</span>
+              </div>
+              <div id="knFormatCards" class="kn-format-grid"></div>
+
+              <div class="field" style="margin-top:12px;">
+                <label for="knTopicInput">วางข้อความข่าว + ลิงก์ หรือพิมพ์หัวข้อความรู้ที่ต้องการเล่า</label>
+                <div class="chip-bar">
+                  <button type="button" class="idea-chip" data-kn-format="forensic_deep_decode" data-kn-topic="แถลงการณ์ร่วมจาก Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI และ Oracle เกี่ยวกับการเปลี่ยนผ่านสู่การเข้ารหัสลับหลังยุคควอนตัม:&#10;&#10;เราสนับสนุนอย่างยิ่งแนวทางที่รัฐบาลสหรัฐฯ ออกมา โดยเรียกร้องให้องค์กรต่าง ๆ เปลี่ยนไปใช้ชุดอัลกอริทึมตามมาตรฐานการเข้ารหัสลับหลังยุคควอนตัม (PQC) ของสถาบันมาตรฐานและเทคโนโลยีแห่งชาติ (NIST) และเร่งดำเนินการเปลี่ยนผ่านโดยเร็วที่สุด เรากำลังดำเนินการเพื่อสนับสนุนองค์กรและรัฐบาลในการนำการเปลี่ยนแปลงนี้ไปใช้ทั่วทั้งอินเทอร์เน็ต https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">ข่าว: 8 ยักษ์ใหญ่ PQC หลังยุคควอนตัม</button>
+                  <button type="button" class="idea-chip" data-kn-topic="ทำไมสมองคนถึงติดไถฟีดสั้น และความลับของโดปามีนที่ไม่ใช่สารแห่งความสุข">โดปามีนและการติดฟีด</button>
+                  <button type="button" class="idea-chip" data-kn-topic="AI Agents ทำงานต่างจาก ChatGPT ธรรมดายังไง เปรียบเทียบกับห้องครัวร้านมิชลิน">AI Agents กับครัวมิชลิน</button>
+                  <button type="button" class="idea-chip" data-kn-topic="เงินเฟ้อคือโจรล่องหนที่ลดมูลค่าเงินในบัญชีไปทีละแก้วกาแฟทุกปีได้ยังไง">กลไกเงินเฟ้อ</button>
+                  <button type="button" class="idea-chip" data-kn-topic="ทำไมอดนอนแค่คืนเดียว สมองถึงตัดสินใจแย่พอๆ กับคนดื่มแอลกอฮอล์เกินกฎหมายกำหนด">อดนอน 1 คืนกับสมอง</button>
+                  <button type="button" class="idea-chip" data-kn-topic="3 กับดักสัญญาจ้างงานและโอทีในไทยที่พนักงานใหม่มักเซ็นพลาดโดยไม่รู้ตัว">กับดักสัญญาจ้างงาน</button>
+                </div>
+                <textarea id="knTopicInput" rows="5" placeholder="วางข้อความข่าว แถลงการณ์ โพสต์โซเชียลพร้อมลิงก์ https://... หรือพิมพ์หัวข้อความรู้ที่ต้องการให้ AI ไปค้นคว้าต่อยอดแล้วเล่าเป็นอนิเมะ"></textarea>
+                <div id="knDetectedUrls" class="url-detect-bar hidden" aria-live="polite"></div>
+              </div>
+
+              <label class="field">
+                <span>ลิงก์ข่าวหรือแหล่งอ้างอิงเพิ่มเติม (ไม่บังคับ หากวางไว้ในช่องด้านบนแล้วระบบจะตรวจจับให้อัตโนมัติ)</span>
+                <input id="knSourceUrlsInput" type="text" placeholder="เช่น https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" />
+              </label>
+
+              <label class="check-row" style="margin-bottom:12px;">
+                <input type="checkbox" id="knEnableResearchCheck" checked />
+                <span>ให้ AI ดึงเนื้อหาจากลิงก์และค้นคว้าความรู้เบื้องหลังเพิ่มเติมอัตโนมัติ (Stage 0-R News Researcher)</span>
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>ระดับความลึกของผู้ชม</span>
+                  <select id="knAudienceSelect">
+                    <option value="beginner">มือใหม่ทั่วไป (เข้าใจง่ายทันที)</option>
+                    <option value="curious" selected>คนอยากรู้ลึกแบบสนุก (Kurzgesagt / Veritasium)</option>
+                    <option value="pro">คนทำงานสายลึก (เน้นหลักการแม่นยำ)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>มุมเปิดฉาก 0 ถึง 2.5 วินาที</span>
+                  <select id="knHookSelect">
+                    <option value="myth_buster" selected>หักล้างความเชื่อผิด (Myth-Buster)</option>
+                    <option value="personification">แปลงแนวคิดเป็นตัวละคร (Personification)</option>
+                    <option value="stat_shock">เปิดด้วยตัวเลขสำคัญ (Stat Shock)</option>
+                    <option value="paradox_question">ตั้งคำถามย้อนแย้ง (Paradox)</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span>ข้อมูล ตัวเลข หรือผลค้นคว้าที่ต้องการให้ถักทอเข้าเรื่อง (เติมอัตโนมัติเมื่อกดค้นคว้าก่อน)</span>
+                <textarea id="knFactsInput" rows="4" placeholder="ระบบจะเติมข้อมูลจากการค้นคว้าข่าวให้อัตโนมัติ หรือวางตัวเลขและงานวิจัยเสริมของคุณเองได้ที่นี่"></textarea>
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>ใช้ตัวละครจากคัมภีร์ซีรีส์เดิม (ไม่บังคับ)</span>
+                  <select id="knSeriesSelect">
+                    <option value="">สร้างตัวละครใหม่ให้เข้ากับหัวข้อนี้</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>ผสมสไตล์ผู้กำกับเสริม</span>
+                  <select id="knSecondaryStyle">
+                    <option value="">ไม่ผสม (ใช้สไตล์ความรู้ 100%)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>ความยาวเป้าหมาย</span>
+                  <select id="knDurationSelect">
+                    <option value="45">ประมาณ 45 วิ</option>
+                    <option value="65" selected>ประมาณ 65 วิ (ครบ Myth, กลไก, สรุป)</option>
+                    <option value="85">ประมาณ 85 วิ</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>เกณฑ์ผ่าน (Greenlight)</span>
+                  <select id="knMinScoreSelect">
+                    <option value="82">82+ (เกรด A)</option>
+                    <option value="85" selected>85+ (มาตรฐานสตูดิโอ)</option>
+                    <option value="88">88+ (เกรด S)</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="knAutoRewriteCheck" checked />
+                <span>เปิดระบบผ่าตัดเกลาบทอัตโนมัติ (Stage 4) หากคะแนนต่ำกว่าเกณฑ์</span>
+              </label>
+
+              <div class="kn-action-bar">
+                <button type="button" class="btn-secondary" id="knResearchPreviewBtn">
+                  ค้นคว้าและดูแฟ้มข้อมูลก่อน
+                </button>
+                <button type="button" class="btn-primary" id="knRunBtn">
+                  ค้นคว้าและสร้างบทอนิเมะ 2D
+                </button>
+              </div>
+            </div>
+
+            <div class="writers-output-col">
+              <div id="knLiveBox" class="card hidden" style="margin-bottom: 16px;" aria-live="polite">
+                <div class="card-header">
+                  <h2 id="knLiveTitle">กำลังค้นคว้าและสังเคราะห์โครงเรื่องความรู้...</h2>
+                  <div class="btn-row">
+                    <span class="tag mono" id="knLiveElapsed">00:00</span>
+                    <span class="tag tag-accent mono" id="knLivePct">0%</span>
+                  </div>
+                </div>
+                <div class="stage-stepper stage-6">
+                  <div class="st-node" data-knst="0"><span>0</span>Research</div>
+                  <div class="st-node" data-knst="1"><span>1</span>Alchemist</div>
+                  <div class="st-node" data-knst="2"><span>2</span>Writer</div>
+                  <div class="st-node" data-knst="3"><span>3</span>Doctor</div>
+                  <div class="st-node" data-knst="4"><span>4</span>Punch-Up</div>
+                  <div class="st-node" data-knst="5"><span>5</span>Visuals</div>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="knProgressFill" style="width:0%"></div></div>
+                <div class="live-msg" id="knLiveMsg">เตรียมข้อมูล...</div>
+                <div class="terminal-log" id="knLiveLog"></div>
+              </div>
+
+              <div id="knDossierCard" class="card">
+                <div class="empty-state">
+                  <h4>แฟ้มค้นคว้า พิมพ์เขียวความรู้ และคลังตอน</h4>
+                  <p>กำลังโหลดคลังตอนให้ความรู้จาก episodes/...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: SERIES BIBLE STUDIO ==================== -->
+        <section id="view-series" class="view-section hidden" aria-label="คัมภีร์ซีรีส์และตัวละคร">
           <div class="master-detail">
             <div class="card list-col">
               <div class="card-header">
-                <h3>📚 คัมภีร์ซีรีส์ทั้งหมด</h3>
-                <button type="button" class="btn-accent btn-sm" id="seriesNewForgeBtn">+ สร้างใหม่</button>
+                <h2>คัมภีร์ซีรีส์</h2>
+                <button type="button" class="btn-accent btn-xs" id="seriesNewForgeBtn">สร้างใหม่</button>
+              </div>
+              <div class="search-input-wrap">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <label for="seriesSearchInput" class="sr-only">ค้นหาซีรีส์</label>
+                <input id="seriesSearchInput" type="search" placeholder="ค้นหาชื่อซีรีส์หรือ ID" />
               </div>
               <div id="seriesMasterList" class="master-list"></div>
             </div>
 
             <div class="card detail-col" id="seriesDetailPane">
               <div class="empty-state">
-                <div class="empty-emoji">📚</div>
-                <h4>เลือกซีรีส์ทางซ้ายเพื่อดูและแก้ไขคัมภีร์ตัวละคร</h4>
+                <h4>เลือกซีรีส์จากรายการด้านซ้าย</h4>
+                <p>เพื่อดูและแก้ไขข้อมูลโลก ตัวละคร ความสัมพันธ์ และผังซีซั่น</p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== VIEW 4: STORYBOARD & SHOT-BY-SHOT EDITOR ==================== -->
-        <section id="view-storyboard" class="view-section hidden">
-          <div class="storyboard-toolbar card">
+        <!-- ==================== VIEW 5: STORYBOARD NLE ==================== -->
+        <section id="view-storyboard" class="view-section hidden" aria-label="กองถ่ายและแก้บททีละช็อต">
+          <div class="storyboard-toolbar card card-tight">
             <div class="sb-top-row">
               <div class="sb-picker">
-                <label class="inline-label">📂 เลือกบทจากคลัง:</label>
+                <label class="inline-label" for="sbScriptSelect">ไฟล์บท:</label>
                 <select id="sbScriptSelect"></select>
-                <button type="button" class="btn-ghost btn-sm" id="sbReloadListBtn">🔄</button>
+                <button type="button" class="btn-ghost btn-sm" id="sbReloadListBtn" aria-label="รีโหลดรายการไฟล์บท">รีโหลด</button>
+                <span class="tag tag-warn hidden" id="sbUnsavedBadge">ยังไม่บันทึก</span>
               </div>
               <div class="btn-row">
-                <button type="button" class="btn-ghost btn-sm" id="sbToggleJsonBtn">{ } ดู/แก้ JSON</button>
-                <button type="button" class="btn-accent btn-sm" id="sbSaveBtn">💾 บันทึกบท</button>
-                <button type="button" class="btn-ghost btn-sm" id="sbAuditBtn">🩺 ตรวจ 8 ด้าน</button>
-                <button type="button" class="btn-ghost btn-sm" id="sbPunchUpBtn">✨ AI ผ่าตัดเกลาบท</button>
-                <button type="button" class="btn-ghost btn-sm" id="sbSendAgyBtn">🤖 ส่งให้ Antigravity</button>
-                <button type="button" class="btn-primary btn-sm" id="sbOpenRenderBtn">🚀 สั่งเรนเดอร์วิดีโอ</button>
+                <button type="button" class="btn-ghost btn-sm" id="sbTableReadBtn">อ่านบททั้งตอน</button>
+                <button type="button" class="btn-ghost btn-sm" id="sbStageAspectBtn">เฟรม 16:9</button>
+                <button type="button" class="btn-ghost btn-sm" id="sbToggleJsonBtn">JSON</button>
+                <button type="button" class="btn-ghost btn-sm" id="sbDuplicateBtn">ทำสำเนาบท</button>
+                <button type="button" class="btn-accent btn-sm" id="sbSaveBtn" title="บันทึกไฟล์บท (Ctrl+S)">บันทึก</button>
+                <button type="button" class="btn-ghost btn-sm" id="sbAuditBtn">ตรวจ 8 ด้าน</button>
+                <button type="button" class="btn-ghost btn-sm" id="sbPunchUpBtn">เกลาบท</button>
+                <button type="button" class="btn-ghost btn-sm" id="sbSendAgyBtn">ส่งให้ Antigravity</button>
+                <button type="button" class="btn-danger btn-sm" id="sbDeleteScriptBtn" aria-label="ลบไฟล์บทที่เปิดอยู่">ลบบท</button>
+                <button type="button" class="btn-primary btn-sm" id="sbOpenRenderBtn" aria-expanded="false" aria-controls="sbRenderDrawer">เรนเดอร์วิดีโอ</button>
               </div>
             </div>
 
-            <!-- Inline Render Control Drawer -->
             <div id="sbRenderDrawer" class="render-drawer hidden">
               <div class="grid-4">
                 <label class="field">
                   <span>สัดส่วนวิดีโอ</span>
                   <select id="sbRenderFormats">
-                    <option value="both" selected>ทั้งคู่ 9:16 + 16:9</option>
-                    <option value="9:16">เฉพาะ 9:16 (TikTok/Shorts)</option>
-                    <option value="16:9">เฉพาะ 16:9 (YouTube/โรง)</option>
+                    <option value="both" selected>ทั้งคู่ 9:16 และ 16:9</option>
+                    <option value="9:16">เฉพาะ 9:16 (แนวตั้ง)</option>
+                    <option value="16:9">เฉพาะ 16:9 (แนวนอน)</option>
                   </select>
                 </label>
                 <label class="field">
@@ -359,12 +595,12 @@
                 <label class="field">
                   <span>เฟรมเรต (FPS)</span>
                   <select id="sbRenderFps">
-                    <option value="24" selected>24 fps (ภาพยนตร์)</option>
-                    <option value="30">30 fps (Smooth)</option>
+                    <option value="24" selected>24 fps (อนิเมะมาตรฐาน)</option>
+                    <option value="30">30 fps</option>
                   </select>
                 </label>
                 <div class="field" style="justify-content:flex-end;">
-                  <button type="button" class="btn-green" id="sbStartRenderBtn">🎬 เริ่มเรนเดอร์ทันที</button>
+                  <button type="button" class="btn-primary" id="sbStartRenderBtn">เริ่มเรนเดอร์เข้าคิว</button>
                 </div>
               </div>
             </div>
@@ -372,75 +608,90 @@
 
           <div id="sbEditorArea">
             <div class="card empty-state">
-              <div class="empty-emoji">🎞️</div>
-              <h4>เลือกไฟล์บทด้านบนเพื่อแก้ไขทีละช็อตและทดลองฟังเสียงพากย์</h4>
+              <h4>ยังไม่ได้เลือกไฟล์บท</h4>
+              <p>เลือกไฟล์บทจากแถบด้านบน หรือสร้างบทใหม่จากห้องเขียนบท</p>
             </div>
           </div>
         </section>
 
-        <!-- ==================== VIEW 5: VIDEO GALLERY & DISTRIBUTION ==================== -->
-        <section id="view-gallery" class="view-section hidden">
+        <!-- ==================== VIEW 6: SCREENING ROOM & DISTRIBUTION ==================== -->
+        <section id="view-gallery" class="view-section hidden" aria-label="โรงฉายและชุดแจกจ่าย">
           <div class="gallery-layout">
             <div class="card">
               <div class="card-header">
-                <h3 id="galTitle">🎬 เลือกตอนเพื่อพรีวิวและดาวน์โหลด</h3>
+                <h2 id="galTitle">เลือกวิดีโอเพื่อพรีวิว</h2>
                 <div class="btn-row" id="galAspectSwitch" style="display:none;">
-                  <button type="button" class="btn-sm btn-ghost active" data-aspect="9:16" id="galBtn9x16">📱 แนวตั้ง 9:16</button>
-                  <button type="button" class="btn-sm btn-ghost" data-aspect="16:9" id="galBtn16x9">🖥️ แนวนอน 16:9</button>
+                  <button type="button" class="btn-sm btn-ghost active" data-aspect="9:16" id="galBtn9x16">แนวตั้ง 9:16</button>
+                  <button type="button" class="btn-sm btn-ghost" data-aspect="16:9" id="galBtn16x9">แนวนอน 16:9</button>
+                  <button type="button" class="btn-sm btn-ghost" id="galSafeZoneBtn" aria-pressed="false">เส้น Safe-Zone</button>
                 </div>
               </div>
               <div id="galPlayerArea" class="empty-state">
-                <div class="empty-emoji">🍿</div>
-                <p>คลิกเลือกวิดีโอด้านล่างเพื่อดูพรีวิว 9:16 / 16:9 และก๊อปปี้ชุดโพสต์ไวรัล</p>
+                <h4>เลือกวิดีโอจากคลังด้านล่าง</h4>
+                <p>สลับดูทั้ง 9:16 และ 16:9 ตรวจระยะ Safe-Zone และดาวน์โหลดไฟล์ MP4</p>
               </div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h3>🔥 ชุดแจกจ่าย &amp; ปั้นไวรัล (Viral Distribution Kit)</h3>
+                <h2>ชุดแจกจ่ายและดาวน์โหลด</h2>
               </div>
               <div id="galViralKitArea" class="empty-state">
-                <p>เลือกวิดีโอเพื่อดูแคปชัน, Pinned Comment, Audio Hook และดาวน์โหลดไฟล์ทั้งหมด</p>
+                <p>เลือกตอนทางซ้ายเพื่อดูไฟล์ดาวน์โหลด แคปชัน และคอมเมนต์ปักหมุด</p>
               </div>
             </div>
           </div>
 
           <div class="card" style="margin-top: 18px;">
             <div class="card-header">
-              <h3>📁 คลังวิดีโอที่เรนเดอร์เสร็จทั้งหมด</h3>
-              <button type="button" class="btn-ghost btn-sm" id="galRefreshBtn">🔄 รีเฟรชคลัง</button>
+              <h2>คลังวิดีโอที่เรนเดอร์แล้ว</h2>
+              <div class="btn-row">
+                <div class="search-input-wrap" style="width:220px;">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <label for="galSearchInput" class="sr-only">ค้นหาชื่อตอน</label>
+                  <input id="galSearchInput" type="search" placeholder="ค้นหาชื่อตอน" style="min-height:36px;font-size:13.5px;" />
+                </div>
+                <label for="galFormatFilter" class="sr-only">กรองสัดส่วนวิดีโอ</label>
+                <select id="galFormatFilter" style="width:auto;min-height:36px;padding:6px 10px;font-size:13px;">
+                  <option value="all">ทุกสัดส่วน</option>
+                  <option value="dual">ครบทั้ง 9:16 และ 16:9</option>
+                  <option value="9:16">มี 9:16</option>
+                  <option value="16:9">มี 16:9</option>
+                </select>
+                <button type="button" class="btn-ghost btn-sm" id="galRefreshBtn">รีเฟรช</button>
+              </div>
             </div>
             <div id="galEpisodesGrid" class="episodes-grid"></div>
           </div>
         </section>
 
-        <!-- ==================== VIEW 6: SYSTEM SETTINGS & ASSETS ==================== -->
-        <section id="view-system" class="view-section hidden">
+        <!-- ==================== VIEW 7: SYSTEM SETTINGS & ASSETS ==================== -->
+        <section id="view-system" class="view-section hidden" aria-label="ตั้งค่าระบบและคลังภาพ">
           <div class="grid-2-wide">
             <div class="card">
               <div class="card-header">
-                <h3>⚙️ ตั้งค่ามาตรฐานสตูดิโอ (บันทึกถาวรลงระบบ)</h3>
-                <button type="button" class="btn-accent btn-sm" id="sysTestLlmBtn">⚡ ทดสอบเชื่อมต่อ AI</button>
+                <h2>ตั้งค่ามาตรฐานสตูดิโอ</h2>
+                <button type="button" class="btn-secondary btn-sm" id="sysTestLlmBtn">ทดสอบเชื่อมต่อโมเดล</button>
               </div>
               <form id="studioSettingsForm">
                 <div class="grid-2">
                   <label class="field">
-                    <span>AI LLM Provider หลัก</span>
+                    <span>ผู้ให้บริการโมเดลหลัก (LLM Provider)</span>
                     <select id="setLlmProvider">
                       <option value="gemini">Google Gemini</option>
                       <option value="deepseek">DeepSeek</option>
                       <option value="openai">OpenAI</option>
-                      <option value="ollama">Local Ollama (ฟรี)</option>
+                      <option value="ollama">Local Ollama</option>
                       <option value="custom">Custom OpenAI-Compatible</option>
                     </select>
                   </label>
                   <label class="field">
-                    <span>Model หลัก (เว้นว่างใช้ค่า Preset)</span>
-                    <input id="setLlmModel" type="text" placeholder="เช่น gemini-2.5-flash หรือ gemini-4-hydrogen" />
+                    <span>ชื่อโมเดลหลัก (เว้นว่างใช้ค่า Preset)</span>
+                    <input id="setLlmModel" type="text" placeholder="เช่น gemini-2.5-flash" />
                   </label>
                 </div>
                 <label class="field">
-                  <span>Fallback Models (คั่นด้วยลูกน้ำ — สลับอัตโนมัติเมื่อโมเดลหลักติด 503/429)</span>
+                  <span>Fallback Models (คั่นด้วยลูกน้ำ ใช้สลับเมื่อโมเดลหลักไม่ตอบสนอง)</span>
                   <input id="setFallbackModels" type="text" placeholder="gemini-2.5-flash,gemini-2.5-pro" />
                 </label>
                 <div class="grid-2">
@@ -449,21 +700,44 @@
                     <select id="setDefaultVoice"></select>
                   </label>
                   <label class="field">
+                    <span>สัดส่วนเรนเดอร์เริ่มต้น</span>
+                    <select id="setDefaultFormats">
+                      <option value="both">ทั้งคู่ 9:16 และ 16:9</option>
+                      <option value="9:16">เฉพาะ 9:16</option>
+                      <option value="16:9">เฉพาะ 16:9</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="grid-2">
+                  <label class="field">
                     <span>สไตล์ผู้กำกับเริ่มต้น</span>
                     <select id="setDefaultDirectorStyle"></select>
                   </label>
-                </div>
-                <div class="grid-3">
                   <label class="field">
-                    <span>ความยาวเริ่มต้น (วิ)</span>
+                    <span>สไตล์เสริมเริ่มต้น (Secondary)</span>
+                    <select id="setDefaultSecondaryStyle">
+                      <option value="">ไม่ผสม</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="grid-4">
+                  <label class="field">
+                    <span>ความยาว (วิ)</span>
                     <input id="setTargetSeconds" type="number" min="25" max="120" value="65" />
                   </label>
                   <label class="field">
-                    <span>เกณฑ์ Greenlight (0–100)</span>
+                    <span>เกณฑ์คะแนน</span>
                     <input id="setMinScore" type="number" min="60" max="95" value="85" />
                   </label>
                   <label class="field">
-                    <span>Render Concurrency</span>
+                    <span>FPS เริ่มต้น</span>
+                    <select id="setDefaultFps">
+                      <option value="24">24 fps</option>
+                      <option value="30">30 fps</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Concurrency</span>
                     <input id="setConcurrency" type="number" min="1" max="6" value="2" />
                   </label>
                 </div>
@@ -471,15 +745,18 @@
                   <input type="checkbox" id="setAutoRewrite" checked />
                   <span>เปิด Stage 4 Auto Surgical Punch-Up เป็นค่าเริ่มต้น</span>
                 </label>
-                <button type="submit" class="btn-primary">💾 บันทึกการตั้งค่าระบบ</button>
+                <button type="submit" class="btn-primary">บันทึกการตั้งค่าระบบ</button>
               </form>
-              <div id="sysPingResult" class="ping-result hidden"></div>
+              <div id="sysPingResult" class="ping-result hidden" aria-live="polite"></div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h3>🩺 ผลตรวจความพร้อมเครื่องยนต์ (System Health)</h3>
-                <button type="button" class="btn-ghost btn-sm" id="sysRefreshHealthBtn">🔄 ตรวจใหม่</button>
+                <h2>ผลตรวจความพร้อมเครื่องยนต์</h2>
+                <div class="btn-row">
+                  <button type="button" class="btn-ghost btn-xs" id="sysClearAuditionsBtn">ล้างแคชเสียง</button>
+                  <button type="button" class="btn-ghost btn-xs" id="sysRefreshHealthBtn">ตรวจใหม่</button>
+                </div>
               </div>
               <div id="sysHealthDetail"></div>
             </div>
@@ -487,8 +764,25 @@
 
           <div class="card" style="margin-top: 18px;">
             <div class="card-header">
-              <h3>🎨 คลังภาพตัวละครและฉากวาดสตูดิโอ (Painted Sprites &amp; Sets)</h3>
-              <button type="button" class="btn-ghost btn-sm" id="sysRefreshAssetsBtn">🔄 โหลด Asset ใหม่</button>
+              <h2>คลังสไปรต์ตัวละครและฉากวาด (public/cinema/)</h2>
+              <div class="btn-row">
+                <div class="search-input-wrap" style="width:200px;">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <label for="assetSearchInput" class="sr-only">ค้นหาชื่อไฟล์ภาพ</label>
+                  <input id="assetSearchInput" type="search" placeholder="ค้นหาชื่อไฟล์" style="min-height:36px;font-size:13.5px;" />
+                </div>
+                <label for="assetSeriesFilter" class="sr-only">กรองตามซีรีส์</label>
+                <select id="assetSeriesFilter" style="width:auto;min-height:36px;padding:6px 10px;font-size:13px;">
+                  <option value="all">ทุกซีรีส์</option>
+                </select>
+                <label for="assetTypeFilter" class="sr-only">กรองประเภทภาพ</label>
+                <select id="assetTypeFilter" style="width:auto;min-height:36px;padding:6px 10px;font-size:13px;">
+                  <option value="all">ทั้งหมด</option>
+                  <option value="sprites">เฉพาะสไปรต์</option>
+                  <option value="sets">เฉพาะฉากวาด</option>
+                </select>
+                <button type="button" class="btn-ghost btn-sm" id="sysRefreshAssetsBtn">โหลดใหม่</button>
+              </div>
             </div>
             <div id="sysAssetsGallery"></div>
           </div>
@@ -497,12 +791,70 @@
     </div>
   </div>
 
-  <!-- Hidden Audio Element for Live Per-Shot Voice Audition -->
+  <!-- Table Read Audio Dock -->
+  <div id="tableReadDock" class="table-read-dock hidden" role="region" aria-label="แถบควบคุมการอ่านบททั้งตอน" aria-live="polite">
+    <span class="tag tag-accent mono">PLAYING</span>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <strong id="trHeading" style="font-size:13.5px;">กำลังอ่านบท...</strong>
+        <span class="tag mono" id="trCounter">1 / 1</span>
+      </div>
+      <div id="trDialogue" style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">...</div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-ghost btn-xs" id="trNextBtn">ช็อตถัดไป</button>
+      <button type="button" class="btn-danger btn-xs" id="trStopBtn">หยุด</button>
+    </div>
+  </div>
+
+  <!-- Command Palette Dialog (Ctrl+K) -->
+  <div id="cmdPaletteModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cmdDialogTitle">
+    <div class="modal-panel cmd-panel">
+      <h2 id="cmdDialogTitle" class="sr-only">ค้นหาด่วน SakugaForge</h2>
+      <div class="cmd-input-row">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <label for="cmdPaletteInput" class="sr-only">พิมพ์คำค้นหา</label>
+        <input id="cmdPaletteInput" type="text" placeholder="พิมพ์ชื่อหน้า ซีรีส์ ไฟล์บท วิดีโอ หรือคำสั่ง" autocomplete="off" />
+        <kbd>Esc</kbd>
+      </div>
+      <div id="cmdPaletteResults" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Asset Lightbox Dialog -->
+  <div id="assetLightboxModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="lbTitle">ตรวจสอบไฟล์ภาพ</h2>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost btn-xs" id="lbToggleCheckerBtn">สลับพื้นตารางโปร่งใส</button>
+          <button type="button" class="btn-accent btn-xs" id="lbCopyPathBtn">คัดลอก Path</button>
+          <button type="button" class="btn-ghost btn-xs" id="lbCloseBtn" aria-label="ปิดหน้าต่างตรวจสอบภาพ">ปิด</button>
+        </div>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <div id="lbImageWrap" class="checker-bg" style="border-radius:10px;padding:18px;border:1px solid var(--border);margin-bottom:12px;">
+          <img id="lbImage" src="" alt="" width="640" height="480" style="max-width:100%;max-height:58vh;width:auto;height:auto;object-fit:contain;display:block;margin:0 auto;" />
+        </div>
+        <div id="lbMeta" class="btn-row" style="justify-content:center;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Scorecard Dialog -->
+  <div id="scorecardModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="scModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="scModalTitle">รายงาน Script Doctor 8 ด้าน</h2>
+        <button type="button" class="btn-ghost btn-xs" id="scModalCloseBtn" aria-label="ปิดหน้าต่างผลตรวจบท">ปิด</button>
+      </div>
+      <div class="modal-body" id="scModalBody"></div>
+    </div>
+  </div>
+
   <audio id="auditionAudio" hidden></audio>
+  <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
 
-  <!-- Toast Container -->
-  <div id="toastStack" class="toast-stack"></div>
-
-  <script src="/app.js"></script>
+  <script src="/app.js" defer></script>
 </body>
 </html>

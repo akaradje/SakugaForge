@@ -3,6 +3,7 @@ import { CaptionChunkSchema, VoiceProfileSchema } from './schema';
 import {
   CharacterPsychologySchema,
   DirectorStyleIdSchema,
+  KnowledgeBlueprintSchema,
   ScriptScorecardSchema,
   StoryArchitectureSchema,
   ViralFandomKitSchema,
@@ -320,6 +321,14 @@ export const DramaInsertMessageSchema = z.object({
   atRatio: z.number().min(0).max(0.9).default(0.12),
 });
 
+export const DramaKnowledgeStepSchema = z.object({
+  label: z.string().min(1),
+  detail: z.string().optional(),
+  icon: z.string().optional(),
+  value: z.string().optional(),
+  atRatio: z.number().min(0).max(0.95).optional(),
+});
+
 export const DramaPropInsertSchema = z.object({
   type: z.enum([
     'phone_chat',
@@ -329,6 +338,12 @@ export const DramaPropInsertSchema = z.object({
     'bank_balance',
     'door_creak',
     'eye_flash',
+    // Next-Gen Animated 2D Knowledge Storytelling Visual Explainers
+    'myth_vs_fact',
+    'stat_explosion',
+    'metaphor_diagram',
+    'timeline_zoom',
+    'aha_takeaway',
   ]),
   title: z.string().optional(),
   sender: z.string().optional(),
@@ -339,6 +354,14 @@ export const DramaPropInsertSchema = z.object({
   clockTo: z.string().optional(),
   accentColor: z.string().optional(),
   messages: z.array(DramaInsertMessageSchema).optional(),
+  // Structured fields for Animated Knowledge Inserts
+  mythText: z.string().optional(),
+  factText: z.string().optional(),
+  statValue: z.string().optional(),
+  statUnit: z.string().optional(),
+  statComparison: z.string().optional(),
+  steps: z.array(DramaKnowledgeStepSchema).optional(),
+  sourceNote: z.string().optional(),
 });
 
 export const DramaTransitionInSchema = z.enum([
@@ -590,7 +613,16 @@ export const CinemaProjectSchema = z.object({
   bgmTrack: CinemaBgmTrackSchema.default('cinema_thriller'),
   voice: z.string().default('th-TH-NiwatNeural'),
   /** Optional genre hint for v4 Short Drama Director & BGM/Color defaults */
-  genre: z.enum(['thriller', 'satire_comedy', 'slice_of_life', 'romance', 'anime_action']).optional(),
+  genre: z
+    .enum([
+      'thriller',
+      'satire_comedy',
+      'slice_of_life',
+      'romance',
+      'anime_action',
+      'knowledge_explainer',
+    ])
+    .optional(),
   // Optional Cinema v3 Visual Style Bible (locks art direction & Gemini ImageGen model)
   visualStyle: CinemaVisualStyleSchema.optional(),
   // Optional Serialized Mini-Series Metadata (linked to Series Bible JSON)
@@ -620,6 +652,8 @@ export const CinemaProjectSchema = z.object({
   storyArchitecture: StoryArchitectureSchema.optional(),
   viralFandomKit: ViralFandomKitSchema.optional(),
   scriptScorecard: ScriptScorecardSchema.optional(),
+  /** v9.7 Next-Gen Knowledge Storytelling Blueprint (Myth vs Reality, Metaphor, Key Facts & Saveable Takeaway) */
+  knowledgeBlueprint: KnowledgeBlueprintSchema.optional(),
 });
 
 export type Layout9x16 = z.infer<typeof Layout9x16Schema>;

@@ -87,7 +87,14 @@ export const WritersRoomScreenplaySchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().default(''),
   genre: z
-    .enum(['thriller', 'satire_comedy', 'slice_of_life', 'romance', 'anime_action'])
+    .enum([
+      'thriller',
+      'satire_comedy',
+      'slice_of_life',
+      'romance',
+      'anime_action',
+      'knowledge_explainer',
+    ])
     .default('satire_comedy'),
   bgmMode: z.enum(['dynamic_3act', 'single_track', 'earshot_adaptive']).default('earshot_adaptive'),
   bgmTrack: CinemaBgmTrackSchema.default('upbeat'),
@@ -114,7 +121,14 @@ const Stage1ArchitectOutputSchema = z.object({
   workingTitle: z.string().min(1),
   subtitle: z.string().default(''),
   genre: z
-    .enum(['thriller', 'satire_comedy', 'slice_of_life', 'romance', 'anime_action'])
+    .enum([
+      'thriller',
+      'satire_comedy',
+      'slice_of_life',
+      'romance',
+      'anime_action',
+      'knowledge_explainer',
+    ])
     .default('satire_comedy'),
   storyArchitecture: StoryArchitectureSchema,
   viralFandomKit: ViralFandomKitSchema,
@@ -611,7 +625,7 @@ const STAGE1_ARCHITECT_PROMPT = `คุณคือ "Showrunner & Story Architec
 {
   "workingTitle": "ชื่อตอนภาษาไทยชวนหยุดนิ้ว",
   "subtitle": "คำโปรยสั้นๆ",
-  "genre": "satire_comedy | thriller | slice_of_life | romance | anime_action",
+  "genre": "satire_comedy | thriller | slice_of_life | romance | anime_action | knowledge_explainer",
   "storyArchitecture": {
     "directorStyle": "hybrid_viral_auteur",
     "logline": "1 ประโยค pitch แบบฮอลลีวูด (ตัวละคร + จุดแตกหัก + เดิมพัน + มุมหัก)",

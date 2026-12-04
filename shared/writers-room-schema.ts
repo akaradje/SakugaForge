@@ -13,9 +13,103 @@ export const DirectorStyleIdSchema = z.enum([
   'sorkin_verbal_duel',
   'satoshi_kon_mindbender',
   'microdrama_retention_max',
+  // Next-Gen Knowledge Storytelling Lenses (Edutainment Auteur)
+  'anime_edu_mythbuster',
+  'kurzgesagt_metaphor_fable',
+  'forensic_deep_decode',
+  'thai_street_wisdom_duel',
 ]);
 
 export type DirectorStyleId = z.infer<typeof DirectorStyleIdSchema>;
+
+export const KnowledgeFormatIdSchema = z.enum([
+  'anime_edu_mythbuster',
+  'kurzgesagt_metaphor_fable',
+  'forensic_deep_decode',
+  'thai_street_wisdom_duel',
+]);
+
+export type KnowledgeFormatId = z.infer<typeof KnowledgeFormatIdSchema>;
+
+export const KnowledgeAudienceLevelSchema = z.enum(['beginner', 'curious', 'pro']);
+export type KnowledgeAudienceLevel = z.infer<typeof KnowledgeAudienceLevelSchema>;
+
+export const KnowledgeHookAngleSchema = z.enum([
+  'myth_buster',
+  'paradox_question',
+  'personification',
+  'stat_shock',
+]);
+export type KnowledgeHookAngle = z.infer<typeof KnowledgeHookAngleSchema>;
+
+export const NewsResearchSourceSchema = z.object({
+  title: z.string().min(1),
+  url: z.string().min(1),
+  kind: z.enum(['user_url', 'web_search', 'wikipedia']).default('web_search'),
+  fetchedOk: z.boolean().default(true),
+  excerpt: z.string().optional(),
+});
+
+export type NewsResearchSource = z.infer<typeof NewsResearchSourceSchema>;
+
+export const NewsResearchTimelineItemSchema = z.object({
+  yearOrStep: z.string().min(1),
+  eventTh: z.string().min(1),
+});
+
+export const NewsResearchMythPairSchema = z.object({
+  mythTh: z.string().min(1),
+  realityTh: z.string().min(1),
+});
+
+export const NewsResearchDossierSchema = z.object({
+  headlineTh: z.string().min(1),
+  newsSummaryTh: z.string().min(1),
+  whyItMattersTh: z.string().min(1),
+  deepBackgroundTh: z.string().min(1),
+  timelineEvents: z.array(NewsResearchTimelineItemSchema).default([]),
+  keyStatsAndFacts: z.array(z.string()).default([]),
+  misconceptionsVsReality: z.array(NewsResearchMythPairSchema).default([]),
+  recommendedStoryAngleTh: z.string().min(1),
+  recommendedFormat: KnowledgeFormatIdSchema.default('forensic_deep_decode'),
+  searchQueriesUsed: z.array(z.string()).default([]),
+  sources: z.array(NewsResearchSourceSchema).default([]),
+  researchMethod: z
+    .enum(['gemini_google_search', 'url_plus_wiki_search', 'llm_synthesis'])
+    .default('url_plus_wiki_search'),
+  researchedAt: z.string().optional(),
+});
+
+export type NewsResearchDossier = z.infer<typeof NewsResearchDossierSchema>;
+
+export const KnowledgeBlueprintSchema = z.object({
+  topic: z.string().min(1),
+  format: KnowledgeFormatIdSchema.default('anime_edu_mythbuster'),
+  audienceLevel: KnowledgeAudienceLevelSchema.default('curious'),
+  hookAngle: KnowledgeHookAngleSchema.default('myth_buster'),
+  /** The common misconception viewers hold before watching */
+  coreMythTh: z.string().min(1),
+  /** The counter-intuitive reality / scientific or practical truth */
+  coreRealityTh: z.string().min(1),
+  /** Unforgettable anime visual metaphor / personification turning abstract concept into story */
+  visualMetaphorTh: z.string().min(1),
+  /** Punchy 1-line "Aha!" formula viewers remember forever */
+  ahaFormulaTh: z.string().min(1),
+  /** 2-4 crisp bite-sized facts/stats woven into the visual inserts */
+  keyFactsTh: z.array(z.string()).default([]),
+  /** Practical next-day superpower or takeaway that triggers TikTok/Reels Saves */
+  actionableTakeawayTh: z.string().min(1),
+  /** Optional reference/domain cue (e.g., "Behavioral Neuroscience", "Thai Labor Law") */
+  knowledgeDomainTh: z.string().optional(),
+  /** Optional excerpt of original pasted news text */
+  sourceNewsExcerpt: z.string().optional(),
+  /** Verified source URLs researched before scripting */
+  researchSources: z
+    .array(z.object({ title: z.string().min(1), url: z.string().min(1) }))
+    .default([]),
+});
+
+export type KnowledgeBlueprint = z.infer<typeof KnowledgeBlueprintSchema>;
 
 /**
  * Hollywood Writers' Room Character Psychology Profile

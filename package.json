@@ -1,7 +1,7 @@
 {
   "name": "sakugaforge",
-  "version": "9.5.0",
-  "description": "SakugaForge v9.5 — Studio-Grade 2D Anime Short Drama Engine (Auteur Writers' Room, 8-Pillar Script Doctor, Live2D Articulated Cutout Rigs, 6-Viseme Lip-Sync, Earshot 5-Stem Audio, Web Command Center & Antigravity MCP App)",
+  "version": "9.8.0",
+  "description": "SakugaForge v9.8 : Studio-Grade 2D Anime Short Drama & Knowledge Storytelling Engine (Stage 0-R News Deep Researcher, Knowledge Auteur Engine + 5 Animated Infographic Inserts, Auteur Writers' Room, 8-Pillar Script Doctor, Dual-Theme Anti-Slop Studio Web UI & Antigravity MCP App)",
   "private": true,
   "scripts": {
     "studio": "tsx dashboard/server.ts",

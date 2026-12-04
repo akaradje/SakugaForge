@@ -6,7 +6,7 @@
 
 สร้างละครสั้น 2D อนิเมะระดับสตูดิโอที่ **ตัวละครพูดขยับปาก-กะพริบตา-หัวเอียงแยกไหล่จริง**, แสงสีกลืนฉากระดับฟิล์มอนิเมะ, ตัดสลับมุมกล้องกลางประโยค และมาสเตอร์เสียง 5 แทร็กจาก **1 Audio-First Timeline** ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
 
-[![Version](https://img.shields.io/badge/Release-v9.5.0_SakugaForge-F59E0B?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v9.5.0)
+[![Version](https://img.shields.io/badge/Release-v9.8.0_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v9.8.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Remotion](https://img.shields.io/badge/Remotion-4.0_24fps-0B84F3?style=for-the-badge)](https://www.remotion.dev/)
 [![Earshot](https://img.shields.io/badge/Audio-Leonxlnx%2Fearshot_5--Stem-10B981?style=for-the-badge)](https://github.com/Leonxlnx/earshot)
@@ -49,13 +49,15 @@
 
 ---
 
-## 🧠 ใหม่ใน SakugaForge v9.5 — Auteur Writers' Room, Web Studio Command Center & Antigravity Integration
+## 🧠 ใหม่ใน SakugaForge v9.8 : News-to-Anime Knowledge Engine, Deep Web Researcher & Anti-Slop Studio Web UI
 
-| ฟีเจอร์ใหม่ใน v8.1 – v9.5 | ไฟล์หลัก | รายละเอียดความสามารถ |
+| ฟีเจอร์ใหม่ใน v9.6 - v9.8 | ไฟล์หลัก | รายละเอียดความสามารถ |
 | :--- | :--- | :--- |
-| **Auteur Writers' Room v9 (5 ขั้นตอน + 7 Director DNA)** | `pipeline/writers-room.ts`, `pipeline/director-styles.ts`, `shared/writers-room-schema.ts` | สังเคราะห์สูตร **Pixar × Dan Harmon × Vince Gilligan × Aaron Sorkin × Bong Joon-ho × A24 × GDH × Satoshi Kon × Micro-Drama** — บังคับกฎ **But/Therefore**, **Chekhov's Gun**, จิตวิทยาตัวละคร (**Want/Need/Ghost/Lie**), **8-Pillar Script Doctor Scorecard (0–100)** และ **Auto Surgical Punch-Up Rewrite** |
+| **Knowledge Auteur Engine + 5 Animated 2D Infographic Inserts** | `pipeline/knowledge-engine.ts`, `pipeline/director-styles.ts`, `remotion/drama/DramaPropInserts.tsx` | สร้างคลิปสั้นเล่าเรื่องให้ความรู้แบบอนิเมะ 2D ไม่ซ้ำใครด้วย 4 สไตล์ผู้กำกับความรู้ (`anime_edu_mythbuster`, `kurzgesagt_metaphor_fable`, `forensic_deep_decode`, `thai_street_wisdom_duel`), Stage 0 Knowledge Alchemist และการ์ดภาพเคลื่อนไหว 5 แบบใน Remotion (`myth_vs_fact`, `stat_explosion`, `metaphor_diagram`, `timeline_zoom`, `aha_takeaway`) ทั้ง `9:16` และ `16:9` |
+| **Stage 0-R News & Deep Knowledge Researcher** | `pipeline/news-researcher.ts`, `dashboard/server.ts` (`POST /api/knowledge/research`) | วางข้อความข่าวพร้อมลิงก์ (`https://...`) ระบบดึงเนื้อหาต้นฉบับอย่างปลอดภัย, ค้นคว้าความรู้เบื้องหลังเพิ่มเติมผ่าน Google Search Grounding + Smart Wikipedia/DuckDuckGo Query Planner และสังเคราะห์ `NewsResearchDossier` พร้อมไทม์ไลน์ ตัวเลข และแหล่งอ้างอิงก่อนป้อนเข้าห้องเขียนบท |
+| **Anti-Slop Crafted Studio Web UI (Darkroom & Light-Table)** | `DESIGN.md`, `anti-slop/audit-001-2026-12-04.md`, `.agents/skills/antislop*`, `dashboard/public/*` | รีแฟกเตอร์ Studio Web UI ใหม่ทั้งหมดด้วยระบบดีไซน์ **Genga Darkroom & Animation Light-Table** (สลับธีมมืด/สว่างได้จริง), สัญลักษณ์ Peg-Bar, คอนทราสต์ผ่านเกณฑ์ WCAG AA & 1.4.11 วัดด้วย `contrast-check.py`, รองรับคีย์บอร์ดเต็มรูปแบบ (`Skip Link`, `:focus-visible`, `Escape`) และเลย์เอาต์ 3 ช่วง (`1440px` / `860px` / `390px` ปุ่มสูง `44px`) |
+| **Auteur Writers' Room v9 (5 ขั้นตอน + 7 Director DNA)** | `pipeline/writers-room.ts`, `pipeline/director-styles.ts`, `shared/writers-room-schema.ts` | สังเคราะห์สูตร **Pixar × Dan Harmon × Vince Gilligan × Aaron Sorkin × Bong Joon-ho × A24 × GDH × Satoshi Kon × Micro-Drama** บังคับกฎ **But/Therefore**, **Chekhov's Gun**, จิตวิทยาตัวละคร (**Want/Need/Ghost/Lie**), **8-Pillar Script Doctor Scorecard (0-100)** และ **Auto Surgical Punch-Up Rewrite** |
 | **v8.1 Visual, Lip-Sync & Subtitle Overhaul** | `scripts/build_v7_rigs.py`, `remotion/drama/PaintedAnimeActor.tsx`, `connectors/aligner.ts` | ปิดปากเดิมด้วย **Laplace Inpainting (`mouth_clean.png`)** + **6-Viseme Thai Lip-Sync** ไร้รอยด่าง, **Unified Head-Body Lighting**, **OTS Back-Silhouette** และกู้เครื่องหมายวรรคตอนไทยในซับไตเติ้ลครบ 100% |
-| **SakugaForge Web Command Center (6 หน้าหลัก)** | `dashboard/server.ts`, `dashboard/public/*`, `pipeline/studio-settings.ts` | เว็บควบคุมครบวงจรที่ `http://localhost:3456`: **Overview & Unified SSE Queue**, **ห้องเขียนบท AI สด**, **Series Bible Studio (CRUD)**, **Storyboard Editor + ทดลองฟังเสียงพากย์รายช็อต (`POST /api/audio/audition`)**, **Dual 9:16/16:9 Gallery + Copy Viral Kit**, และ **System Health & Asset Browser** |
 | **Native Antigravity MCP Server & Embedded UI App** | `mcp/sakugaforge-mcp.ts`, `mcp/ui/studio-app.ts`, `mcp/dist/studio-app.html` | ทำงานร่วมกับ **Antigravity** แบบ 2 ทิศทาง: เปิดจอ **SakugaForge Studio** ใน Sidebar / Side Pane ของ Antigravity (`ui://sakugaforge/studio.html`), สั่งงานผ่าน **11 MCP Tools (`sakugaforge_*`)** และสั่งงานกลับจากหน้าเว็บเข้า Antigravity ผ่าน `ConversationService` |
 
 ---

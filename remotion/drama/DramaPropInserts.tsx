@@ -719,7 +719,858 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
     );
   }
 
-  // ==================== 5. INCOMING CALL / DOOR CREAK FALLBACK CARD ====================
+  // ==================== 5. KNOWLEDGE INSERT: MYTH vs FACT (Animated Slash-Through Duel!) ====================
+  if (insert.type === 'myth_vs_fact') {
+    const mythEnter = spring({ frame, fps, config: { damping: 14, stiffness: 170 } });
+    const slashStart = Math.round(dur * 0.26);
+    const slashProgress = interpolate(frame, [slashStart, slashStart + 10], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    });
+    const factStart = Math.round(dur * 0.34);
+    const factEnter =
+      frame >= factStart
+        ? spring({ frame: frame - factStart, fps, config: { damping: 12, stiffness: 185 } })
+        : 0;
+    const sheenX = interpolate(frame, [factStart + 4, factStart + 28], [-120, 160], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+
+    const cardW = isVertical ? 900 : 1480;
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          background:
+            'radial-gradient(ellipse at 50% 42%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 10, 20, 0.94) 72%)',
+          paddingBottom: isVertical ? 140 : 40,
+        }}
+      >
+        <div
+          style={{
+            width: cardW,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: isVertical ? 26 : 24,
+          }}
+        >
+          {/* Eyebrow Title */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span
+              style={{
+                fontFamily: FONT_HEADING,
+                fontSize: isVertical ? 26 : 24,
+                fontWeight: 800,
+                letterSpacing: '0.14em',
+                color: '#FBBF24',
+                padding: '8px 20px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(245, 158, 11, 0.16)',
+                border: '2px solid rgba(245, 158, 11, 0.5)',
+              }}
+            >
+              ⚡ {insert.title || 'MYTH vs REALITY'}
+            </span>
+            {insert.badge && (
+              <span style={{ fontFamily: FONT_HEADING, fontSize: 22, color: '#94A3B8', fontWeight: 700 }}>
+                {insert.badge}
+              </span>
+            )}
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: isVertical ? 'column' : 'row',
+              gap: isVertical ? 28 : 30,
+              alignItems: 'stretch',
+            }}
+          >
+            {/* MYTH CARD (Slashed through!) */}
+            <div
+              style={{
+                flex: 1,
+                position: 'relative',
+                borderRadius: 30,
+                padding: isVertical ? '36px 34px' : '42px 38px',
+                background: 'linear-gradient(155deg, rgba(127, 29, 29, 0.55) 0%, rgba(15, 23, 42, 0.96) 100%)',
+                border: '3px solid rgba(239, 68, 68, 0.65)',
+                boxShadow: '0 22px 60px rgba(0, 0, 0, 0.55)',
+                overflow: 'hidden',
+                opacity: interpolate(slashProgress, [0, 1], [1, 0.58]),
+                transform: `translateY(${interpolate(mythEnter, [0, 1], [44, 0]).toFixed(1)}px) scale(${interpolate(slashProgress, [0, 1], [1, 0.97]).toFixed(3)})`,
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: isVertical ? 28 : 26,
+                  fontWeight: 800,
+                  color: '#FCA5A5',
+                  marginBottom: 14,
+                }}
+              >
+                ❌ สิ่งที่คนส่วนใหญ่เชื่อ (MYTH)
+              </div>
+              <div
+                style={{
+                  fontFamily: FONT_BODY,
+                  fontSize: isVertical ? 38 : 34,
+                  fontWeight: 700,
+                  color: '#F8FAFC',
+                  lineHeight: 1.38,
+                }}
+              >
+                {insert.mythText || insert.headline || 'ความเชื่อเดิมที่ฟังดูสมเหตุสมผล'}
+              </div>
+              {/* Animated Crimson Slash SVG */}
+              {slashProgress > 0 && (
+                <svg
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                >
+                  <line
+                    x1="4"
+                    y1="92"
+                    x2={4 + 92 * slashProgress}
+                    y2={92 - 84 * slashProgress}
+                    stroke="#EF4444"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              )}
+            </div>
+
+            {/* FACT / REALITY CARD (Explodes in with emerald glow!) */}
+            <div
+              style={{
+                flex: 1,
+                position: 'relative',
+                borderRadius: 30,
+                padding: isVertical ? '38px 34px' : '42px 38px',
+                background: 'linear-gradient(155deg, rgba(6, 95, 70, 0.72) 0%, rgba(9, 14, 28, 0.96) 100%)',
+                border: '3.5px solid #10B981',
+                boxShadow: '0 24px 70px rgba(16, 185, 129, 0.32)',
+                overflow: 'hidden',
+                opacity: factEnter,
+                transform: `scale(${(0.86 + factEnter * 0.14).toFixed(3)}) translateY(${interpolate(factEnter, [0, 1], [50, 0]).toFixed(1)}px)`,
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: isVertical ? 28 : 26,
+                  fontWeight: 800,
+                  color: '#6EE7B7',
+                  marginBottom: 14,
+                }}
+              >
+                ✅ ความจริงเบื้องหลัง (REALITY)
+              </div>
+              <div
+                style={{
+                  fontFamily: FONT_BODY,
+                  fontSize: isVertical ? 40 : 36,
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  lineHeight: 1.38,
+                }}
+              >
+                {insert.factText || insert.subtext || 'กลไกที่แท้จริงที่เปลี่ยนมุมมองทันที'}
+              </div>
+              {insert.sourceNote && (
+                <div
+                  style={{
+                    marginTop: 18,
+                    fontFamily: FONT_BODY,
+                    fontSize: 21,
+                    color: '#A7F3D0',
+                    opacity: 0.9,
+                  }}
+                >
+                  🔬 {insert.sourceNote}
+                </div>
+              )}
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(108deg, transparent 38%, rgba(255,255,255,0.28) 50%, transparent 62%)',
+                  transform: `translateX(${sheenX.toFixed(1)}%)`,
+                  mixBlendMode: 'screen',
+                  pointerEvents: 'none',
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 6. KNOWLEDGE INSERT: STAT EXPLOSION (Kinetic Count-Up Impact!) ====================
+  if (insert.type === 'stat_explosion') {
+    const enter = spring({ frame, fps, config: { damping: 12, stiffness: 165 } });
+    const rawStat = String(insert.statValue || insert.headline || '92%').trim();
+    const numMatch = rawStat.match(/^([^0-9.-]*)([0-9][0-9,.]*)(.*)$/);
+    let animatedStatText = rawStat;
+    if (numMatch) {
+      const prefix = numMatch[1];
+      const numericStr = numMatch[2];
+      const suffix = numMatch[3];
+      const targetNum = parseFloat(numericStr.replace(/,/g, ''));
+      const decimals = numericStr.includes('.') ? numericStr.split('.')[1].length : 0;
+      const hasComma = numericStr.includes(',');
+      if (Number.isFinite(targetNum)) {
+        const t = interpolate(frame, [2, 26], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+          easing: Easing.out(Easing.exp),
+        });
+        const cur = targetNum * t;
+        const formatted = decimals > 0
+          ? cur.toFixed(decimals)
+          : hasComma
+            ? Math.round(cur).toLocaleString('en-US')
+            : String(Math.round(cur));
+        animatedStatText = `${prefix}${formatted}${suffix}`;
+      }
+    }
+
+    const ringProgress = interpolate(frame, [0, 28], [0, 0.84], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    });
+    const r = isVertical ? 205 : 175;
+    const circ = 2 * Math.PI * r;
+
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          background:
+            'radial-gradient(circle at 50% 44%, rgba(255, 93, 42, 0.24) 0%, rgba(7, 10, 20, 0.94) 68%)',
+          paddingBottom: isVertical ? 140 : 30,
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 22,
+            maxWidth: isVertical ? 900 : 1260,
+            textAlign: 'center',
+            transform: `scale(${(0.86 + enter * 0.14).toFixed(3)})`,
+            opacity: enter,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONT_HEADING,
+              fontSize: 25,
+              fontWeight: 800,
+              letterSpacing: '0.16em',
+              color: '#FDE68A',
+              padding: '8px 22px',
+              borderRadius: 999,
+              backgroundColor: 'rgba(255, 93, 42, 0.2)',
+              border: `2px solid ${accent}`,
+            }}
+          >
+            📊 {insert.title || 'DATA SHOCK'}
+          </span>
+
+          {/* Glowing Radial Ring + Giant Kinetic Stat */}
+          <div
+            style={{
+              position: 'relative',
+              width: r * 2 + 50,
+              height: r * 2 + 50,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <svg
+              width={r * 2 + 50}
+              height={r * 2 + 50}
+              style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}
+            >
+              <circle
+                cx={r + 25}
+                cy={r + 25}
+                r={r}
+                fill="rgba(15, 23, 42, 0.72)"
+                stroke="rgba(148, 163, 184, 0.18)"
+                strokeWidth="16"
+              />
+              <circle
+                cx={r + 25}
+                cy={r + 25}
+                r={r}
+                fill="none"
+                stroke={accent}
+                strokeWidth="16"
+                strokeLinecap="round"
+                strokeDasharray={circ}
+                strokeDashoffset={circ * (1 - ringProgress)}
+                style={{ filter: `drop-shadow(0 0 18px ${accent})` }}
+              />
+            </svg>
+            <div
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                fontFamily: FONT_HEADING,
+                fontSize: isVertical ? 124 : 114,
+                fontWeight: 900,
+                lineHeight: 1,
+                color: '#FFFFFF',
+                textShadow: `0 0 36px ${accent}99`,
+              }}
+            >
+              {animatedStatText}
+            </div>
+            {insert.statUnit && (
+              <div
+                style={{
+                  position: 'relative',
+                  zIndex: 2,
+                  fontFamily: FONT_HEADING,
+                  fontSize: 30,
+                  fontWeight: 700,
+                  color: '#FDE68A',
+                  marginTop: 8,
+                }}
+              >
+                {insert.statUnit}
+              </div>
+            )}
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONT_HEADING,
+              fontSize: isVertical ? 44 : 40,
+              fontWeight: 800,
+              color: '#F8FAFC',
+              lineHeight: 1.3,
+              padding: '0 24px',
+            }}
+          >
+            {insert.headline || ''}
+          </div>
+
+          {insert.statComparison && (
+            <div
+              style={{
+                fontFamily: FONT_BODY,
+                fontSize: isVertical ? 28 : 26,
+                fontWeight: 700,
+                color: '#7DD3FC',
+                backgroundColor: 'rgba(56, 189, 248, 0.14)',
+                border: '2px solid rgba(56, 189, 248, 0.45)',
+                borderRadius: 18,
+                padding: '14px 28px',
+              }}
+            >
+              💡 {insert.statComparison}
+            </div>
+          )}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 7. KNOWLEDGE INSERT: METAPHOR DIAGRAM (Kurzgesagt × Dr. Stone Flow!) ====================
+  if (insert.type === 'metaphor_diagram') {
+    const steps =
+      insert.steps && insert.steps.length > 0
+        ? insert.steps.slice(0, 4)
+        : [
+            { label: '1. สิ่งกระตุ้น', detail: insert.headline || 'จุดเริ่มต้นกลไก', icon: '⚡' },
+            { label: '2. กลไกเบื้องหลัง', detail: insert.subtext || 'สิ่งที่ซ่อนอยู่', icon: '🧠' },
+            { label: '3. ผลลัพธ์จริง', detail: insert.sourceNote || 'เปลี่ยนพฤติกรรมทันที', icon: '🎯' },
+          ];
+    const pulsePct = ((frame * 3.2) % 100);
+
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          background:
+            'radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.16) 0%, rgba(6, 10, 22, 0.95) 75%)',
+          paddingBottom: isVertical ? 140 : 36,
+        }}
+      >
+        <div
+          style={{
+            width: isVertical ? 900 : 1560,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: isVertical ? 24 : 30,
+          }}
+        >
+          <div style={{ textAlign: 'center' }}>
+            <span
+              style={{
+                fontFamily: FONT_HEADING,
+                fontSize: 24,
+                fontWeight: 800,
+                letterSpacing: '0.14em',
+                color: '#7DD3FC',
+                padding: '7px 20px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(56, 189, 248, 0.14)',
+                border: '2px solid rgba(56, 189, 248, 0.45)',
+              }}
+            >
+              🧠 {insert.title || 'MECHANISM BLUEPRINT'}
+            </span>
+            {insert.headline && (
+              <div
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: isVertical ? 40 : 38,
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  marginTop: 14,
+                }}
+              >
+                {insert.headline}
+              </div>
+            )}
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: isVertical ? 'column' : 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: isVertical ? 16 : 18,
+            }}
+          >
+            {steps.map((st, idx) => {
+              const startF = Math.round((st.atRatio ?? idx * 0.2) * dur);
+              const pop =
+                frame >= startF
+                  ? spring({ frame: frame - startF, fps, config: { damping: 13, stiffness: 180 } })
+                  : 0;
+              const isLast = idx === steps.length - 1;
+              return (
+                <React.Fragment key={idx}>
+                  <div
+                    style={{
+                      flex: 1,
+                      width: isVertical ? '100%' : 'auto',
+                      borderRadius: 26,
+                      padding: isVertical ? '26px 28px' : '34px 26px',
+                      background: isLast
+                        ? 'linear-gradient(155deg, rgba(255, 93, 42, 0.28), rgba(15, 23, 42, 0.96))'
+                        : 'linear-gradient(155deg, rgba(30, 41, 59, 0.92), rgba(11, 17, 32, 0.96))',
+                      border: `3px solid ${isLast ? accent : 'rgba(56, 189, 248, 0.5)'}`,
+                      boxShadow: isLast
+                        ? `0 18px 46px ${accent}38`
+                        : '0 14px 36px rgba(0, 0, 0, 0.45)',
+                      opacity: pop,
+                      transform: `scale(${(0.84 + pop * 0.16).toFixed(3)}) translateY(${interpolate(pop, [0, 1], [32, 0]).toFixed(1)}px)`,
+                      display: 'flex',
+                      flexDirection: isVertical ? 'row' : 'column',
+                      alignItems: 'center',
+                      textAlign: isVertical ? 'left' : 'center',
+                      gap: 18,
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: 72,
+                        height: 72,
+                        borderRadius: 20,
+                        backgroundColor: isLast ? accent : 'rgba(56, 189, 248, 0.18)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: 36,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {st.icon || String(idx + 1)}
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      <div
+                        style={{
+                          fontFamily: FONT_HEADING,
+                          fontSize: isVertical ? 30 : 28,
+                          fontWeight: 800,
+                          color: isLast ? '#FDE68A' : '#FFFFFF',
+                        }}
+                      >
+                        {st.label}
+                      </div>
+                      {st.detail && (
+                        <div
+                          style={{
+                            fontFamily: FONT_BODY,
+                            fontSize: isVertical ? 24 : 22,
+                            fontWeight: 600,
+                            color: '#CBD5E1',
+                            lineHeight: 1.35,
+                          }}
+                        >
+                          {st.detail}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  {!isLast && (
+                    <div
+                      style={{
+                        width: isVertical ? 6 : 46,
+                        height: isVertical ? 34 : 6,
+                        borderRadius: 999,
+                        backgroundColor: 'rgba(56, 189, 248, 0.35)',
+                        position: 'relative',
+                        overflow: 'hidden',
+                        flexShrink: 0,
+                        opacity: pop,
+                      }}
+                    >
+                      <div
+                        style={{
+                          position: 'absolute',
+                          width: isVertical ? 6 : 18,
+                          height: isVertical ? 14 : 6,
+                          borderRadius: 999,
+                          backgroundColor: '#FDE68A',
+                          boxShadow: '0 0 10px #FDE68A',
+                          left: isVertical ? 0 : `${pulsePct}%`,
+                          top: isVertical ? `${pulsePct}%` : 0,
+                        }}
+                      />
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 8. KNOWLEDGE INSERT: TIMELINE ZOOM (Forensic Era Evolution!) ====================
+  if (insert.type === 'timeline_zoom') {
+    const steps =
+      insert.steps && insert.steps.length > 0
+        ? insert.steps.slice(0, 4)
+        : [
+            { label: 'PHASE 1', detail: insert.headline || 'จุดเริ่มต้น' },
+            { label: 'PHASE 2', detail: insert.subtext || 'จุดพลิกผัน' },
+          ];
+    const spineGrowth = interpolate(progress, [0, 0.78], [0, 100], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          background:
+            'radial-gradient(ellipse at 50% 45%, rgba(99, 102, 241, 0.18) 0%, rgba(5, 8, 18, 0.96) 76%)',
+          paddingBottom: isVertical ? 140 : 30,
+        }}
+      >
+        <div
+          style={{
+            width: isVertical ? 900 : 1440,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 24,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <span
+              style={{
+                fontFamily: FONT_HEADING,
+                fontSize: 24,
+                fontWeight: 800,
+                letterSpacing: '0.14em',
+                color: '#C4B5FD',
+                padding: '7px 20px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(139, 92, 246, 0.2)',
+                border: '2px solid rgba(167, 139, 250, 0.5)',
+              }}
+            >
+              ⏳ {insert.title || 'TIMELINE DECODE'}
+            </span>
+            {insert.headline && (
+              <span style={{ fontFamily: FONT_HEADING, fontSize: 32, fontWeight: 800, color: '#F8FAFC' }}>
+                {insert.headline}
+              </span>
+            )}
+          </div>
+
+          <div style={{ position: 'relative', paddingLeft: 56, display: 'flex', flexDirection: 'column', gap: 22 }}>
+            {/* Growing Glowing Timeline Spine */}
+            <div
+              style={{
+                position: 'absolute',
+                left: 18,
+                top: 12,
+                bottom: 12,
+                width: 6,
+                borderRadius: 999,
+                backgroundColor: 'rgba(148, 163, 184, 0.18)',
+              }}
+            >
+              <div
+                style={{
+                  width: '100%',
+                  height: `${spineGrowth.toFixed(1)}%`,
+                  borderRadius: 999,
+                  background: `linear-gradient(180deg, #38BDF8, ${accent})`,
+                  boxShadow: `0 0 14px ${accent}`,
+                }}
+              />
+            </div>
+
+            {steps.map((st, idx) => {
+              const startF = Math.round((st.atRatio ?? idx * 0.2) * dur);
+              const pop =
+                frame >= startF
+                  ? spring({ frame: frame - startF, fps, config: { damping: 14, stiffness: 175 } })
+                  : 0;
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    position: 'relative',
+                    borderRadius: 22,
+                    padding: '22px 28px',
+                    backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                    border: '2px solid rgba(148, 163, 184, 0.28)',
+                    boxShadow: '0 12px 30px rgba(0, 0, 0, 0.45)',
+                    opacity: pop,
+                    transform: `translateX(${interpolate(pop, [0, 1], [48, 0]).toFixed(1)}px)`,
+                  }}
+                >
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: -49,
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: 24,
+                      height: 24,
+                      borderRadius: '50%',
+                      backgroundColor: idx === steps.length - 1 ? accent : '#38BDF8',
+                      border: '4px solid #060913',
+                      boxShadow: `0 0 14px ${idx === steps.length - 1 ? accent : '#38BDF8'}`,
+                    }}
+                  />
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+                    <span
+                      style={{
+                        fontFamily: FONT_HEADING,
+                        fontSize: isVertical ? 30 : 28,
+                        fontWeight: 900,
+                        color: idx === steps.length - 1 ? '#FDE68A' : '#7DD3FC',
+                      }}
+                    >
+                      {st.icon ? `${st.icon} ` : ''}{st.label}
+                    </span>
+                    {st.value && (
+                      <span
+                        style={{
+                          fontFamily: FONT_HEADING,
+                          fontSize: 20,
+                          fontWeight: 700,
+                          color: '#CBD5E1',
+                          backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                          padding: '4px 14px',
+                          borderRadius: 999,
+                        }}
+                      >
+                        {st.value}
+                      </span>
+                    )}
+                  </div>
+                  {st.detail && (
+                    <div
+                      style={{
+                        fontFamily: FONT_BODY,
+                        fontSize: isVertical ? 26 : 24,
+                        fontWeight: 600,
+                        color: '#F1F5F9',
+                        marginTop: 6,
+                        lineHeight: 1.35,
+                      }}
+                    >
+                      {st.detail}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 9. KNOWLEDGE INSERT: AHA! TAKEAWAY (Golden Save-Worthy Memory Card!) ====================
+  if (insert.type === 'aha_takeaway') {
+    const enter = spring({ frame, fps, config: { damping: 13, stiffness: 165 } });
+    const sheenX = interpolate(frame, [6, 36], [-120, 160], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const rules = insert.steps || [];
+
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          background:
+            'radial-gradient(ellipse at 50% 42%, rgba(245, 158, 11, 0.22) 0%, rgba(7, 9, 18, 0.95) 72%)',
+          paddingBottom: isVertical ? 140 : 32,
+        }}
+      >
+        <div
+          style={{
+            position: 'relative',
+            width: isVertical ? 900 : 1380,
+            borderRadius: 34,
+            padding: isVertical ? '44px 38px' : '48px 54px',
+            background: 'linear-gradient(155deg, #171F34 0%, #0B1020 100%)',
+            border: '4px solid #F59E0B',
+            boxShadow: '0 28px 84px rgba(0, 0, 0, 0.72), 0 0 60px rgba(245, 158, 11, 0.25)',
+            overflow: 'hidden',
+            opacity: enter,
+            transform: `scale(${(0.88 + enter * 0.12).toFixed(3)}) translateY(${interpolate(enter, [0, 1], [46, 0]).toFixed(1)}px)`,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 22,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 14 }}>
+            <span
+              style={{
+                fontFamily: FONT_HEADING,
+                fontSize: 24,
+                fontWeight: 800,
+                color: '#FDE68A',
+                letterSpacing: '0.12em',
+              }}
+            >
+              💡 {insert.title || 'AHA! FORMULA'}
+            </span>
+            <span
+              style={{
+                fontFamily: FONT_HEADING,
+                fontSize: 22,
+                fontWeight: 900,
+                color: '#090D16',
+                backgroundColor: '#FBBF24',
+                padding: '6px 18px',
+                borderRadius: 999,
+              }}
+            >
+              {insert.badge || '📌 SAVE THIS'}
+            </span>
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONT_HEADING,
+              fontSize: isVertical ? 46 : 44,
+              fontWeight: 900,
+              color: '#FFFFFF',
+              lineHeight: 1.28,
+            }}
+          >
+            {insert.headline || 'จำสูตรนี้ไว้ใช้ได้จริงพรุ่งนี้ทันที!'}
+          </div>
+
+          {rules.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 6 }}>
+              {rules.slice(0, 3).map((r, idx) => {
+                const startF = Math.round((r.atRatio ?? 0.18 + idx * 0.18) * dur);
+                const pop =
+                  frame >= startF
+                    ? spring({ frame: frame - startF, fps, config: { damping: 14, stiffness: 190 } })
+                    : 0;
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 16,
+                      padding: '16px 20px',
+                      borderRadius: 18,
+                      backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                      border: '1.5px solid rgba(245, 158, 11, 0.32)',
+                      opacity: pop,
+                      transform: `translateX(${interpolate(pop, [0, 1], [34, 0]).toFixed(1)}px)`,
+                    }}
+                  >
+                    <span style={{ fontSize: 28, lineHeight: 1.1 }}>{r.icon || '✅'}</span>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                      <span style={{ fontFamily: FONT_HEADING, fontSize: 26, fontWeight: 800, color: '#FDE68A' }}>
+                        {r.label}
+                      </span>
+                      {r.detail && (
+                        <span style={{ fontFamily: FONT_BODY, fontSize: 23, fontWeight: 600, color: '#E2E8F0' }}>
+                          {r.detail}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {insert.subtext && (
+            <div style={{ fontFamily: FONT_BODY, fontSize: 24, color: '#94A3B8', fontWeight: 600 }}>
+              {insert.subtext}
+            </div>
+          )}
+
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background:
+                'linear-gradient(108deg, transparent 38%, rgba(255,255,255,0.22) 50%, transparent 62%)',
+              transform: `translateX(${sheenX.toFixed(1)}%)`,
+              mixBlendMode: 'screen',
+              pointerEvents: 'none',
+            }}
+          />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 10. INCOMING CALL / DOOR CREAK FALLBACK CARD ====================
   return (
     <AbsoluteFill
       style={{

@@ -1,0 +1,909 @@
+{
+  "engine": "2d-drama-v4",
+  "title": "8 ยักษ์ใหญ่พักรบ! ทำไมอินเทอร์เน็ตทั้งโลกต้องรีบเปลี่ยนแม่กุญแจก่อนยุคควอนตัม?",
+  "subtitle": "เจาะลึกข่าวแถลงการณ์ร่วม PQC ของ 8 บริษัทเทคโนโลยีระดับโลก และภัยเงียบ Harvest Now, Decrypt Later",
+  "slug": "knowledge-pqc-quantum-lock-60s",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cyber_beat",
+  "voice": "th-TH-NiwatNeural",
+  "genre": "knowledge_explainer",
+  "directorStyle": "forensic_deep_decode",
+  "episodeSummary": "ข่าวด่วนที่ปกติไม่มีวันเกิดขึ้น: คู่แข่งเทคโนโลยีตลอดกาลทั้ง 8 ค่าย (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI และ Oracle) ออกแถลงการณ์ร่วมเร่งให้ทั้งโลกรีบเปลี่ยนระบบเข้ารหัสเป็นมาตรฐานหลังยุคควอนตัม (NIST PQC) เมย์เปิดโปงเบื้องหลังภัยเงียบ Harvest Now, Decrypt Later และเทียบแม่กุญแจเก่า RSA กับตู้เซฟเขาวงกตหลายมิติ ML-KEM (FIPS 203) ให้คนทั่วไปเข้าใจทะลุปรุโปร่งใน 65 วินาที",
+  "cliffhanger": "ต้นหันมาถามคนดู: ถ้าข้อความหรือไฟล์เมื่อ 5 ปีก่อนของคุณถูกเปิดอ่านได้ในอีก 10 ปีข้างหน้า มีความลับไหนที่คุณไม่อยากให้หลุดที่สุดครับ?",
+  "thumbnail": {
+    "headline": "8 ยักษ์ใหญ่พักรบ! แม่กุญแจอินเทอร์เน็ตกำลังจะแตกก่อนยุคควอนตัม?",
+    "badge": "NEWS DECODE",
+    "colorGradePreset": "cyber_teal_orange",
+    "setting": "office_night"
+  },
+  "knowledgeBlueprint": {
+    "topic": "แถลงการณ์ร่วม 8 ยักษ์ใหญ่เทคโนโลยีเร่งเปลี่ยนผ่านสู่ Post-Quantum Cryptography (NIST PQC)",
+    "format": "forensic_deep_decode",
+    "audienceLevel": "curious",
+    "hookAngle": "myth_buster",
+    "coreMythTh": "ควอนตัมคอมพิวเตอร์ที่เจาะรหัสได้ยังมาไม่ถึงวันนี้ ดังนั้นค่อยรอให้มันเกิดขึ้นจริงก่อนแล้วค่อยอัปเกรดระบบก็ได้",
+    "coreRealityTh": "แฮกเกอร์และกลุ่มจารกรรมไซเบอร์ใช้วิธี Harvest Now, Decrypt Later คือดักเก็บข้อมูลเข้ารหัสตั้งแต่วันนี้ เพื่อรอถอดรหัสย้อนหลังในวันที่ควอนตัมพร้อม (Q-Day)",
+    "visualMetaphorTh": "อินเทอร์เน็ตทุกวันนี้ใช้แม่กุญแจตัวเลขเก่า (RSA/ECC) ที่โจรกำลังก๊อปปี้ตู้เซฟไปเก็บในโกดังรอวันสร้างกุญแจผีควอนตัม ทั้ง 8 ค่ายจึงต้องเร่งเปลี่ยนเป็นตู้เซฟเขาวงกตหลายมิติ (NIST ML-KEM Lattice Vault)",
+    "ahaFormulaTh": "ความลับของคุณไม่ได้เสี่ยงในวันที่มีควอนตัม แต่มันเสี่ยงตั้งแต่วันที่ถูกแอบดักเก็บไว้ในโกดังแล้ว",
+    "keyFactsTh": [
+      "8 บริษัทยักษ์ใหญ่ (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) ออกแถลงการณ์ร่วมสนับสนุนคำแนะนำรัฐบาลสหรัฐฯ เร่งย้ายสู่มาตรฐาน NIST PQC",
+      "NIST ประกาศมาตรฐาน PQC ชุดแรกแล้วเมื่อสิงหาคม 2024 ได้แก่ FIPS 203 (ML-KEM สำหรับแลกกุญแจ), FIPS 204 (ML-DSA) และ FIPS 205 (SLH-DSA สำหรับลายเซ็นดิจิทัล)",
+      "ทฤษฎีของ Mosca (X + Y > Z): ถ้าอายุความลับ (X) บวกเวลาเปลี่ยนระบบทั้งองค์กร (Y) นานกว่าเวลาถึงยุคควอนตัม (Z) แปลว่าข้อมูลนั้นเสี่ยงตั้งแต่วินาทีนี้",
+      "แผน NIST IR 8547 กำหนดเริ่มปลดระวาง RSA-2048 และ ECC ภายในปี 2030 และห้ามใช้งานถาวรภายในปี 2035"
+    ],
+    "actionableTakeawayTh": "คนทั่วไปหมั่นอัปเดตเบราว์เซอร์ ระบบปฏิบัติการ และแอปแชทเพื่อรับการป้องกัน Hybrid Post-Quantum TLS อัตโนมัติ ส่วนองค์กรและนักพัฒนาควรเร่งสำรวจจุดที่ใช้ RSA/ECC และเปิดใช้ ML-KEM (FIPS 203) ในระบบรับส่งข้อมูลเป็นอันดับแรก",
+    "knowledgeDomainTh": "ความมั่นคงไซเบอร์ & เทคโนโลยีควอนตัม",
+    "sourceNewsExcerpt": "แถลงการณ์ร่วมจาก Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI และ Oracle เกี่ยวกับการเปลี่ยนผ่านสู่การเข้ารหัสลับหลังยุคควอนตัม (NIST PQC)",
+    "researchSources": [
+      {
+        "title": "Anthropic News: Joint Statement on Post-Quantum Cryptography",
+        "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      },
+      {
+        "title": "NIST Post-Quantum Cryptography Standards (FIPS 203, 204, 205)",
+        "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+      }
+    ]
+  },
+  "storyArchitecture": {
+    "directorStyle": "forensic_deep_decode",
+    "secondaryStyle": "anime_edu_mythbuster",
+    "logline": "เมื่อคู่แข่งเทคโนโลยี 8 ค่ายที่ฟาดฟันกันทุกวันยอมลงนามแถลงการณ์ฉุกเฉินฉบับเดียวกัน นักถอดรหัสข่าวจึงเปิดโปงโกดังลับ Harvest Now, Decrypt Later ที่กำลังแอบเก็บตู้เซฟข้อมูลของคนทั้งโลกไว้รอวันควอนตัม",
+    "themeQuestion": "ทำไมภัยที่ยังไม่เกิดวันนี้ ถึงบังคับให้อินเทอร์เน็ตทั้งโลกต้องรีบเปลี่ยนแม่กุญแจตั้งแต่วินาทีนี้?",
+    "openingHook": {
+      "type": "visual_prop_shock",
+      "first2SecVisual": "จอข่าวด่วน 8 โลโก้บริษัทเทคโนโลยีระดับโลกจับมือกันกลางห้องทำงานดึก พร้อมการ์ดหักล้างความเชื่อผิดในช็อตถัดไป",
+      "hookLineTh": "ปกติ 8 บริษัทนี้แข่งกันแทบเป็นแทบตาย แต่ทำไมวันนี้ถึงยอมจับมือออกแถลงการณ์ด่วนฉบับเดียวกัน?"
+    },
+    "dramaticIrony": "ต้นคิดว่าข้อมูลธนาคารและแชทที่ล็อกด้วย HTTPS วันนี้ปลอดภัยดี แต่คนดูเห็นนักดักเก็บข้อมูลเงากำลังก๊อปปี้ตู้เซฟไปกองไว้ในโกดังข้างหลังแล้ว",
+    "moralDilemma": "จะปล่อยระบบเก่า RSA ทิ้งไว้เพราะคิดว่ายังอีกนาน หรือยอมลงทุนเปลี่ยนผ่านเป็นเขาวงกตควอนตัม (PQC) ก่อนเส้นตายปี 2030?",
+    "spatialOrVisualMetaphor": "แม่กุญแจเลขจำนวนเฉพาะ (RSA) ที่กำลังถูกถ่ายเก็บใส่โกดัง ปะทะ ตู้เซฟเขาวงกตหลายร้อยมิติ (Lattice Vault / ML-KEM)",
+    "setupPayoffs": [
+      {
+        "id": "sp1",
+        "setupBeatId": "p01",
+        "setupCue": "ต้นสงสัยว่าทำไม 8 ยักษ์ใหญ่ถึงเร่งเปลี่ยนแม่กุญแจทั้งที่ควอนตัมยังไม่ได้มาเจาะวันนี้",
+        "payoffBeatId": "p08",
+        "payoffTwist": "เมย์สรุปสูตร Harvest Now, Decrypt Later และเช็กลิสต์ป้องกันที่คนทั่วไปและองค์กรทำได้ทันที"
+      }
+    ],
+    "subtextHighlights": [
+      "นักดักเก็บข้อมูลเงาไม่รีบงัดตู้เซฟวันนี้ เพราะความอดทนคืออาวุธที่น่ากลัวที่สุดของเกมจารกรรมระยะยาว"
+    ],
+    "rejectedClicheNote": "หลีกเลี่ยงการอ่านข่าวแถลงการณ์แห้งๆ แล้วเปลี่ยนเป็นการสืบสวนเปิดโปงกลโกงโกดังเก็บตู้เซฟข้อมูล พร้อมการ์ดอินโฟกราฟิกครบ 5 แบบ"
+  },
+  "viralFandomKit": {
+    "zeigarnikCliffhangerType": "binary_choice",
+    "pinnedCommentBaitTh": "ถ้าข้อมูลหรือแชทเมื่อ 5 ปีก่อนของคุณถูกเปิดอ่านได้ในอีก 10 ปีข้างหน้า คุณกังวลเรื่องไหนมากที่สุดระหว่าง บัญชีการเงิน ข้อมูลสุขภาพ หรือประวัติแชทส่วนตัว?",
+    "quotableAudioHookTh": "ความลับของคุณไม่ได้เสี่ยงในวันที่มีควอนตัม แต่มันเสี่ยงตั้งแต่วันที่ถูกแอบดักเก็บไว้ในโกดังแล้ว",
+    "hiddenLoreEasterEgg": "รหัส FIPS 203, 204, 205 บนการ์ดคือมาตรฐานจริงที่ NIST ประกาศเมื่อสิงหาคม 2024 เพื่อแทนที่ RSA และ ECC ทั่วโลก",
+    "thumbnailPsychology": "สร้างความอยากรู้ทันทีด้วยความย้อนแย้งที่คู่แข่ง 8 ค่ายอย่าง Apple, Google, OpenAI และ Anthropic ออกแถลงการณ์ร่วมกัน",
+    "socialCaptionTh": "เกิดอะไรขึ้นเมื่อ Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI และ Oracle จับมือเตือนทั้งโลกให้รีบเปลี่ยนรหัสผ่านระดับอินเทอร์เน็ต (PQC) มาดูเบื้องหลังภัยเงียบ Harvest Now, Decrypt Later ใน 65 วิ",
+    "hashtags": ["#PQC", "#QuantumComputing", "#CyberSecurity", "#ข่าวเทคโนโลยี", "#SakugaForge"]
+  },
+  "scriptScorecard": {
+    "overallScore": 93,
+    "grade": "S",
+    "passedGreenlight": true,
+    "rewriteRoundsPerformed": 0,
+    "pillars": {
+      "hookPower": { "score": 95, "note": "เปิดด้วยความย้อนแย้งของข่าวจริง 8 ยักษ์ใหญ่คู่แข่งจับมือกัน ทำให้คนหยุดฟังทันที" },
+      "causalityTightness": { "score": 93, "note": "ร้อยเรียงจากข่าวด่วน สู่กลโกง HNDL สู่ตัวเลขเส้นตาย 2030/2035 สู่กลไก Lattice และทางออกที่ทำได้จริง" },
+      "characterDepth": { "score": 90, "note": "ตัวละครนักดักเก็บข้อมูลเงาทำให้ภัยไซเบอร์นามธรรมกลายเป็นตัวร้ายที่จับต้องได้" },
+      "subtextShowDontTell": { "score": 94, "note": "ใช้การ์ดอินโฟกราฟิกอนิเมะครบ 5 ประเภทอธิบายคณิตศาสตร์ PQC โดยไม่น่าเบื่อ" },
+      "emotionalPacingAndWhiplash": { "score": 92, "note": "ไล่ระดับจากความสงสัย สู่ความตกใจเมื่อรู้เรื่องโกดังเก็บข้อมูล และจบด้วยความโล่งใจพร้อมเช็กลิสต์" },
+      "dialogueCraftThai": { "score": 94, "note": "แปลศัพท์ยากอย่าง Post-Quantum Cryptography, ML-KEM และ HNDL เป็นภาษาไทยที่ฟังสนุกและแม่นยำ" },
+      "cliffhangerZeigarnik": { "score": 91, "note": "ทิ้งคำถามย้อนกลับเข้าหาความลับส่วนตัวของคนดู กระตุ้นการคิดต่อและคอมเมนต์" },
+      "viralShareAndFandom": { "score": 94, "note": "ข่าวสดใหม่ผสมความรู้ระดับ Save-Worthy ที่ทั้งสายเทคและคนทั่วไปแชร์ต่อได้ทันที" }
+    },
+    "deterministicChecks": [
+      "โครงสร้าง 3 องก์ครบถ้วน (9 ช็อต)",
+      "มีการ์ด Knowledge Visual Inserts ครบทั้ง 5 ประเภท (myth_vs_fact, stat_explosion, metaphor_diagram, timeline_zoom, aha_takeaway)",
+      "ยึดข้อเท็จจริงจากแถลงการณ์ร่วม PQC และมาตรฐาน NIST FIPS 203/204/205"
+    ],
+    "strengths": [
+      "เปลี่ยนข่าวแถลงการณ์เทคนิคระดับโลกให้เป็นเรื่องเล่าสืบสวนอนิเมะที่เข้าใจได้ในนาทีเดียว",
+      "เชื่อมโยงข่าวกับภัย Harvest Now, Decrypt Later และสมการเวลาได้อย่างเฉียบคม"
+    ],
+    "weaknesses": [
+      "สามารถต่อยอด EP.2 เจาะลึกว่าทำไมคณิตศาสตร์ Lattice เขาวงกตหลายมิติถึงกันควอนตัมได้"
+    ],
+    "rewriteDirectives": [],
+    "verdictTh": "ผ่านเกณฑ์ GREENLIGHT ระดับ S ต้นแบบคลิปเล่าข่าวเทคโนโลยีเชิงลึกที่แม่นยำ สนุก และอธิบายเบื้องหลังได้ครบจบใน 65 วินาที"
+  },
+  "actors": [
+    {
+      "id": "ton_user",
+      "name": "ต้น (ผู้ใช้เน็ตทั่วไป)",
+      "role": "protagonist",
+      "archetype": "office_worker",
+      "voiceProfile": "young_male_tech",
+      "primaryColor": "#1E293B",
+      "accentColor": "#38BDF8",
+      "hairColor": "#0F172A",
+      "skinTone": "#F3C8A4",
+      "voiceEmotionDefault": "deadpan",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/ton_tired.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/ton_tired.png",
+          "deadpan": "cinema/office-family/sprites/ton_tired.png",
+          "exhausted": "cinema/office-family/sprites/ton_tired.png",
+          "shock_wide": "cinema/office-family/sprites/ton_shock.png",
+          "sweat_panic": "cinema/office-family/sprites/ton_shock.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.25,
+        "mouthLineY": 0.34
+      }
+    },
+    {
+      "id": "shadow_harvester",
+      "name": "นักดักเก็บข้อมูลเงา (HNDL)",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "mature_narrator",
+      "primaryColor": "#172554",
+      "accentColor": "#F59E0B",
+      "hairColor": "#1E293B",
+      "skinTone": "#E8B992",
+      "voiceEmotionDefault": "sarcastic",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/boss_smug.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/boss_smug.png",
+          "smug": "cinema/office-family/sprites/boss_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/boss_smug.png",
+          "shock_wide": "cinema/office-family/sprites/boss_panic.png",
+          "sweat_panic": "cinema/office-family/sprites/boss_panic.png"
+        },
+        "naturalFacing": "left",
+        "eyeLineY": 0.23,
+        "mouthLineY": 0.33
+      }
+    },
+    {
+      "id": "may_crypto",
+      "name": "เมย์ (นักถอดรหัสข่าว PQC)",
+      "role": "ally",
+      "archetype": "cafe_girl",
+      "voiceProfile": "pro_female_expert",
+      "primaryColor": "#92400E",
+      "accentColor": "#10B981",
+      "hairColor": "#271812",
+      "skinTone": "#F6D1B3",
+      "voiceEmotionDefault": "calm",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/may_serious.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/may_smug.png",
+          "smug": "cinema/office-family/sprites/may_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/may_serious.png",
+          "angry_vein": "cinema/office-family/sprites/may_serious.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.27,
+        "mouthLineY": 0.36
+      }
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "p01",
+      "actNumber": 1,
+      "emotionalTension": 7.0,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.4
+      },
+      "performance": {
+        "actorId": "ton_user",
+        "secondaryActorId": "may_crypto",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.18,
+        "postHoldSec": 0.55
+      },
+      "audio": {
+        "dialogueTh": "แปดยักษ์ใหญ่ทั้งแอปเปิล กูเกิล ไมโครซอฟท์ โอเพ่นเอไอ และแอนโทรปิก จู่ๆ ยอมพักรบจับมือออกแถลงการณ์ด่วนเรื่องแม่กุญแจควอนตัม... เกิดอะไรขึ้นครับเนี่ย?",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "tick",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/office_night_16x9.jpg",
+        "locationSlate": "ข่าวด่วนเทคโนโลยี | แถลงการณ์ร่วม 8 ยักษ์ใหญ่ PQC",
+        "impactText": "8 ยักษ์ใหญ่พักรบ!",
+        "impactAtRatio": 0.14,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "ton_user",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.34,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "check_phone",
+            "expression": "shock_wide",
+            "heldProp": "smartphone",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1
+          },
+          {
+            "actorId": "may_crypto",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "scheming_glasses",
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 0.98
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          { "id": "pf1", "prompt": "breaking news alert ping", "soundId": "notify/pair", "atRatio": 0.15, "volume": 0.8, "fallbackSfx": "tick" }
+        ]
+      }
+    },
+    {
+      "shotId": "p02",
+      "actNumber": 1,
+      "emotionalTension": 7.8,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.35
+      },
+      "performance": {
+        "actorId": "may_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.15,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "เพราะหลายคนเข้าใจผิดว่าค่อยรอควอนตัมคอมพิวเตอร์สร้างเสร็จก่อนก็ได้ แต่ความจริงคือแฮกเกอร์กำลังดักเก็บข้อมูลเข้ารหัสตั้งแต่วันนี้ เพื่อรอวันถอดรหัสย้อนหลังครับ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "whoosh_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.25 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/office_night_16x9.jpg",
+        "locationSlate": "หักล้างความเชื่อผิด #01",
+        "impactText": "อันตรายเริ่มวันนี้!",
+        "impactAtRatio": 0.28,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "speed_lines",
+        "actorsOnStage": [
+          {
+            "actorId": "may_crypto",
+            "roleInShot": "speaker",
+            "angle": "front",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "point_accuse",
+            "expression": "scheming_glasses",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          }
+        ],
+        "propInsert": {
+          "type": "myth_vs_fact",
+          "title": "QUANTUM SECURITY MYTH vs REALITY",
+          "badge": "CYBER DECODE #01",
+          "mythText": "ควอนตัมยังเจาะรหัสวันนี้ไม่ได้ รออีกหลายปีค่อยเปลี่ยนระบบก็ได้",
+          "factText": "Harvest Now, Decrypt Later: โจรดักเก็บข้อมูลวันนี้ รอเปิดอ่านวันหน้า!",
+          "sourceNote": "NSA / CISA / NIST PQC Advisory",
+          "accentColor": "#10B981"
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.2,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "pf2", "prompt": "sharp slash whoosh", "soundId": "whoosh/fast", "atRatio": 0.28, "volume": 0.9, "fallbackSfx": "whoosh_hit" }
+        ]
+      }
+    },
+    {
+      "shotId": "p03",
+      "actNumber": 2,
+      "emotionalTension": 8.3,
+      "setting": "meeting_room",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 3,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.45
+      },
+      "performance": {
+        "actorId": "shadow_harvester",
+        "secondaryActorId": "ton_user",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.15,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "ผมไม่จำเป็นต้องงัดกุญแจธนาคารหรือแชทคุณวันนี้หรอกครับ แค่ก๊อปปี้ตู้เซฟที่ล็อกด้วยอาร์เอสเอไปกองไว้ในโกดัง รอวันกุญแจผีควอนตัมเสร็จ ค่อยเปิดอ่านทีเดียว!",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "heartbeat",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "โกดังข้อมูลเงา | Harvest Now, Decrypt Later",
+        "impactText": "เก็บไว้รอแกะ!",
+        "impactAtRatio": 0.42,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "shadow_harvester",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.68,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 1.02
+          },
+          {
+            "actorId": "ton_user",
+            "roleInShot": "listener",
+            "angle": "three_quarter_right",
+            "xStart": 0.3,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "step_back",
+            "expression": "shock_wide",
+            "heldProp": "smartphone",
+            "animeFx": "shock_bolts",
+            "scaleMultiplier": 0.96
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.2,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "p04",
+      "actNumber": 2,
+      "emotionalTension": 8.7,
+      "setting": "meeting_room",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.4
+      },
+      "performance": {
+        "actorId": "may_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.15,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "งานวิจัยเอไอรุ่นใหม่กำลังเร่งจุดเปลี่ยนเร็วขึ้น รัฐบาลสหรัฐและแปดยักษ์ใหญ่จึงเร่งปลดระวางรหัสเก่าให้ทันปีสองพันสามสิบ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/meeting_room_16x9.jpg",
+        "locationSlate": "เส้นตายเปลี่ยนแม่กุญแจทั้งอินเทอร์เน็ต",
+        "impactText": "2030!",
+        "impactAtRatio": 0.35,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "speed_lines",
+        "actorsOnStage": [
+          {
+            "actorId": "may_crypto",
+            "roleInShot": "speaker",
+            "angle": "front",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "point_accuse",
+            "expression": "scheming_glasses",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          }
+        ],
+        "propInsert": {
+          "type": "stat_explosion",
+          "title": "JOINT PQC ACCELERATION ALERT",
+          "badge": "NIST IR 8547",
+          "statValue": "2030",
+          "statUnit": "8 ยักษ์ใหญ่เร่งปลดระวาง RSA/ECC",
+          "statComparison": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle ผนึกกำลังเร่งย้ายทั้งเน็ตก่อนห้ามใช้ถาวรปี 2035",
+          "sourceNote": "Anthropic Joint PQC Statement + NIST IR 8547",
+          "accentColor": "#C93B14"
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.18,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "pf4", "prompt": "impact bass hit", "soundId": "whoosh/fast", "atRatio": 0.35, "volume": 0.9, "fallbackSfx": "sub_drop" }
+        ]
+      }
+    },
+    {
+      "shotId": "p05",
+      "actNumber": 2,
+      "emotionalTension": 8.6,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.38
+      },
+      "performance": {
+        "actorId": "may_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.15,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "ระบบเก่าพึ่งการแยกตัวประกอบเลขยักษ์ ซึ่งอัลกอริทึมชอร์ของควอนตัมทุบแตกได้ แต่มาตรฐานใหม่เอ็นไอเอสทีอย่าง เอ็มแอลเคม เปลี่ยนเป็นเขาวงกตหลายร้อยมิติที่แม้แต่ควอนตัมก็หลงทาง!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "pop",
+        "transition": { "type": "j_cut", "overlapSec": 0.2 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/office_night_16x9.jpg",
+        "locationSlate": "กลไกเปลี่ยนแม่กุญแจอินเทอร์เน็ต",
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "may_crypto",
+            "roleInShot": "speaker",
+            "angle": "front",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          }
+        ],
+        "propInsert": {
+          "type": "metaphor_diagram",
+          "title": "RSA LOCK vs LATTICE VAULT (PQC)",
+          "headline": "ทำไมมาตรฐานใหม่ NIST PQC ถึงกันควอนตัมได้?",
+          "accentColor": "#FF5D2A",
+          "steps": [
+            { "label": "1. แม่กุญแจเก่า (RSA/ECC)", "detail": "ซ่อนรหัสในเลขจำนวนเฉพาะ ควอนตัมรัน Shor's Algorithm ทุบแตกได้", "icon": "01", "atRatio": 0.06 },
+            { "label": "2. การโจมตีเงา (HNDL)", "detail": "โจรดักอัดข้อมูลวันนี้ เก็บไว้รอวันควอนตัมพร้อม", "icon": "02", "atRatio": 0.32 },
+            { "label": "3. เขาวงกตหลายมิติ (ML-KEM)", "detail": "FIPS 203/204/205 ใช้คณิตศาสตร์ Lattice หลายร้อยมิติ กันควอนตัมได้!", "icon": "03", "atRatio": 0.58 }
+          ]
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.2,
+        "bgmSoundId": "bed/playful",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "pf5", "prompt": "ui pop chime", "soundId": "notify/pair", "atRatio": 0.35, "volume": 0.8, "fallbackSfx": "pop" }
+        ]
+      }
+    },
+    {
+      "shotId": "p06",
+      "actNumber": 2,
+      "emotionalTension": 9.0,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.8,
+        "vignetteStrength": 0.4
+      },
+      "performance": {
+        "actorId": "may_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.15,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "นี่คือไทม์ไลน์จริงครับ สิงหาคมสองศูนย์สองสี่ เอ็นไอเอสทีปล่อยมาตรฐานแล้ว วันนี้แปดยักษ์ใหญ่ผนึกกำลังเร่งย้ายระบบ เพราะปีสองศูนย์สามศูนย์จะเริ่มตัดระบบเก่าทิ้งทั้งโลก!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "heartbeat",
+        "transition": { "type": "l_cut", "overlapSec": 0.25 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/office-family/sets/cafe_rain_16x9.jpg",
+        "locationSlate": "ไทม์ไลน์การเปลี่ยนผ่าน PQC ทั่วโลก",
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "ton_user",
+            "roleInShot": "listener",
+            "angle": "front",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "check_phone",
+            "expression": "shock_wide",
+            "heldProp": "smartphone",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          }
+        ],
+        "propInsert": {
+          "type": "timeline_zoom",
+          "title": "GLOBAL PQC MIGRATION ROADMAP",
+          "headline": "จากมาตรฐาน NIST สู่การเปลี่ยนแม่กุญแจทั้งอินเทอร์เน็ต",
+          "accentColor": "#F59E0B",
+          "steps": [
+            { "label": "ส.ค. 2024", "value": "FIPS 203-205", "detail": "NIST ประกาศมาตรฐาน ML-KEM, ML-DSA และ SLH-DSA อย่างเป็นทางการ", "icon": "01", "atRatio": 0.08 },
+            { "label": "ปัจจุบัน", "value": "8 GIANTS", "detail": "8 ค่ายยักษ์จับมือเร่งเปิด Hybrid PQC บนคลาวด์และเบราว์เซอร์", "icon": "02", "atRatio": 0.34 },
+            { "label": "2030-2035", "value": "SUNSET", "detail": "ปลดระวาง RSA-2048/ECC ปี 2030 และห้ามใช้ถาวรปี 2035", "icon": "03", "atRatio": 0.6 }
+          ]
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "p07",
+      "actNumber": 3,
+      "emotionalTension": 9.3,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.32
+      },
+      "performance": {
+        "actorId": "ton_user",
+        "secondaryActorId": "may_crypto",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.15,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "แล้วคนธรรมดาอย่างผมต้องมานั่งเขียนรหัสใหม่เองไหมครับ? ไม่ต้องครับ เบราว์เซอร์และคลาวด์กำลังเปลี่ยนให้เบื้องหลัง แค่ทำสองข้อนี้ให้เป็นนิสัย!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "ding",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/office_night_16x9.jpg",
+        "locationSlate": "คนทั่วไปและองค์กรต้องทำอะไร?",
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "ton_user",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.35,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "deadpan",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          },
+          {
+            "actorId": "may_crypto",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.7,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "point_accuse",
+            "expression": "smug",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.18,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "p08",
+      "actNumber": 3,
+      "emotionalTension": 9.6,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.3
+      },
+      "performance": {
+        "actorId": "may_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.18,
+        "postHoldSec": 0.6
+      },
+      "audio": {
+        "dialogueTh": "หนึ่ง อัปเดตเบราว์เซอร์และแอปแชทให้เป็นเวอร์ชันล่าสุดเพื่อรับเกราะควอนตัมทันที สอง ถ้าคุณทำระบบองค์กร ให้เริ่มเปิด Hybrid ML-KEM FIPS 203 กับข้อมูลสำคัญก่อนเลย!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "success",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0.6
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/office_night_16x9.jpg",
+        "locationSlate": "เช็กลิสต์รับยุคควอนตัม (เซฟเก็บไว้)",
+        "impactText": "อัปเกรดเกราะ PQC!",
+        "impactAtRatio": 0.2,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "may_crypto",
+            "roleInShot": "speaker",
+            "angle": "front",
+            "xStart": 0.5,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "point_accuse",
+            "expression": "smug",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          }
+        ],
+        "propInsert": {
+          "type": "aha_takeaway",
+          "title": "AHA! QUANTUM SHIELD CHECKLIST",
+          "badge": "SAVE THIS",
+          "headline": "ความลับของคุณเสี่ยงตั้งแต่วันที่ถูกอัดเก็บ ไม่ใช่วันที่ควอนตัมมาถึง",
+          "subtext": "แชร์ให้เพื่อนสายไอทีและคนที่ชอบเลื่อนกดอัปเดตเครื่อง!",
+          "accentColor": "#F59E0B",
+          "steps": [
+            { "label": "คนทั่วไป: อัปเดต Chrome / Safari / OS / แอปแชท", "detail": "รับการเข้ารหัส Hybrid Post-Quantum TLS และ E2EE อัตโนมัติ", "icon": "01", "atRatio": 0.16 },
+            { "label": "องค์กร/นักพัฒนา: เปิด ML-KEM (FIPS 203)", "detail": "สำรวจจุดใช้ RSA/ECC และวางระบบ Crypto-Agility ก่อนปี 2030", "icon": "02", "atRatio": 0.42 }
+          ]
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.18,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "pf8", "prompt": "bright triumph chime", "soundId": "success/triad", "atRatio": 0.2, "volume": 0.85, "fallbackSfx": "success" }
+        ]
+      }
+    },
+    {
+      "shotId": "p09",
+      "actNumber": 3,
+      "emotionalTension": 9.8,
+      "setting": "bangkok_street",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.3
+      },
+      "performance": {
+        "actorId": "ton_user",
+        "secondaryActorId": "shadow_harvester",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.18,
+        "postHoldSec": 0.8
+      },
+      "audio": {
+        "dialogueTh": "ว่าแต่... ถ้าข้อมูลเมื่อห้าปีก่อนของคุณถูกเปิดอ่านได้ในอีกสิบปีข้างหน้า มีความลับอะไรที่คุณไม่อยากให้หลุดที่สุดครับ?",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "ding",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/office-family/sets/bangkok_street_16x9.jpg",
+        "locationSlate": "จบตอน | คอมเมนต์แลกเปลี่ยนมุมมองกันครับ",
+        "impactText": "คุณพร้อมหรือยัง?",
+        "impactAtRatio": 0.65,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "ton_user",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.38,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "sip_coffee",
+            "expression": "deadpan",
+            "heldProp": "coffee_cup",
+            "animeFx": "none",
+            "scaleMultiplier": 1
+          },
+          {
+            "actorId": "shadow_harvester",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "step_back",
+            "expression": "sweat_panic",
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 0.96
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "city/street",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "street_outdoor",
+        "foleyEvents": []
+      }
+    }
+  ]
+}

@@ -125,7 +125,18 @@ const EARSHOT_AMBIENCE_IDS = new Set([
 const TIME_OF_DAY = new Set(['morning', 'day', 'sunset', 'night', 'late_night']);
 const WEATHERS = new Set(['clear', 'rain_light', 'rain_heavy', 'neon_mist']);
 const PROP_INSERT_TYPES = new Set([
-  'phone_chat', 'incoming_call', 'wall_clock', 'laptop_slide', 'bank_balance', 'door_creak', 'eye_flash',
+  'phone_chat',
+  'incoming_call',
+  'wall_clock',
+  'laptop_slide',
+  'bank_balance',
+  'door_creak',
+  'eye_flash',
+  'myth_vs_fact',
+  'stat_explosion',
+  'metaphor_diagram',
+  'timeline_zoom',
+  'aha_takeaway',
 ]);
 
 function coerceEarshotBgm(val: unknown): string {
@@ -321,7 +332,13 @@ const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้
    - \`heldProp\`: "none" | "smartphone" | "coffee_cup" | "laptop" | "document" | "umbrella" | "cash_envelope" | "car_keys"
    - \`animeFx\`: "none" | "sweat_drop" | "anger_vein" | "gloom_lines" | "sparkle_smug" | "shock_bolts" | "glasses_glint" | "soul_leaving" (ใช้เท่าที่เข้ากับอารมณ์จริง: ห้ามใส่ \`sparkle_smug\` กับตัวละครหน้าตาย/เหนื่อย/ตึงเครียด — ใช้ "none" เป็นค่าตั้งต้นและใส่ FX เฉพาะจังหวะพีคหรือตบมุก!)
 3. เมื่อ \`sceneMode === "prop_insert"\` หรือ \`"eye_strip_cutin"\` ให้ใส่ \`propInsert\` ที่ครบรายละเอียด:
-   - \`type\`: "phone_chat" | "incoming_call" | "wall_clock" | "laptop_slide" | "bank_balance" | "door_creak" | "eye_flash"
+   - โหมดดราม่า: \`"phone_chat" | "incoming_call" | "wall_clock" | "laptop_slide" | "bank_balance" | "door_creak" | "eye_flash"\`
+   - โหมดเล่าเรื่องให้ความรู้แนวใหม่ (Knowledge Storytelling — ใช้ได้ทั้งใน \`prop_insert\` และ \`subBeats prop_flash\`!):
+     * \`"myth_vs_fact"\`: การ์ดปะทะความเชื่อผิด vs ความจริง! ใส่ \`title\`, \`mythText\` (ความเชื่อที่คนส่วนใหญ่เข้าใจผิด), \`factText\` (ความจริงที่พลิกมุมมอง), \`sourceNote\` (ไม่บังคับ)
+     * \`"stat_explosion"\`: การ์ดกระแทกตัวเลขช็อก! ใส่ \`title\`, \`statValue\` (เช่น "92%", "3,000x", "0.18"), \`statUnit\` (เช่น "วินาที", "เท่า"), \`headline\` (ความหมายชวนอึ้ง), \`statComparison\` (เทียบกับของใกล้ตัว)
+     * \`"metaphor_diagram"\`: การ์ดผังกลไก 3–4 ขั้นแบบอนิเมะ! ใส่ \`title\`, \`headline\`, \`steps: [{ label: "1. สิ่งเร้า", detail: "แจ้งเตือนเด้ง", icon: "📱", atRatio: 0.08 }, ...]\`
+     * \`"timeline_zoom"\`: การ์ดไทม์ไลน์ข้ามเวลา/ลำดับเหตุการณ์! ใส่ \`title\`, \`steps: [{ label: "1997", detail: "จุดเริ่มต้น...", value: "Phase 1", atRatio: 0.1 }, ...]\`
+     * \`"aha_takeaway"\`: การ์ดสูตรจำทองคำปิดจบให้คนดู Save! ใส่ \`title\`, \`headline\` (สูตรจำ 1 ประโยค), \`badge: "📌 SAVE THIS"\`, \`steps: [{ label: "กฎข้อ 1", detail: "..." }, ...]\`
    - สำหรับ \`phone_chat\` ให้ใส่ \`sender\`, \`messages: [{ from: "other"|"me", text: "...", time: "22:00", atRatio: 0.15 }]\` เป็นภาษาไทย!
 4. ใส่ \`sakugaFx\` ("speed_lines" | "impact_flash_bw" | "dramatic_letterbox_squeeze" | "comic_freeze_tint" | "heartbeat_vignette" | "none") และ \`impactText\` (เช่น "ติ๊ง!!", "ห๊ะ?!", "ตึง!!") ในช็อตพีค/ตบมุก
 4.5 **จังหวะตัดต่อไวแบบอนิเมะ/TikTok (\`dramaStage.subBeats[]\`)**: สำหรับช็อตบทพูดที่ยาวกว่า 3 วินาที ให้แทรก \`subBeats\` 1–2 คัตกลางประโยค (โดยเสียงพูดยังไหลต่อเนื่อง!) เช่น:

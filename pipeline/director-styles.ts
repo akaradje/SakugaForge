@@ -2,10 +2,13 @@ import type { DirectorStyleId } from '../shared/writers-room-schema';
 
 export interface DirectorStylePlaybook {
   id: DirectorStyleId;
+  category?: 'drama' | 'knowledge';
   nameTh: string;
   nameEn: string;
   inspirations: string[];
   bestForTh: string;
+  /** Optional signature animated visual insert tags highlighted in Knowledge Studio UI */
+  signatureVisuals?: string[];
   /** Synthesized narrative craft rules injected into Stage 1 (Story Architect) & Stage 2 (Screenwriter) */
   writingDirectivesTh: string;
   /** Dialogue & subtext rules */
@@ -14,7 +17,13 @@ export interface DirectorStylePlaybook {
   directingGrammarTh: string;
   /** Anti-cliché prohibitions specific to this style */
   antiClicheRulesTh: string;
-  recommendedGenre: 'thriller' | 'satire_comedy' | 'slice_of_life' | 'romance' | 'anime_action';
+  recommendedGenre:
+    | 'thriller'
+    | 'satire_comedy'
+    | 'slice_of_life'
+    | 'romance'
+    | 'anime_action'
+    | 'knowledge_explainer';
   recommendedColorPreset:
     | 'pop_satire'
     | 'office_fluorescent'
@@ -221,6 +230,122 @@ export const DIRECTOR_STYLE_PLAYBOOKS: Record<DirectorStyleId, DirectorStylePlay
     recommendedColorPreset: 'pop_satire',
     recommendedBgmSoundId: 'bed/playful',
   },
+
+  // ==================== NEXT-GEN KNOWLEDGE STORYTELLING LENSES (EDUTAINMENT AUTEUR) ====================
+
+  anime_edu_mythbuster: {
+    id: 'anime_edu_mythbuster',
+    category: 'knowledge',
+    nameTh: '🧬 อนิเมะสืบสวนหักล้างความเชื่อผิด (Veritasium × Dr. Stone)',
+    nameEn: 'Anime Myth-Buster Investigator (Veritasium × Dr. Stone × Conan)',
+    inspirations: ['Veritasium', 'Dr. Stone', 'Detective Conan', 'Cleo Abram'],
+    bestForTh: 'ความรู้วิทยาศาสตร์ จิตวิทยา สุขภาพ เทคโนโลยี ที่เปิดด้วยความเชื่อผิดๆ แล้วหักมุมด้วยหลักฐานและกลไกจริงจนคนดูร้องอ๋อ!',
+    signatureVisuals: ['myth_vs_fact', 'stat_explosion', 'metaphor_diagram', 'aha_takeaway'],
+    writingDirectivesTh: [
+      '- กฎ 0–2.5 วิ (Cognitive Dissonance Hook): เปิดด้วยการท้าทายความเชื่อที่ 90% ของคนไทยเชื่อผิดๆ ทันที (ห้ามเปิดว่า "วันนี้เราจะมาเรียนรู้เรื่อง...")',
+      '- โครงสร้าง 4 จังหวะสืบสวน: ความเชื่อผิดที่ดูสมเหตุสมผล (Myth) -> แต่หลักฐาน/การทดลองขัดแย้ง (BUT Paradox) -> ผ่ากลไกจริงด้วยภาพเปรียบเทียบ (THEREFORE Mechanism) -> พลิกมุมมองพร้อมสูตรจำที่ใช้ได้จริงทันที (Aha! Takeaway)',
+      '- ใช้ตัวละคร 2 ขั้วปะทะกัน (คนธรรมดาที่เชื่อตามความเคยชิน vs นักสืบความรู้สายกวน/คม) เพื่อไม่ให้กลายเป็นครูยืนบรรยาย',
+      '- ปิดจบด้วยคำถามชวนทดลองหรือพลิกมุมมอง (Curiosity Cliffhanger) ที่คนดูอยากเซฟเก็บไว้และส่งต่อให้เพื่อน!',
+    ].join('\n'),
+    dialogueRulesTh: [
+      '- ภาษาพูดคนไทยฉลาด สนุก ย่อยง่ายระดับ ป.6 เข้าใจ แต่ข้อมูลลึกจนผู้ใหญ่ทึ่ง — เปรียบเทียบกับของรอบตัวในไทย (กาแฟ, รถไฟฟ้า, มือถือ, เงินเดือน)',
+      '- แทนที่ศัพท์วิชาการแห้งๆ ด้วยภาพจำ 1 ประโยคที่คมจนคนดูแคปเอาไปโพสต์ต่อได้ (Quotable Insight)',
+    ].join('\n'),
+    directingGrammarTh: [
+      '- บังคับใช้ prop_insert ความรู้แบบเคลื่อนไหวอย่างน้อย 3 ช็อตต่อตอน: ใช้ "myth_vs_fact" ตอนหักล้างความเชื่อ, "stat_explosion" ตอนตบตัวเลขช็อก, "metaphor_diagram" ตอนผ่ากลไก และ "aha_takeaway" ตอนสรุปสูตรจำ!',
+      '- สลับฉากระหว่างตัวละครโต้เถียง (two_shot / reaction_closeup / eye_strip_cutin) กับการ์ดอินโฟกราฟิกอนิเมะทุก 1–2 ช็อต ห้ามปล่อยตัวละครยืนพูดยาวเกิน 2 ช็อตติดกัน!',
+      '- ใช้ Hard Silence Drop 0.7s ก่อนประโยค "ความจริงคือ..." เพื่อให้จังหวะพลิกความเชื่อกระแทกหูที่สุด',
+    ].join('\n'),
+    antiClicheRulesTh:
+      'ห้ามเปิดคลิปด้วยคำว่า "สวัสดีครับ วันนี้เราจะมาพูดถึง...", ห้ามเล่าเรียงข้อแบบสไลด์ "ข้อ 1... ข้อ 2... ข้อ 3...", ห้ามพูดศัพท์อังกฤษทับศัพท์ยาวๆ โดยไม่แปลงเป็นภาพเปรียบเทียบ!',
+    recommendedGenre: 'knowledge_explainer',
+    recommendedColorPreset: 'cyber_teal_orange',
+    recommendedBgmSoundId: 'bed/playful',
+  },
+
+  kurzgesagt_metaphor_fable: {
+    id: 'kurzgesagt_metaphor_fable',
+    category: 'knowledge',
+    nameTh: '⚡ นิทานเปรียบเทียบไซไฟ/จุลภาค (Kurzgesagt × Cells at Work)',
+    nameEn: 'Personified Micro-World Fable (Kurzgesagt × Cells at Work × Black Mirror)',
+    inspirations: ['Kurzgesagt – In a Nutshell', 'Cells at Work!', 'Black Mirror', 'Studio Trigger'],
+    bestForTh: 'แปลงเรื่องซับซ้อน (สมอง, ฮอร์โมน, AI, เศรษฐศาสตร์, จักรวาล) ให้เป็น "ตัวละครมีชีวิต" ในนิทานอนิเมะสั้นสุดล้ำที่ดูแล้วลืมไม่ลง',
+    signatureVisuals: ['metaphor_diagram', 'stat_explosion', 'timeline_zoom', 'aha_takeaway'],
+    writingDirectivesTh: [
+      '- กฎ Personification Story: เปลี่ยนแนวคิดนามธรรมให้กลายเป็นตัวละครและฉากที่มีชีวิตจริง (เช่น โดปามีน = เจ้ามือคาสิโน, เงินเฟ้อ = โจรล่องหนในร้านกาแฟ, AI Attention = ห้องนักสืบสายแดง, ระบบภูมิคุ้มกัน = หน่วย SWAT กลางดึก)!',
+      '- เปิดเรื่องกลางเหตุการณ์ใน "โลกอุปมา" ทันที (In Media Res Fable) ให้คนดูอินกับดราม่าตัวละครก่อน แล้วเฉลยเชื่อมกลับมาสู่ชีวิตจริงของคนดูในองก์ 2–3 ("สิ่งที่เพิ่งเกิดขึ้น... กำลังเกิดขึ้นในตัวคุณทุกวินาที!")',
+      '- สร้าง Emotional Awe (ความตื่นตะลึงแบบ Kurzgesagt): พาคนดูซูมจากเรื่องเล็กๆ ไปสู่สเกลระดับจักรวาล/ชีวิตจริง แล้วทิ้งสูตรจำ 1 ประโยคที่เปลี่ยนวิธีมองโลกไปเลย',
+    ].join('\n'),
+    dialogueRulesTh: [
+      '- ผสานความขี้เล่นกึ่งไซไฟเข้ากับความลึกซึ้งกินใจ (Wonder + Crisp Thai Wit) ตัวละครที่รับบทแนวคิดต้องมีบุคลิกและคำติดปากชัดเจน!',
+      '- ทุกประโยคต้องทำให้คนดูเห็นภาพในหัวทันทีเหมือนกำลังดูอนิเมะแฟนตาซี/ไซไฟที่แอบสอนเรื่องจริง',
+    ].join('\n'),
+    directingGrammarTh: [
+      '- ใช้ prop_insert แบบ "metaphor_diagram" ผ่าขั้นตอนกลไก 3–4 โหนดที่เชื่อมต่อกัน + "timeline_zoom" แสดงลำดับเวลา/วิวัฒนาการ + "aha_takeaway" ปิดท้ายให้คนดูเซฟเก็บไว้!',
+      '- ใช้แสง cyber_teal_orange หรือ warm_hope, slow_push_in และ pull_back_reveal พร้อม Earshot Foley ประกอบภาพจำ',
+    ].join('\n'),
+    antiClicheRulesTh:
+      'ห้ามหลุดออกมาเลกเชอร์แบบตำราเรียนกลางเรื่อง — ต้องเล่าความรู้ผ่านเหตุการณ์และการกระทำของตัวละครในโลกอุปมาจนจบ แล้วค่อยตบสรุปด้วยการ์ด Aha!',
+    recommendedGenre: 'knowledge_explainer',
+    recommendedColorPreset: 'cyber_teal_orange',
+    recommendedBgmSoundId: 'pad/strings',
+  },
+
+  forensic_deep_decode: {
+    id: 'forensic_deep_decode',
+    category: 'knowledge',
+    nameTh: '🔍 ถอดรหัสความลับแบบสารคดีระทึกขวัญ (LEMMiNO × Johnny Harris)',
+    nameEn: 'Forensic Deep-Decode Thriller (LEMMiNO × Johnny Harris × Bad Genius)',
+    inspirations: ['LEMMiNO', 'Johnny Harris', 'GDH Bad Genius', 'Vox Borders'],
+    bestForTh: 'เบื้องหลังประวัติศาสตร์ กลยุทธ์ธุรกิจ อัลกอริทึม จิตวิทยามืด หรือคดีความรู้ที่เล่าตึงเครียดเหมือนหนังสายลับ/สารคดี Netflix',
+    signatureVisuals: ['timeline_zoom', 'stat_explosion', 'myth_vs_fact', 'aha_takeaway'],
+    writingDirectivesTh: [
+      '- กฎ Casefile Open (0–2.5 วิ): เปิดด้วยวันเวลา/ตัวเลข/ปริศนาชวนขนลุกเหมือนเปิดแฟ้มคดีลับ ("ปี 1997 ตัวเลขแค่ 0.1 วินาทีนี้... เปลี่ยนพฤติกรรมคนทั้งโลกไปตลอดกาล")',
+      '- เล่าแบบการสืบสวนเชื่อมโยงหลักฐาน (Evidence Trail): หลักฐานชิ้นที่ 1 -> แต่พอลองซูมเข้าไปกลับพบความผิดปกติ (BUT) -> จึงนำไปสู่เบื้องหลังที่ไม่มีใครเคยบอก (THEREFORE) -> จุดหักมุมที่เปลี่ยนภาพรวมทั้งหมด!',
+      '- วาง Ticking Clock และตัวเลขจริงที่ทำให้คนดูขนลุก ก่อนจบด้วยคำถามปลายเปิดที่ทำให้คนดูต้องคอมเมนต์ถกเถียง',
+    ].join('\n'),
+    dialogueRulesTh: [
+      '- น้ำเสียงนิ่ง สุขุม เยือกเย็น น่าเชื่อถือแบบนักสืบสารคดี (calm / whisper / tense) สลับจังหวะเว้นวรรคให้คนดูคิดตาม',
+      '- ใช้ตัวเลขและรายละเอียดเฉพาะเจาะจงแทนคำกว้างๆ (เช่น "73% ของคนกดภายใน 1.8 วินาที" แทน "คนส่วนใหญ่ชอบกดเร็ว")',
+    ].join('\n'),
+    directingGrammarTh: [
+      '- บังคับใช้ prop_insert "timeline_zoom" ไล่ไทม์ไลน์หลักฐาน + "stat_explosion" กระแทกตัวเลขสำคัญ + "myth_vs_fact" เฉลยเบื้องหลังที่แท้จริง!',
+      '- ใช้โทนสี cold_thriller / crimson_alert, เสียง Earshot "drone/dark" + "clock/mechanical" + "heartbeat", และ Hard Silence Drop 0.85s ก่อนเฉลยความลับหลัก!',
+    ].join('\n'),
+    antiClicheRulesTh:
+      'ห้ามใส่เอฟเฟกต์การ์ตูนตลกเว่อร์วัง (ห้าม sparkle_smug / soul_leaving), ห้ามทำเสียงโวยวายโอเวอร์แอ็กติ้ง — ความเข้มข้นต้องมาจากข้อมูลที่คมและจังหวะเงียบที่กดดัน',
+    recommendedGenre: 'knowledge_explainer',
+    recommendedColorPreset: 'cold_thriller',
+    recommendedBgmSoundId: 'drone/dark',
+  },
+
+  thai_street_wisdom_duel: {
+    id: 'thai_street_wisdom_duel',
+    category: 'knowledge',
+    nameTh: '🎭 ดวลความรู้ชีวิตจริงสไตล์ไทย (Sorkin × GDH × เงิน/กฎหมาย/AI)',
+    nameEn: 'Thai Street-Wisdom Verbal Duel (Finance × Law × Life-Hack Satire)',
+    inspirations: ['GDH 559', 'Aaron Sorkin', 'Thai Viral Edutainment', 'The Big Short'],
+    bestForTh: 'ความรู้การเงิน ภาษี กฎหมายแรงงาน จิตวิทยาการตลาด การเจรจา และทักษะ AI ที่เอาไปใช้เอาตัวรอดในชีวิตจริงพรุ่งนี้ได้ทันที!',
+    signatureVisuals: ['myth_vs_fact', 'stat_explosion', 'aha_takeaway', 'phone_chat'],
+    writingDirectivesTh: [
+      '- เปิดด้วย "กับดักชีวิตจริง" ที่คนไทยเจอบ่อยจนจุก (เช่น โปรโมชันหลอกตา, สัญญาจ้างเอาเปรียบ, กับดักดอกเบี้ย/บัตรเครดิต, โดน AI แย่งงาน)!',
+      '- โครงสร้างดวลฝีปาก 2–3 ตัวละคร: ตัวละครสายวางกับดักกำลังจะต้อนเหยื่อจนมุม -> ตัวละครสายรู้ทันเดินเข้ามาตัดเกมด้วย "สูตร/ตัวเลข/กฎหมายจริง" แบบเจ็บแสบสะใจ!',
+      '- ต้องปิดด้วย "สูตรรอดชีวิต 3 บรรทัด" (aha_takeaway) ที่คนดูต้องกด Save + แชร์ลงกลุ่มเพื่อน/ครอบครัวทันที!',
+    ].join('\n'),
+    dialogueRulesTh: [
+      '- ภาษาพูดกรุงเทพฯ จัดจ้าน ทันสมัย จิกกัดนิ่มๆ แต่แม่นยำเรื่องตัวเลขและหลักการ มีจังหวะ Call-and-Response รวดเร็ว',
+      '- มี 1 ประโยคทองที่คนไทยเอาไปพูดย้อนใส่คนเอาเปรียบได้จริง!',
+    ].join('\n'),
+    directingGrammarTh: [
+      '- ผสมช็อตดราม่าปะทะคารม (two_shot, split_comedy, eye_strip_cutin) เข้ากับ prop_insert ความรู้ ("myth_vs_fact", "stat_explosion", "aha_takeaway") เพื่อตบหน้าความเชื่อผิดด้วยข้อมูลจริง!',
+      '- เน้นจังหวะไวรัล 9:16 ตัดรับสีหน้าคนหน้าแตกกลางประโยคด้วย subBeats (reaction_cutaway) + impactText กระแทกตา',
+    ].join('\n'),
+    antiClicheRulesTh:
+      'ห้ามเทศนาสั่งสอนแบบคนแก่ดุเด็ก — ให้ข้อมูลและความฉลาดของตัวละครเอาชนะกับดักแบบเหนือชั้นและตลกร้ายแทน!',
+    recommendedGenre: 'knowledge_explainer',
+    recommendedColorPreset: 'pop_satire',
+    recommendedBgmSoundId: 'bed/playful',
+  },
 };
 
 export function getDirectorStylePlaybook(styleId?: DirectorStyleId): DirectorStylePlaybook {
@@ -230,12 +355,19 @@ export function getDirectorStylePlaybook(styleId?: DirectorStyleId): DirectorSty
 export function listDirectorStyles() {
   return Object.values(DIRECTOR_STYLE_PLAYBOOKS).map((p) => ({
     id: p.id,
+    category: p.category || 'drama',
     nameTh: p.nameTh,
     nameEn: p.nameEn,
     inspirations: p.inspirations,
     bestForTh: p.bestForTh,
+    signatureVisuals: p.signatureVisuals || [],
     recommendedGenre: p.recommendedGenre,
+    recommendedColorPreset: p.recommendedColorPreset,
   }));
+}
+
+export function listKnowledgeFormats() {
+  return listDirectorStyles().filter((s) => s.category === 'knowledge');
 }
 
 /**

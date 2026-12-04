@@ -20,7 +20,12 @@ import {
 } from '../pipeline/cinema-agents';
 import { auditionCinemaLine } from '../pipeline/cinema-audio';
 import { runCinemaPipeline } from '../pipeline/cinema-index';
-import { listDirectorStyles } from '../pipeline/director-styles';
+import { listDirectorStyles, listKnowledgeFormats } from '../pipeline/director-styles';
+import { generateKnowledgeStoryEpisode } from '../pipeline/knowledge-engine';
+import {
+  formatDossierAsCustomFacts,
+  researchNewsForKnowledgeStory,
+} from '../pipeline/news-researcher';
 import { runAutoCartoonPipeline, type PipelineEvent } from '../pipeline/index';
 import {
   deleteSeriesBible,
@@ -45,7 +50,14 @@ import {
   type VoiceEmotionTag,
 } from '../shared/cinema-schema';
 import type { VideoFormat, VoiceProfile } from '../shared/schema';
-import type { DirectorStyleId } from '../shared/writers-room-schema';
+import {
+  NewsResearchDossierSchema,
+  type DirectorStyleId,
+  type KnowledgeAudienceLevel,
+  type KnowledgeFormatId,
+  type KnowledgeHookAngle,
+  type NewsResearchDossier,
+} from '../shared/writers-room-schema';
 
 const execFileAsync = promisify(execFile);
 
@@ -76,6 +88,7 @@ type JobKind =
   | 'cinema_render'
   | 'fast_render'
   | 'writers_episode'
+  | 'writers_knowledge'
   | 'writers_series'
   | 'writers_punchup';
 
@@ -84,8 +97,17 @@ interface JobRecord {
   kind: JobKind;
   title: string;
   status: 'running' | 'done' | 'error';
-  stage: PipelineEvent['stage'] | 'architect' | 'screenwriter' | 'critic' | 'rewrite' | 'cinematographer' | 'reviewer';
-  stepNumber: 1 | 2 | 3 | 4 | 5;
+  stage:
+    | PipelineEvent['stage']
+    | 'researcher'
+    | 'alchemist'
+    | 'architect'
+    | 'screenwriter'
+    | 'critic'
+    | 'rewrite'
+    | 'cinematographer'
+    | 'reviewer';
+  stepNumber: 0 | 1 | 2 | 3 | 4 | 5;
   progress: number;
   message: string;
   createdAt: string;
@@ -125,7 +147,7 @@ function broadcastJob(job: JobRecord) {
 
 function pushJobLog(
   job: JobRecord,
-  stepNumber: 1 | 2 | 3 | 4 | 5,
+  stepNumber: 0 | 1 | 2 | 3 | 4 | 5,
   progress: number,
   message: string,
   stage?: JobRecord['stage']
@@ -348,6 +370,7 @@ app.get('/api/config', (_req, res) => {
     voices: THAI_VOICE_OPTIONS,
     providers: getSupportedProviders(),
     directorStyles: listDirectorStyles(),
+    knowledgeFormats: listKnowledgeFormats(),
     activeProvider: activeLlm.provider,
     activeModel: activeLlm.model,
     hasEnvApiKey: Boolean(activeLlm.apiKey && activeLlm.apiKey !== 'ollama'),
@@ -383,9 +406,17 @@ app.get('/api/system/health', async (_req, res) => {
   const outputDirs = fs.existsSync(outputRootDir)
     ? fs
         .readdirSync(outputRootDir, { withFileTypes: true })
-        .filter((d) => d.isDirectory() && !d.name.startsWith('_') && fs.existsSync(path.join(outputRootDir, d.name, 'final.mp4')))
+        .filter(
+          (d) =>
+            d.isDirectory() &&
+            !d.name.startsWith('_') &&
+            (fs.existsSync(path.join(outputRootDir, d.name, 'final.mp4')) ||
+              fs.existsSync(path.join(outputRootDir, d.name, 'final_9x16.mp4')) ||
+              fs.existsSync(path.join(outputRootDir, d.name, 'final_16x9.mp4')))
+        )
     : [];
   const outStats = getDirStats(outputRootDir);
+  const auditionStats = getDirStats(path.join(outputRootDir, '_auditions'));
   const assets = scanCinemaAssets();
   const runningJobs = Array.from(jobs.values()).filter((j) => j.status === 'running').length;
 
@@ -414,6 +445,8 @@ app.get('/api/system/health', async (_req, res) => {
       paintedSets: assets.sets.length,
       runningJobs,
       outputTotalMB: Math.round((outStats.bytes / (1024 * 1024)) * 10) / 10,
+      auditionCacheFiles: auditionStats.files,
+      auditionCacheMB: Math.round((auditionStats.bytes / (1024 * 1024)) * 100) / 100,
     },
   });
 });
@@ -440,6 +473,28 @@ app.post('/api/system/test-llm', async (req, res) => {
       latencyMs: Date.now() - started,
       error: err instanceof Error ? err.message : String(err),
     });
+  }
+});
+
+app.post('/api/system/clear-auditions', (_req, res) => {
+  try {
+    const audDir = path.join(outputRootDir, '_auditions');
+    const before = getDirStats(audDir);
+    if (fs.existsSync(audDir)) {
+      for (const f of fs.readdirSync(audDir)) {
+        const full = path.join(audDir, f);
+        if (fs.statSync(full).isFile()) {
+          fs.unlinkSync(full);
+        }
+      }
+    }
+    res.json({
+      ok: true,
+      clearedFiles: before.files,
+      freedMB: Math.round((before.bytes / (1024 * 1024)) * 100) / 100,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
   }
 });
 
@@ -588,6 +643,17 @@ app.get('/api/jobs', (_req, res) => {
   res.json({ jobs: list });
 });
 
+app.delete('/api/jobs', (_req, res) => {
+  let cleared = 0;
+  for (const [id, job] of jobs.entries()) {
+    if (job.status !== 'running') {
+      jobs.delete(id);
+      cleared++;
+    }
+  }
+  res.json({ ok: true, cleared });
+});
+
 app.delete('/api/jobs/:id', (req, res) => {
   const job = jobs.get(req.params.id);
   if (!job) {
@@ -713,11 +779,15 @@ app.get('/api/scripts', (_req, res) => {
         const scorecard = raw.scriptScorecard as
           | { overallScore?: number; grade?: string; passedGreenlight?: boolean }
           | undefined;
+        const kb = raw.knowledgeBlueprint as { knowledgeDomainTh?: string; format?: string } | undefined;
         return {
           filename,
           title: String(raw.title || filename),
           subtitle: String(raw.subtitle || ''),
           genre: String(raw.genre || 'satire_comedy'),
+          isKnowledge: Boolean(kb || raw.genre === 'knowledge_explainer'),
+          knowledgeDomain: kb?.knowledgeDomainTh ? String(kb.knowledgeDomainTh) : null,
+          knowledgeFormat: kb?.format ? String(kb.format) : null,
           seriesId: raw.seriesId ? String(raw.seriesId) : null,
           episodeNumber: typeof raw.episodeNumber === 'number' ? raw.episodeNumber : null,
           directorStyle: raw.directorStyle ? String(raw.directorStyle) : null,
@@ -774,6 +844,30 @@ app.post('/api/scripts', (req, res) => {
     const fullPath = path.join(episodesDir, safe);
     fs.writeFileSync(fullPath, JSON.stringify(parsed, null, 2), 'utf-8');
     res.json({ ok: true, filename: safe, project: parsed });
+  } catch (err) {
+    res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
+app.post('/api/scripts/:filename/duplicate', (req, res) => {
+  try {
+    const safeSrc = sanitizeJsonFilename(req.params.filename);
+    const srcPath = path.join(episodesDir, safeSrc);
+    if (!fs.existsSync(srcPath)) {
+      res.status(404).json({ error: 'Script not found' });
+      return;
+    }
+    const raw = JSON.parse(fs.readFileSync(srcPath, 'utf-8')) as Record<string, unknown>;
+    const parsed = CinemaProjectSchema.parse(raw);
+    const base = safeSrc.replace(/\.json$/i, '');
+    const customName = req.body?.newFilename ? String(req.body.newFilename) : `${base}-copy-${Date.now().toString().slice(-4)}.json`;
+    const safeDst = sanitizeJsonFilename(customName);
+    const cloned = {
+      ...parsed,
+      title: req.body?.newTitle ? String(req.body.newTitle) : `${parsed.title} (Copy)`,
+    };
+    fs.writeFileSync(path.join(episodesDir, safeDst), JSON.stringify(cloned, null, 2), 'utf-8');
+    res.json({ ok: true, filename: safeDst, project: cloned });
   } catch (err) {
     res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
   }
@@ -903,6 +997,196 @@ app.post('/api/writers-room/jobs/episode', (req, res) => {
       job.finishedAt = new Date().toISOString();
       job.error = err instanceof Error ? err.message : String(err);
       pushJobLog(job, job.stepNumber, job.progress, `❌ ${job.error}`, 'error');
+    }
+  })();
+});
+
+app.post('/api/knowledge/research', async (req, res) => {
+  const {
+    rawInput,
+    extraUrls,
+    audienceLevel = 'curious',
+    llmProvider,
+    llmApiKey,
+    llmModel,
+    llmBaseUrl,
+  } = req.body as {
+    rawInput?: string;
+    extraUrls?: string[];
+    audienceLevel?: KnowledgeAudienceLevel;
+    llmProvider?: LLMProviderName;
+    llmApiKey?: string;
+    llmModel?: string;
+    llmBaseUrl?: string;
+  };
+
+  if (!rawInput || !rawInput.trim()) {
+    res.status(400).json({ error: 'กรุณาวางข้อความข่าว หัวข้อ หรือลิงก์ก่อนเริ่มค้นคว้า' });
+    return;
+  }
+
+  try {
+    const progressLog: string[] = [];
+    const dossier = await researchNewsForKnowledgeStory({
+      rawInput: rawInput.trim(),
+      extraUrls: Array.isArray(extraUrls) ? extraUrls.map((u) => String(u).trim()).filter(Boolean) : undefined,
+      audienceLevel,
+      llm: resolveEffectiveLlm({ llmProvider, llmApiKey, llmModel, llmBaseUrl }),
+      onProgress: (msg) => progressLog.push(msg),
+    });
+
+    res.json({
+      dossier,
+      formattedFacts: formatDossierAsCustomFacts(dossier),
+      progressLog,
+    });
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : String(err),
+    });
+  }
+});
+
+app.post('/api/writers-room/jobs/knowledge', (req, res) => {
+  const {
+    topic,
+    knowledgeFormat = 'anime_edu_mythbuster',
+    secondaryStyle,
+    audienceLevel = 'curious',
+    hookAngle = 'myth_buster',
+    customFacts,
+    enableResearch,
+    sourceUrls,
+    prefetchedDossier,
+    seriesId,
+    episodeNumber,
+    targetSeconds,
+    minScriptScore,
+    enableRewritePass,
+    saveToLibrary = true,
+    filename,
+    llmProvider,
+    llmApiKey,
+    llmModel,
+    llmBaseUrl,
+  } = req.body as {
+    topic?: string;
+    knowledgeFormat?: KnowledgeFormatId;
+    secondaryStyle?: DirectorStyleId;
+    audienceLevel?: KnowledgeAudienceLevel;
+    hookAngle?: KnowledgeHookAngle;
+    customFacts?: string;
+    enableResearch?: boolean;
+    sourceUrls?: string[];
+    prefetchedDossier?: unknown;
+    seriesId?: string;
+    episodeNumber?: number;
+    targetSeconds?: number;
+    minScriptScore?: number;
+    enableRewritePass?: boolean;
+    saveToLibrary?: boolean;
+    filename?: string;
+    llmProvider?: LLMProviderName;
+    llmApiKey?: string;
+    llmModel?: string;
+    llmBaseUrl?: string;
+  };
+
+  if (!topic || !topic.trim()) {
+    res.status(400).json({ error: 'กรุณากรอกหัวข้อความรู้หรือวางข้อความข่าวก่อนเริ่มสร้างคลิป' });
+    return;
+  }
+
+  let parsedDossier: NewsResearchDossier | undefined;
+  if (prefetchedDossier) {
+    const check = NewsResearchDossierSchema.safeParse(prefetchedDossier);
+    if (check.success) parsedDossier = check.data;
+  }
+
+  const settings = loadStudioSettings();
+  const job = createJob(
+    'writers_knowledge',
+    `คลิปความรู้: ${topic.trim().slice(0, 44)}`,
+    enableResearch !== false
+      ? 'เปิดห้อง Knowledge Auteur (Stage 0-R ค้นคว้าข่าวและเว็บ, Stage 0 แปรธาตุความรู้, ห้องเขียนบท 5 ขั้นตอน)...'
+      : 'เปิดห้อง Knowledge Auteur (Stage 0 แปรธาตุความรู้, ห้องเขียนบท 5 ขั้นตอน)...'
+  );
+  res.json({ jobId: job.id });
+
+  void (async () => {
+    try {
+      const { project, blueprint, researchDossier } = await generateKnowledgeStoryEpisode({
+        topic: topic.trim(),
+        knowledgeFormat,
+        secondaryStyle: secondaryStyle || undefined,
+        audienceLevel,
+        hookAngle,
+        customFacts: customFacts?.trim() || undefined,
+        enableResearch,
+        sourceUrls: Array.isArray(sourceUrls) ? sourceUrls.map((u) => String(u).trim()).filter(Boolean) : undefined,
+        prefetchedDossier: parsedDossier,
+        seriesId: seriesId || undefined,
+        episodeNumber: episodeNumber ? Number(episodeNumber) : undefined,
+        targetSeconds: Number(targetSeconds) || settings.defaultTargetSeconds,
+        minScriptScore: Number(minScriptScore) || settings.minGreenlightScore,
+        enableRewritePass:
+          enableRewritePass !== undefined ? Boolean(enableRewritePass) : settings.autoRewritePass,
+        voice: settings.defaultVoice,
+        llm: resolveEffectiveLlm({ llmProvider, llmApiKey, llmModel, llmBaseUrl }),
+        onProgress: (stage, msg) => {
+          const map: Record<string, { step: 0 | 1 | 2 | 3 | 4 | 5; pct: number }> = {
+            researcher: { step: 0, pct: 8 },
+            alchemist: { step: 1, pct: 18 },
+            architect: { step: 1, pct: 28 },
+            screenwriter: { step: 2, pct: 48 },
+            critic: { step: 3, pct: 66 },
+            rewrite: { step: 4, pct: 78 },
+            cinematographer: { step: 5, pct: 89 },
+            reviewer: { step: 5, pct: 96 },
+          };
+          const meta = map[stage] || { step: 2, pct: 35 };
+          pushJobLog(job, meta.step, meta.pct, msg, stage);
+        },
+      });
+
+      let savedFilename: string | undefined;
+      if (saveToLibrary) {
+        const autoName = buildAutoScriptFilename({
+          ...project,
+          slug: project.slug || `knowledge-${Date.now().toString().slice(-6)}`,
+        });
+        savedFilename = filename ? sanitizeJsonFilename(filename) : autoName.startsWith('knowledge-') ? autoName : `knowledge-${autoName}`;
+        fs.writeFileSync(
+          path.join(episodesDir, savedFilename),
+          JSON.stringify(project, null, 2),
+          'utf-8'
+        );
+      }
+
+      job.status = 'done';
+      job.finishedAt = new Date().toISOString();
+      job.title = `บทความรู้เสร็จแล้ว: ${project.title}`;
+      job.result = {
+        project,
+        blueprint,
+        researchDossier,
+        savedFilename,
+        scorecard: project.scriptScorecard,
+        storyArchitecture: project.storyArchitecture,
+        viralFandomKit: project.viralFandomKit,
+      };
+      pushJobLog(
+        job,
+        5,
+        100,
+        `สร้างคลิปสั้นให้ความรู้เสร็จสมบูรณ์ คะแนน ${project.scriptScorecard?.overallScore ?? '?'}/100 (Grade ${project.scriptScorecard?.grade ?? '-'})${savedFilename ? ` | บันทึกที่ episodes/${savedFilename}` : ''}`,
+        'done'
+      );
+    } catch (err) {
+      job.status = 'error';
+      job.finishedAt = new Date().toISOString();
+      job.error = err instanceof Error ? err.message : String(err);
+      pushJobLog(job, job.stepNumber, job.progress, `ผิดพลาด: ${job.error}`, 'error');
     }
   })();
 });
