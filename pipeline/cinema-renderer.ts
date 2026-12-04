@@ -260,19 +260,27 @@ export async function renderCinemaProject(
     const thumbPlateHash = thumbPlate
       ? hashFileQuick(path.resolve(process.cwd(), 'public', thumbPlate.replace(/^\/+/, '')))
       : 'vector';
+    const thumbMediaHashes = [
+      project.thumbnail?.newsImagePath,
+      project.thumbnail?.newsPostImagePath,
+      project.thumbnail?.brollBackdropPath,
+    ]
+      .filter((p): p is string => Boolean(p && p.trim().length > 0))
+      .map((p) => hashFileQuick(path.resolve(process.cwd(), 'public', p.replace(/^\/+/, ''))));
     const rigManifestThumbHash = hashFileQuick(
-      path.resolve(process.cwd(), 'public', 'cinema', 'office-family', 'sprites', 'v7_rig', '_manifest.json')
+      path.resolve(process.cwd(), 'remotion', 'drama', 'v7RigManifest.ts')
     );
     const thumbHash = crypto
       .createHash('sha256')
       .update(
         JSON.stringify({
-          v: '8.0-studio-poster',
+          v: '10.0.1-news-magazine-poster',
           format,
           title: project.title,
           subtitle: project.subtitle,
           thumbnail: project.thumbnail,
           thumbPlateHash,
+          thumbMediaHashes,
           rigManifestThumbHash,
           actors: project.actors,
         })

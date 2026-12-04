@@ -80,6 +80,706 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
     ? thumb.still9x16 || thumb.still16x9
     : thumb.still16x9 || thumb.still9x16;
 
+  // ==================== v10.0.1 REAL-NEWS × ANIME MAGAZINE COMPOSITE COVER ====================
+  if (thumb.newsImagePath && thumb.newsImagePath.trim().length > 0 && !posterPlate) {
+    const newsImgSrc = staticFile(thumb.newsImagePath.replace(/^\/+/, ''));
+    const newsPostSrc = thumb.newsPostImagePath
+      ? staticFile(thumb.newsPostImagePath.replace(/^\/+/, ''))
+      : '';
+    const backdropRel =
+      thumb.brollBackdropPath ||
+      project.shots.find((s) => s.dramaStage?.backgroundPlate16x9)?.dramaStage?.backgroundPlate16x9;
+    const backdropSrc = backdropRel ? staticFile(backdropRel.replace(/^\/+/, '')) : '';
+    const channelName = project.channelWatermark?.channelName || 'รู้บ้าง อินบ้าง';
+    const channelHandle = project.channelWatermark?.handle || '@roobanginbang';
+    const logoSrc = staticFile('branding/roobanginbang/roobang_v1_dark_spark.png');
+
+    // Highlight key phrase inside headline (e.g. radiant gold spotlight on the main hook!)
+    const renderHeadlineWithHighlight = () => {
+      const hl = thumb.highlightPhrase?.trim();
+      if (hl && thumb.headline.includes(hl)) {
+        const idx = thumb.headline.indexOf(hl);
+        const before = thumb.headline.slice(0, idx).trim();
+        const after = thumb.headline.slice(idx + hl.length).trim();
+        return (
+          <>
+            {before && (
+              <div style={{ color: '#FFFFFF' }}>{renderThaiSafeHeadline(before)}</div>
+            )}
+            <div
+              style={{
+                background: 'linear-gradient(180deg, #FFFBEB 0%, #FDE047 48%, #F59E0B 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                filter: 'drop-shadow(0 6px 24px rgba(251, 191, 36, 0.62))',
+              }}
+            >
+              {renderThaiSafeHeadline(hl)}
+            </div>
+            {after && (
+              <div style={{ color: '#F8FAFC', fontSize: isVertical ? 66 : 62 }}>
+                {renderThaiSafeHeadline(after)}
+              </div>
+            )}
+          </>
+        );
+      }
+      return <div style={{ color: '#FFFFFF' }}>{renderThaiSafeHeadline(thumb.headline)}</div>;
+    };
+
+    if (isVertical) {
+      // 9:16 TikTok / Reels Real-News Magazine Cover (1080 × 1920)
+      return (
+        <AbsoluteFill style={{ backgroundColor: '#050914', overflow: 'hidden' }}>
+          {/* Layer 1: Atmospheric B-Roll / Painted Backdrop */}
+          {backdropSrc && (
+            <Img
+              src={backdropSrc}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                transform: 'scale(1.1)',
+                filter: 'blur(4px) brightness(0.56) saturate(1.24)',
+              }}
+            />
+          )}
+          <AbsoluteFill
+            style={{
+              background:
+                'radial-gradient(circle at 50% 42%, rgba(245,158,11,0.14) 0%, rgba(6,11,24,0.62) 54%, rgba(3,6,14,0.92) 100%)',
+            }}
+          />
+          {/* Subtle Editorial Grid Accent */}
+          <AbsoluteFill
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+              opacity: 0.5,
+            }}
+          />
+
+          {/* Layer 2: Top Masthead & High-CTR Typography (y = 74..485) */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 74,
+              left: 48,
+              right: 48,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 12,
+              zIndex: 30,
+            }}
+          >
+            {/* Top Status Row */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '8px 20px',
+                  borderRadius: 999,
+                  backgroundColor: '#DC2626',
+                  color: '#FFFFFF',
+                  fontFamily: FONT_HEADING,
+                  fontSize: 23,
+                  fontWeight: 900,
+                  letterSpacing: '0.1em',
+                  boxShadow: '0 0 26px rgba(220, 38, 38, 0.72)',
+                }}
+              >
+                <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#FEF08A', display: 'inline-block' }} />
+                {thumb.badge || 'REAL NEWS'}
+              </div>
+              {thumb.newsSourceBadge && (
+                <div
+                  style={{
+                    padding: '8px 18px',
+                    borderRadius: 999,
+                    backgroundColor: 'rgba(15, 23, 42, 0.88)',
+                    border: '1.5px solid rgba(251, 191, 36, 0.55)',
+                    color: '#FDE68A',
+                    fontFamily: FONT_HEADING,
+                    fontSize: 22,
+                    fontWeight: 800,
+                  }}
+                >
+                  {thumb.newsSourceBadge}
+                </div>
+              )}
+            </div>
+
+            {thumb.kickerText && (
+              <div
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: 31,
+                  fontWeight: 800,
+                  color: '#7DD3FC',
+                  letterSpacing: '0.05em',
+                  textShadow: '0 4px 16px rgba(0,0,0,0.95)',
+                }}
+              >
+                {thumb.kickerText}
+              </div>
+            )}
+
+            <div
+              style={{
+                fontFamily: FONT_HEADING,
+                fontSize: 86,
+                fontWeight: 900,
+                lineHeight: 1.08,
+                textAlign: 'center',
+                textShadow: '0 10px 34px rgba(0,0,0,0.98)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 2,
+              }}
+            >
+              {renderHeadlineWithHighlight()}
+            </div>
+
+            {project.subtitle && (
+              <div
+                style={{
+                  maxWidth: 920,
+                  fontFamily: FONT_HEADING,
+                  fontSize: 27,
+                  fontWeight: 600,
+                  color: '#E2E8F0',
+                  textAlign: 'center',
+                  lineHeight: 1.3,
+                  textShadow: '0 4px 16px rgba(0,0,0,0.98)',
+                }}
+              >
+                {project.subtitle}
+              </div>
+            )}
+          </div>
+
+          {/* Layer 3: Centerpiece REAL NEWS Broadcast Photo + Tilted X-Post Card (y = 515..1030) */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 512,
+              left: 52,
+              right: 52,
+              height: 515,
+              zIndex: 25,
+            }}
+          >
+            <div
+              style={{
+                width: '100%',
+                height: 492,
+                borderRadius: 30,
+                overflow: 'hidden',
+                position: 'relative',
+                border: '3px solid rgba(251, 191, 36, 0.92)',
+                backgroundColor: '#050814',
+                boxShadow:
+                  '0 28px 70px rgba(0,0,0,0.88), 0 0 46px rgba(245, 158, 11, 0.36)',
+              }}
+            >
+              <Img
+                src={newsImgSrc}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: '50% 22%',
+                  filter: 'contrast(1.06) saturate(1.06)',
+                }}
+              />
+              {/* Bottom Readability Strip Inside News Frame */}
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  padding: '36px 26px 18px',
+                  background:
+                    'linear-gradient(180deg, transparent 0%, rgba(4,8,18,0.88) 55%, rgba(4,8,18,0.96) 100%)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 4,
+                  paddingRight: newsPostSrc ? 265 : 26,
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: FONT_HEADING,
+                    fontSize: 18,
+                    fontWeight: 900,
+                    color: '#FBBF24',
+                    letterSpacing: '0.12em',
+                  }}
+                >
+                  VERIFIED LIVE FOOTAGE
+                </span>
+                <span
+                  style={{
+                    fontFamily: FONT_HEADING,
+                    fontSize: 24,
+                    fontWeight: 800,
+                    color: '#FFFFFF',
+                    lineHeight: 1.24,
+                  }}
+                >
+                  {thumb.newsQuoteCaption || '“Conventional money may no longer be relevant in 10 years.”'}
+                </span>
+              </div>
+            </div>
+
+            {/* Tilted Real Social Post Card Floating on Bottom-Right Corner of News Frame */}
+            {newsPostSrc && (
+              <div
+                style={{
+                  position: 'absolute',
+                  right: -8,
+                  bottom: -14,
+                  width: 248,
+                  height: 326,
+                  borderRadius: 18,
+                  overflow: 'hidden',
+                  backgroundColor: '#FFFFFF',
+                  border: '3px solid #FFFFFF',
+                  boxShadow:
+                    '0 24px 52px rgba(0,0,0,0.9), 0 0 28px rgba(56, 189, 248, 0.45)',
+                  transform: 'rotate(4deg)',
+                }}
+              >
+                <Img
+                  src={newsPostSrc}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: '50% 0%',
+                  }}
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Layer 4: Fresh Anime Hosts Rising Cleanly Below Real News Frame */}
+          <AbsoluteFill style={{ zIndex: 20 }}>
+            {rival && (
+              <div
+                style={{
+                  position: 'absolute',
+                  right: -24,
+                  bottom: -95,
+                }}
+              >
+                <DramaActor2D
+                  actor={rival}
+                  acting={rivalPose}
+                  angle="three_quarter_left"
+                  action="lean_in"
+                  expression="smug"
+                  heldProp="none"
+                  animeFx="none"
+                  rimLightColor="#38BDF8"
+                  rimLightIntensity={0.95}
+                  setting={thumb.setting}
+                  actFrame={12}
+                  shotProgress={0.5}
+                  scale={1.4}
+                  dimFactor={0.96}
+                />
+              </div>
+            )}
+            <div
+              style={{
+                position: 'absolute',
+                left: rival ? -16 : '50%',
+                bottom: -95,
+                transform: rival ? 'none' : 'translateX(-50%)',
+              }}
+            >
+              <DramaActor2D
+                actor={hero}
+                acting={heroPose}
+                angle="three_quarter_right"
+                action="idle"
+                expression="neutral"
+                heldProp="none"
+                animeFx="none"
+                rimLightColor="#F59E0B"
+                rimLightIntensity={1.0}
+                setting={thumb.setting}
+                actFrame={10}
+                shotProgress={0.5}
+                scale={1.46}
+              />
+            </div>
+          </AbsoluteFill>
+
+          {/* Bottom Anchor Scrim & Channel Brand Signature */}
+          <div
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 195,
+              background:
+                'linear-gradient(180deg, transparent 0%, rgba(3,6,14,0.88) 70%, rgba(3,6,14,0.98) 100%)',
+              zIndex: 28,
+              display: 'flex',
+              alignItems: 'flex-end',
+              justifyContent: 'center',
+              paddingBottom: 38,
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 14,
+                padding: '9px 26px 9px 14px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(10, 16, 30, 0.92)',
+                border: '1.5px solid rgba(251, 191, 36, 0.6)',
+                boxShadow: '0 10px 28px rgba(0,0,0,0.75)',
+              }}
+            >
+              <Img
+                src={logoSrc}
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                  border: '1.5px solid rgba(251, 191, 36, 0.7)',
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: 28,
+                  fontWeight: 900,
+                  color: '#FDE68A',
+                }}
+              >
+                {channelName}
+              </span>
+              <span
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: 22,
+                  fontWeight: 700,
+                  color: '#94A3B8',
+                }}
+              >
+                {channelHandle}
+              </span>
+            </div>
+          </div>
+        </AbsoluteFill>
+      );
+    }
+
+    // 16:9 YouTube / Cinema Real-News × Anime Poster (1920 × 1080)
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#050914', overflow: 'hidden' }}>
+        {backdropSrc && (
+          <Img
+            src={backdropSrc}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transform: 'scale(1.06)',
+              filter: 'blur(3px) brightness(0.56) saturate(1.24)',
+            }}
+          />
+        )}
+        <AbsoluteFill
+          style={{
+            background:
+              'linear-gradient(95deg, rgba(3,7,16,0.92) 0%, rgba(3,7,16,0.78) 46%, rgba(3,7,16,0.28) 76%, rgba(3,7,16,0.62) 100%)',
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
+            backgroundSize: '60px 60px',
+            opacity: 0.45,
+          }}
+        />
+
+        {/* Left Column: Masthead, Giant 2-Tone Headline, Subtitle & Channel Stamp */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 68,
+            top: 64,
+            bottom: 58,
+            width: 900,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            zIndex: 30,
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '8px 20px',
+                  borderRadius: 999,
+                  backgroundColor: '#DC2626',
+                  color: '#FFFFFF',
+                  fontFamily: FONT_HEADING,
+                  fontSize: 22,
+                  fontWeight: 900,
+                  letterSpacing: '0.1em',
+                  boxShadow: '0 0 24px rgba(220, 38, 38, 0.72)',
+                }}
+              >
+                <span style={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#FEF08A', display: 'inline-block' }} />
+                {thumb.badge || 'REAL NEWS'}
+              </div>
+              {thumb.newsSourceBadge && (
+                <div
+                  style={{
+                    padding: '8px 18px',
+                    borderRadius: 999,
+                    backgroundColor: 'rgba(15, 23, 42, 0.88)',
+                    border: '1.5px solid rgba(251, 191, 36, 0.55)',
+                    color: '#FDE68A',
+                    fontFamily: FONT_HEADING,
+                    fontSize: 21,
+                    fontWeight: 800,
+                  }}
+                >
+                  {thumb.newsSourceBadge}
+                </div>
+              )}
+            </div>
+
+            {thumb.kickerText && (
+              <div
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: 31,
+                  fontWeight: 800,
+                  color: '#7DD3FC',
+                  letterSpacing: '0.04em',
+                  marginTop: 6,
+                }}
+              >
+                {thumb.kickerText}
+              </div>
+            )}
+
+            <div
+              style={{
+                fontFamily: FONT_HEADING,
+                fontSize: 72,
+                fontWeight: 900,
+                lineHeight: 1.1,
+                textShadow: '0 10px 32px rgba(0,0,0,0.98)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 6,
+              }}
+            >
+              {renderHeadlineWithHighlight()}
+            </div>
+
+            {project.subtitle && (
+              <div
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: 28,
+                  fontWeight: 600,
+                  color: '#E2E8F0',
+                  lineHeight: 1.36,
+                  maxWidth: 800,
+                }}
+              >
+                {project.subtitle}
+              </div>
+            )}
+          </div>
+
+          {/* Bottom-Left Quote & Channel Signature Bar */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {thumb.newsQuoteCaption && (
+              <div
+                style={{
+                  padding: '14px 22px',
+                  borderRadius: 18,
+                  backgroundColor: 'rgba(15, 23, 42, 0.88)',
+                  borderLeft: '6px solid #F59E0B',
+                  fontFamily: FONT_HEADING,
+                  fontSize: 24,
+                  fontWeight: 700,
+                  color: '#F8FAFC',
+                  maxWidth: 790,
+                }}
+              >
+                {thumb.newsQuoteCaption}
+              </div>
+            )}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <Img
+                src={logoSrc}
+                style={{
+                  width: 46,
+                  height: 46,
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                  border: '1.5px solid rgba(251, 191, 36, 0.7)',
+                }}
+              />
+              <span style={{ fontFamily: FONT_HEADING, fontSize: 28, fontWeight: 900, color: '#FDE68A' }}>
+                {channelName}
+              </span>
+              <span style={{ fontFamily: FONT_HEADING, fontSize: 22, fontWeight: 700, color: '#94A3B8' }}>
+                {channelHandle}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Top: Crisp Real News Photo Card + Tilted X Post Inset */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 58,
+            right: 64,
+            width: 860,
+            height: 470,
+            zIndex: 22,
+          }}
+        >
+          <div
+            style={{
+              width: '100%',
+              height: '100%',
+              borderRadius: 28,
+              overflow: 'hidden',
+              border: '3px solid rgba(251, 191, 36, 0.92)',
+              backgroundColor: '#050814',
+              boxShadow: '0 28px 72px rgba(0,0,0,0.88), 0 0 42px rgba(245,158,11,0.34)',
+              position: 'relative',
+            }}
+          >
+            <Img
+              src={newsImgSrc}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: '50% 22%',
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                top: 18,
+                left: 20,
+                padding: '6px 14px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(220,38,38,0.92)',
+                color: '#FFFFFF',
+                fontFamily: FONT_HEADING,
+                fontSize: 18,
+                fontWeight: 900,
+                letterSpacing: '0.1em',
+              }}
+            >
+              VERIFIED NEWS PHOTO
+            </div>
+          </div>
+
+          {newsPostSrc && (
+            <div
+              style={{
+                position: 'absolute',
+                left: -14,
+                bottom: -36,
+                width: 238,
+                height: 316,
+                borderRadius: 18,
+                overflow: 'hidden',
+                backgroundColor: '#FFFFFF',
+                border: '3px solid #FFFFFF',
+                boxShadow: '0 24px 50px rgba(0,0,0,0.9), 0 0 24px rgba(56,189,248,0.45)',
+                transform: 'rotate(-4deg)',
+              }}
+            >
+              <Img
+                src={newsPostSrc}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0%' }}
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Right Bottom: Fresh Anime Hosts Cleanly Framed Below/Beside News Card */}
+        <AbsoluteFill style={{ zIndex: 26 }}>
+          {rival && (
+            <div style={{ position: 'absolute', right: 32, bottom: -68 }}>
+              <DramaActor2D
+                actor={rival}
+                acting={rivalPose}
+                angle="three_quarter_left"
+                action="lean_in"
+                expression="smug"
+                heldProp="none"
+                animeFx="none"
+                rimLightColor="#38BDF8"
+                rimLightIntensity={0.95}
+                setting={thumb.setting}
+                actFrame={12}
+                shotProgress={0.5}
+                scale={1.06}
+                dimFactor={0.96}
+              />
+            </div>
+          )}
+          <div style={{ position: 'absolute', right: rival ? 320 : 120, bottom: -68 }}>
+            <DramaActor2D
+              actor={hero}
+              acting={heroPose}
+              angle="three_quarter_right"
+              action="idle"
+              expression="neutral"
+              heldProp="none"
+              animeFx="none"
+              rimLightColor="#F59E0B"
+              rimLightIntensity={1.0}
+              setting={thumb.setting}
+              actFrame={10}
+              shotProgress={0.5}
+              scale={1.1}
+            />
+          </div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
   if (posterPlate && posterPlate.trim().length > 0) {
     return (
       <AbsoluteFill style={{ backgroundColor: '#03050A', overflow: 'hidden' }}>

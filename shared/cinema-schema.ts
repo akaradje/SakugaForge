@@ -658,6 +658,14 @@ export const CinemaProjectSchema = z.object({
       imagePrompt: z.string().optional(),
       still16x9: z.string().optional(),
       still9x16: z.string().optional(),
+      // v10.0.1 Real-News Magazine Cover Fields
+      newsImagePath: z.string().optional(),
+      newsPostImagePath: z.string().optional(),
+      brollBackdropPath: z.string().optional(),
+      newsSourceBadge: z.string().optional(),
+      kickerText: z.string().optional(),
+      highlightPhrase: z.string().optional(),
+      newsQuoteCaption: z.string().optional(),
     })
     .optional(),
   actors: z.array(CinemaActorSchema).min(1),

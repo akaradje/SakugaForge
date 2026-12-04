@@ -22,8 +22,15 @@
   "episodeSummary": "จากคำพูดสดของ Elon Musk ในงาน Tesla Annual Shareholder Meeting (Tesla Live, 3 ธ.ค. 2026) ที่กลายเป็นไวรัลบน X (@cb_doge, 4 ธ.ค. 2026 ยอดวิว 1.6M): เงินตราแบบเดิมอาจหมดความหมายภายใน 10 ปี หาก AI และหุ่นยนต์ขยายเศรษฐกิจโลกขึ้น 1,000 เท่า ปริม (นักเศรษฐศาสตร์อนาคต) และ เรย์ (นักวิจัย AI) พาชมภาพข่าวจริงและภาพประกอบเฉพาะเนื้อหา วิเคราะห์เศรษฐศาสตร์ยุค Post-Scarcity, สกุลเงินพลังงาน/พลังประมวลผล และสิ่งที่หุ่นยนต์ไม่มีวันลอกเลียนแบบได้",
   "cliffhanger": "ปริมหันมาถามคนดู: คิดว่าอีก 10 ปีข้างหน้า เงินสดจะหายไปจริงเหมือนที่อีลอนว่า หรือยังต้องใช้เงินเหมือนเดิม?",
   "thumbnail": {
-    "headline": "อีก 10 ปี เงินอาจหมดความหมาย?! ผ่าคำพูด อีลอน มัสก์",
-    "badge": "REAL NEWS × AI",
+    "headline": "อีก 10 ปี เงินอาจหมดความหมาย?!",
+    "highlightPhrase": "เงินอาจหมดความหมาย?!",
+    "kickerText": "คำพูดสด อีลอน มัสก์ · โลกยุค AI 1,000 เท่า",
+    "badge": "REAL NEWS",
+    "newsSourceBadge": "TESLA LIVE 2026 · 1.6M วิว",
+    "newsQuoteCaption": "\"Conventional money may no longer be relevant in 10 years.\" — Elon Musk",
+    "newsImagePath": "cinema/knowledge-money-2036/news/elon_tesla_live_2026.jpg",
+    "newsPostImagePath": "cinema/knowledge-money-2036/news/cb_doge_post_full.jpg",
+    "brollBackdropPath": "cinema/knowledge-money-2036/broll/broll_gold_to_ai_16x9.jpg",
     "colorGradePreset": "sunset_nostalgia",
     "heroActorId": "prim_econ",
     "setting": "cafe_rain"

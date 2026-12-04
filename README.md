@@ -6,7 +6,7 @@
 
 สร้างละครสั้น 2D อนิเมะระดับสตูดิโอที่ **ตัวละครพูดขยับปาก-กะพริบตา-หัวเอียงแยกไหล่จริง**, แสงสีกลืนฉากระดับฟิล์มอนิเมะ, ตัดสลับมุมกล้องกลางประโยค และมาสเตอร์เสียง 5 แทร็กจาก **1 Audio-First Timeline** ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
 
-[![Version](https://img.shields.io/badge/Release-v10.0.0_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v10.0.0)
+[![Version](https://img.shields.io/badge/Release-v10.0.1_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v10.0.1)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Remotion](https://img.shields.io/badge/Remotion-4.0_24fps-0B84F3?style=for-the-badge)](https://www.remotion.dev/)
 [![Earshot](https://img.shields.io/badge/Audio-Leonxlnx%2Fearshot_5--Stem-10B981?style=for-the-badge)](https://github.com/Leonxlnx/earshot)
@@ -56,7 +56,8 @@
 | **Real News Visual Evidence Card (`news_evidence`)** | `shared/cinema-schema.ts`, `remotion/drama/DramaPropInserts.tsx`, `pipeline/cinema-renderer.ts` | นำ **ภาพจริงจากข่าว / สกรีนช็อตโพสต์ต้นทาง / ภาพบุคคลบนเวทีจริง** มาแสดงในวิดีโอด้วยกรอบ Broadcast ระดับข่าว พร้อมป้ายแหล่งข่าว/วันที่จริง, Ken Burns motion, ภาพ Inset คู่, ไฮไลต์คำพูดแบบ Sweep และ Host PIP Badge |
 | **Editorial Illustrated B-Roll Engine (`illustrated_broll`)** | `shared/cinema-schema.ts`, `remotion/drama/DramaPropInserts.tsx`, `pipeline/cinema-renderer.ts` | แสดง **ภาพประกอบเฉพาะเนื้อหา** สไตล์อนิเมะพร้อม Ken Burns, Floating Callout Chips และ Host PIP — ปรับเลย์เอาต์อัตโนมัติทั้ง **9:16 Cinema Frame ไม่ครอปขอบ** และ **16:9 Widescreen เต็มจอ** พ้น Safe Zone ลายน้ำและซับไตเติ้ล 100% + SHA-256 hash ระดับไฟล์ภาพ |
 | **Reusable Fresh-Cast Live2D v7 Rig Builder (`build_custom_v7_rig.py`)** | `scripts/build_custom_v7_rig.py`, `scripts/chroma_cutout.py`, `remotion/drama/v7RigManifest.ts` | เครื่องมือ CLI ถาวรสำหรับสร้างตัวละครใหม่พร้อมริก Live2D v7 (`--debug-grid` คาลิเบรตตา/ปาก, Laplace `mouth_clean.png`, `eye_strip.png`, merge เข้า `v7RigManifest.ts` โดยไม่กระทบริกเดิม) ประเดิมด้วยคู่ตัวละครใหม่ **ปริม (`prim_econ`)** & **เรย์ (`ray_futurist`)** |
-| **Permanent Anti-Repetition Variety SOP & Flagship Episode** | `AGENTS.md`, `pipeline/knowledge-engine.ts`, `pipeline/cinema-agents.ts`, `episodes/knowledge-musk-money-obsolete-2036.json` | บันทึกกฎ 4 เสาหลักความหลากหลาย (`news_evidence` + `illustrated_broll` + Fresh Cast Rotation + Anti-Repetition Matrix) เป็นขั้นตอนหลักของระบบ ประเดิมด้วยตอน *"อีก 10 ปี เงินอาจหมดความหมาย?!"* (Tesla Live 2026) โทน Daylight Loft สว่างสดใหม่ + เสียงใหม่ (`Aoede` × `Fenrir`) |
+| **Real-News × Anime Magazine Covers (`CinemaThumbnail`)** | `remotion/cinema/CinemaThumbnail.tsx`, `shared/cinema-schema.ts`, `pipeline/cinema-renderer.ts` | โหมดออกแบบปกข่าวระดับนิตยสารทั้ง **9:16 TikTok** และ **16:9 YouTube**: ผสานภาพจริงจากข่าว (`newsImagePath`), การ์ดโพสต์ต้นทาง (`newsPostImagePath`), ภาพ B-Roll พื้นหลัง, พาดหัวไฮไลต์ 2 สีตัดคำไทยปลอดภัย (`Intl.Segmenter('th')`), ตัวละครอนิเมะคู่โฮสต์ และตราช่องวงกลม |
+| **Permanent Anti-Repetition Variety SOP & Flagship Episode** | `AGENTS.md`, `pipeline/knowledge-engine.ts`, `pipeline/cinema-agents.ts`, `episodes/knowledge-musk-money-obsolete-2036.json` | บันทึกกฎ 4 เสาหลักความหลากหลาย (`news_evidence` + Real-News Magazine Cover + `illustrated_broll` + Fresh Cast Rotation + Anti-Repetition Matrix) เป็นขั้นตอนหลักของระบบ ประเดิมด้วยตอน *"อีก 10 ปี เงินอาจหมดความหมาย?!"* (Tesla Live 2026) โทน Daylight Loft สว่างสดใหม่ + เสียงใหม่ (`Aoede` × `Fenrir`) |
 
 ---
 

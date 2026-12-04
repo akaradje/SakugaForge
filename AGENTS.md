@@ -25,8 +25,9 @@
 
 ## 5. Mandatory Visual Diversity, Real News Evidence, Illustrated B-Roll & Fresh Cast SOP (กฎเหล็ก v10.0 ห้ามซ้ำจำเจ!)
 - **EVERY Knowledge / News Anime Episode produced in SakugaForge MUST follow these 4 permanent production pillars**:
-  1. **Real News Visual Evidence (`propInsert.type = "news_evidence"`)**:
+  1. **Real News Visual Evidence (`propInsert.type = "news_evidence"`) & Real-News Magazine Cover (`thumbnail.newsImagePath`)**:
      - เมื่อทำคลิปจากข่าวหรือเหตุการณ์จริง ต้องนำ **ภาพจริงจากข่าว** (เช่น สกรีนช็อตโพสต์ต้นทาง / ภาพคนหรือเหตุการณ์จริงที่ผู้ใช้แนบหรือจากแหล่งข่าว) มาแสดงในวิดีโออย่างน้อย **1–2 ช็อต** ผ่านโหมด `news_evidence` พร้อมระบุ `newsSource`, `newsDate` และไฮไลต์ `quoteText` อย่างชัดเจน
+     - **ปกวิดีโอ (`thumbnail_9x16.png` & `thumbnail_16x9.png`)** ของตอนข่าวทุกตอนต้องผสาน **ภาพจริงจากข่าว (`newsImagePath` + `newsPostImagePath`)** คู่กับภาพ B-Roll พื้นหลัง, ตัวละครอนิเมะ และพาดหัวไฮไลต์ 2 สีแบบ Magazine Cover เพื่อหยุดนิ้วสูงสุด!
   2. **Bespoke Content B-Roll Illustrations (`propInsert.type = "illustrated_broll"`)**:
      - ห้ามมีแค่ตัวละครยืนคุยสลับการ์ดข้อความ! ทุกตอนต้องสร้าง **ภาพประกอบเฉพาะเนื้อหา (Editorial Anime B-Roll)** อย่างน้อย **2–3 ภาพใหม่** ที่สื่อสารกลไก/อุปมาของเรื่องนั้นโดยตรง พร้อม `kenBurns` motion และ `calloutTags` / `showSpeakerPip`
   3. **Fresh Cast Rotation & New Live2D v7 Characters (`scripts/build_custom_v7_rig.py`)**:
