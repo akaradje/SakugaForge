@@ -3146,7 +3146,8 @@ function populateSettingsForm(s) {
   if (!s) return;
   $('setLlmProvider').value = s.defaultLlmProvider || 'gemini';
   $('setLlmModel').value = s.defaultLlmModel || '';
-  $('setFallbackModels').value = s.fallbackModelsCsv || 'gemini-2.5-flash,gemini-2.5-pro';
+  $('setFallbackModels').value =
+    s.fallbackModelsCsv || 'gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash-lite';
   if (s.defaultVoice) $('setDefaultVoice').value = s.defaultVoice;
   if (s.defaultDirectorStyle) $('setDefaultDirectorStyle').value = s.defaultDirectorStyle;
   $('setDefaultSecondaryStyle').value = s.defaultSecondaryStyle || '';

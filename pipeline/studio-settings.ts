@@ -9,7 +9,7 @@ export const StudioSettingsSchema = z.object({
     .enum(['gemini', 'deepseek', 'openai', 'ollama', 'custom'])
     .default('gemini'),
   defaultLlmModel: z.string().default(''),
-  fallbackModelsCsv: z.string().default('gemini-2.5-flash,gemini-2.5-pro'),
+  fallbackModelsCsv: z.string().default('gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash-lite'),
   defaultVoice: z.string().default('th-TH-NiwatNeural'),
   defaultDirectorStyle: DirectorStyleIdSchema.default('hybrid_viral_auteur'),
   defaultSecondaryStyle: z.union([DirectorStyleIdSchema, z.literal('')]).default(''),
@@ -38,7 +38,8 @@ export function loadStudioSettings(): StudioSettings {
   return StudioSettingsSchema.parse({
     defaultLlmProvider: (process.env.LLM_PROVIDER as LLMProviderName) || 'gemini',
     defaultLlmModel: process.env.LLM_MODEL || '',
-    fallbackModelsCsv: process.env.LLM_FALLBACK_MODELS || 'gemini-2.5-flash,gemini-2.5-pro',
+    fallbackModelsCsv:
+      process.env.LLM_FALLBACK_MODELS || 'gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash-lite',
     defaultVoice: process.env.TTS_VOICE || 'th-TH-NiwatNeural',
     defaultDirectorStyle: 'hybrid_viral_auteur' as DirectorStyleId,
   });

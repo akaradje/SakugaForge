@@ -56,7 +56,7 @@ async function main() {
 
   if (!concept && !scriptPath) {
     console.log(`
-AutoCartoon Full-Scale 2D Cinema Engine (5-Engine Audio-First Studio)
+SakugaForge Full-Scale 2D Cinema Engine (5-Engine Audio-First Studio)
 ---------------------------------------------------------------------
 Usage:
   npm run cinema -- --script episodes/cinema-demo.json --formats both
@@ -80,7 +80,7 @@ Options:
     process.exit(1);
   }
 
-  console.log('\n🎬 AutoCartoon Full-Scale 2D Cinema Engine (5-Engine Audio-First)');
+  console.log('\n🎬 SakugaForge Full-Scale 2D Cinema Engine (5-Engine Audio-First)');
   console.log(`   Formats: ${formats.join(' + ')} | FPS: ${fps} | Workers: ${concurrency}\n`);
 
   const startMs = Date.now();

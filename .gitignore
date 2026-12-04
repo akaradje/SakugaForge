@@ -8,6 +8,7 @@ public/cinema/*
 !public/cinema/office-family/
 !public/cinema/knowledge-pqc/
 public/cinema/knowledge-pqc/raw/
+!public/cinema/knowledge-spacex/
 public/assets/earshot_cache/
 episodes/raw-to-reality-*.json
 episodes/*-voice/

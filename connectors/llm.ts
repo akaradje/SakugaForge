@@ -33,7 +33,7 @@ const PROVIDER_PRESETS: Record<LLMProviderName, ProviderPreset> = {
   gemini: {
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
     defaultModel: 'gemini-4-hydrogen',
-    fallbackModels: ['gemini-2.5-flash', 'gemini-2.5-pro'],
+    fallbackModels: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite'],
     envKey: 'GEMINI_API_KEY',
     requiresKey: true,
   },
@@ -178,6 +178,7 @@ export class LLMAdapter {
           const res = await fetch(endpoint, {
             method: 'POST',
             headers,
+            signal: AbortSignal.timeout(90_000),
             body: JSON.stringify(body),
           });
 

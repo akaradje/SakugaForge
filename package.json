@@ -1,7 +1,7 @@
 {
   "name": "sakugaforge",
-  "version": "9.9.0",
-  "description": "SakugaForge v9.9 : Studio-Grade 2D Anime Short Drama & Knowledge Storytelling Engine (Gemini 3.8 Flash TTS Gender-Locked Multi-Cast, 3-Layer 2D-DCT Forensic Watermark Shield, Stage 0-R News Deep Researcher, Custom Live2D v7 Rigs, Anti-Slop Studio Web UI & Auto TikTok Upload Pack)",
+  "version": "9.9.1",
+  "description": "SakugaForge v9.9.1 : Studio-Grade 2D Anime Short Drama & Knowledge Storytelling Engine (Gemini 3.8 Flash TTS Gender-Locked Multi-Cast, Gemini 3.8/3.7/3.5 Live Fallback Chain, 3-Layer 2D-DCT Forensic Watermark Shield, Stage 0-R News Deep Researcher, Custom Live2D v7 Rigs, Anti-Slop Studio Web UI & Auto TikTok Upload Pack)",
   "private": true,
   "scripts": {
     "studio": "tsx dashboard/server.ts",

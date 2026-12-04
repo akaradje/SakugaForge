@@ -261,7 +261,7 @@ async function runGeminiSearchGrounding(
   }
 
   const candidateModels = Array.from(
-    new Set([llmConfig.model, 'gemini-2.5-flash', 'gemini-2.5-pro'])
+    new Set([llmConfig.model, 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite'])
   );
 
   const articleContext = fetchedArticles

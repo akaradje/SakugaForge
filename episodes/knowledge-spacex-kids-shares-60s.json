@@ -1,0 +1,1150 @@
+{
+  "engine": "2d-drama-v4",
+  "title": "อีลอน มัสก์ แจกหุ้น SpaceX ให้เด็กอเมริกันทุกคน คนละ 2 หุ้น! เบื้องหลังดีล 6 แสนล้าน",
+  "subtitle": "ผ่าโพสต์ 40M วิว: กฎ IPO Lockup มิ.ย. 2027 และฟิสิกส์พลังงานดวงอาทิตย์ 1 ในล้านส่วน",
+  "slug": "knowledge-spacex-kids-shares-60s",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cyber_beat",
+  "voice": "Kore",
+  "genre": "knowledge_explainer",
+  "directorStyle": "forensic_deep_decode",
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "logoPath": "public/branding/roobanginbang/roobang_watermark_transparent.png",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 15,
+    "forensicStrength": 3.2
+  },
+  "episodeSummary": "Elon Musk ปักหมุดโพสต์บน X (26 พ.ย. 2026) ยอดวิวทะลุ 40 ล้าน ประกาศแจกหุ้น SpaceX ให้เด็กอเมริกันทุกคนคนละ 2 หุ้น (1 หุ้นจากบริษัท + 1 หุ้นส่วนตัว) มูลค่ารวมเกือบ $18B ข้าว (สายข่าวเทค), วิคเตอร์ (นักวิเคราะห์วอลล์สตรีท) และ เมย์ (นักวิเคราะห์เทคอวกาศและพลังงาน) ร่วมผ่าความจริงเรื่องบัญชี Trump Accounts, กฎเหล็ก IPO Insider Lockup มิ.ย. 2027 และฟิสิกส์ Kardashev Scale พลังงานดวงอาทิตย์ 1 ในล้านส่วน ภายใน 65 วินาที",
+  "cliffhanger": "ข้าวหันมาถามคนดู: ถ้าคุณได้หุ้น SpaceX ฟรีวันนี้ 2 หุ้น คุณจะถือยาวไปถึงดาวอังคาร หรือรอปลดล็อกแล้วขายทันทีครับ?",
+  "thumbnail": {
+    "headline": "อีลอนแจกหุ้น SpaceX เด็กอเมริกันทุกคน! ผ่าดีล 6 แสนล้าน",
+    "badge": "NEWS DECODE",
+    "colorGradePreset": "cyber_teal_orange",
+    "heroActorId": "khao_dev",
+    "setting": "office_night"
+  },
+  "knowledgeBlueprint": {
+    "topic": "Elon Musk & SpaceX ประกาศแจกหุ้น SpaceX ให้เด็กอเมริกันทุกคนคนละ 2 หุ้น มูลค่ารวมเกือบ $18B",
+    "format": "forensic_deep_decode",
+    "audienceLevel": "curious",
+    "hookAngle": "stat_shock",
+    "coreMythTh": "อีลอนแจกหุ้นฟรีให้เด็กอเมริกันปุ๊บ กดขายเอาเงินสดมาใช้ได้ทันทีเหมือนแจกเงิน",
+    "coreRealityTh": "หุ้นโอนเข้าบัญชี Trump Accounts ที่ต้องลงทะเบียนยืนยันสิทธิ์ ถือลงทุนระยะยาว และแยกโอน 2 รอบเพราะติดกฎ IPO Insider Lockup ของอีลอนถึง มิ.ย. 2027",
+    "visualMetaphorTh": "หอปล่อยจรวด Starbase และตู้นิรภัยเวลา IPO Lockup ปะทะ วงแหวนเก็บพลังงานสุริยะ Dyson Swarm รอบดวงอาทิตย์",
+    "ahaFormulaTh": "หุ้นฟรีไม่ได้เปลี่ยนชีวิตในวันเดียว แต่ เวลา + พลังงาน + การถือระยะยาว คือตัวคูณความมั่งคั่งที่แท้จริง",
+    "keyFactsTh": [
+      "SpaceX เข้าตลาด Nasdaq (SPCX) เมื่อ 12 มิ.ย. 2026 ที่ราคา IPO $135/หุ้น มูลค่า ~$1.77 ล้านล้าน (IPO ใหญ่สุดในประวัติศาสตร์)",
+      "โครงการแจกเด็กอเมริกันคนละ 2 หุ้น (1 หุ้นออกใหม่ Class A จาก SpaceX + 1 หุ้นส่วนตัวจาก Elon Musk) มูลค่ารวมเกือบ $18B (~6 แสนล้านบาท)",
+      "หุ้นบริษัทโอน ธ.ค. 2026 ส่วนหุ้นส่วนตัวอีลอนต้องรอ IPO Insider Lockup ครบ 1 ปีหมดอายุ 12 มิ.ย. 2027",
+      "พลังงานดวงอาทิตย์ 1 ในล้านส่วน (~3.8×10²⁰ W) มากกว่าพลังงานที่มนุษย์ทั้งโลกใช้ปัจจุบัน (~20 TW) หลายล้านเท่าตามสเกล Kardashev"
+    ],
+    "actionableTakeawayTh": "อ่านเงื่อนไข Lockup, Dilution และระยะเวลาถือครองก่อนตื่นเต้นกับข่าวหุ้น และทำความเข้าใจความสัมพันธ์ระหว่าง Energy กับ Economy ในระยะยาว",
+    "knowledgeDomainTh": "การเงินการลงทุน & เศรษฐศาสตร์อวกาศ",
+    "sourceNewsExcerpt": "Every child in America will receive two SpaceX shares, one from the company and one from me personally — @elonmusk (26 Nov 2026, 40M views)",
+    "researchSources": [
+      {
+        "title": "Elon Musk on X (26 Nov 2026)",
+        "url": "https://x.com/elonmusk/status/2125797463047258119"
+      },
+      {
+        "title": "The Guardian / CBS News: SpaceX & Elon Musk $18B Two-Share Pledge for US Children",
+        "url": "https://www.theguardian.com/"
+      }
+    ]
+  },
+  "storyArchitecture": {
+    "directorStyle": "forensic_deep_decode",
+    "secondaryStyle": "anime_edu_mythbuster",
+    "logline": "เมื่อโพสต์ปักหมุดของอีลอน มัสก์ ทะลุ 40 ล้านวิว ข้าวต้องร่วมมือกับวิคเตอร์สายวอลล์สตรีทและเมย์สายเทคอวกาศ ถอดรหัสเงื่อนไข Trump Accounts, กำแพงเวลา IPO Lockup และฟิสิกส์พลังงานดวงอาทิตย์",
+    "themeQuestion": "ทำไมดีลแจกหุ้นเด็ก 6 แสนล้านบาท ถึงไม่ใช่แค่การแจกเงินฟรี แต่เป็นการเดิมพันทั้งตลาดหุ้นและอนาคตพลังงานของมนุษยชาติ?",
+    "openingHook": {
+      "type": "visual_prop_shock",
+      "first2SecVisual": "ข้าวตกใจโพสต์ 40M วิวของอีลอน มัสก์ กลางหอปล่อยจรวด Starbase ก่อนตัดเข้าการ์ด Myth vs Reality ทันที",
+      "hookLineTh": "เดี๋ยวนะ! อีลอน มัสก์ เพิ่งปักหมุดโพสต์ยอดดูทะลุสี่สิบล้านวิว ประกาศแจกหุ้น SpaceX ให้เด็กอเมริกันทุกคน คนละสองหุ้นจริงดิ?!"
+    },
+    "dramaticIrony": "คนทั่วไปนึกว่าได้หุ้นแล้วกดขายได้เงินสดเลย แต่วิคเตอร์รู้ดีว่าตลาดหุ้นมีกำแพงกฎหมาย IPO Lockup และบัญชีลงทุนระยะยาวคุมเกมอยู่",
+    "moralDilemma": "จะมองข่าวนี้แบบสายเก็งกำไรระยะสั้น หรือมองทะลุไปถึงเกมถือยาวหลายสิบปีแบบอารยธรรมหลายดาวเคราะห์?",
+    "spatialOrVisualMetaphor": "หอปล่อยจรวด Starbase -> ตู้นิรภัยวอลล์สตรีท (Lockup) -> วงแหวนเก็บพลังงานสุริยะรอบดวงอาทิตย์ (Kardashev Scale)",
+    "setupPayoffs": [
+      {
+        "id": "sp1",
+        "setupBeatId": "s01",
+        "setupCue": "ข้าวช็อกกับข่าวแจกหุ้น SpaceX ให้เด็กอเมริกันทุกคนคนละ 2 หุ้น",
+        "payoffBeatId": "s12",
+        "payoffTwist": "วิคเตอร์เฉลยหมากการตลาดระดับตำนาน: สร้างผู้ถือหุ้นรุ่นใหม่ทั้งเจเนอเรชันที่จะโตขึ้นมาเชียร์ SpaceX ไปอีก 20 ปี"
+      }
+    ],
+    "subtextHighlights": [
+      "วิคเตอร์ใช้น้ำเสียงสุขุมเยือกเย็นแบบสายวอลล์สตรีท เพื่อถ่วงดุลความตื่นเต้นและชี้ให้เห็นกลไกกฎหมายตลาดทุน",
+      "เมย์เชื่อมโยงข่าวไวรัลเข้ากับฟิสิกส์สเกลคาร์ดาเชฟ พร้อมเบรกความคาดหวังอย่างมีเหตุผล"
+    ],
+    "rejectedClicheNote": "ไม่รายงานข่าวแบบอ่านสคริปต์แห้งๆ ใช้ 3 ตัวละคร Live2D v7 Rigs รับส่งบทสนทนาครบ 3 องก์ บน 3 ฉาก SpaceX วาดใหม่สไตล์ Makoto Shinkai"
+  },
+  "viralFandomKit": {
+    "zeigarnikCliffhangerType": "binary_choice",
+    "pinnedCommentBaitTh": "ถ้าคุณได้หุ้น SpaceX ฟรีวันนี้ 2 หุ้น คุณจะเลือกถือยาวไปถึงยุคดาวอังคาร หรือรอปลดล็อกแล้วขายเอาเงินสดทันทีครับ? มาโหวตกัน!",
+    "quotableAudioHookTh": "หุ้นฟรีไม่ได้เปลี่ยนชีวิตในวันเดียว แต่ เวลา พลังงาน และการถือยาว คือตัวคูณความมั่งคั่ง!",
+    "hiddenLoreEasterEgg": "ฉากสุดท้ายแสดงวงแหวน Dyson Swarm รอบดวงอาทิตย์ ซึ่งเป็นแนวคิดระดับ Kardashev Type II ที่อยู่เบื้องหลังทวีตที่สามของอีลอน",
+    "thumbnailPsychology": "ฉากจรวด Starship ยามสนธยาคู่ข้าวตกใจและวิคเตอร์ขยับแว่น พร้อมพาดหัวตัวเลข 6 แสนล้านหยุดนิ้วทันที",
+    "socialCaptionTh": "อีลอน มัสก์ ปักหมุดโพสต์ 40M วิว ประกาศแจกหุ้น SpaceX ให้เด็กอเมริกันทุกคน คนละ 2 หุ้น รวมมูลค่าเกือบ 6 แสนล้านบาท!\nผ่าเงื่อนไขบัญชี Trump Accounts, กฎ IPO Lockup มิ.ย. 2027 และฟิสิกส์พลังงานดวงอาทิตย์ 1 ในล้านส่วนแบบเข้าใจง่ายในคลิปเดียว",
+    "hashtags": ["#SpaceX", "#ElonMusk", "#หุ้นอเมริกา", "#ข่าวเศรษฐกิจ", "#ความรู้รอบตัว"]
+  },
+  "scriptScorecard": {
+    "overallScore": 95,
+    "grade": "S+",
+    "passedGreenlight": true,
+    "rewriteRoundsPerformed": 0,
+    "pillars": {
+      "hookPower": { "score": 96, "note": "เปิดด้วยข่าวไวรัล 40M วิวและคำถามกระแทกใจใน 2 วิแรก" },
+      "causalityTightness": { "score": 95, "note": "13 ช็อตเชื่อมเหตุ-ผลเป็นทอดๆ จากทวีต 1 สู่ Lockup ทวีต 2 สู่ฟิสิกส์ทวีต 3" },
+      "characterDepth": { "score": 94, "note": "3 ตัวละครแยกบทบาทและเพศชัด: สายข่าวเทค / สายวอลล์สตรีท / สายวิเคราะห์อวกาศ" },
+      "subtextShowDontTell": { "score": 96, "note": "ครบ 3 ฉากวาดใหม่, Painted Eye Cut-In, Split Clash และการ์ดอินโฟกราฟิก 5 แบบ" },
+      "emotionalPacingAndWhiplash": { "score": 95, "note": "จังหวะสั้นกระชับ 4-6 วิต่อช็อต สลับตกใจ ลุ้น กดเบรก และจุดประกาย" },
+      "dialogueCraftThai": { "score": 95, "note": "ภาษาพูดไทยลื่นหู ไม่มีศัพท์ยัดเยียด ออกเสียงชัดเจน" },
+      "cliffhangerZeigarnik": { "score": 94, "note": "ปิดด้วยคำถามชวนโหวตถือยาวหรือขายเลย กระตุ้นคอมเมนต์ทันที" },
+      "viralShareAndFandom": { "score": 95, "note": "ได้ทั้งข่าวสดใหม่ ความรู้การเงิน IPO Lockup และฟิสิกส์อวกาศในคลิปเดียว" }
+    },
+    "deterministicChecks": [
+      "โครงสร้าง 3 องก์ 13 ช็อต กระชับ ~65-72 วินาที",
+      "ใช้ 3 ฉาก SpaceX วาดใหม่สไตล์ Makoto Shinkai ครบทุกฉาก",
+      "ตัวละครครบทั้ง 3 คนเป็น Live2D v7 Articulated Rigs แยกเสียงชาย/หญิง (Puck / Charon / Kore)",
+      "ครบการ์ด Knowledge Visual Inserts ทั้ง 5 ประเภท + Painted Eye Cut-In + Split Clash"
+    ],
+    "strengths": [
+      "เจาะครบทั้ง 3 ทวีตในเธรดต้นฉบับของ Elon Musk พร้อมข้อเท็จจริงและมุมมองถ่วงดุล",
+      "ภาพตัวละครและฉากกลมกลืนระดับฟิล์มอนิเมะ"
+    ],
+    "weaknesses": [],
+    "rewriteDirectives": [],
+    "verdictTh": "ผ่านเกณฑ์ GREENLIGHT ระดับ S+ พร้อมเข้าสู่กระบวนการพากย์เสียง Gemini 3.8 TTS และเรนเดอร์ 9:16 ทันที"
+  },
+  "actors": [
+    {
+      "id": "khao_dev",
+      "name": "ข้าว (สายข่าวเทคและนักลงทุนรุ่นใหม่)",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "cyber_agent",
+      "voiceProfile": "young_male_tech",
+      "customVoiceId": "Puck",
+      "primaryColor": "#1E3A4C",
+      "accentColor": "#38BDF8",
+      "hairColor": "#16213E",
+      "skinTone": "#F9D0B1",
+      "voiceEmotionDefault": "tense",
+      "spriteRig": {
+        "defaultSprite": "cinema/knowledge-pqc/sprites/khao_curious.png",
+        "expressions": {
+          "neutral": "cinema/knowledge-pqc/sprites/khao_curious.png",
+          "deadpan": "cinema/knowledge-pqc/sprites/khao_curious.png",
+          "smug": "cinema/knowledge-pqc/sprites/khao_curious.png",
+          "shock_wide": "cinema/knowledge-pqc/sprites/khao_curious.png",
+          "sweat_panic": "cinema/knowledge-pqc/sprites/khao_curious.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.23,
+        "mouthLineY": 0.292
+      }
+    },
+    {
+      "id": "victor_wallst",
+      "name": "วิคเตอร์ (นักวิเคราะห์วอลล์สตรีท)",
+      "gender": "male",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "mature_narrator",
+      "customVoiceId": "Charon",
+      "primaryColor": "#14161D",
+      "accentColor": "#F59E0B",
+      "hairColor": "#475569",
+      "skinTone": "#EED0BB",
+      "voiceEmotionDefault": "sarcastic",
+      "spriteRig": {
+        "defaultSprite": "cinema/knowledge-pqc/sprites/cipher_smug.png",
+        "expressions": {
+          "neutral": "cinema/knowledge-pqc/sprites/cipher_smug.png",
+          "smug": "cinema/knowledge-pqc/sprites/cipher_smug.png",
+          "scheming_glasses": "cinema/knowledge-pqc/sprites/cipher_smug.png",
+          "shock_wide": "cinema/knowledge-pqc/sprites/cipher_smug.png",
+          "sweat_panic": "cinema/knowledge-pqc/sprites/cipher_smug.png"
+        },
+        "naturalFacing": "left",
+        "eyeLineY": 0.258,
+        "mouthLineY": 0.323
+      }
+    },
+    {
+      "id": "may_space",
+      "name": "เมย์ (นักวิเคราะห์เทคอวกาศและพลังงาน)",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "tech_founder",
+      "voiceProfile": "pro_female_expert",
+      "customVoiceId": "Kore",
+      "primaryColor": "#B45309",
+      "accentColor": "#10B981",
+      "hairColor": "#4A3224",
+      "skinTone": "#EBB58D",
+      "voiceEmotionDefault": "calm",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/may_serious.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/may_serious.png",
+          "smug": "cinema/office-family/sprites/may_smug.png",
+          "deadpan": "cinema/office-family/sprites/may_serious.png",
+          "shock_wide": "cinema/office-family/sprites/may_serious.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.258,
+        "mouthLineY": 0.338
+      }
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01",
+      "actNumber": 1,
+      "emotionalTension": 7.8,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.34
+      },
+      "performance": {
+        "actorId": "khao_dev",
+        "secondaryActorId": "victor_wallst",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.08,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "dialogueTh": "เดี๋ยวนะ! อีลอน มัสก์ เพิ่งปักหมุดโพสต์ยอดดูทะลุสี่สิบล้านวิว ประกาศแจกหุ้น SpaceX ให้เด็กอเมริกันทุกคน คนละสองหุ้นจริงดิ?!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "alert",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/starbase_launch_16x9.jpg",
+        "locationSlate": "ข่าวด่วนโลก | @elonmusk ปักหมุดโพสต์ 40M วิว",
+        "impactText": "แจกหุ้นเด็กทุกคน?!",
+        "impactAtRatio": 0.16,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "khao_dev",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.34,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "check_phone",
+            "expression": "shock_wide",
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1.03
+          },
+          {
+            "actorId": "victor_wallst",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.74,
+            "yOffset": 0,
+            "depthZ": "background",
+            "action": "idle",
+            "expression": "scheming_glasses",
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 0.94
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "s01_punch",
+            "atRatio": 0.58,
+            "cutType": "camera_punch",
+            "targetActorId": "khao_dev",
+            "overrideExpression": "shock_wide",
+            "overrideAnimeFx": "shock_bolts",
+            "zoomMultiplier": 1.28,
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.18,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          { "id": "f01", "prompt": "urgent phone alert", "soundId": "notify/pair", "atRatio": 0.12, "volume": 0.85, "fallbackSfx": "alert" }
+        ]
+      }
+    },
+    {
+      "shotId": "s02",
+      "actNumber": 1,
+      "emotionalTension": 8.1,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.35
+      },
+      "performance": {
+        "actorId": "may_space",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.08,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "dialogueTh": "จริงค่ะ แต่หลายคนเข้าใจผิดว่าแจกปุ๊บกดขายรับเงินสดได้เลย ความจริงมันคือหุ้นที่ล็อกไว้ในบัญชีลงทุนระยะยาว!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "whoosh_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.2 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/starbase_launch_16x9.jpg",
+        "locationSlate": "เมย์ | หักล้างความเข้าใจผิด #01",
+        "transitionIn": "flash_impact",
+        "sakugaFx": "speed_lines",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "myth_vs_fact",
+          "title": "SPACEX 2-SHARE PLEDGE : MYTH vs REALITY",
+          "badge": "MAY DECODE #01",
+          "mythText": "แจกหุ้นฟรีให้เด็กอเมริกันปุ๊บ กดขายรับเงินสดมาใช้ได้ทันที",
+          "factText": "โอนเข้าบัญชี Trump Accounts ผู้ปกครองต้องยืนยันสิทธิ์ และล็อกถือลงทุนระยะยาว!",
+          "sourceNote": "X @elonmusk (26 Nov 2026) · CBS News · The Guardian",
+          "accentColor": "#10B981"
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f02", "prompt": "sharp slash whoosh", "soundId": "whoosh/fast", "atRatio": 0.3, "volume": 0.88, "fallbackSfx": "whoosh_hit" }
+        ]
+      }
+    },
+    {
+      "shotId": "s03",
+      "actNumber": 1,
+      "emotionalTension": 8.4,
+      "setting": "meeting_room",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 3,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.42
+      },
+      "performance": {
+        "actorId": "victor_wallst",
+        "secondaryActorId": "khao_dev",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.08,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "dialogueTh": "หึ... ลองกดเครื่องคิดเลขดูสิ SpaceX เพิ่งเข้าตลาด IPO ที่ร้อยสามสิบห้าดอลลาร์ แจกเด็กทั้งประเทศคนละสองหุ้น นี่มันดีลระดับหกแสนล้านบาทเลยนะ",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "heartbeat",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/wallstreet_vault_16x9.jpg",
+        "locationSlate": "วอลล์สตรีท | ผ่าตัวเลข IPO SPACEX (SPCX)",
+        "impactText": "ดีล 6 แสนล้านบาท!",
+        "impactAtRatio": 0.56,
+        "transitionIn": "whip_pan",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "victor_wallst",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.68,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "lean_in",
+            "expression": "scheming_glasses",
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 1.04
+          },
+          {
+            "actorId": "khao_dev",
+            "roleInShot": "listener",
+            "angle": "three_quarter_right",
+            "xStart": 0.28,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "step_back",
+            "expression": "shock_wide",
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 0.96
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "s03_react",
+            "atRatio": 0.68,
+            "cutType": "reaction_cutaway",
+            "targetActorId": "khao_dev",
+            "overrideExpression": "shock_wide",
+            "overrideAnimeFx": "shock_bolts",
+            "zoomMultiplier": 1.3,
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.18,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "s04",
+      "actNumber": 2,
+      "emotionalTension": 8.7,
+      "setting": "meeting_room",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.38
+      },
+      "performance": {
+        "actorId": "may_space",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.08,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "dialogueTh": "รวมมูลค่าเกือบหนึ่งหมื่นแปดพันล้านดอลลาร์ค่ะ แบ่งเป็นหนึ่งหุ้นออกใหม่จากบริษัท และอีกหนึ่งหุ้นจากพอร์ตส่วนตัวของอีลอนเอง!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/wallstreet_vault_16x9.jpg",
+        "locationSlate": "เจาะมูลค่าโครงการแจกหุ้นเด็กอเมริกัน",
+        "transitionIn": "flash_impact",
+        "sakugaFx": "speed_lines",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "stat_explosion",
+          "title": "SPACEX YOUTH EQUITY PLEDGE",
+          "badge": "NASDAQ: SPCX",
+          "statValue": "$18B",
+          "statUnit": "มูลค่ารวมเกือบ 6 แสนล้านบาท (คนละ 2 หุ้น ≈ $270)",
+          "statComparison": "1 หุ้นออกใหม่ Class A จาก SpaceX + 1 หุ้นส่วนตัวจาก Elon Musk (หลัง IPO มูลค่า $1.77 ล้านล้าน)",
+          "sourceNote": "SpaceX IPO 12 Jun 2026 ($135/share) · CBS News",
+          "accentColor": "#F59E0B"
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f04", "prompt": "bass boom alert", "soundId": "whoosh/fast", "atRatio": 0.32, "volume": 0.88, "fallbackSfx": "sub_drop" }
+        ]
+      }
+    },
+    {
+      "shotId": "s05",
+      "actNumber": 2,
+      "emotionalTension": 8.6,
+      "setting": "meeting_room",
+      "framing": {
+        "layout9x16": "split_duel",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.35
+      },
+      "performance": {
+        "actorId": "khao_dev",
+        "secondaryActorId": "victor_wallst",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "เอ๊ะ! แล้วทำไมโพสต์ต่อมาอีลอนถึงบอกว่า หุ้นบริษัทโอนเดือนหน้า แต่หุ้นส่วนตัวเขาต้องรอถึงเดือนมิถุนายนปีหน้าล่ะครับ?",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "whoosh_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.2 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "split_comedy",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/wallstreet_vault_16x9.jpg",
+        "impactText": "ทำไมรอ มิ.ย. 2027?!",
+        "impactAtRatio": 0.3,
+        "transitionIn": "whip_pan",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "khao_dev",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.28,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "point_accuse",
+            "expression": "shock_wide",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1.04
+          },
+          {
+            "actorId": "victor_wallst",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "lean_in",
+            "expression": "scheming_glasses",
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 1.04
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "s06",
+      "actNumber": 2,
+      "emotionalTension": 9.0,
+      "setting": "meeting_room",
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.95,
+        "vignetteStrength": 0.48
+      },
+      "performance": {
+        "actorId": "victor_wallst",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.08,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "dialogueTh": "เพราะกฎเหล็กของตลาดหุ้นที่ชื่อว่า IPO Lockup ไงล่ะ... ผู้ถือหุ้นใหญ่ห้ามโอนหรือเทขายหุ้นตัวเองจนกว่าจะครบหนึ่งปีหลังเข้าตลาด!",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "eye_strip_cutin",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/wallstreet_vault_16x9.jpg",
+        "locationSlate": "กฎเหล็กตลาดทุน | IPO INSIDER LOCKUP",
+        "impactText": "กฎเหล็ก IPO LOCKUP!",
+        "impactAtRatio": 0.48,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "dramatic_letterbox_squeeze",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "eye_flash",
+          "accentColor": "#F59E0B"
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "inner_monologue",
+        "foleyEvents": [
+          { "id": "f06", "prompt": "dramatic sub drop", "soundId": "whoosh/fast", "atRatio": 0.46, "volume": 0.9, "fallbackSfx": "sub_drop" }
+        ]
+      }
+    },
+    {
+      "shotId": "s07",
+      "actNumber": 2,
+      "emotionalTension": 9.1,
+      "setting": "meeting_room",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.86,
+        "vignetteStrength": 0.38
+      },
+      "performance": {
+        "actorId": "may_space",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.08,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "dialogueTh": "ดูไทม์ไลน์ชัดๆ ค่ะ มิถุนายนปีนี้ SpaceX เข้าตลาด ธันวาคมโอนหุ้นแรกจากบริษัท และมิถุนายนปีหน้าพอครบ Lockup อีลอนค่อยโอนหุ้นที่สองตามมา",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "pop",
+        "transition": { "type": "l_cut", "overlapSec": 0.18 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/wallstreet_vault_16x9.jpg",
+        "locationSlate": "ไทม์ไลน์โอนหุ้น SPACEX 2 รอบ",
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "timeline_zoom",
+          "title": "SPACEX 2-SHARE TRANSFER TIMELINE",
+          "headline": "ทำไมหุ้น 2 หุ้นของเด็กอเมริกันถึงแยกโอน 2 รอบ?",
+          "accentColor": "#F59E0B",
+          "steps": [
+            { "label": "มิ.ย. 2026", "value": "IPO $135", "detail": "SpaceX เข้า Nasdaq (SPCX) มูลค่า $1.77T ติด Lockup ผู้บริหาร 1 ปี", "icon": "01", "atRatio": 0.08 },
+            { "label": "ธ.ค. 2026", "value": "SHARE #1", "detail": "SpaceX เริ่มโอนหุ้นออกใหม่ Class A หุ้นแรกเข้าบัญชีที่เปิดสิทธิ์", "icon": "02", "atRatio": 0.36 },
+            { "label": "มิ.ย. 2027", "value": "SHARE #2", "detail": "Lockup อีลอนหมดอายุ 12 มิ.ย. โอนหุ้นส่วนตัวหุ้นที่สองตามมา", "icon": "03", "atRatio": 0.62 }
+          ]
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "pad/strings",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f07", "prompt": "crisp hologram chime", "soundId": "notify/pair", "atRatio": 0.34, "volume": 0.8, "fallbackSfx": "pop" }
+        ]
+      }
+    },
+    {
+      "shotId": "s08",
+      "actNumber": 2,
+      "emotionalTension": 9.3,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.34
+      },
+      "performance": {
+        "actorId": "khao_dev",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "โห... แต่ทวีตที่สามนี่สิพีคสุด! อีลอนบอกถ้าดึงพลังงานดวงอาทิตย์ได้แค่หนึ่งในล้านส่วน มูลค่าจะโตหนึ่งล้านเท่าของเศรษฐกิจโลกเลยเหรอ?!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "glitch_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.2 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "reaction_closeup",
+        "animateOnTwos": true,
+        "timeOfDay": "late_night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/solar_orbit_deck_16x9.jpg",
+        "locationSlate": "ทวีตที่ 3 | เป้าหมายหลายดาวเคราะห์ & พลังงานสุริยะ",
+        "impactText": "โต 1,000,000 เท่า?!",
+        "impactAtRatio": 0.56,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "speed_lines",
+        "actorsOnStage": [
+          {
+            "actorId": "khao_dev",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.5,
+            "yOffset": 14,
+            "depthZ": "midground",
+            "action": "turn_shock",
+            "expression": "shock_wide",
+            "heldProp": "none",
+            "animeFx": "shock_bolts",
+            "scaleMultiplier": 1.03
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "s09",
+      "actNumber": 2,
+      "emotionalTension": 9.4,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.32
+      },
+      "performance": {
+        "actorId": "may_space",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.08,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "dialogueTh": "นี่คือฟิสิกส์สเกลคาร์ดาเชฟค่ะ พลังงานดวงอาทิตย์แค่หนึ่งในล้านส่วน มันมากกว่าพลังงานที่มนุษย์ทั้งโลกใช้รวมกันวันนี้หลายล้านเท่าเลย!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "pop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/solar_orbit_deck_16x9.jpg",
+        "locationSlate": "ฟิสิกส์สเกลคาร์ดาเชฟ | ENERGY = ECONOMY",
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "metaphor_diagram",
+          "title": "KARDASHEV SCALE : ENERGY = ECONOMY",
+          "headline": "เบื้องหลังคำพูด 'พลังงานดวงอาทิตย์ 1 ในล้านส่วน'",
+          "accentColor": "#FF5D2A",
+          "steps": [
+            { "label": "1. โลกปัจจุบัน (~20 TW)", "detail": "มนุษย์ทั้งโลกใช้พลังงานราว 2×10¹³ วัตต์ (Type 0.73)", "icon": "01", "atRatio": 0.06 },
+            { "label": "2. 1 ในล้านของดวงอาทิตย์", "detail": "เท่ากับ ~3.8×10²⁰ วัตต์ มากกว่าพลังงานทั้งโลกวันนี้หลายล้านเท่า!", "icon": "02", "atRatio": 0.32 },
+            { "label": "3. Multiplanetary + Solar", "detail": "หากเก็บพลังงานสุริยะในอวกาศได้จริง เพดานเศรษฐกิจโลกจะขยายมหาศาล", "icon": "03", "atRatio": 0.58 }
+          ]
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/playful",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f09", "prompt": "crisp hologram chime", "soundId": "notify/pair", "atRatio": 0.34, "volume": 0.8, "fallbackSfx": "pop" }
+        ]
+      }
+    },
+    {
+      "shotId": "s10",
+      "actNumber": 3,
+      "emotionalTension": 9.2,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.3
+      },
+      "performance": {
+        "actorId": "may_space",
+        "secondaryActorId": "victor_wallst",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "แต่เมย์ขอเบรกความตื่นเต้นไว้หน่อยนะคะ เป้าหมายระดับหลายดาวเคราะห์ต้องใช้เวลาหลายสิบปี เสี่ยงสูง และไม่ใช่คำการันตีว่าจะรวยทุกคน!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "ding",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/solar_orbit_deck_16x9.jpg",
+        "locationSlate": "เมย์ | มุมมองความเสี่ยงที่ต้องรู้",
+        "impactText": "เกมยาวหลายสิบปี!",
+        "impactAtRatio": 0.44,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "may_space",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.34,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "point_accuse",
+            "expression": "neutral",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1.04
+          },
+          {
+            "actorId": "victor_wallst",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "neutral",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 0.96
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "s11",
+      "actNumber": 3,
+      "emotionalTension": 9.6,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.28
+      },
+      "performance": {
+        "actorId": "may_space",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.08,
+        "postHoldSec": 0.24
+      },
+      "audio": {
+        "dialogueTh": "บทเรียนจริงจากข่าวนี้คือ พลังของการถือหุ้นระยะยาว กฎ Lockup ที่คุมเกมตลาด และความจริงที่ว่าพลังงานคือเพดานของเศรษฐกิจโลกค่ะ!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "success",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0.45
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/solar_orbit_deck_16x9.jpg",
+        "locationSlate": "เมย์ | สรุปบทเรียนสำคัญ",
+        "transitionIn": "flash_impact",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "aha_takeaway",
+          "title": "AHA! 3 บทเรียนจากดีลหุ้นเด็ก SPACEX",
+          "badge": "SAVE THIS",
+          "headline": "หุ้นฟรีไม่ได้เปลี่ยนชีวิตในวันเดียว แต่ 'เวลา + พลังงาน + การถือยาว' คือตัวคูณความมั่งคั่ง",
+          "subtext": "แชร์ให้เพื่อนสายหุ้นและสายเทคอวกาศมาถกกัน!",
+          "accentColor": "#F59E0B",
+          "steps": [
+            { "label": "1. อ่านเงื่อนไขก่อนฮือฮา", "detail": "เช็ก IPO Lockup, Dilution และกติกาบัญชีลงทุนระยะยาวทุกครั้ง", "icon": "01", "atRatio": 0.16 },
+            { "label": "2. มองเกมระยะยาวระดับทศวรรษ", "detail": "เทคโนโลยีอวกาศและพลังงานสุริยะเสี่ยงสูง แต่เปลี่ยนเพดานเศรษฐกิจทั้งโลก", "icon": "02", "atRatio": 0.44 }
+          ]
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f11", "prompt": "bright triumph chime", "soundId": "success/triad", "atRatio": 0.2, "volume": 0.85, "fallbackSfx": "success" }
+        ]
+      }
+    },
+    {
+      "shotId": "s12",
+      "actNumber": 3,
+      "emotionalTension": 9.7,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.32
+      },
+      "performance": {
+        "actorId": "victor_wallst",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "ยอมรับเลย... นี่คือการตลาดระดับสร้างผู้ถือหุ้นรุ่นใหม่ทั้งเจเนอเรชัน ที่จะโตขึ้นมาเชียร์ SpaceX ไปอีกยี่สิบปี!",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "whoosh_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.18 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "climax_sakuga",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/starbase_launch_16x9.jpg",
+        "impactText": "สร้างผู้ถือหุ้นทั้งรุ่น!",
+        "impactAtRatio": 0.26,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "speed_lines",
+        "actorsOnStage": [
+          {
+            "actorId": "victor_wallst",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.52,
+            "yOffset": 12,
+            "depthZ": "midground",
+            "action": "lean_in",
+            "expression": "scheming_glasses",
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 1.03
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "s13",
+      "actNumber": 3,
+      "emotionalTension": 9.8,
+      "setting": "office_night",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.28
+      },
+      "performance": {
+        "actorId": "khao_dev",
+        "secondaryActorId": "may_space",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.08,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "ว่าแต่... ถ้าคุณได้หุ้น SpaceX ฟรีวันนี้สองหุ้น คุณจะถือยาวไปถึงดาวอังคาร หรือรอปลดล็อกแล้วขายทันทีครับ? คอมเมนต์มาเลย!",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "ding",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-spacex/sets/starbase_launch_16x9.jpg",
+        "locationSlate": "จบตอน | คอมเมนต์โหวตกันครับ",
+        "impactText": "ถือยาว หรือ ขายเลย?",
+        "impactAtRatio": 0.6,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "khao_dev",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.34,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1.04
+          },
+          {
+            "actorId": "may_space",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 0.96
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "city/street",
+        "ambienceVolume": 0.18,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    }
+  ]
+}

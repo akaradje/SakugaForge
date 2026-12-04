@@ -548,10 +548,28 @@ export async function renderCinemaProject(
 
   // Auto-generate ready-to-paste TikTok Upload Pack (Description + Hashtags + Pinned Comment) alongside final_9x16.mp4
   const kit = project.viralFandomKit;
-  const tags =
+  const rawHashtags =
     kit?.hashtags && kit.hashtags.length > 0
-      ? kit.hashtags.slice(0, 6).join(' ')
-      : '#รู้บ้างอินบ้าง #ความรู้รอบตัว #อนิเมะเล่าเรื่อง #ข่าวเทคโนโลยี';
+      ? kit.hashtags
+      : ['#รู้บ้างอินบ้าง', '#ความรู้รอบตัว', '#อนิเมะเล่าเรื่อง', '#ข่าวเทคโนโลยี'];
+  const seenTag = new Set<string>();
+  const dedupedTags: string[] = [];
+  for (const rawTag of [...rawHashtags, '#รู้บ้างอินบ้าง']) {
+    const clean = String(rawTag || '').trim();
+    if (!clean) continue;
+    const normalized = clean.startsWith('#') ? clean : `#${clean}`;
+    const key = normalized.toLowerCase();
+    if (seenTag.has(key)) continue;
+    seenTag.add(key);
+    dedupedTags.push(normalized);
+  }
+  // Keep 5-6 concise hashtags while ensuring #รู้บ้างอินบ้าง is always included once
+  const brandTag = '#รู้บ้างอินบ้าง';
+  const finalTags =
+    dedupedTags.length <= 6
+      ? dedupedTags
+      : [...dedupedTags.filter((t) => t !== brandTag).slice(0, 5), brandTag];
+  const tagsLine = finalTags.join(' ');
   const shortDesc =
     kit?.socialCaptionTh?.trim() ||
     `${project.title}${project.subtitle ? ` | ${project.subtitle}` : ''}`;
@@ -562,10 +580,16 @@ export async function renderCinemaProject(
     `=== TikTok Upload Pack : ${project.title} ===`,
     `Video (9:16): ${outputs['9:16']?.videoPath || primaryVideoPath}`,
     `Cover (9:16): ${outputs['9:16']?.thumbnailPath || primaryThumbnailPath}`,
+    ...(outputs['16:9']
+      ? [
+          `Video (16:9): ${outputs['16:9'].videoPath}`,
+          `Cover (16:9): ${outputs['16:9'].thumbnailPath}`,
+        ]
+      : []),
     '',
     '--- DESCRIPTION (ก๊อปวางช่อง Description บน TikTok) ---',
     `${shortDesc}`,
-    `${tags} #รู้บ้างอินบ้าง`,
+    tagsLine,
     '',
     '--- PINNED COMMENT (ปักหมุดหลังโพสต์) ---',
     pinnedComment,

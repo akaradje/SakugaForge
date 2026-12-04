@@ -13,7 +13,7 @@ import {
   resolveLLMConfig,
   type LLMProviderName,
 } from '../connectors/llm';
-import { THAI_VOICE_OPTIONS } from '../connectors/tts';
+import { resolvePythonExecutable, THAI_VOICE_OPTIONS } from '../connectors/tts';
 import {
   generateCinemaProjectWithAgents,
   punchUpCinemaProjectEndToEnd,
@@ -255,7 +255,11 @@ async function checkPythonStack() {
   let earshotOk = false;
   let pythonVersion = 'ไม่พบ Python';
 
-  for (const bin of ['python', 'python3', 'py']) {
+  const pythonCandidates = Array.from(
+    new Set([resolvePythonExecutable(), 'python', 'python3', 'py'].filter(Boolean))
+  );
+
+  for (const bin of pythonCandidates) {
     try {
       const { stdout } = await execFileAsync(
         bin,
