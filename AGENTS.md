@@ -22,3 +22,19 @@
   2. **Pinned Comment** (คำถามเปิดประเด็นชวนคนดูคอมเมนต์)
   3. **Cover File (`thumbnail_9x16.png`)** และไฟล์ `output/<slug>/tiktok_upload_pack.txt` ที่บันทึกคู่กับวิดีโอเสมอ
 - Default channel identity for 3-layer video watermarking (`scripts/forensic_watermark.py`): **`รู้บ้าง อินบ้าง`** (`@roobanginbang`).
+
+## 5. Mandatory Visual Diversity, Real News Evidence, Illustrated B-Roll & Fresh Cast SOP (กฎเหล็ก v10.0 ห้ามซ้ำจำเจ!)
+- **EVERY Knowledge / News Anime Episode produced in SakugaForge MUST follow these 4 permanent production pillars**:
+  1. **Real News Visual Evidence (`propInsert.type = "news_evidence"`)**:
+     - เมื่อทำคลิปจากข่าวหรือเหตุการณ์จริง ต้องนำ **ภาพจริงจากข่าว** (เช่น สกรีนช็อตโพสต์ต้นทาง / ภาพคนหรือเหตุการณ์จริงที่ผู้ใช้แนบหรือจากแหล่งข่าว) มาแสดงในวิดีโออย่างน้อย **1–2 ช็อต** ผ่านโหมด `news_evidence` พร้อมระบุ `newsSource`, `newsDate` และไฮไลต์ `quoteText` อย่างชัดเจน
+  2. **Bespoke Content B-Roll Illustrations (`propInsert.type = "illustrated_broll"`)**:
+     - ห้ามมีแค่ตัวละครยืนคุยสลับการ์ดข้อความ! ทุกตอนต้องสร้าง **ภาพประกอบเฉพาะเนื้อหา (Editorial Anime B-Roll)** อย่างน้อย **2–3 ภาพใหม่** ที่สื่อสารกลไก/อุปมาของเรื่องนั้นโดยตรง พร้อม `kenBurns` motion และ `calloutTags` / `showSpeakerPip`
+  3. **Fresh Cast Rotation & New Live2D v7 Characters (`scripts/build_custom_v7_rig.py`)**:
+     - สร้างตัวละครใหม่ๆ อยู่เสมอและหมุนเวียน cast + คู่เสียงพากย์ (`Puck`, `Kore`, `Charon`, `Aoede`, `Fenrir`, `Orus`) เพื่อไม่ให้คนดูรู้สึกว่าทุกคลิปหน้าตาเหมือนเดิม
+     - ตัวละครใหม่ทุกตัวต้องผ่าน `scripts/chroma_cutout.py` + `scripts/build_custom_v7_rig.py` เพื่อให้ได้ Live2D v7 Rig ครบ (`head.png`, `body.png`, `mouth_clean.png`, `eye_strip.png`, `v7RigManifest.ts`) โดยไม่กระทบริกเดิมที่ล็อกไว้
+  4. **Anti-Repetition Creative Variety Matrix**:
+     - ห้ามซ้ำโทนสี ฉาก วิธีเปิดเรื่อง และจังหวะตัดต่อเหมือนคลิปก่อนหน้า! ต้องหมุนเวียนองค์ประกอบใหม่เสมอในแต่ละตอน เช่น:
+       - **Mood & Palette**: สลับระหว่าง Daylight Loft อบอุ่น / Solarpunk สว่าง / Cyber Noir / Documentary Film / Warm Editorial Studio
+       - **Opening Hook Style**: สลับระหว่าง Real News Cold Open (เปิดด้วยภาพข่าวจริงทันทีในวิที่ 0!) / Visual B-Roll Paradox / Split Clash / Dramatic Question
+       - **Visual Rhythm**: ผสม `news_evidence` + `illustrated_broll` + `two_shot` / `reaction_closeup` + `eye_strip_cutin` / `split_comedy` + การ์ดความรู้เฉพาะจุด (ไม่จำเป็นต้องเรียงสูตรการ์ดตายตัวแบบเดิมทุกคลิป!)
+

@@ -1570,7 +1570,788 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
     );
   }
 
-  // ==================== 10. INCOMING CALL / DOOR CREAK FALLBACK CARD ====================
+  // ==================== 10. v10.0 REAL NEWS VISUAL EVIDENCE CARD (Actual News Photo / X Post + Quote Highlighter!) ====================
+  if (insert.type === 'news_evidence') {
+    const enter = spring({ frame, fps, config: { damping: 14, stiffness: 165 } });
+    const secondaryStart = Math.round(dur * 0.22);
+    const secondaryPop =
+      frame >= secondaryStart
+        ? spring({ frame: frame - secondaryStart, fps, config: { damping: 13, stiffness: 175 } })
+        : 0;
+    const highlightSweep = interpolate(progress, [0.16, 0.56], [0, 100], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    });
+
+    const kb = insert.kenBurns || 'zoom_in';
+    const imgScale =
+      kb === 'zoom_out'
+        ? interpolate(progress, [0, 1], [1.14, 1.02])
+        : kb === 'zoom_in'
+          ? interpolate(progress, [0, 1], [1.02, 1.13])
+          : 1.07;
+    const imgX =
+      kb === 'pan_left'
+        ? interpolate(progress, [0, 1], [2.5, -2.5])
+        : kb === 'pan_right'
+          ? interpolate(progress, [0, 1], [-2.5, 2.5])
+          : 0;
+    const imgY =
+      kb === 'focus_top'
+        ? interpolate(progress, [0, 1], [3, -2])
+        : kb === 'focus_bottom'
+          ? interpolate(progress, [0, 1], [-3, 2])
+          : 0;
+
+    const mainSrc = insert.imagePath ? staticFile(insert.imagePath.replace(/^\/+/, '')) : '';
+    const secSrc = insert.secondaryImagePath
+      ? staticFile(insert.secondaryImagePath.replace(/^\/+/, ''))
+      : '';
+    const pipSprite =
+      insert.showSpeakerPip && primaryActor?.spriteRig?.defaultSprite
+        ? staticFile(primaryActor.spriteRig.defaultSprite.replace(/^\/+/, ''))
+        : '';
+
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: isVertical ? '170px 44px 310px' : '84px 120px 150px',
+          background:
+            'radial-gradient(circle at 50% 44%, rgba(15,23,42,0.72), rgba(2,6,23,0.92))',
+        }}
+      >
+        <div
+          style={{
+            width: '100%',
+            maxWidth: isVertical ? 992 : 1480,
+            borderRadius: 28,
+            padding: isVertical ? '24px 26px 26px' : '22px 28px 24px',
+            backgroundColor: 'rgba(10, 16, 30, 0.94)',
+            border: `2.5px solid ${accent}BB`,
+            boxShadow: `0 28px 80px rgba(0,0,0,0.78), 0 0 42px ${accent}33`,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: isVertical ? 18 : 16,
+            transform: `translateY(${interpolate(enter, [0, 1], [44, 0]).toFixed(1)}px) scale(${interpolate(enter, [0, 1], [0.94, 1]).toFixed(3)})`,
+            opacity: enter,
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+        >
+          {/* Broadcast Header Bar */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 14,
+              flexWrap: 'wrap',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div
+                style={{
+                  padding: '6px 16px',
+                  borderRadius: 999,
+                  backgroundColor: '#DC2626',
+                  color: '#FFFFFF',
+                  fontFamily: FONT_HEADING,
+                  fontSize: isVertical ? 21 : 19,
+                  fontWeight: 900,
+                  letterSpacing: '0.1em',
+                  boxShadow: '0 0 18px rgba(220,38,38,0.65)',
+                }}
+              >
+                {insert.badge || 'LIVE NEWS EVIDENCE'}
+              </div>
+              {insert.newsSource && (
+                <span
+                  style={{
+                    fontFamily: FONT_HEADING,
+                    fontSize: isVertical ? 22 : 20,
+                    fontWeight: 700,
+                    color: '#E2E8F0',
+                  }}
+                >
+                  {insert.newsSource}
+                </span>
+              )}
+            </div>
+            {insert.newsDate && (
+              <div
+                style={{
+                  padding: '5px 14px',
+                  borderRadius: 999,
+                  backgroundColor: 'rgba(255,255,255,0.08)',
+                  border: '1px solid rgba(255,255,255,0.18)',
+                  fontFamily: FONT_BODY,
+                  fontSize: isVertical ? 19 : 18,
+                  fontWeight: 700,
+                  color: '#FDE68A',
+                }}
+              >
+                {insert.newsDate}
+              </div>
+            )}
+          </div>
+
+          {/* Real News Visual Frame (Main Photo/Post + Optional Secondary Inset) */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: isVertical ? 'column' : secSrc ? 'row' : 'column',
+              gap: 16,
+              alignItems: 'stretch',
+            }}
+          >
+            {mainSrc && (
+              <div
+                style={{
+                  flex: secSrc ? (isVertical ? undefined : 1.35) : 1,
+                  height: isVertical ? (secSrc ? 540 : 680) : 450,
+                  borderRadius: 20,
+                  overflow: 'hidden',
+                  position: 'relative',
+                  backgroundColor: '#050914',
+                  border: '1.5px solid rgba(255,255,255,0.16)',
+                  boxShadow: '0 14px 36px rgba(0,0,0,0.55)',
+                }}
+              >
+                <Img
+                  src={mainSrc}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: insert.imageFit || 'cover',
+                    transform:
+                      insert.imageFit === 'contain'
+                        ? `scale(${interpolate(progress, [0, 1], [1.0, 1.03]).toFixed(3)})`
+                        : `scale(${imgScale.toFixed(3)}) translate(${imgX.toFixed(2)}%, ${imgY.toFixed(2)}%)`,
+                  }}
+                />
+                {/* Subtle Broadcast Corner Brackets */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 12,
+                    border: `1px solid ${accent}44`,
+                    borderRadius: 12,
+                    pointerEvents: 'none',
+                  }}
+                />
+              </div>
+            )}
+
+            {secSrc && (
+              <div
+                style={{
+                  flex: isVertical ? undefined : 0.95,
+                  height: isVertical ? 340 : 450,
+                  borderRadius: 20,
+                  overflow: 'hidden',
+                  position: 'relative',
+                  backgroundColor: '#FFFFFF',
+                  border: `2px solid ${accent}`,
+                  boxShadow: `0 16px 40px rgba(0,0,0,0.6), 0 0 24px ${accent}44`,
+                  opacity: secondaryPop,
+                  transform: `translateY(${interpolate(secondaryPop, [0, 1], [28, 0]).toFixed(1)}px) scale(${interpolate(secondaryPop, [0, 1], [0.94, 1]).toFixed(3)})`,
+                }}
+              >
+                <Img
+                  src={secSrc}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    backgroundColor: '#FFFFFF',
+                  }}
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Highlighted Real Quote / Headline Strip */}
+          {(insert.quoteText || insert.headline) && (
+            <div
+              style={{
+                padding: isVertical ? '16px 20px' : '14px 22px',
+                borderRadius: 18,
+                backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                borderLeft: `6px solid ${accent}`,
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+            >
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: `${highlightSweep.toFixed(1)}%`,
+                  background: `linear-gradient(90deg, ${accent}2E, ${accent}0D)`,
+                  pointerEvents: 'none',
+                }}
+              />
+              {insert.title && (
+                <div
+                  style={{
+                    fontFamily: FONT_HEADING,
+                    fontSize: isVertical ? 20 : 18,
+                    fontWeight: 800,
+                    color: accent,
+                    letterSpacing: '0.06em',
+                    marginBottom: 4,
+                    position: 'relative',
+                  }}
+                >
+                  {insert.title}
+                </div>
+              )}
+              <div
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: isVertical ? 30 : 27,
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  lineHeight: 1.32,
+                  position: 'relative',
+                }}
+              >
+                {insert.quoteText || insert.headline}
+              </div>
+              {insert.subtext && (
+                <div
+                  style={{
+                    fontFamily: FONT_BODY,
+                    fontSize: isVertical ? 22 : 20,
+                    fontWeight: 600,
+                    color: '#CBD5E1',
+                    marginTop: 6,
+                    position: 'relative',
+                  }}
+                >
+                  {insert.subtext}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Optional Floating Narrator PIP Badge */}
+          {pipSprite && (
+            <div
+              style={{
+                position: 'absolute',
+                right: 22,
+                bottom: 22,
+                width: isVertical ? 116 : 108,
+                height: isVertical ? 116 : 108,
+                borderRadius: '50%',
+                overflow: 'hidden',
+                border: `3px solid ${accent}`,
+                backgroundColor: '#0F172A',
+                boxShadow: `0 10px 28px rgba(0,0,0,0.75), 0 0 20px ${accent}55`,
+              }}
+            >
+              <Img
+                src={pipSprite}
+                style={{
+                  width: '145%',
+                  height: '145%',
+                  objectFit: 'cover',
+                  objectPosition: '50% 10%',
+                  transform: 'translate(-15%, 4%)',
+                }}
+              />
+            </div>
+          )}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 11. v10.0 ILLUSTRATED CONTENT B-ROLL PANEL (Bespoke Editorial Art + Ken Burns + Callouts!) ====================
+  if (insert.type === 'illustrated_broll') {
+    const enter = spring({ frame, fps, config: { damping: 15, stiffness: 150 } });
+    const kb = insert.kenBurns || 'zoom_in';
+    const bScale =
+      kb === 'zoom_out'
+        ? interpolate(progress, [0, 1], [1.12, 1.01])
+        : kb === 'zoom_in'
+          ? interpolate(progress, [0, 1], [1.01, 1.11])
+          : 1.06;
+    const bX =
+      kb === 'pan_left'
+        ? interpolate(progress, [0, 1], [2.4, -2.4])
+        : kb === 'pan_right'
+          ? interpolate(progress, [0, 1], [-2.4, 2.4])
+          : 0;
+    const bY =
+      kb === 'focus_top'
+        ? interpolate(progress, [0, 1], [2.2, -1.8])
+        : kb === 'focus_bottom'
+          ? interpolate(progress, [0, 1], [-2.2, 1.8])
+          : 0;
+
+    const artSrc = insert.imagePath ? staticFile(insert.imagePath.replace(/^\/+/, '')) : '';
+    const pipSprite =
+      insert.showSpeakerPip && primaryActor?.spriteRig?.defaultSprite
+        ? staticFile(primaryActor.spriteRig.defaultSprite.replace(/^\/+/, ''))
+        : '';
+    const tags = insert.calloutTags || [];
+    const steps = insert.steps || [];
+
+    if (isVertical) {
+      // 9:16 TikTok/Reels Editorial Showcase: Atmospheric Blurred Backing + Uncropped Cinema-Framed 16:9 Illustration!
+      return (
+        <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#050814' }}>
+          {artSrc && (
+            <Img
+              src={artSrc}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                transform: 'scale(1.18)',
+                filter: 'blur(26px) brightness(0.42) saturate(1.2)',
+              }}
+            />
+          )}
+          <AbsoluteFill
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(4,8,18,0.78) 0%, rgba(4,8,18,0.28) 28%, rgba(4,8,18,0.34) 68%, rgba(4,8,18,0.94) 100%)',
+            }}
+          />
+
+          {/* Centered Editorial Stack — strictly inside Safe Zones (below top watermark & above captions!) */}
+          <div
+            style={{
+              position: 'absolute',
+              left: 44,
+              right: 44,
+              top: 315,
+              bottom: 345,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              gap: 20,
+              opacity: enter,
+              transform: `translateY(${interpolate(enter, [0, 1], [32, 0]).toFixed(1)}px)`,
+            }}
+          >
+            {/* Header Badges + Bold Headline */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {(insert.badge || insert.title) && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  {insert.badge && (
+                    <span
+                      style={{
+                        padding: '6px 16px',
+                        borderRadius: 999,
+                        backgroundColor: accent,
+                        color: '#060A14',
+                        fontFamily: FONT_HEADING,
+                        fontSize: 20,
+                        fontWeight: 900,
+                        letterSpacing: '0.08em',
+                        boxShadow: `0 0 22px ${accent}66`,
+                      }}
+                    >
+                      {insert.badge}
+                    </span>
+                  )}
+                  {insert.title && (
+                    <span
+                      style={{
+                        padding: '6px 14px',
+                        borderRadius: 999,
+                        backgroundColor: 'rgba(10, 16, 30, 0.84)',
+                        border: `1.5px solid ${accent}88`,
+                        fontFamily: FONT_HEADING,
+                        fontSize: 19,
+                        fontWeight: 800,
+                        color: '#F8FAFC',
+                      }}
+                    >
+                      {insert.title}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {insert.headline && (
+                <div
+                  style={{
+                    fontFamily: FONT_HEADING,
+                    fontSize: 40,
+                    fontWeight: 900,
+                    color: '#FFFFFF',
+                    lineHeight: 1.18,
+                    textShadow: `0 6px 24px rgba(0,0,0,0.95), 0 0 18px ${accent}44`,
+                  }}
+                >
+                  {insert.headline}
+                </div>
+              )}
+            </div>
+
+            {/* Full-Width Uncropped 16:9 Cinema Art Frame (Shows 100% of Left-to-Right Illustration!) */}
+            {artSrc && (
+              <div
+                style={{
+                  width: '100%',
+                  height: 558,
+                  borderRadius: 26,
+                  overflow: 'hidden',
+                  position: 'relative',
+                  border: `2.5px solid ${accent}CC`,
+                  backgroundColor: '#050914',
+                  boxShadow: `0 24px 64px rgba(0,0,0,0.78), 0 0 38px ${accent}33`,
+                  flexShrink: 0,
+                }}
+              >
+                <Img
+                  src={artSrc}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    transform: `scale(${bScale.toFixed(3)}) translate(${bX.toFixed(2)}%, ${bY.toFixed(2)}%)`,
+                    filter: 'contrast(1.06) saturate(1.08)',
+                  }}
+                />
+                {pipSprite && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      right: 16,
+                      bottom: 16,
+                      width: 112,
+                      height: 112,
+                      borderRadius: '50%',
+                      overflow: 'hidden',
+                      border: `3.5px solid ${accent}`,
+                      backgroundColor: '#0F172A',
+                      boxShadow: `0 10px 26px rgba(0,0,0,0.8), 0 0 20px ${accent}66`,
+                    }}
+                  >
+                    <Img
+                      src={pipSprite}
+                      style={{
+                        width: '148%',
+                        height: '148%',
+                        objectFit: 'cover',
+                        objectPosition: '50% 10%',
+                        transform: 'translate(-15%, 4%)',
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Staggered Floating Concept Callout Chips */}
+            {tags.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                {tags.slice(0, 3).map((tag, idx) => {
+                  const startF = Math.round((0.12 + idx * 0.16) * dur);
+                  const pop =
+                    frame >= startF
+                      ? spring({ frame: frame - startF, fps, config: { damping: 13, stiffness: 190 } })
+                      : 0;
+                  return (
+                    <div
+                      key={idx}
+                      style={{
+                        padding: '10px 18px',
+                        borderRadius: 14,
+                        backgroundColor: 'rgba(8, 14, 28, 0.9)',
+                        border: `1.5px solid ${accent}99`,
+                        color: '#F8FAFC',
+                        fontFamily: FONT_HEADING,
+                        fontSize: 23,
+                        fontWeight: 800,
+                        boxShadow: '0 10px 24px rgba(0,0,0,0.55)',
+                        opacity: pop,
+                        transform: `translateY(${interpolate(pop, [0, 1], [16, 0]).toFixed(1)}px) scale(${interpolate(pop, [0, 1], [0.92, 1]).toFixed(3)})`,
+                      }}
+                    >
+                      {tag}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Compact Two-Card Insight Breakdown */}
+            {steps.length > 0 && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {steps.slice(0, 2).map((st, idx) => {
+                  const startF = Math.round((st.atRatio ?? 0.2 + idx * 0.24) * dur);
+                  const pop =
+                    frame >= startF
+                      ? spring({ frame: frame - startF, fps, config: { damping: 14, stiffness: 180 } })
+                      : 0;
+                  return (
+                    <div
+                      key={idx}
+                      style={{
+                        padding: '12px 18px',
+                        borderRadius: 16,
+                        backgroundColor: 'rgba(8, 13, 26, 0.9)',
+                        borderLeft: `5px solid ${accent}`,
+                        boxShadow: '0 12px 28px rgba(0,0,0,0.55)',
+                        opacity: pop,
+                        transform: `translateX(${interpolate(pop, [0, 1], [-22, 0]).toFixed(1)}px)`,
+                      }}
+                    >
+                      <div style={{ fontFamily: FONT_HEADING, fontSize: 24, fontWeight: 800, color: '#FDE68A' }}>
+                        {st.label}
+                      </div>
+                      {st.detail && (
+                        <div style={{ fontFamily: FONT_BODY, fontSize: 21, fontWeight: 600, color: '#E2E8F0', marginTop: 2 }}>
+                          {st.detail}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </AbsoluteFill>
+      );
+    }
+
+    // 16:9 Widescreen YouTube/Cinema Full-Bleed Editorial B-Roll (Safe-Zone Offset Below Top Slate & Above Bottom Watermark)
+    return (
+      <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#050814' }}>
+        {artSrc && (
+          <Img
+            src={artSrc}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: insert.imageFit || 'cover',
+              transform: `scale(${bScale.toFixed(3)}) translate(${bX.toFixed(2)}%, ${bY.toFixed(2)}%)`,
+              filter: 'contrast(1.06) saturate(1.08)',
+            }}
+          />
+        )}
+
+        <AbsoluteFill
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(4,8,18,0.74) 0%, rgba(4,8,18,0.10) 28%, rgba(4,8,18,0.12) 66%, rgba(4,8,18,0.92) 100%)',
+          }}
+        />
+
+        {/* Top-Left Editorial Header Safely Below Location Slate (top: 174px) */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 86,
+            right: 260,
+            top: 174,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 12,
+            opacity: enter,
+            transform: `translateY(${interpolate(enter, [0, 1], [22, 0]).toFixed(1)}px)`,
+          }}
+        >
+          {(insert.badge || insert.title) && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+              {insert.badge && (
+                <span
+                  style={{
+                    padding: '6px 16px',
+                    borderRadius: 999,
+                    backgroundColor: accent,
+                    color: '#060A14',
+                    fontFamily: FONT_HEADING,
+                    fontSize: 18,
+                    fontWeight: 900,
+                    letterSpacing: '0.1em',
+                    boxShadow: `0 0 22px ${accent}77`,
+                  }}
+                >
+                  {insert.badge}
+                </span>
+              )}
+              {insert.title && (
+                <span
+                  style={{
+                    padding: '6px 16px',
+                    borderRadius: 999,
+                    backgroundColor: 'rgba(10, 16, 30, 0.82)',
+                    border: `1.5px solid ${accent}88`,
+                    fontFamily: FONT_HEADING,
+                    fontSize: 19,
+                    fontWeight: 800,
+                    color: '#F8FAFC',
+                  }}
+                >
+                  {insert.title}
+                </span>
+              )}
+            </div>
+          )}
+
+          {insert.headline && (
+            <div
+              style={{
+                maxWidth: '72%',
+                fontFamily: FONT_HEADING,
+                fontSize: 38,
+                fontWeight: 900,
+                color: '#FFFFFF',
+                lineHeight: 1.18,
+                textShadow: `0 6px 26px rgba(0,0,0,0.95), 0 0 20px ${accent}44`,
+              }}
+            >
+              {insert.headline}
+            </div>
+          )}
+
+          {tags.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 2 }}>
+              {tags.slice(0, 3).map((tag, idx) => {
+                const startF = Math.round((0.12 + idx * 0.16) * dur);
+                const pop =
+                  frame >= startF
+                    ? spring({ frame: frame - startF, fps, config: { damping: 13, stiffness: 190 } })
+                    : 0;
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      padding: '9px 16px',
+                      borderRadius: 14,
+                      backgroundColor: 'rgba(8, 14, 28, 0.86)',
+                      border: `1.5px solid ${accent}99`,
+                      color: '#F8FAFC',
+                      fontFamily: FONT_HEADING,
+                      fontSize: 21,
+                      fontWeight: 800,
+                      boxShadow: '0 10px 24px rgba(0,0,0,0.55)',
+                      opacity: pop,
+                      transform: `translateY(${interpolate(pop, [0, 1], [16, 0]).toFixed(1)}px)`,
+                    }}
+                  >
+                    {tag}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Bottom-Left Insight Strip Safely Above Captions */}
+        {(steps.length > 0 || insert.subtext) && (
+          <div
+            style={{
+              position: 'absolute',
+              left: 86,
+              right: pipSprite ? 260 : 86,
+              bottom: 195,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 10,
+            }}
+          >
+            {steps.slice(0, 2).map((st, idx) => {
+              const startF = Math.round((st.atRatio ?? 0.22 + idx * 0.24) * dur);
+              const pop =
+                frame >= startF
+                  ? spring({ frame: frame - startF, fps, config: { damping: 14, stiffness: 180 } })
+                  : 0;
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    padding: '12px 18px',
+                    borderRadius: 16,
+                    backgroundColor: 'rgba(8, 13, 26, 0.86)',
+                    borderLeft: `5px solid ${accent}`,
+                    boxShadow: '0 12px 28px rgba(0,0,0,0.55)',
+                    opacity: pop,
+                    transform: `translateX(${interpolate(pop, [0, 1], [-24, 0]).toFixed(1)}px)`,
+                  }}
+                >
+                  <div style={{ fontFamily: FONT_HEADING, fontSize: 22, fontWeight: 800, color: '#FDE68A' }}>
+                    {st.label}
+                  </div>
+                  {st.detail && (
+                    <div style={{ fontFamily: FONT_BODY, fontSize: 19, fontWeight: 600, color: '#E2E8F0', marginTop: 2 }}>
+                      {st.detail}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            {!steps.length && insert.subtext && (
+              <div
+                style={{
+                  padding: '12px 18px',
+                  borderRadius: 16,
+                  backgroundColor: 'rgba(8, 13, 26, 0.84)',
+                  borderLeft: `5px solid ${accent}`,
+                  fontFamily: FONT_BODY,
+                  fontSize: 21,
+                  fontWeight: 700,
+                  color: '#F1F5F9',
+                }}
+              >
+                {insert.subtext}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Circular Host PIP Badge Positioned Cleanly Above Bottom-Right Watermark Orbit Zone (bottom: 248px) */}
+        {pipSprite && (
+          <div
+            style={{
+              position: 'absolute',
+              right: 86,
+              bottom: 248,
+              width: 120,
+              height: 120,
+              borderRadius: '50%',
+              overflow: 'hidden',
+              border: `3.5px solid ${accent}`,
+              backgroundColor: '#0F172A',
+              boxShadow: `0 12px 32px rgba(0,0,0,0.75), 0 0 24px ${accent}66`,
+              opacity: enter,
+              transform: `scale(${interpolate(enter, [0, 1], [0.85, 1]).toFixed(3)})`,
+            }}
+          >
+            <Img
+              src={pipSprite}
+              style={{
+                width: '148%',
+                height: '148%',
+                objectFit: 'cover',
+                objectPosition: '50% 10%',
+                transform: 'translate(-15%, 4%)',
+              }}
+            />
+          </div>
+        )}
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== 12. INCOMING CALL / DOOR CREAK FALLBACK CARD ====================
   return (
     <AbsoluteFill
       style={{

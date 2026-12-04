@@ -438,6 +438,104 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeSkin": "#EED2BC",
       "eyeShadow": "#CEAE97"
     }
+  },
+  "cinema/knowledge-money-2036/sprites/prim_econ.png": {
+    "name": "prim_econ",
+    "width": 678,
+    "height": 1152,
+    "aspect": 0.5885,
+    "facing": "right",
+    "mouthStyle": "smug",
+    "parts": {
+      "eyeStrip": "cinema/knowledge-money-2036/sprites/v7_rig/prim_econ/eye_strip.png",
+      "mouthClean": "cinema/knowledge-money-2036/sprites/v7_rig/prim_econ/mouth_clean.png",
+      "head": null,
+      "body": "cinema/knowledge-money-2036/sprites/prim_econ.png"
+    },
+    "neckPivot": {
+      "x": 0.515,
+      "y": 0.415
+    },
+    "maxHeadRotDeg": 0.0,
+    "ponytailPivot": null,
+    "gestureArmPivot": null,
+    "leftEye": {
+      "cx": 0.562,
+      "cy": 0.242,
+      "w": 0.095,
+      "h": 0.036
+    },
+    "rightEye": {
+      "cx": 0.708,
+      "cy": 0.248,
+      "w": 0.068,
+      "h": 0.036
+    },
+    "hasGlasses": false,
+    "hasPaintedSweat": false,
+    "mouth": {
+      "cx": 0.63,
+      "cy": 0.332,
+      "w": 0.092,
+      "h": 0.024,
+      "baseOpen": false,
+      "tiltDeg": -2.0
+    },
+    "colors": {
+      "mouthSkin": "#F2C5A3",
+      "mouthShadow": "#D1A383",
+      "eyeSkin": "#C39885",
+      "eyeShadow": "#A87A66"
+    }
+  },
+  "cinema/knowledge-money-2036/sprites/ray_futurist.png": {
+    "name": "ray_futurist",
+    "width": 754,
+    "height": 1152,
+    "aspect": 0.6545,
+    "facing": "left",
+    "mouthStyle": "smug",
+    "parts": {
+      "eyeStrip": "cinema/knowledge-money-2036/sprites/v7_rig/ray_futurist/eye_strip.png",
+      "mouthClean": "cinema/knowledge-money-2036/sprites/v7_rig/ray_futurist/mouth_clean.png",
+      "head": null,
+      "body": "cinema/knowledge-money-2036/sprites/ray_futurist.png"
+    },
+    "neckPivot": {
+      "x": 0.495,
+      "y": 0.39
+    },
+    "maxHeadRotDeg": 0.0,
+    "ponytailPivot": null,
+    "gestureArmPivot": null,
+    "leftEye": {
+      "cx": 0.395,
+      "cy": 0.238,
+      "w": 0.082,
+      "h": 0.026
+    },
+    "rightEye": {
+      "cx": 0.525,
+      "cy": 0.228,
+      "w": 0.082,
+      "h": 0.026
+    },
+    "hasGlasses": false,
+    "hasPaintedSweat": false,
+    "mouth": {
+      "cx": 0.475,
+      "cy": 0.313,
+      "w": 0.095,
+      "h": 0.022,
+      "baseOpen": false,
+      "tiltDeg": -5.0
+    },
+    "colors": {
+      "mouthSkin": "#D29974",
+      "mouthShadow": "#B57F5D",
+      "eyeSkin": "#D29B75",
+      "eyeShadow": "#B5805E"
+    }
   }
 };
 

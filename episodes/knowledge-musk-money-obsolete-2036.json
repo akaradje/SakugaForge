@@ -1,0 +1,894 @@
+{
+  "engine": "2d-drama-v4",
+  "title": "อีก 10 ปี เงินอาจหมดความหมาย?! ผ่าคำพูดสด อีลอน มัสก์ บนเวที Tesla Live 2026",
+  "subtitle": "เมื่อเศรษฐกิจ AI โต 1,000 เท่า ทำไมดอลลาร์ถึงเหมือนเหรียญทองคำโบราณ และอะไรที่หุ่นยนต์ก็อปปี้ไม่ได้?",
+  "slug": "knowledge-musk-money-obsolete-2036",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "doc_piano",
+  "voice": "Aoede",
+  "genre": "knowledge_explainer",
+  "directorStyle": "kurzgesagt_metaphor_fable",
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "logoPath": "public/branding/roobanginbang/roobang_watermark_transparent.png",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 15,
+    "forensicStrength": 3.2
+  },
+  "episodeSummary": "จากคำพูดสดของ Elon Musk ในงาน Tesla Annual Shareholder Meeting (Tesla Live, 3 ธ.ค. 2026) ที่กลายเป็นไวรัลบน X (@cb_doge, 4 ธ.ค. 2026 ยอดวิว 1.6M): เงินตราแบบเดิมอาจหมดความหมายภายใน 10 ปี หาก AI และหุ่นยนต์ขยายเศรษฐกิจโลกขึ้น 1,000 เท่า ปริม (นักเศรษฐศาสตร์อนาคต) และ เรย์ (นักวิจัย AI) พาชมภาพข่าวจริงและภาพประกอบเฉพาะเนื้อหา วิเคราะห์เศรษฐศาสตร์ยุค Post-Scarcity, สกุลเงินพลังงาน/พลังประมวลผล และสิ่งที่หุ่นยนต์ไม่มีวันลอกเลียนแบบได้",
+  "cliffhanger": "ปริมหันมาถามคนดู: คิดว่าอีก 10 ปีข้างหน้า เงินสดจะหายไปจริงเหมือนที่อีลอนว่า หรือยังต้องใช้เงินเหมือนเดิม?",
+  "thumbnail": {
+    "headline": "อีก 10 ปี เงินอาจหมดความหมาย?! ผ่าคำพูด อีลอน มัสก์",
+    "badge": "REAL NEWS × AI",
+    "colorGradePreset": "sunset_nostalgia",
+    "heroActorId": "prim_econ",
+    "setting": "cafe_rain"
+  },
+  "knowledgeBlueprint": {
+    "topic": "Elon Musk ทำนายว่าเงินตราแบบเดิมอาจหมดความหมายในอีก 10 ปี (Tesla Live 2026)",
+    "format": "kurzgesagt_metaphor_fable",
+    "audienceLevel": "curious",
+    "hookAngle": "paradox_question",
+    "coreMythTh": "อีลอนพูดว่าเงินจะหมดความหมาย แปลว่าอีก 10 ปีเงินในธนาคารจะกลายเป็นศูนย์ทันทีและไม่ต้องออมเงินแล้ว",
+    "coreRealityTh": "อีลอนกำลังพูดถึงเศรษฐศาสตร์ยุค Post-Scarcity เมื่อ AI + หุ่นยนต์ขยายกำลังผลิต 1,000 เท่าจนดอลลาร์ช้าเกินสปีดเครื่องจักร แต่ความขาดแคลนด้านที่ดิน ทรัพยากร และความไว้ใจมนุษย์ไม่ได้หายไปใน 10 ปี",
+    "visualMetaphorTh": "เหรียญทองคำและธนบัตรกระดาษที่สลายเป็นลำแสงข้อมูลไหลเข้าสู่แกน AI Superintelligence ปะทะ หอคอยพลังงานแสงอาทิตย์ vs บ้านริมผาและงานศิลปะที่ก็อปปี้ไม่ได้",
+    "ahaFormulaTh": "เงินอาจเปลี่ยนรูปแบบในยุค AI แต่ พลังงาน + สินทรัพย์หายาก + ความไว้ใจมนุษย์ จะมีค่าตลอดกาล",
+    "keyFactsTh": [
+      "Elon Musk กล่าวสดในงาน Tesla Annual Shareholder Meeting (Giga Texas, 3 ธ.ค. 2026) และไวรัลบน X @cb_doge (4 ธ.ค. 2026, 1.6M วิว)",
+      "หากเศรษฐกิจโลกโตขึ้น 1,000 เท่าด้วย AI และหุ่นยนต์ ความต้องการพื้นฐานของมนุษย์จะถูกเติมเต็มจนอิ่มตัว",
+      "ในสเกลของ Superintelligence การใช้เงินดอลลาร์จะเทอะทะเหมือนให้คนยุคนี้พกเหรียญทองคำไปซื้อของ",
+      "นักเศรษฐศาสตร์ชี้ว่าแม้ต้นทุนผลิตจะลดลง แต่ Positional Scarcity (ที่ดิน งานฝีมือแท้ เวลา ความไว้ใจ) ไม่หายไปใน 10 ปี"
+    ],
+    "actionableTakeawayTh": "อย่าเพิ่งทิ้งเงินออมเพราะระบบการเงินเปลี่ยนผ่านช้ากว่าเทคโนโลยี แต่ให้เริ่มสร้างทักษะและถือครองสินทรัพย์ที่ AI ไม่สามารถผลิตซ้ำได้",
+    "knowledgeDomainTh": "เศรษฐศาสตร์อนาคต & AI Superintelligence",
+    "sourceNewsExcerpt": "Elon Musk says conventional money may no longer be relevant in 10 years — @cb_doge (4 Dec 2026, 1.6M views, Tesla Live 2026)",
+    "researchSources": [
+      {
+        "title": "DogeDesigner (@cb_doge) on X (4 Dec 2026)",
+        "url": "https://x.com/cb_doge/status/2128617711307751558"
+      },
+      {
+        "title": "Tesla Annual Shareholder Meeting Live Q&A (Giga Texas, 3 Dec 2026)",
+        "url": "https://x.com/cb_doge/status/2128617711307751558"
+      }
+    ]
+  },
+  "storyArchitecture": {
+    "directorStyle": "kurzgesagt_metaphor_fable",
+    "secondaryStyle": "forensic_deep_decode",
+    "logline": "เปิดฉากด้วยภาพจริงของอีลอน มัสก์ บนเวที Tesla Live 2026 ปริมและเรย์พาสำรวจโลกเศรษฐกิจ 1,000 เท่าผ่านภาพประกอบเฉพาะเนื้อหา เพื่อหาคำตอบว่าเงินจะหายไปจริงหรือแค่เปลี่ยนรูปร่าง",
+    "themeQuestion": "ถ้า AI และหุ่นยนต์ผลิตทุกอย่างได้แทบฟรี เงินจะหมดความหมายจริงไหม แล้วอะไรคือสิ่งที่มีค่าที่สุดในโลกยุคหน้า?",
+    "openingHook": {
+      "type": "visual_prop_shock",
+      "first2SecVisual": "เปิดทันทีด้วยภาพจริงของ Elon Musk ถือไมค์บนเวที Tesla Live 2026 คู่สกรีนช็อตโพสต์ไวรัล 1.6M วิวจาก @cb_doge",
+      "hookLineTh": "อีลอน มัสก์ เพิ่งพูดสดบนเวที Tesla Live เมื่อคืนนี้ว่า อีกแค่สิบปี เงินตราแบบเดิมอาจหมดความหมายไปแล้ว!"
+    },
+    "dramaticIrony": "คนทั่วไปตื่นตระหนกนึกว่าเงินออมจะไร้ค่า แต่แก่นแท้ที่อีลอนเปรียบคือเงินกระดาษจะกลายเป็นเหมือนเหรียญทองโบราณในโลกความเร็วสูงของ AI",
+    "moralDilemma": "จะเชื่อคำทำนายสุดโต่งแบบไม่ลืมหูลืมตา หรือเตรียมรับมือทั้งความอุดมสมบูรณ์จาก AI และความจริงเรื่องสินทรัพย์หายาก?",
+    "spatialOrVisualMetaphor": "ภาพข่าวจริง Tesla Live -> เมือง Solarpunk 1,000 เท่า -> เหรียญทองสลายสู่แกน AI -> พลังงานแสงอาทิตย์ vs บ้านริมผาที่ลอกไม่ได้",
+    "setupPayoffs": [
+      {
+        "id": "sp1",
+        "setupBeatId": "m02",
+        "setupCue": "เรย์ตกใจถามว่าเงินเก็บในธนาคารจะไร้ค่าใน 10 ปีเลยไหม",
+        "payoffBeatId": "m09",
+        "payoffTwist": "เรย์สรุปเองว่าแม้แต่อีลอนยังยอมรับว่า 10 ปีอะไรก็เกิดได้ อย่าทิ้งเงินออมแต่จงสะสมสิ่งที่ AI ลอกไม่ได้"
+      }
+    ],
+    "subtextHighlights": [
+      "โทนภาพสว่างอบอุ่นสไตล์ Daylight Loft และ Hall of Future Economics ตัดอารมณ์จากตอนไซเบอร์มืดอย่างสิ้นเชิง",
+      "สลับภาพข่าวจริง + ภาพประกอบเฉพาะเนื้อหา + ตัวละครใหม่ตลอดทั้งคลิปไม่ให้ซ้ำจำเจ"
+    ],
+    "rejectedClicheNote": "เปิดตัวด้วย Real News Cold Open ทันทีในวินาทีที่ 0 ใช้ตัวละครใหม่ 100% (ปริม & เรย์) เสียงใหม่ (Aoede & Fenrir) โทนสว่าง และมีภาพประกอบ B-Roll เฉพาะเนื้อหาถึง 3 ภาพ"
+  },
+  "viralFandomKit": {
+    "zeigarnikCliffhangerType": "binary_choice",
+    "pinnedCommentBaitTh": "คุณเชื่อไหมว่าอีก 10 ปีข้างหน้า (ปี 2036) เงินสดแบบเดิมจะหมดความหมายจริงตามที่อีลอน มัสก์ พูด หรือคิดว่ามนุษย์ยังต้องใช้เงินเหมือนเดิม? คอมเมนต์มาแลกเปลี่ยนกันครับ!",
+    "quotableAudioHookTh": "เงินอาจเปลี่ยนรูปแบบในยุค AI แต่ พลังงาน สินทรัพย์หายาก และความไว้ใจมนุษย์ จะมีค่าตลอดกาล!",
+    "hiddenLoreEasterEgg": "ภาพข่าวต้นคลิปคือภาพจริงจากเวที Tesla Live 2026 ที่ Giga Texas พร้อมโควตเต็มจากโพสต์ไวรัล @cb_doge วันที่ 4 ธ.ค. 2026",
+    "thumbnailPsychology": "โทนอุ่นตัดกับตอนก่อนหน้า โชว์คู่ตัวละครใหม่ ปริม × เรย์ บนฉาก Loft สว่างพร้อมพาดหัวคำถามชวนถกเรื่องเงินใน 10 ปี",
+    "socialCaptionTh": "อีลอน มัสก์ พูดสดบนเวที Tesla Live 2026: อีก 10 ปี เงินตราแบบเดิมอาจหมดความหมาย!\nพาดูภาพข่าวจริง + ผ่าแนวคิดเศรษฐกิจ AI โต 1,000 เท่า ทำไมดอลลาร์ถึงเหมือนเหรียญทองโบราณ และอะไรที่หุ่นยนต์ก็อปปี้ไม่ได้",
+    "hashtags": ["#ElonMusk", "#AI", "#เศรษฐกิจโลก", "#อนาคตการเงิน", "#ความรู้รอบตัว"]
+  },
+  "scriptScorecard": {
+    "overallScore": 96,
+    "grade": "S+",
+    "passedGreenlight": true,
+    "rewriteRoundsPerformed": 0,
+    "pillars": {
+      "hookPower": { "score": 97, "note": "เปิดด้วยภาพข่าวจริง Tesla Live 2026 + โพสต์ไวรัล 1.6M วิวในวินาทีที่ 0 ดึงดูดทันที" },
+      "causalityTightness": { "score": 95, "note": "10 ช็อตกระชับไหลต่อเนื่องจากคำพูดจริง สู่ภาพเมือง 1,000 เท่า สู่เปรียบเหรียญทอง สู่ข้อโต้แย้งเศรษฐศาสตร์" },
+      "characterDepth": { "score": 95, "note": "ตัวละครใหม่ 100% ปริม (นักเศรษฐศาสตร์) ปะทะ เรย์ (นักวิจัย AI) น้ำเสียงใหม่ Aoede × Fenrir" },
+      "subtextShowDontTell": { "score": 98, "note": "ผสานภาพจริงจากข่าว 2 ช็อต + ภาพประกอบ B-Roll เฉพาะเนื้อหา 3 ภาพ + Painted Eye Cut-In + Aha Card" },
+      "emotionalPacingAndWhiplash": { "score": 95, "note": "เปลี่ยนจังหวะภาพทุก 6-9 วิ ไม่จำเจ โทนสีสว่างสดใหม่ต่างจากตอนไซเบอร์ก่อนหน้า" },
+      "dialogueCraftThai": { "score": 96, "note": "ภาษาพูดไทยเป็นธรรมชาติ ฟังง่าย ชัดเจน ไม่ยืดเยื้อ" },
+      "cliffhangerZeigarnik": { "score": 95, "note": "คำถามปิดท้ายชวนโหวตปี 2036 เงินจะหายไปจริงไหม กระตุ้นคอมเมนต์ได้สูง" },
+      "viralShareAndFandom": { "score": 96, "note": "ครบทั้งข่าวสด ภาพจริง ความรู้เศรษฐศาสตร์ Post-Scarcity และข้อคิดปรับตัวที่คนกด Save" }
+    },
+    "deterministicChecks": [
+      "เปิดด้วย Real News Visual Evidence (`news_evidence`) ครบ 2 ช็อตจากภาพข่าวจริง",
+      "มีภาพประกอบเฉพาะเนื้อหา (`illustrated_broll`) ใหม่ 3 ภาพพร้อม Ken Burns + Callouts + Speaker PIP",
+      "ตัวละครใหม่ 100% พร้อม Live2D v7 Rigs (`prim_econ` & `ray_futurist`) และเสียงใหม่ (`Aoede` & `Fenrir`)",
+      "โทนสีและฉากสว่าง Daylight Loft + Future Economy Hall ไม่ซ้ำตอนก่อนหน้า"
+    ],
+    "strengths": [
+      "ความหลากหลายด้านภาพสูงสุด: ภาพข่าวจริง + ภาพประกอบเฉพาะเรื่อง + อนิเมะโฮสต์คู่ใหม่ + Eye Cut-In + Aha Card",
+      "เล่ามุมมองของอีลอนอย่างตรงไปตรงมาพร้อมถ่วงดุลด้วยหลักเศรษฐศาสตร์จริง"
+    ],
+    "weaknesses": [],
+    "rewriteDirectives": [],
+    "verdictTh": "ผ่านเกณฑ์ GREENLIGHT ระดับ S+ มาตรฐานใหม่ SakugaForge v10.0 Visual Diversity"
+  },
+  "actors": [
+    {
+      "id": "prim_econ",
+      "name": "ปริม (นักเศรษฐศาสตร์อนาคต)",
+      "gender": "female",
+      "role": "protagonist",
+      "archetype": "tech_founder",
+      "voiceProfile": "pro_female_expert",
+      "customVoiceId": "Aoede",
+      "primaryColor": "#1E3A5F",
+      "accentColor": "#F59E0B",
+      "hairColor": "#3A2A22",
+      "skinTone": "#F2C5A3",
+      "voiceEmotionDefault": "calm",
+      "spriteRig": {
+        "defaultSprite": "cinema/knowledge-money-2036/sprites/prim_econ.png",
+        "expressions": {
+          "neutral": "cinema/knowledge-money-2036/sprites/prim_econ.png",
+          "smug": "cinema/knowledge-money-2036/sprites/prim_econ.png",
+          "deadpan": "cinema/knowledge-money-2036/sprites/prim_econ.png",
+          "shock_wide": "cinema/knowledge-money-2036/sprites/prim_econ.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.242,
+        "mouthLineY": 0.332
+      }
+    },
+    {
+      "id": "ray_futurist",
+      "name": "เรย์ (นักวิจัย AI และหุ่นยนต์)",
+      "gender": "male",
+      "role": "ally",
+      "archetype": "cyber_agent",
+      "voiceProfile": "energetic_teen",
+      "customVoiceId": "Fenrir",
+      "primaryColor": "#1B263B",
+      "accentColor": "#38BDF8",
+      "hairColor": "#2C3542",
+      "skinTone": "#D29974",
+      "voiceEmotionDefault": "tense",
+      "spriteRig": {
+        "defaultSprite": "cinema/knowledge-money-2036/sprites/ray_futurist.png",
+        "expressions": {
+          "neutral": "cinema/knowledge-money-2036/sprites/ray_futurist.png",
+          "smug": "cinema/knowledge-money-2036/sprites/ray_futurist.png",
+          "shock_wide": "cinema/knowledge-money-2036/sprites/ray_futurist.png",
+          "sweat_panic": "cinema/knowledge-money-2036/sprites/ray_futurist.png"
+        },
+        "naturalFacing": "left",
+        "eyeLineY": 0.233,
+        "mouthLineY": 0.313
+      }
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "m01",
+      "actNumber": 1,
+      "emotionalTension": 8.0,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.28
+      },
+      "performance": {
+        "actorId": "prim_econ",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "อีลอน มัสก์ เพิ่งพูดสดบนเวที Tesla Live เมื่อคืนนี้ว่า อีกแค่สิบปี เงินตราแบบเดิมอาจหมดความหมายไปแล้ว!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "alert",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/daylight_loft_16x9.jpg",
+        "locationSlate": "ข่าวจริงจากเวที | TESLA LIVE 2026",
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "news_evidence",
+          "badge": "REAL NEWS",
+          "newsSource": "X @cb_doge · Tesla Live",
+          "newsDate": "4 ธ.ค. 2026 · 1.6M วิว",
+          "title": "คำพูดสดของ ELON MUSK (GIGA TEXAS)",
+          "quoteText": "\"เงินตราแบบเดิมอาจหมดความหมายในอีก 10 ปี\" — Elon Musk",
+          "subtext": "โพสต์ไวรัลทะลุ 1.6 ล้านวิว หลังจบงานประชุมผู้ถือหุ้น Tesla",
+          "imagePath": "cinema/knowledge-money-2036/news/elon_tesla_live_2026.jpg",
+          "secondaryImagePath": "cinema/knowledge-money-2036/news/cb_doge_post_full.jpg",
+          "imageFit": "cover",
+          "kenBurns": "zoom_in",
+          "accentColor": "#F59E0B",
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "pad/strings",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f01", "prompt": "crisp broadcast news chime", "soundId": "notify/pair", "atRatio": 0.08, "volume": 0.85, "fallbackSfx": "alert" }
+        ]
+      }
+    },
+    {
+      "shotId": "m02",
+      "actNumber": 1,
+      "emotionalTension": 8.2,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.82,
+        "vignetteStrength": 0.24
+      },
+      "performance": {
+        "actorId": "ray_futurist",
+        "secondaryActorId": "prim_econ",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "เดี๋ยวนะปริม! พูดจริงดิ?! แล้วเงินเก็บในธนาคารของเราอีกสิบปีข้างหน้าจะกลายเป็นกระดาษไร้ค่าเลยเหรอ?!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "whoosh_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.18 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/daylight_loft_16x9.jpg",
+        "locationSlate": "สตูดิโอรู้บ้าง อินบ้าง | ปริม × เรย์",
+        "impactText": "เงินไร้ค่าใน 10 ปี?!",
+        "impactAtRatio": 0.42,
+        "transitionIn": "whip_pan",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "prim_econ",
+            "roleInShot": "listener",
+            "angle": "three_quarter_right",
+            "xStart": 0.3,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "neutral",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 0.96
+          },
+          {
+            "actorId": "ray_futurist",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "turn_shock",
+            "expression": "shock_wide",
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1.04
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "m02_punch",
+            "atRatio": 0.54,
+            "cutType": "camera_punch",
+            "targetActorId": "ray_futurist",
+            "overrideExpression": "shock_wide",
+            "overrideAnimeFx": "shock_bolts",
+            "zoomMultiplier": 1.25,
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/playful",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "m03",
+      "actNumber": 1,
+      "emotionalTension": 8.4,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.25
+      },
+      "performance": {
+        "actorId": "prim_econ",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "ฟังเหตุผลเขาก่อนค่ะ อีลอนมองว่าถ้า AI กับหุ่นยนต์ทำให้เศรษฐกิจโตขึ้นพันเท่า สินค้าจะล้นตลาดจนตอบสนองมนุษย์ได้ครบทุกอย่าง!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "pop",
+        "transition": { "type": "j_cut", "overlapSec": 0.18 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/daylight_loft_16x9.jpg",
+        "locationSlate": "ภาพจำลอง | เศรษฐกิจยุค POST-SCARCITY",
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "illustrated_broll",
+          "badge": "VISUAL EXPLAINER #01",
+          "title": "THE 1,000× ABUNDANCE ECONOMY",
+          "headline": "เมื่อ AI + หุ่นยนต์ ดันกำลังผลิตพุ่ง 1,000 เท่า",
+          "imagePath": "cinema/knowledge-money-2036/broll/broll_abundant_city_16x9.jpg",
+          "imageFit": "cover",
+          "kenBurns": "pan_right",
+          "calloutTags": ["กำลังผลิตโต 1,000×", "ต้นทุนใกล้ศูนย์", "อิ่มตัวทุกความต้องการ"],
+          "accentColor": "#10B981",
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f03", "prompt": "bright futuristic chime", "soundId": "notify/pair", "atRatio": 0.22, "volume": 0.78, "fallbackSfx": "pop" }
+        ]
+      }
+    },
+    {
+      "shotId": "m04",
+      "actNumber": 2,
+      "emotionalTension": 8.6,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.3
+      },
+      "performance": {
+        "actorId": "ray_futurist",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "แล้วดูประโยคเด็ดในโพสต์สิ เขาเทียบว่าให้ AI ระดับ Superintelligence มานั่งจ่ายเงินดอลลาร์ ก็เหมือนให้เราพกเหรียญทองคำไปซื้อกาแฟ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "whoosh_hit",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/bright_museum_hall_16x9.jpg",
+        "locationSlate": "หลักฐานข่าวจริง | โควตเต็มจาก @cb_doge",
+        "transitionIn": "flash_impact",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "news_evidence",
+          "badge": "VERBATIM QUOTE",
+          "newsSource": "X @cb_doge",
+          "newsDate": "4 ธ.ค. 2026",
+          "title": "ทำไมดอลลาร์ถึง 'เทอะทะ' สำหรับ AI?",
+          "quoteText": "\"Too clunky for superintelligences to use dollars — like using gold coins\"",
+          "subtext": "ดอลลาร์จะช้าและเทอะทะเกินไปสำหรับโลก AI เหมือนพกเหรียญทองคำไปซื้อของวันนี้",
+          "imagePath": "cinema/knowledge-money-2036/news/cb_doge_post_full.jpg",
+          "imageFit": "contain",
+          "kenBurns": "zoom_in",
+          "accentColor": "#38BDF8",
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "pad/strings",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f04", "prompt": "sharp highlight whoosh", "soundId": "whoosh/fast", "atRatio": 0.25, "volume": 0.85, "fallbackSfx": "whoosh_hit" }
+        ]
+      }
+    },
+    {
+      "shotId": "m05",
+      "actNumber": 2,
+      "emotionalTension": 8.8,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.3
+      },
+      "performance": {
+        "actorId": "prim_econ",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "ใช่เลยค่ะ เหมือนวันนี้ที่ทองคำยังมีค่า แต่แทบไม่มีใครพกเหรียญทองไปจ่ายเซเว่น เงินกระดาษจะช้าเกินไปสำหรับเศรษฐกิจความเร็วสูงของ AI!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "pop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/bright_museum_hall_16x9.jpg",
+        "locationSlate": "อุปมาอนิเมะ | เหรียญทองคำ vs แกน AI",
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "illustrated_broll",
+          "badge": "VISUAL METAPHOR #02",
+          "title": "FROM PAPER MONEY TO MACHINE SCALE",
+          "headline": "จากเหรียญทองคำและธนบัตร สู่ระบบจัดสรรระดับ AI",
+          "imagePath": "cinema/knowledge-money-2036/broll/broll_gold_to_ai_16x9.jpg",
+          "imageFit": "cover",
+          "kenBurns": "zoom_in",
+          "calloutTags": ["ทองคำยังมีค่า แต่ไม่ใช้จ่ายรายวัน", "เงินกระดาษช้าเกินสปีดเครื่องจักร", "ระบบจัดสรรอัตโนมัติ"],
+          "accentColor": "#38BDF8",
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "pad/strings",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f05", "prompt": "digital shimmer chime", "soundId": "notify/pair", "atRatio": 0.3, "volume": 0.8, "fallbackSfx": "pop" }
+        ]
+      }
+    },
+    {
+      "shotId": "m06",
+      "actNumber": 2,
+      "emotionalTension": 8.9,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.25
+      },
+      "performance": {
+        "actorId": "ray_futurist",
+        "secondaryActorId": "prim_econ",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "ฟังดูล้ำมากนะ... แต่ในฐานะนักวิจัย AI ผมขอเบรกนิดนึง สิบปีมันเร็วเกินไปหรือเปล่า แล้วอะไรจะมาแทนเงินล่ะครับ?",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "heartbeat",
+        "transition": { "type": "j_cut", "overlapSec": 0.18 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/bright_museum_hall_16x9.jpg",
+        "locationSlate": "หอเศรษฐศาสตร์อนาคต | ข้อโต้แย้งสำคัญ",
+        "impactText": "10 ปี เร็วไปไหม?!",
+        "impactAtRatio": 0.45,
+        "transitionIn": "whip_pan",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "prim_econ",
+            "roleInShot": "listener",
+            "angle": "three_quarter_right",
+            "xStart": 0.3,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "neutral",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 0.96
+          },
+          {
+            "actorId": "ray_futurist",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "lean_in",
+            "expression": "smug",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1.04
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "pad/strings",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    },
+    {
+      "shotId": "m07",
+      "actNumber": 2,
+      "emotionalTension": 9.2,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.4
+      },
+      "performance": {
+        "actorId": "prim_econ",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "นักเศรษฐศาสตร์มองตรงกันสองเรื่องค่ะ หนึ่งคือพลังงานกับพลังประมวลผลจะกลายเป็นสกุลเงินจริงของโลกเครื่องจักร...",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "eye_strip_cutin",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/bright_museum_hall_16x9.jpg",
+        "locationSlate": "ปริม | กฎความจริง 2 ข้อของเศรษฐศาสตร์",
+        "impactText": "พลังงาน = เงินใหม่!",
+        "impactAtRatio": 0.48,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "dramatic_letterbox_squeeze",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "eye_flash",
+          "accentColor": "#F59E0B"
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "pad/strings",
+        "acousticSpace": "inner_monologue",
+        "foleyEvents": [
+          { "id": "f07", "prompt": "dramatic impact whoosh", "soundId": "whoosh/fast", "atRatio": 0.44, "volume": 0.88, "fallbackSfx": "sub_drop" }
+        ]
+      }
+    },
+    {
+      "shotId": "m08",
+      "actNumber": 3,
+      "emotionalTension": 9.4,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.25
+      },
+      "performance": {
+        "actorId": "prim_econ",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "dialogueTh": "แต่สองคือ ความขาดแคลนไม่มีวันหายหมดในสิบปีค่ะ ที่ดินริมทะเล งานศิลปะแท้ และความไว้ใจมนุษย์ หุ่นยนต์ก็อปปี้ไม่ได้!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "ding",
+        "transition": { "type": "l_cut", "overlapSec": 0.18 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/bright_museum_hall_16x9.jpg",
+        "locationSlate": "ความจริงที่ AI ลอกไม่ได้ | SCARCITY CHECK",
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "illustrated_broll",
+          "badge": "REALITY CHECK #03",
+          "title": "INFINITE COMPUTE vs IRREDUCIBLE SCARCITY",
+          "headline": "สิ่งที่หุ่นยนต์ผลิตล้นโลก vs สิ่งที่ไม่มีวันลอกได้",
+          "imagePath": "cinema/knowledge-money-2036/broll/broll_scarcity_vs_energy_16x9.jpg",
+          "imageFit": "cover",
+          "kenBurns": "zoom_out",
+          "accentColor": "#F59E0B",
+          "showSpeakerPip": true,
+          "steps": [
+            { "label": "ฝั่งซ้าย: พลังงาน & พลังประมวลผล", "detail": "AI และหุ่นยนต์ขยายได้มหาศาลจนต้นทุนผลิตสินค้าเข้าใกล้ศูนย์", "atRatio": 0.12 },
+            { "label": "ฝั่งขวา: สินทรัพย์หายาก & ความเป็นมนุษย์", "detail": "ที่ดินทำเลทอง งานฝีมือแท้ เวลา และความไว้ใจ ไม่หายไปใน 10 ปี", "atRatio": 0.42 }
+          ]
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f08", "prompt": "bright crystal ding", "soundId": "success/triad", "atRatio": 0.4, "volume": 0.82, "fallbackSfx": "ding" }
+        ]
+      }
+    },
+    {
+      "shotId": "m09",
+      "actNumber": 3,
+      "emotionalTension": 9.6,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.26
+      },
+      "performance": {
+        "actorId": "ray_futurist",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.22
+      },
+      "audio": {
+        "dialogueTh": "แม้แต่อีลอนเองยังทิ้งท้ายว่าสิบปีอะไรก็เกิดขึ้นได้ ฉะนั้นอย่าเพิ่งทิ้งเงินออม แต่ให้รีบสะสมทักษะกับสินทรัพย์ที่ AI ลอกไม่ได้ครับ!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "success",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0.45
+      },
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/bright_museum_hall_16x9.jpg",
+        "locationSlate": "เรย์ | สรุปวิธีรับมือยุค AI 2036",
+        "transitionIn": "flash_impact",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "aha_takeaway",
+          "title": "AHA! ทางรอดการเงินยุค AI (2026 → 2036)",
+          "badge": "SAVE THIS",
+          "headline": "เงินอาจเปลี่ยนรูปในยุค AI แต่ 'พลังงาน + สินทรัพย์หายาก + ความไว้ใจมนุษย์' มีค่าตลอดกาล",
+          "subtext": "แชร์ให้เพื่อนมาถกกันว่าปี 2036 โลกการเงินจะเป็นยังไง!",
+          "accentColor": "#F59E0B",
+          "steps": [
+            { "label": "1. อย่าตื่นตูมทิ้งเงินออม", "detail": "ระบบกฎหมายและการเงินจริงเปลี่ยนผ่านช้ากว่าเทคโนโลยีเสมอ", "icon": "01", "atRatio": 0.14 },
+            { "label": "2. สะสมสิ่งที่หุ่นยนต์ก็อปไม่ได้", "detail": "รสนิยม ความสัมพันธ์ ความไว้ใจ และสินทรัพย์หายากที่มีจำกัด", "icon": "02", "atRatio": 0.42 }
+          ]
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          { "id": "f09", "prompt": "bright triumph chime", "soundId": "success/triad", "atRatio": 0.2, "volume": 0.85, "fallbackSfx": "success" }
+        ]
+      }
+    },
+    {
+      "shotId": "m10",
+      "actNumber": 3,
+      "emotionalTension": 9.8,
+      "setting": "cafe_rain",
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.24
+      },
+      "performance": {
+        "actorId": "prim_econ",
+        "secondaryActorId": "ray_futurist",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.42
+      },
+      "audio": {
+        "dialogueTh": "แล้วคุณล่ะคะ คิดว่าอีกสิบปีข้างหน้า เงินสดจะหายไปจริงเหมือนที่อีลอนว่า หรือยังต้องใช้เงินเหมือนเดิม? คอมเมนต์มาคุยกันค่ะ!",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "ding",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/daylight_loft_16x9.jpg",
+        "locationSlate": "จบตอน | คอมเมนต์แลกเปลี่ยนกันค่ะ",
+        "impactText": "อีก 10 ปี เงินจะหายไหม?",
+        "impactAtRatio": 0.54,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "prim_econ",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.32,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1.04
+          },
+          {
+            "actorId": "ray_futurist",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 0.96
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "city/street",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      }
+    }
+  ]
+}

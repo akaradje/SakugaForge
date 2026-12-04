@@ -1,0 +1,32 @@
+[
+  {
+    "name": "prim_econ",
+    "spriteRelPath": "cinema/knowledge-money-2036/sprites/prim_econ.png",
+    "facing": "right",
+    "mouthStyle": "smug",
+    "leftEye": { "cx": 0.562, "cy": 0.242, "w": 0.095, "h": 0.036 },
+    "rightEye": { "cx": 0.708, "cy": 0.248, "w": 0.068, "h": 0.036 },
+    "hasGlasses": false,
+    "hasPaintedSweat": false,
+    "mouth": { "cx": 0.630, "cy": 0.332, "w": 0.092, "h": 0.024, "baseOpen": false, "tiltDeg": -2.0 },
+    "mouthErase": { "cx": 0.630, "cy": 0.334, "rx": 0.056, "ry": 0.020 },
+    "neckPivot": { "x": 0.515, "y": 0.415 },
+    "maxHeadRotDeg": 0.0,
+    "eyeStripBox": [0.45, 0.205, 0.78, 0.285]
+  },
+  {
+    "name": "ray_futurist",
+    "spriteRelPath": "cinema/knowledge-money-2036/sprites/ray_futurist.png",
+    "facing": "left",
+    "mouthStyle": "smug",
+    "leftEye": { "cx": 0.395, "cy": 0.238, "w": 0.082, "h": 0.026 },
+    "rightEye": { "cx": 0.525, "cy": 0.228, "w": 0.082, "h": 0.026 },
+    "hasGlasses": false,
+    "hasPaintedSweat": false,
+    "mouth": { "cx": 0.475, "cy": 0.313, "w": 0.095, "h": 0.022, "baseOpen": false, "tiltDeg": -5.0 },
+    "mouthErase": { "cx": 0.475, "cy": 0.314, "rx": 0.056, "ry": 0.018 },
+    "neckPivot": { "x": 0.495, "y": 0.390 },
+    "maxHeadRotDeg": 0.0,
+    "eyeStripBox": [0.32, 0.195, 0.61, 0.268]
+  }
+]

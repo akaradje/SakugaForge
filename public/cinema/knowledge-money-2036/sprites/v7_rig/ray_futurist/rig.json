@@ -1,0 +1,49 @@
+{
+  "name": "ray_futurist",
+  "width": 754,
+  "height": 1152,
+  "aspect": 0.6545,
+  "facing": "left",
+  "mouthStyle": "smug",
+  "parts": {
+    "eyeStrip": "cinema/knowledge-money-2036/sprites/v7_rig/ray_futurist/eye_strip.png",
+    "mouthClean": "cinema/knowledge-money-2036/sprites/v7_rig/ray_futurist/mouth_clean.png",
+    "head": null,
+    "body": "cinema/knowledge-money-2036/sprites/ray_futurist.png"
+  },
+  "neckPivot": {
+    "x": 0.495,
+    "y": 0.39
+  },
+  "maxHeadRotDeg": 0.0,
+  "ponytailPivot": null,
+  "gestureArmPivot": null,
+  "leftEye": {
+    "cx": 0.395,
+    "cy": 0.238,
+    "w": 0.082,
+    "h": 0.026
+  },
+  "rightEye": {
+    "cx": 0.525,
+    "cy": 0.228,
+    "w": 0.082,
+    "h": 0.026
+  },
+  "hasGlasses": false,
+  "hasPaintedSweat": false,
+  "mouth": {
+    "cx": 0.475,
+    "cy": 0.313,
+    "w": 0.095,
+    "h": 0.022,
+    "baseOpen": false,
+    "tiltDeg": -5.0
+  },
+  "colors": {
+    "mouthSkin": "#D29974",
+    "mouthShadow": "#B57F5D",
+    "eyeSkin": "#D29B75",
+    "eyeShadow": "#B5805E"
+  }
+}

@@ -232,7 +232,7 @@ export async function generateKnowledgeStoryEpisode(
     `สูตรจำ 1 ประโยค (AHA! FORMULA): ${blueprint.ahaFormulaTh}`,
     `ข้อเท็จจริง/ตัวเลขสำคัญที่ต้องถักทอเข้าเรื่อง:\n${blueprint.keyFactsTh.map((f, i) => `  ${i + 1}. ${f}`).join('\n')}`,
     `อาวุธเอาไปใช้ได้จริง (SAVE-WORTHY TAKEAWAY): ${blueprint.actionableTakeawayTh}`,
-    `คำสั่งบังคับด้านภาพ (CRITICAL): ใช้ genre="knowledge_explainer" และออกแบบช็อต prop_insert แบบอนิเมะอินโฟกราฟิกอย่างน้อย 3 ช็อตจากชุด (${(playbook.signatureVisuals || ['myth_vs_fact', 'stat_explosion', 'metaphor_diagram', 'timeline_zoom', 'aha_takeaway']).join(', ')}) สลับกับการโต้ตอบของตัวละครที่มีชีวิตชีวา ห้ามยืนบรรยายหน้าเดียวเด็ดขาด!`,
+    `คำสั่งบังคับด้านภาพและความหลากหลาย v10.0 (CRITICAL — ห้ามซ้ำจำเจ!): ใช้ genre="knowledge_explainer" และออกแบบช็อตภาพให้หลากหลายตลอดทั้งคลิปโดยผสมผสาน: (1) ภาพจริงจากข่าว ("news_evidence" อย่างน้อย 1-2 ช็อตเมื่อเป็นข่าวจริง), (2) ภาพประกอบเฉพาะเนื้อหา ("illustrated_broll" อย่างน้อย 2-3 ช็อตพร้อม Ken Burns & calloutTags), (3) กราฟิกอินโฟกราฟิก (${(playbook.signatureVisuals || ['myth_vs_fact', 'stat_explosion', 'metaphor_diagram', 'timeline_zoom', 'aha_takeaway']).join(', ')}), และ (4) ตัวละครสดใหม่ที่มีชีวิตชีวา สลับโทนสีและวิธีเปิดเรื่องไม่ซ้ำตอนก่อนหน้า!`,
   ]
     .filter(Boolean)
     .join('\n');

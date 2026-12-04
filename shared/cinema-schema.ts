@@ -344,6 +344,9 @@ export const DramaPropInsertSchema = z.object({
     'metaphor_diagram',
     'timeline_zoom',
     'aha_takeaway',
+    // v10.0 Real News Evidence & Bespoke Editorial Illustrated B-Roll Cutaways
+    'news_evidence',
+    'illustrated_broll',
   ]),
   title: z.string().optional(),
   sender: z.string().optional(),
@@ -362,6 +365,18 @@ export const DramaPropInsertSchema = z.object({
   statComparison: z.string().optional(),
   steps: z.array(DramaKnowledgeStepSchema).optional(),
   sourceNote: z.string().optional(),
+  // v10.0 Visual Media Fields (Real News Screenshots / Photos + Bespoke Content B-Roll)
+  imagePath: z.string().optional(),
+  secondaryImagePath: z.string().optional(),
+  imageFit: z.enum(['cover', 'contain']).optional(),
+  kenBurns: z
+    .enum(['zoom_in', 'zoom_out', 'pan_left', 'pan_right', 'focus_top', 'focus_bottom'])
+    .optional(),
+  quoteText: z.string().optional(),
+  newsDate: z.string().optional(),
+  newsSource: z.string().optional(),
+  calloutTags: z.array(z.string()).optional(),
+  showSpeakerPip: z.boolean().optional(),
 });
 
 export const DramaTransitionInSchema = z.enum([

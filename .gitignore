@@ -9,6 +9,7 @@ public/cinema/*
 !public/cinema/knowledge-pqc/
 public/cinema/knowledge-pqc/raw/
 !public/cinema/knowledge-spacex/
+!public/cinema/knowledge-money-2036/
 public/assets/earshot_cache/
 episodes/raw-to-reality-*.json
 episodes/*-voice/

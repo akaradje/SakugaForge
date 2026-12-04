@@ -127,15 +127,27 @@ export function computeCinemaShotHash(
       .join(',');
   });
 
+  const propInsertImagePaths = [
+    shot.dramaStage?.propInsert?.imagePath,
+    shot.dramaStage?.propInsert?.secondaryImagePath,
+    ...(shot.dramaStage?.subBeats || []).flatMap((sb) => [
+      sb.propInsert?.imagePath,
+      sb.propInsert?.secondaryImagePath,
+    ]),
+  ].filter((p): p is string => Boolean(p && p.trim().length > 0));
+  const propInsertImageHashes = propInsertImagePaths.map((p) =>
+    hashFileQuick(path.resolve(process.cwd(), 'public', p.replace(/^\/+/, '')))
+  );
+
   const rigManifestHash = hashFileQuick(
-    path.resolve(process.cwd(), 'public', 'cinema', 'office-family', 'sprites', 'v7_rig', '_manifest.json')
+    path.resolve(process.cwd(), 'remotion', 'drama', 'v7RigManifest.ts')
   );
 
   return crypto
     .createHash('sha256')
     .update(
       JSON.stringify({
-        engineVersion: '2d-drama-v8.1-fast-polish',
+        engineVersion: '2d-drama-v10.0-visual-diversity',
         format,
         fps: project.fps || 24,
         shot,
@@ -145,6 +157,7 @@ export function computeCinemaShotHash(
         audioFileHash,
         visualBeatHashes,
         dramaBgHash,
+        propInsertImageHashes,
         spriteHashes,
         rigManifestHash,
       })

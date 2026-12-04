@@ -137,6 +137,8 @@ const PROP_INSERT_TYPES = new Set([
   'metaphor_diagram',
   'timeline_zoom',
   'aha_takeaway',
+  'news_evidence',
+  'illustrated_broll',
 ]);
 
 function coerceEarshotBgm(val: unknown): string {
@@ -338,7 +340,10 @@ const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้
      * \`"stat_explosion"\`: การ์ดกระแทกตัวเลขช็อก! ใส่ \`title\`, \`statValue\` (เช่น "92%", "3,000x", "0.18"), \`statUnit\` (เช่น "วินาที", "เท่า"), \`headline\` (ความหมายชวนอึ้ง), \`statComparison\` (เทียบกับของใกล้ตัว)
      * \`"metaphor_diagram"\`: การ์ดผังกลไก 3–4 ขั้นแบบอนิเมะ! ใส่ \`title\`, \`headline\`, \`steps: [{ label: "1. สิ่งเร้า", detail: "แจ้งเตือนเด้ง", icon: "📱", atRatio: 0.08 }, ...]\`
      * \`"timeline_zoom"\`: การ์ดไทม์ไลน์ข้ามเวลา/ลำดับเหตุการณ์! ใส่ \`title\`, \`steps: [{ label: "1997", detail: "จุดเริ่มต้น...", value: "Phase 1", atRatio: 0.1 }, ...]\`
-     * \`"aha_takeaway"\`: การ์ดสูตรจำทองคำปิดจบให้คนดู Save! ใส่ \`title\`, \`headline\` (สูตรจำ 1 ประโยค), \`badge: "📌 SAVE THIS"\`, \`steps: [{ label: "กฎข้อ 1", detail: "..." }, ...]\`
+     * \`"aha_takeaway"\`: การ์ดสูตรจำทองคำปิดจบให้คนดู Save! ใส่ \`title\`, \`headline\` (สูตรจำ 1 ประโยค), \`badge: "SAVE THIS"\`, \`steps: [{ label: "กฎข้อ 1", detail: "..." }, ...]\`
+     * \`"news_evidence"\`: การ์ดภาพจริงจากข่าว! ใส่ \`imagePath\` (ภาพข่าว/สกรีนช็อตจริงใต้ public/), \`secondaryImagePath\` (ภาพข่าวเสริม เช่น สกรีนช็อตโพสต์ต้นทาง), \`newsSource\`, \`newsDate\`, \`quoteText\`, \`kenBurns\`, \`showSpeakerPip: true\`
+     * \`"illustrated_broll"\`: ภาพประกอบเฉพาะเนื้อหาแบบอนิเมะ (Editorial B-Roll เต็มเฟรม)! ใส่ \`imagePath\` (ภาพวาดอธิบายแนวคิดใต้ public/), \`badge\`, \`title\`, \`headline\`, \`calloutTags: ["ประเด็น 1", "ประเด็น 2"]\`, \`kenBurns\`, \`showSpeakerPip: true\`
+   - **กฎความหลากหลาย v10.0 (Anti-Repetition)**: ห้ามซ้ำโครงสร้างเดิมทุกตอน! ทุกคลิปข่าว/ความรู้ควรผสานภาพจริงจากข่าว (\`news_evidence\`) + ภาพประกอบเนื้อหา (\`illustrated_broll\`) + กราฟิกความรู้ + ตัวละครใหม่ที่ขยับสด สลับมุมกล้อง โทนสี และจังหวะเปิดเรื่องให้สดใหม่เสมอ!
    - สำหรับ \`phone_chat\` ให้ใส่ \`sender\`, \`messages: [{ from: "other"|"me", text: "...", time: "22:00", atRatio: 0.15 }]\` เป็นภาษาไทย!
 4. ใส่ \`sakugaFx\` ("speed_lines" | "impact_flash_bw" | "dramatic_letterbox_squeeze" | "comic_freeze_tint" | "heartbeat_vignette" | "none") และ \`impactText\` (เช่น "ติ๊ง!!", "ห๊ะ?!", "ตึง!!") ในช็อตพีค/ตบมุก
 4.5 **จังหวะตัดต่อไวแบบอนิเมะ/TikTok (\`dramaStage.subBeats[]\`)**: สำหรับช็อตบทพูดที่ยาวกว่า 3 วินาที ให้แทรก \`subBeats\` 1–2 คัตกลางประโยค (โดยเสียงพูดยังไหลต่อเนื่อง!) เช่น:
