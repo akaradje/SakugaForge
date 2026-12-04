@@ -15,3 +15,10 @@
 - Never commit or expose `.env` API keys, `output/` rendered videos, or `series/_studio_settings.json`.
 - Preserve locked `spriteRig` configurations and painted background sets (`public/cinema/**/sets/`) whenever modifying or punching up Series episodes.
 - Prefer `sakugaforge_studio` MCP tools (`sakugaforge_open_studio`, `sakugaforge_write_episode`, `sakugaforge_forge_series`, `sakugaforge_audit_script`, `sakugaforge_punchup_script`, `sakugaforge_render_episode`) when operating SakugaForge inside Antigravity.
+
+## 4. Mandatory TikTok Upload Kit Delivery (ช่อง รู้บ้าง อินบ้าง / @roobanginbang)
+- **EVERY time a video is rendered or delivered for TikTok upload**, you MUST ALWAYS deliver alongside the MP4 link:
+  1. **Short TikTok Description + Hashtags** (กระชับ 2 ถึง 3 บรรทัด อ่านจบไว ไม่ยืดเยื้อ พร้อมแฮชแท็กตรงกลุ่มเป้าหมาย 5 ถึง 6 แท็ก ในบล็อกก๊อปวางทันที)
+  2. **Pinned Comment** (คำถามเปิดประเด็นชวนคนดูคอมเมนต์)
+  3. **Cover File (`thumbnail_9x16.png`)** และไฟล์ `output/<slug>/tiktok_upload_pack.txt` ที่บันทึกคู่กับวิดีโอเสมอ
+- Default channel identity for 3-layer video watermarking (`scripts/forensic_watermark.py`): **`รู้บ้าง อินบ้าง`** (`@roobanginbang`).

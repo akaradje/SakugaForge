@@ -34,53 +34,53 @@ export interface TTSVoiceOption {
 
 export const THAI_VOICE_OPTIONS: TTSVoiceOption[] = [
   {
-    id: 'th-TH-NiwatNeural',
-    label: 'นิวัฒน์ — หนุ่มสายเทคไทยแท้ 24 ปี (Edge-TTS ฟรี + แยกเสียงตัวละครอัตโนมัติ)',
-    gender: 'male',
-    provider: 'edge-tts',
-    recommendedFor: 'ฟรี สำเนียงไทยแท้ คมชัด พร้อมแยกเสียงบิท/ดร.มายด์อัตโนมัติ',
-  },
-  {
-    id: 'en-US-BrianMultilingualNeural',
-    label: 'ไบรอัน Multilingual — ชายวัยรุ่น Casual สบายๆ (Edge-TTS Copilot ฟรี)',
-    gender: 'male',
-    provider: 'edge-tts',
-    recommendedFor: 'ฟรี อ่านไทยผสมศัพท์เทค AI/อังกฤษลื่นเป็นธรรมชาติ',
-  },
-  {
-    id: 'en-US-AvaMultilingualNeural',
-    label: 'เอวา Multilingual — หญิงวัยรุ่น/ผู้เชี่ยวชาญ สดใสมีอารมณ์ (Edge-TTS Copilot ฟรี)',
+    id: 'Kore',
+    label: 'Gemini 3.8 Flash TTS : Kore (หญิงไทยสมจริง ชัดใส แยกเสียงชาย/หญิงอัตโนมัติ)',
     gender: 'female',
-    provider: 'edge-tts',
-    recommendedFor: 'ฟรี โทนสนทนาเหมือนคนจริง อารมณ์ดีมาก',
-  },
-  {
-    id: 'en-US-AndrewMultilingualNeural',
-    label: 'แอนดรูว์ Multilingual — ชายสุขุม น่าเชื่อถือ สายสารคดี/ลึกลับ (Edge-TTS Copilot ฟรี)',
-    gender: 'male',
-    provider: 'edge-tts',
-    recommendedFor: 'ฟรี โทนเสียงลึก ชวนลุ้น',
+    provider: 'gemini-tts',
+    recommendedFor: 'เสียงไทยธรรมชาติระดับสตูดิโอ กำกับอารมณ์และแยกเสียงทุกตัวละครตามเพศอัตโนมัติ',
   },
   {
     id: 'Puck',
-    label: 'Gemini 3.8 Flash TTS — Puck (ชายวัยรุ่น Gen-Z เหมือนคนพูดสุดๆ)',
+    label: 'Gemini 3.8 Flash TTS : Puck (ชายวัยรุ่นไทยสมจริง กระฉับกระเฉง แยกเสียงอัตโนมัติ)',
     gender: 'male',
     provider: 'gemini-tts',
-    recommendedFor: 'ระดับโลก! กำกับวัย/อารมณ์/เสียงกระซิบได้ทุกฉาก (ใช้ GEMINI_API_KEY)',
+    recommendedFor: 'เสียงพูดธรรมชาติเหมือนคนจริง กำกับจังหวะและอารมณ์ได้ทุกฉาก',
   },
   {
-    id: 'Kore',
-    label: 'Gemini 3.8 Flash TTS — Kore (หญิงวัยรุ่น/ผู้เชี่ยวชาญ ชัดใส)',
+    id: 'Aoede',
+    label: 'Gemini 3.8 Flash TTS : Aoede (หญิงไทยอบอุ่น เล่าเรื่องชวนฟัง)',
     gender: 'female',
     provider: 'gemini-tts',
-    recommendedFor: 'ระดับโลก! กำกับน้ำเสียงตามวัยและอารมณ์ได้ทุกฉาก',
+    recommendedFor: 'เหมาะกับโฮสต์หญิงเล่าความรู้และนิทานอนิเมะ',
   },
   {
     id: 'Charon',
-    label: 'Gemini 3.8 Flash TTS — Charon (ชายสุขุม น่าค้นหา สายลุ้น/สารคดี)',
+    label: 'Gemini 3.8 Flash TTS : Charon (ชายเสียงทุ้มลึกลับ สายสืบสวน/ตัวร้าย)',
     gender: 'male',
     provider: 'gemini-tts',
-    recommendedFor: 'เหมาะกับแนวลึกลับ อนาคต AI ชวนขนลุก',
+    recommendedFor: 'เหมาะกับแนวสืบสวน ไซเบอร์ และตัวละครจอมบงการ',
+  },
+  {
+    id: 'Fenrir',
+    label: 'Gemini 3.8 Flash TTS : Fenrir (ชายเสียงคมเข้ม ดราม่า/แอคชัน)',
+    gender: 'male',
+    provider: 'gemini-tts',
+    recommendedFor: 'เหมาะกับฉากปะทะและจุดหักมุมอารมณ์เข้มข้น',
+  },
+  {
+    id: 'th-TH-PremwadeeNeural',
+    label: 'เปรมวดี : หญิงไทยแท้ (Edge-TTS ฟรี แยกเสียงชาย/หญิงไทยแท้อัตโนมัติ)',
+    gender: 'female',
+    provider: 'edge-tts',
+    recommendedFor: 'ฟรี สำเนียงไทยแท้ 100% สำหรับตัวละครหญิง',
+  },
+  {
+    id: 'th-TH-NiwatNeural',
+    label: 'นิวัฒน์ : ชายไทยแท้ (Edge-TTS ฟรี แยกเสียงชาย/หญิงไทยแท้อัตโนมัติ)',
+    gender: 'male',
+    provider: 'edge-tts',
+    recommendedFor: 'ฟรี สำเนียงไทยแท้ 100% พร้อมจับคู่เสียงเปรมวดีให้ตัวละครหญิงอัตโนมัติ',
   },
   {
     id: 'elevenlabs-default',
@@ -91,12 +91,64 @@ export const THAI_VOICE_OPTIONS: TTSVoiceOption[] = [
   },
   {
     id: 'onyx',
-    label: 'OpenAI GPT-4o-mini-tts — Onyx / Nova (กำกับน้ำเสียงได้)',
+    label: 'OpenAI GPT-4o-mini-tts : Onyx / Nova (กำกับน้ำเสียงได้)',
     gender: 'male',
     provider: 'openai-tts',
     recommendedFor: 'ใส่ OPENAI_API_KEY ใน .env',
   },
 ];
+
+/**
+ * Converts English tech acronyms & numeric codes inside Thai dialogue into smooth
+ * spoken Thai phonetics for the TTS audio synthesizer ONLY (keeping crisp English in subtitles!).
+ */
+export function normalizeThaiSpeechForTTS(rawText: string): string {
+  let out = rawText.trim();
+  const replacements: Array<[RegExp, string]> = [
+    [/\bPost-Quantum Cryptography\b/gi, 'โพสต์ควอนตัม คริปโตกราฟี'],
+    [/\bHarvest Now,\s*Decrypt Later\b/gi, 'ฮาร์เวสต์ นาว ดีคริปต์ เลเทอร์'],
+    [/\bShor['’]s Algorithm\b/gi, 'อัลกอริทึมของชอร์'],
+    [/\bLattice Vault\b/gi, 'แลตทิซ วอลต์'],
+    [/\bCrypto-Agility\b/gi, 'คริปโต อะจิลิตี'],
+    [/\bQ-Day\b/gi, 'คิวเดย์'],
+    [/\bML-KEM\b/gi, 'เอ็มแอลเคม'],
+    [/\bML-DSA\b/gi, 'เอ็มแอลดีเอสเอ'],
+    [/\bSLH-DSA\b/gi, 'เอสแอลเอชดีเอสเอ'],
+    [/\bFIPS\s*203\b/gi, 'ฟิปส์ สองศูนย์สาม'],
+    [/\bFIPS\s*204\b/gi, 'ฟิปส์ สองศูนย์สี่'],
+    [/\bFIPS\s*205\b/gi, 'ฟิปส์ สองศูนย์ห้า'],
+    [/\bNIST\b/g, 'นิสต์'],
+    [/\bPQC\b/g, 'พีคิวซี'],
+    [/\bHNDL\b/g, 'เอชเอ็นดีแอล'],
+    [/\bRSA-2048\b/gi, 'อาร์เอสเอ สองศูนย์สี่แปด'],
+    [/\bRSA\b/g, 'อาร์เอสเอ'],
+    [/\bECC\b/g, 'อีซีซี'],
+    [/\bECDH\b/g, 'อีซีดีเอช'],
+    [/\bHTTPS\b/g, 'เอชทีทีพีเอส'],
+    [/\bTLS\b/g, 'ทีแอลเอส'],
+    [/\bE2EE\b/g, 'การเข้ารหัสปลายทาง'],
+    [/\bNSA\b/g, 'เอ็นเอสเอ'],
+    [/\bCISA\b/g, 'ซีซา'],
+    [/\bOpenAI\b/g, 'โอเพ่นเอไอ'],
+    [/\bAnthropic\b/g, 'แอนโทรปิก'],
+    [/\bCloudflare\b/g, 'คลาวด์แฟลร์'],
+    [/\bMicrosoft\b/g, 'ไมโครซอฟท์'],
+    [/\bGoogle\b/g, 'กูเกิล'],
+    [/\bAmazon\b/g, 'แอมะซอน'],
+    [/\bApple\b/g, 'แอปเปิล'],
+    [/\bOracle\b/g, 'ออราเคิล'],
+    [/\b2024\b/g, 'สองศูนย์สองสี่'],
+    [/\b2030\b/g, 'สองศูนย์สามศูนย์'],
+    [/\b2035\b/g, 'สองศูนย์สามห้า'],
+  ];
+
+  for (const [re, th] of replacements) {
+    out = out.replace(re, th);
+  }
+  // Smooth out stiff slashes & double spaces for natural human breath pacing
+  out = out.replace(/\s*\/\s*/g, ' และ ').replace(/\s{2,}/g, ' ').trim();
+  return out;
+}
 
 export interface RawWordTiming {
   text: string;
@@ -139,68 +191,74 @@ export interface ITTSProvider {
 const VOICE_PROFILE_PRESETS: Record<
   VoiceProfile,
   {
+    gender: 'male' | 'female';
     edgeVoice: string;
-    edgePitchBase: number; // Safe Hz range for Thai Edge voices (-4..+4)
-    edgeRateBase: number; // Safe % range (-6..+12)
+    edgePitchBase: number;
+    edgeRateBase: number;
     geminiVoice: string;
     openaiVoice: string;
     agePersonaPrompt: string;
   }
 > = {
   young_male_tech: {
+    gender: 'male',
     edgeVoice: 'th-TH-NiwatNeural',
     edgePitchBase: 2,
-    edgeRateBase: 9,
+    edgeRateBase: 7,
     geminiVoice: 'Puck',
     openaiVoice: 'ash',
     agePersonaPrompt:
-      '24-year-old Thai male tech TikTok creator, energetic, authentic conversational Bangkok Thai accent, crisp pronunciation of English tech terms, talking directly to a friend',
+      '23-year-old native Bangkok Thai male developer, lively, natural casual spoken Thai cadence, warm expressive reactions like chatting with an older sister, zero robotic announcer stiffness',
   },
   playful_ai: {
-    edgeVoice: 'en-US-EmmaMultilingualNeural',
+    gender: 'female',
+    edgeVoice: 'th-TH-PremwadeeNeural',
     edgePitchBase: 2,
-    edgeRateBase: 10,
+    edgeRateBase: 8,
     geminiVoice: 'Leda',
     openaiVoice: 'shimmer',
     agePersonaPrompt:
-      'bright, witty, youthful AI robot sidekick speaking natural Thai with playful energetic curiosity and crisp digital clarity',
+      'bright witty youthful native Thai female voice with crisp playful curiosity and lively short-form pacing',
   },
   pro_female_expert: {
-    edgeVoice: 'en-US-AvaMultilingualNeural',
+    gender: 'female',
+    edgeVoice: 'th-TH-PremwadeeNeural',
     edgePitchBase: 0,
-    edgeRateBase: 6,
+    edgeRateBase: 4,
     geminiVoice: 'Kore',
     openaiVoice: 'nova',
     agePersonaPrompt:
-      '29-year-old Thai female AI researcher, confident, warm, articulate modern Bangkok Thai accent, clear and engaging storyteller',
+      '27-year-old native Bangkok Thai female cybersecurity and quantum researcher, confident, warm, crystal-clear expressive storytelling cadence, natural gentle breath rhythm, engaging and human',
   },
   mature_narrator: {
-    edgeVoice: 'en-US-AndrewMultilingualNeural',
-    edgePitchBase: -2,
-    edgeRateBase: 3,
-    geminiVoice: 'Charon',
-    openaiVoice: 'onyx',
-    agePersonaPrompt:
-      '38-year-old Thai male documentary narrator, deep resonant voice, calm authoritative pacing with dramatic gravitas',
-  },
-  energetic_teen: {
-    edgeVoice: 'en-US-BrianMultilingualNeural',
-    edgePitchBase: 2,
-    edgeRateBase: 10,
-    geminiVoice: 'Puck',
-    openaiVoice: 'ballad',
-    agePersonaPrompt:
-      '19-year-old Gen-Z Thai tech enthusiast, fast punchy TikTok rhythm, expressive excitement and natural casual tone',
-  },
-  doc_narrator: {
+    gender: 'male',
     edgeVoice: 'th-TH-NiwatNeural',
-    // Keep native 0Hz pitch & natural speed to eliminate synthetic pitch-shift vocoder artifacts!
-    edgePitchBase: 0,
+    edgePitchBase: -3,
     edgeRateBase: -1,
     geminiVoice: 'Charon',
     openaiVoice: 'onyx',
     agePersonaPrompt:
-      'warm, deep, calm, sincere native Thai male documentary narrator in his early 30s speaking authentic Bangkok Thai, intimate Netflix and A24 mini-documentary portrait tone, natural gentle breath pauses between clauses, heartfelt and grounded without overacting',
+      '35-year-old native Thai male mastermind voice, deep smooth resonant baritone, calm theatrical coolness with subtle dramatic weight and unhurried sinister clarity',
+  },
+  energetic_teen: {
+    gender: 'male',
+    edgeVoice: 'th-TH-NiwatNeural',
+    edgePitchBase: 3,
+    edgeRateBase: 10,
+    geminiVoice: 'Fenrir',
+    openaiVoice: 'ballad',
+    agePersonaPrompt:
+      '20-year-old native Thai male voice, fast punchy animated rhythm, authentic excitement and crisp natural phrasing',
+  },
+  doc_narrator: {
+    gender: 'male',
+    edgeVoice: 'th-TH-NiwatNeural',
+    edgePitchBase: -2,
+    edgeRateBase: -1,
+    geminiVoice: 'Orus',
+    openaiVoice: 'onyx',
+    agePersonaPrompt:
+      'warm, deep, grounded native Bangkok Thai male narrator in his early 30s, intimate modern documentary pacing, natural breath pauses without stiffness',
   },
 };
 
@@ -1284,6 +1342,21 @@ export class OpenAITTSProvider implements ITTSProvider {
   }
 }
 
+const GEMINI_PREBUILT_VOICES = new Set([
+  'Puck',
+  'Kore',
+  'Aoede',
+  'Charon',
+  'Fenrir',
+  'Leda',
+  'Orus',
+  'Zephyr',
+  'Achird',
+  'Callirrhoe',
+  'Enceladus',
+  'Sulafat',
+]);
+
 export function resolveTTSProviderFromVoice(
   voiceId?: string,
   explicitProvider?: TTSProviderName
@@ -1291,7 +1364,9 @@ export function resolveTTSProviderFromVoice(
   if (explicitProvider) return explicitProvider;
   const opt = THAI_VOICE_OPTIONS.find((v) => v.id === voiceId);
   if (opt) return opt.provider;
-  if (voiceId?.startsWith('voice_')) return 'gemini-tts';
+  if (voiceId && (voiceId.startsWith('voice_') || GEMINI_PREBUILT_VOICES.has(voiceId))) {
+    return 'gemini-tts';
+  }
   return (process.env.TTS_PROVIDER as TTSProviderName) || 'edge-tts';
 }
 

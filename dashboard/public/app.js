@@ -1,4 +1,4 @@
-/* SakugaForge Studio Command Center v9.8 : Anti-Slop Crafted Frontend Controller */
+/* SakugaForge Studio Command Center v9.9 : Anti-Slop Crafted Frontend Controller */
 const state = {
   theme: 'dark',
   view: 'overview',

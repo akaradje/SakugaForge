@@ -23,6 +23,37 @@ export interface CinemaThumbnailProps {
 }
 
 /**
+ * Segments Thai text into clean word chunks so headlines NEVER split mid-word.
+ */
+function renderThaiSafeHeadline(text: string): React.ReactNode {
+  try {
+    const Segmenter = (
+      Intl as unknown as {
+        Segmenter?: new (
+          loc: string,
+          opts: { granularity: string }
+        ) => { segment: (s: string) => Iterable<{ segment: string }> };
+      }
+    ).Segmenter;
+    if (!Segmenter) return text;
+    const seg = new Segmenter('th', { granularity: 'word' });
+    const pieces: React.ReactNode[] = [];
+    let idx = 0;
+    for (const part of seg.segment(text)) {
+      pieces.push(
+        <span key={idx} style={{ display: 'inline-block', whiteSpace: 'pre' }}>
+          {part.segment}
+        </span>
+      );
+      idx += 1;
+    }
+    return pieces;
+  } catch {
+    return text;
+  }
+}
+
+/**
  * High-CTR Cinema Poster Thumbnail (supports both 9:16 TikTok Cover & 16:9 YouTube/Cinema Poster)
  */
 export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => {
@@ -117,7 +148,7 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
               textShadow: `0 8px 34px rgba(0,0,0,0.98), 0 0 24px ${palette.rimLight}`,
             }}
           >
-            {thumb.headline}
+            {renderThaiSafeHeadline(thumb.headline)}
           </div>
           {project.subtitle && (
             <div

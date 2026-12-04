@@ -13,6 +13,8 @@ import {
 import {
   buildKineticCaptions,
   createTTSProvider,
+  EdgeTTSProvider,
+  normalizeThaiSpeechForTTS,
   probeAudioDuration,
   type TTSJobItem,
   type TTSProviderName,
@@ -150,45 +152,193 @@ const ACOUSTIC_SPACE_FILTERS: Record<AcousticSpace, string> = {
 
 const ACTOR_VOICE_MAP: Record<
   VoiceProfile,
-  { edgeVoice: string; geminiVoice: string; openaiVoice: string; persona: string }
+  {
+    gender: 'male' | 'female';
+    edgeVoice: string;
+    edgePitchBase: number;
+    edgeRateBase: number;
+    geminiVoice: string;
+    openaiVoice: string;
+    persona: string;
+  }
 > = {
   young_male_tech: {
+    gender: 'male',
     edgeVoice: 'th-TH-NiwatNeural',
+    edgePitchBase: 2,
+    edgeRateBase: 6,
     geminiVoice: 'Puck',
-    openaiVoice: 'onyx',
-    persona: 'Thai male film lead in his mid-20s, sharp, modern, authentic spoken Bangkok Thai',
+    openaiVoice: 'ash',
+    persona:
+      '23-year-old native Bangkok Thai male young developer, lively expressive natural spoken Thai, reacting genuinely like talking to a friend, zero stiff news-anchor tone',
   },
   pro_female_expert: {
-    edgeVoice: 'en-US-AvaMultilingualNeural',
+    gender: 'female',
+    edgeVoice: 'th-TH-PremwadeeNeural',
+    edgePitchBase: 0,
+    edgeRateBase: 4,
     geminiVoice: 'Kore',
     openaiVoice: 'nova',
-    persona: 'Thai female lead in her 20s, expressive, clear cinematic dialogue delivery',
+    persona:
+      '27-year-old native Bangkok Thai female quantum cybersecurity specialist, bright confident warm voice, effortless natural Thai storytelling cadence, crisp and charismatic',
   },
   playful_ai: {
-    edgeVoice: 'en-US-EmmaMultilingualNeural',
+    gender: 'female',
+    edgeVoice: 'th-TH-PremwadeeNeural',
+    edgePitchBase: 2,
+    edgeRateBase: 8,
     geminiVoice: 'Leda',
     openaiVoice: 'shimmer',
-    persona: 'Sophisticated self-aware AI voice speaking fluent Thai — sleek, calm, slightly uncanny',
+    persona:
+      'bright witty youthful native Bangkok Thai female voice, brisk energetic playful curiosity',
   },
   mature_narrator: {
-    edgeVoice: 'en-US-AndrewMultilingualNeural',
+    gender: 'male',
+    edgeVoice: 'th-TH-NiwatNeural',
+    edgePitchBase: -3,
+    edgeRateBase: -2,
     geminiVoice: 'Charon',
-    openaiVoice: 'echo',
-    persona: 'Seasoned detective or mentor in his late 30s, grounded warm gravelly cinema voice',
+    openaiVoice: 'onyx',
+    persona:
+      '35-year-old native Bangkok Thai male mastermind/antagonist, deep smooth charismatic baritone, cool unhurried confidence with subtle dramatic tension',
   },
   energetic_teen: {
-    edgeVoice: 'en-US-BrianMultilingualNeural',
-    geminiVoice: 'Puck',
-    openaiVoice: 'alloy',
-    persona: 'Fast-talking young tech hacker in early 20s, expressive urgent Thai speech',
+    gender: 'male',
+    edgeVoice: 'th-TH-NiwatNeural',
+    edgePitchBase: 3,
+    edgeRateBase: 9,
+    geminiVoice: 'Fenrir',
+    openaiVoice: 'ballad',
+    persona:
+      '20-year-old native Bangkok Thai male tech creator, snappy energetic conversational timing',
   },
   doc_narrator: {
-    edgeVoice: 'en-US-AndrewMultilingualNeural',
-    geminiVoice: 'Charon',
-    openaiVoice: 'ash',
-    persona: 'A24 cinema narrator, rich low chest resonance, unhurried human phrasing',
+    gender: 'male',
+    edgeVoice: 'th-TH-NiwatNeural',
+    edgePitchBase: -2,
+    edgeRateBase: -1,
+    geminiVoice: 'Orus',
+    openaiVoice: 'onyx',
+    persona:
+      'grounded native Bangkok Thai male cinema narrator in his early 30s, rich warm chest voice, natural human phrasing',
   },
 };
+
+const GEMINI_FEMALE_POOL = ['Kore', 'Aoede', 'Leda', 'Zephyr'];
+const GEMINI_MALE_POOL = ['Puck', 'Charon', 'Fenrir', 'Orus'];
+
+function inferActorGender(actor: CinemaActor | undefined, presetGender: 'male' | 'female'): 'male' | 'female' {
+  if (actor?.gender) return actor.gender;
+  if (!actor) return presetGender;
+  const text = `${actor.id} ${actor.name} ${actor.archetype || ''}`.toLowerCase();
+  if (
+    actor.archetype === 'cafe_girl' ||
+    /(female|woman|girl|lady|nira|may|ploy|fah|fern|pim|นิรา|เมย์|พลอย|ฟ้า|หญิง|สาว|พี่สาว|น้องสาว|คุณแม่|แม่)/.test(
+      text
+    )
+  ) {
+    return 'female';
+  }
+  if (
+    /(male|man|boy|khao|ton|boss|cipher|phantom|ชาย|หนุ่ม|บอส|ต้น|ข้าว|ไซเฟอร์|พ่อ|พี่ชาย)/.test(text)
+  ) {
+    return 'male';
+  }
+  return presetGender;
+}
+
+function buildActorVoiceDirectory(
+  actors: CinemaActor[],
+  providerName: TTSProviderName
+): Map<
+  string,
+  {
+    voice: string;
+    persona: string;
+    voiceProfile: VoiceProfile;
+    gender: 'male' | 'female';
+    edgePitchBase: number;
+    edgeRateBase: number;
+  }
+> {
+  const map = new Map<
+    string,
+    {
+      voice: string;
+      persona: string;
+      voiceProfile: VoiceProfile;
+      gender: 'male' | 'female';
+      edgePitchBase: number;
+      edgeRateBase: number;
+    }
+  >();
+  const usedGemini = new Set<string>();
+  const maleCount = { n: 0 };
+  const femaleCount = { n: 0 };
+
+  for (const actor of actors) {
+    const voiceProfile: VoiceProfile = actor.voiceProfile || 'young_male_tech';
+    const preset = ACTOR_VOICE_MAP[voiceProfile] || ACTOR_VOICE_MAP.young_male_tech;
+    const gender = inferActorGender(actor, preset.gender);
+
+    let voice = '';
+    let edgePitchBase = preset.edgePitchBase;
+    let edgeRateBase = preset.edgeRateBase;
+
+    if (actor.customVoiceId) {
+      voice = actor.customVoiceId;
+    } else if (providerName === 'gemini-tts') {
+      const preferred =
+        gender === 'female'
+          ? GEMINI_FEMALE_POOL.includes(preset.geminiVoice)
+            ? preset.geminiVoice
+            : 'Kore'
+          : GEMINI_MALE_POOL.includes(preset.geminiVoice)
+            ? preset.geminiVoice
+            : 'Puck';
+      if (!usedGemini.has(preferred)) {
+        voice = preferred;
+      } else {
+        const pool = gender === 'female' ? GEMINI_FEMALE_POOL : GEMINI_MALE_POOL;
+        voice = pool.find((v) => !usedGemini.has(v)) || preferred;
+      }
+      usedGemini.add(voice);
+    } else if (providerName === 'openai-tts') {
+      voice = gender === 'female' ? 'nova' : preset.openaiVoice;
+    } else {
+      // Strictly native Thai voices matching gender (ZERO farang accent speaking Thai!)
+      if (gender === 'female') {
+        voice = 'th-TH-PremwadeeNeural';
+        edgePitchBase = femaleCount.n === 0 ? 0 : 2;
+        edgeRateBase = femaleCount.n === 0 ? 4 : 7;
+        femaleCount.n += 1;
+      } else {
+        voice = 'th-TH-NiwatNeural';
+        if (actor.role === 'antagonist' || voiceProfile === 'mature_narrator') {
+          edgePitchBase = -3;
+          edgeRateBase = -2;
+        } else {
+          edgePitchBase = maleCount.n === 0 ? 2 : -2;
+          edgeRateBase = maleCount.n === 0 ? 7 : 0;
+        }
+        maleCount.n += 1;
+      }
+    }
+
+    const genderLabel = gender === 'female' ? 'female' : 'male';
+    const persona = `${preset.persona}. Strict speaker identity: native Thai ${genderLabel} speaker speaking fluent Bangkok Thai with natural conversational rhythm`;
+
+    map.set(actor.id, {
+      voice,
+      persona,
+      voiceProfile,
+      gender,
+      edgePitchBase,
+      edgeRateBase,
+    });
+  }
+  return map;
+}
 
 function formatSigned(val: number, unit: string): string {
   return `${val >= 0 ? '+' : ''}${val}${unit}`;
@@ -329,7 +479,7 @@ export async function buildCinemaAudioMaster(
       : {};
 
   const actorMap = new Map(project.actors.map((a) => [a.id, a]));
-  const leadActorId = project.actors[0]?.id;
+  const voiceDirectory = buildActorVoiceDirectory(project.actors, tts.name);
   const cloned: CinemaProject = structuredClone(project);
   cloned.voice = voiceDefault;
 
@@ -342,7 +492,7 @@ export async function buildCinemaAudioMaster(
 
   options.onProgress?.(
     'tts',
-    `Audio-First Timeline: กำลังเตรียมเสียงพากย์ (${tts.name}) สำหรับ ${cloned.shots.length} ช็อต...`
+    `Audio-First Timeline: กำลังเตรียมเสียงพากย์แยกตามเพศและบุคลิก (${tts.name}) สำหรับ ${cloned.shots.length} ช็อต...`
   );
 
   for (let i = 0; i < cloned.shots.length; i++) {
@@ -357,13 +507,17 @@ export async function buildCinemaAudioMaster(
     }
 
     const actor = actorMap.get(shot.performance.actorId);
-    const { voice, persona, voiceProfile } = pickActorVoice(
-      actor,
-      tts.name,
-      voiceDefault,
-      shot.performance.actorId === leadActorId
-    );
+    const castVoice = voiceDirectory.get(shot.performance.actorId) || {
+      voice: tts.name === 'gemini-tts' ? 'Puck' : 'th-TH-NiwatNeural',
+      persona: ACTOR_VOICE_MAP.young_male_tech.persona,
+      voiceProfile: 'young_male_tech' as VoiceProfile,
+      gender: 'male' as const,
+      edgePitchBase: 0,
+      edgeRateBase: 4,
+    };
+    const { voice, persona, voiceProfile } = castVoice;
     const emo = EMOTION_SPEECH_CONFIG[shot.audio.voiceEmotionTag] || EMOTION_SPEECH_CONFIG.calm;
+    const spokenText = normalizeThaiSpeechForTTS(dialogue);
 
     const safeId = `shot_${String(i + 1).padStart(2, '0')}_${shot.shotId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
     const fileName = `${safeId}.mp3`;
@@ -402,10 +556,11 @@ export async function buildCinemaAudioMaster(
       .createHash('sha256')
       .update(
         JSON.stringify({
+          v: 'tts-v2-gender-rhythm',
           provider: tts.name,
           voice,
           voiceEmotionTag: shot.audio.voiceEmotionTag,
-          dialogue,
+          spokenText,
         })
       )
       .digest('hex')
@@ -423,25 +578,23 @@ export async function buildCinemaAudioMaster(
       continue;
     }
 
-    const rateVal = Math.max(-8, Math.min(12, emo.rateDelta));
-    const pitchVal = tts.name === 'edge-tts' ? 0 : emo.pitchDelta;
+    const rateVal = Math.max(-8, Math.min(14, castVoice.edgeRateBase + Math.round(emo.rateDelta * 0.6)));
+    const pitchVal = Math.max(-4, Math.min(4, castVoice.edgePitchBase + Math.round(emo.pitchDelta * 0.5)));
 
     pendingJobs.push({
       sceneId: shot.shotId,
-      text: dialogue,
+      text: spokenText,
       output: absPath,
       voice,
       voiceProfile,
       delivery: emo.delivery,
-      stylePrompt: `${persona}. Emotional direction: ${emo.directive}. Tension ${shot.emotionalTension}/10.`,
+      stylePrompt: `${persona}. Emotional direction: ${emo.directive}. Keep phrasing crisp, natural, and lively for short-form anime (tension ${shot.emotionalTension}/10).`,
       rate: formatSigned(rateVal, '%'),
       pitch: formatSigned(pitchVal, 'Hz'),
       volume: '+0%',
       isBotVoice: actor?.role === 'ai_entity' || voiceProfile === 'playful_ai',
-      isDocumentary:
-        shot.audio.voiceEmotionTag === 'calm' || shot.audio.voiceEmotionTag === 'whisper',
-      humanizePauses:
-        shot.audio.voiceEmotionTag === 'whisper' || shot.audio.voiceEmotionTag === 'calm',
+      isDocumentary: shot.audio.voiceEmotionTag === 'whisper',
+      humanizePauses: shot.audio.voiceEmotionTag === 'whisper',
       ffmpegPath,
     });
   }
@@ -451,7 +604,31 @@ export async function buildCinemaAudioMaster(
       'tts',
       `กำลังสังเคราะห์เสียงพากย์ใหม่ ${pendingJobs.length} ช็อต (${resolvedResults.size} ช็อตใช้จากแคช)...`
     );
-    const synthesized = await tts.synthesizeBatch(pendingJobs);
+    let synthesized: TTSResultItem[];
+    try {
+      synthesized = await tts.synthesizeBatch(pendingJobs);
+    } catch (ttsErr) {
+      if (tts.name !== 'edge-tts') {
+        console.warn(
+          `[CinemaAudio] ${tts.name} unavailable (${ttsErr instanceof Error ? ttsErr.message : String(ttsErr)}) -> falling back to gender-locked native Thai Edge-TTS`
+        );
+        const fbDir = buildActorVoiceDirectory(project.actors, 'edge-tts');
+        const fallbackJobs = pendingJobs.map((job) => {
+          const meta = jobMeta.get(job.sceneId);
+          const shot = meta ? cloned.shots[meta.shotIdx] : undefined;
+          const fbVoice = shot ? fbDir.get(shot.performance.actorId) : undefined;
+          return {
+            ...job,
+            voice: fbVoice?.voice || 'th-TH-NiwatNeural',
+            pitch: formatSigned(fbVoice?.edgePitchBase ?? 0, 'Hz'),
+            rate: formatSigned(fbVoice?.edgeRateBase ?? 4, '%'),
+          };
+        });
+        synthesized = await new EdgeTTSProvider().synthesizeBatch(fallbackJobs);
+      } else {
+        throw ttsErr;
+      }
+    }
     for (const res of synthesized) {
       resolvedResults.set(res.sceneId, res);
       const meta = jobMeta.get(res.sceneId);
@@ -466,7 +643,7 @@ export async function buildCinemaAudioMaster(
   } else {
     options.onProgress?.(
       'tts',
-      `เสียงพากย์ทุกช็อตตรงกับแคช 100% (${resolvedResults.size} ช็อต) — ข้ามการสังเคราะห์ซ้ำ!`
+      `เสียงพากย์ทุกช็อตตรงกับแคช 100% (${resolvedResults.size} ช็อต)`
     );
   }
 
@@ -1424,19 +1601,18 @@ export async function auditionCinemaLine(options: {
     throw new Error('กรุณากรอกบทพูดภาษาไทยก่อนกดทดลองฟังเสียงครับ');
   }
 
-  const provider = createTTSProvider(options.provider);
+  const provider = createTTSProvider(options.provider, options.customVoiceId || options.defaultVoice);
   const voiceProfile: VoiceProfile = options.voiceProfile || 'young_male_tech';
   const emotionTag: VoiceEmotionTag = options.voiceEmotionTag || 'calm';
   const space: AcousticSpace = options.acousticSpace || 'office_room';
   const emotion = EMOTION_SPEECH_CONFIG[emotionTag] || EMOTION_SPEECH_CONFIG.calm;
   const preset = ACTOR_VOICE_MAP[voiceProfile] || ACTOR_VOICE_MAP.young_male_tech;
+  const spokenText = normalizeThaiSpeechForTTS(cleanedText);
 
   const chosenVoice =
     options.customVoiceId ||
     (provider.name === 'edge-tts'
-      ? options.defaultVoice && voiceProfile === 'young_male_tech' && options.defaultVoice.includes('Neural')
-        ? options.defaultVoice
-        : preset.edgeVoice
+      ? preset.edgeVoice
       : provider.name === 'gemini-tts'
         ? preset.geminiVoice
         : preset.openaiVoice);
@@ -1448,8 +1624,8 @@ export async function auditionCinemaLine(options: {
     .createHash('sha256')
     .update(
       JSON.stringify({
-        v: 'audition-v1',
-        text: cleanedText,
+        v: 'audition-v2-natural',
+        text: spokenText,
         provider: provider.name,
         voice: chosenVoice,
         voiceProfile,
@@ -1473,15 +1649,15 @@ export async function auditionCinemaLine(options: {
 
   const item: TTSJobItem = {
     sceneId: `aud_${hash}`,
-    text: cleanedText,
+    text: spokenText,
     output: rawPath,
     voice: chosenVoice,
     voiceProfile,
     delivery: emotion.delivery,
     stylePrompt: `${preset.persona}. ${emotion.directive}`,
-    rate: formatSigned(emotion.rateDelta, '%'),
-    pitch: formatSigned(emotion.pitchDelta, 'Hz'),
-    humanizePauses: true,
+    rate: formatSigned(preset.edgeRateBase + Math.round(emotion.rateDelta * 0.5), '%'),
+    pitch: formatSigned(preset.edgePitchBase + Math.round(emotion.pitchDelta * 0.5), 'Hz'),
+    humanizePauses: emotionTag === 'whisper',
     ffmpegPath,
   };
 

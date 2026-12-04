@@ -572,6 +572,7 @@ export const CinemaShotSchema = z.object({
 export const CinemaActorSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
+  gender: z.enum(['male', 'female']).optional(),
   role: z.enum(['protagonist', 'antagonist', 'ally', 'ai_entity']).default('protagonist'),
   archetype: CinemaActorArchetypeSchema.default('cyber_agent'),
   voiceProfile: VoiceProfileSchema.default('young_male_tech'),
@@ -654,6 +655,19 @@ export const CinemaProjectSchema = z.object({
   scriptScorecard: ScriptScorecardSchema.optional(),
   /** v9.7 Next-Gen Knowledge Storytelling Blueprint (Myth vs Reality, Metaphor, Key Facts & Saveable Takeaway) */
   knowledgeBlueprint: KnowledgeBlueprintSchema.optional(),
+  /** v9.9 3-Layer Channel Watermark Shield (Glass-Etched Anti-Crop Bug + Invisible 2D-DCT Spread-Spectrum + Signed MP4 Metadata) */
+  channelWatermark: z
+    .object({
+      enabled: z.boolean().default(true),
+      channelName: z.string().default('รู้บ้าง อินบ้าง'),
+      handle: z.string().default('@roobanginbang'),
+      logoPath: z.string().optional(),
+      visibleBug: z.boolean().default(true),
+      forensicInvisible: z.boolean().default(true),
+      orbitSeconds: z.number().min(5).max(60).default(15),
+      forensicStrength: z.number().min(1.5).max(6.0).default(3.2),
+    })
+    .optional(),
 });
 
 export type Layout9x16 = z.infer<typeof Layout9x16Schema>;

@@ -10,6 +10,7 @@ import {
   type CinemaShot,
 } from '../shared/cinema-schema';
 import type { VideoFormat } from '../shared/schema';
+import { resolvePythonExecutable } from '../connectors/tts';
 import type { CinemaAudioMasterResult } from './cinema-audio';
 
 const execFileAsync = promisify(execFile);
@@ -419,6 +420,63 @@ export async function renderCinemaProject(
       { maxBuffer: 20 * 1024 * 1024 }
     );
 
+    // Step 3.5: Optional 3-Layer Channel Watermark Shield (Visible Anti-Crop Orbit + Invisible 2D-DCT Forensic + Signed MP4 Metadata)
+    const defaultLogoAbs = path.resolve(
+      process.cwd(),
+      'public',
+      'branding',
+      'roobanginbang',
+      'roobang_watermark_transparent.png'
+    );
+    const wmCfg = project.channelWatermark;
+    const shouldShield =
+      wmCfg?.enabled === true || (wmCfg?.enabled !== false && fs.existsSync(defaultLogoAbs));
+    const shieldScript = path.resolve(process.cwd(), 'scripts', 'forensic_watermark.py');
+    if (shouldShield && fs.existsSync(shieldScript)) {
+      const ownerHandle = wmCfg?.handle || '@roobanginbang';
+      const channelName = wmCfg?.channelName || 'รู้บ้าง อินบ้าง';
+      const logoAbs = wmCfg?.logoPath
+        ? path.resolve(process.cwd(), wmCfg.logoPath)
+        : defaultLogoAbs;
+      options.onProgress?.(
+        'mux',
+        `[${format}] กำลังฝังลายน้ำ 3 ชั้น (${ownerHandle}: Visible Anti-Crop + Invisible 2D-DCT Forensic)...`
+      );
+      try {
+        const pyExe = resolvePythonExecutable();
+        const wmArgs = [
+          shieldScript,
+          'stamp',
+          '--input',
+          finalVideoPath,
+          '--output',
+          finalVideoPath,
+          '--owner',
+          ownerHandle,
+          '--name',
+          channelName,
+          '--orbit',
+          String(wmCfg?.orbitSeconds ?? 15),
+          '--strength',
+          String(wmCfg?.forensicStrength ?? 3.2),
+        ];
+        if (fs.existsSync(logoAbs)) {
+          wmArgs.push('--logo', logoAbs);
+        }
+        if (wmCfg?.visibleBug === false) wmArgs.push('--no-visible');
+        if (wmCfg?.forensicInvisible === false) wmArgs.push('--no-forensic');
+
+        await execFileAsync(pyExe, wmArgs, {
+          maxBuffer: 25 * 1024 * 1024,
+          env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+        });
+      } catch (wmErr) {
+        console.warn(
+          `[CinemaRenderer] Watermark shield skipped for ${format}: ${wmErr instanceof Error ? wmErr.message : String(wmErr)}`
+        );
+      }
+    }
+
     // Step 4: Render Poster Thumbnail Still for this Aspect Ratio (with content-hash cache!)
     const thumbMeta = thumbHashByFormat.get(format)!;
     const finalThumbPath = thumbMeta.thumbPath;
@@ -487,6 +545,33 @@ export async function renderCinemaProject(
     createdAt: new Date().toISOString(),
   };
   fs.writeFileSync(path.join(outputDir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf-8');
+
+  // Auto-generate ready-to-paste TikTok Upload Pack (Description + Hashtags + Pinned Comment) alongside final_9x16.mp4
+  const kit = project.viralFandomKit;
+  const tags =
+    kit?.hashtags && kit.hashtags.length > 0
+      ? kit.hashtags.slice(0, 6).join(' ')
+      : '#รู้บ้างอินบ้าง #ความรู้รอบตัว #อนิเมะเล่าเรื่อง #ข่าวเทคโนโลยี';
+  const shortDesc =
+    kit?.socialCaptionTh?.trim() ||
+    `${project.title}${project.subtitle ? ` | ${project.subtitle}` : ''}`;
+  const pinnedComment =
+    kit?.pinnedCommentBaitTh?.trim() ||
+    'ดูจบแล้วคิดยังไง หรืออยากให้เล่าเรื่องไหนต่อ คอมเมนต์ไว้ได้เลยครับ';
+  const uploadPackText = [
+    `=== TikTok Upload Pack : ${project.title} ===`,
+    `Video (9:16): ${outputs['9:16']?.videoPath || primaryVideoPath}`,
+    `Cover (9:16): ${outputs['9:16']?.thumbnailPath || primaryThumbnailPath}`,
+    '',
+    '--- DESCRIPTION (ก๊อปวางช่อง Description บน TikTok) ---',
+    `${shortDesc}`,
+    `${tags} #รู้บ้างอินบ้าง`,
+    '',
+    '--- PINNED COMMENT (ปักหมุดหลังโพสต์) ---',
+    pinnedComment,
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(outputDir, 'tiktok_upload_pack.txt'), uploadPackText, 'utf-8');
 
   // Clean up temporary webpack bundle directory (keep shots_cache & audio for instant re-renders!)
   try {

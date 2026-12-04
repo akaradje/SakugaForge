@@ -122,10 +122,6 @@ async def synthesize_single_segment(
     for attempt in range(1, retries + 1):
         try:
             use_voice = voice
-            if attempt >= 2 and voice == "th-TH-PremwadeeNeural":
-                use_voice = "en-US-AvaMultilingualNeural"
-            elif attempt == retries and voice != "th-TH-NiwatNeural":
-                use_voice = "th-TH-NiwatNeural"
             use_rate = rate if attempt == 1 else "+0%"
             use_pitch = pitch if attempt == 1 else "+0Hz"
             use_boundary = (

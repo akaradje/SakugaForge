@@ -340,6 +340,104 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeSkin": "#E2B38F",
       "eyeShadow": "#BC896D"
     }
+  },
+  "cinema/knowledge-pqc/sprites/khao_curious.png": {
+    "name": "khao_curious",
+    "width": 768,
+    "height": 1152,
+    "aspect": 0.6667,
+    "facing": "right",
+    "mouthStyle": "smug",
+    "parts": {
+      "eyeStrip": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/eye_strip.png",
+      "mouthClean": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/mouth_clean.png",
+      "head": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/head.png",
+      "body": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/body.png"
+    },
+    "neckPivot": {
+      "x": 0.525,
+      "y": 0.345
+    },
+    "maxHeadRotDeg": 5.5,
+    "ponytailPivot": null,
+    "gestureArmPivot": null,
+    "leftEye": {
+      "cx": 0.51,
+      "cy": 0.228,
+      "w": 0.068,
+      "h": 0.032
+    },
+    "rightEye": {
+      "cx": 0.614,
+      "cy": 0.232,
+      "w": 0.056,
+      "h": 0.03
+    },
+    "hasGlasses": false,
+    "hasPaintedSweat": false,
+    "mouth": {
+      "cx": 0.556,
+      "cy": 0.292,
+      "w": 0.072,
+      "h": 0.022,
+      "baseOpen": true,
+      "tiltDeg": 2.0
+    },
+    "colors": {
+      "mouthSkin": "#F9D0B1",
+      "mouthShadow": "#CE937A",
+      "eyeSkin": "#EFCAAC",
+      "eyeShadow": "#C4937B"
+    }
+  },
+  "cinema/knowledge-pqc/sprites/cipher_smug.png": {
+    "name": "cipher_smug",
+    "width": 768,
+    "height": 1152,
+    "aspect": 0.6667,
+    "facing": "left",
+    "mouthStyle": "smug",
+    "parts": {
+      "eyeStrip": "cinema/knowledge-pqc/sprites/v7_rig/cipher_smug/eye_strip.png",
+      "mouthClean": "cinema/knowledge-pqc/sprites/v7_rig/cipher_smug/mouth_clean.png",
+      "head": null,
+      "body": "cinema/knowledge-pqc/sprites/cipher_smug.png"
+    },
+    "neckPivot": {
+      "x": 0.515,
+      "y": 0.37
+    },
+    "maxHeadRotDeg": 0.0,
+    "ponytailPivot": null,
+    "gestureArmPivot": null,
+    "leftEye": {
+      "cx": 0.392,
+      "cy": 0.264,
+      "w": 0.056,
+      "h": 0.02
+    },
+    "rightEye": {
+      "cx": 0.478,
+      "cy": 0.254,
+      "w": 0.064,
+      "h": 0.02
+    },
+    "hasGlasses": true,
+    "hasPaintedSweat": false,
+    "mouth": {
+      "cx": 0.458,
+      "cy": 0.323,
+      "w": 0.076,
+      "h": 0.022,
+      "baseOpen": false,
+      "tiltDeg": -7.0
+    },
+    "colors": {
+      "mouthSkin": "#EED0BB",
+      "mouthShadow": "#CEAC97",
+      "eyeSkin": "#EED2BC",
+      "eyeShadow": "#CEAE97"
+    }
   }
 };
 

@@ -1,0 +1,49 @@
+{
+  "name": "khao_curious",
+  "width": 768,
+  "height": 1152,
+  "aspect": 0.6667,
+  "facing": "right",
+  "mouthStyle": "smug",
+  "parts": {
+    "eyeStrip": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/eye_strip.png",
+    "mouthClean": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/mouth_clean.png",
+    "head": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/head.png",
+    "body": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/body.png"
+  },
+  "neckPivot": {
+    "x": 0.525,
+    "y": 0.345
+  },
+  "maxHeadRotDeg": 5.5,
+  "ponytailPivot": null,
+  "gestureArmPivot": null,
+  "leftEye": {
+    "cx": 0.51,
+    "cy": 0.228,
+    "w": 0.068,
+    "h": 0.032
+  },
+  "rightEye": {
+    "cx": 0.614,
+    "cy": 0.232,
+    "w": 0.056,
+    "h": 0.03
+  },
+  "hasGlasses": false,
+  "hasPaintedSweat": false,
+  "mouth": {
+    "cx": 0.556,
+    "cy": 0.292,
+    "w": 0.072,
+    "h": 0.022,
+    "baseOpen": true,
+    "tiltDeg": 2.0
+  },
+  "colors": {
+    "mouthSkin": "#F9D0B1",
+    "mouthShadow": "#CE937A",
+    "eyeSkin": "#EFCAAC",
+    "eyeShadow": "#C4937B"
+  }
+}
