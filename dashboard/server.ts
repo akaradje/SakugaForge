@@ -28,6 +28,14 @@ import {
 } from '../pipeline/cinema-agents';
 import { auditionCinemaLine } from '../pipeline/cinema-audio';
 import { runCinemaPipeline } from '../pipeline/cinema-index';
+import { applyDirectorEyePatches, runDirectorEyeQA } from '../pipeline/director-eye-qa';
+import { dubCinemaEpisode } from '../pipeline/polyglot-dubber';
+import { generateSakugaBurstClip, inferBurstStyleFromPrompt } from '../connectors/sakuga-burst';
+import {
+  isSupportedDubLanguage,
+  SUPPORTED_DUB_LANGUAGE_CODES,
+  type SupportedDubLanguage,
+} from '../shared/polyglot-languages';
 import { listDirectorStyles, listKnowledgeFormats } from '../pipeline/director-styles';
 import { generateKnowledgeStoryEpisode } from '../pipeline/knowledge-engine';
 import {
@@ -596,6 +604,39 @@ app.get('/api/scripts/:filename/visual-audit', (req, res) => {
     res.json({ ok: true, filename: safe, title: project.title, audit });
   } catch (err) {
     res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
+// ==================== v12.0 AI DIRECTOR'S EYE CLOSED-LOOP VISION QA API ====================
+app.post('/api/director-eye/inspect', async (req, res) => {
+  const { slug, format, applyFixesToFilename } = (req.body || {}) as {
+    slug?: string;
+    format?: '9:16' | '16:9';
+    applyFixesToFilename?: string;
+  };
+  if (!slug) {
+    res.status(400).json({ error: 'กรุณาระบุ slug ของวิดีโอที่ต้องการตรวจสอบด้วย AI Director Eye' });
+    return;
+  }
+  try {
+    const cleanSlug = String(slug).replace(/[^a-zA-Z0-9_-]/g, '');
+    const tag = format === '16:9' ? '16x9' : '9x16';
+    const videoPath = path.join(process.cwd(), 'output', cleanSlug, `final_${tag}.mp4`);
+    const report = await runDirectorEyeQA({ videoPath });
+    let applied: string[] = [];
+    if (applyFixesToFilename) {
+      const safe = sanitizeJsonFilename(applyFixesToFilename);
+      const fullPath = path.join(episodesDir, safe);
+      if (fs.existsSync(fullPath)) {
+        const project = CinemaProjectSchema.parse(JSON.parse(fs.readFileSync(fullPath, 'utf-8')));
+        const patched = applyDirectorEyePatches(project, report);
+        fs.writeFileSync(fullPath, JSON.stringify(patched.project, null, 2), 'utf-8');
+        applied = patched.applied;
+      }
+    }
+    res.json({ ok: true, slug: cleanSlug, report, applied });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
   }
 });
 
@@ -1939,6 +1980,162 @@ app.get('/api/jobs/:id/events', (req, res) => {
   req.on('close', () => {
     job.clients.delete(res);
   });
+});
+
+app.post('/api/sakuga-burst/generate', async (req, res) => {
+  try {
+    const {
+      filename,
+      shotId,
+      burstStyle,
+      provider = 'auto',
+      durationSec = 2.0,
+      motionPrompt,
+      saveBack = true,
+    } = req.body as {
+      filename?: string;
+      shotId?: string;
+      burstStyle?: string;
+      provider?: string;
+      durationSec?: number;
+      motionPrompt?: string;
+      saveBack?: boolean;
+    };
+    if (!filename || !shotId) {
+      res.status(400).json({ error: 'filename and shotId are required.' });
+      return;
+    }
+    const safeName = path.basename(filename);
+    const absScript = path.join(process.cwd(), 'episodes', safeName);
+    if (!fs.existsSync(absScript)) {
+      res.status(404).json({ error: `Script not found: episodes/${safeName}` });
+      return;
+    }
+    const project = CinemaProjectSchema.parse(JSON.parse(fs.readFileSync(absScript, 'utf-8')));
+    const slug = project.slug || safeName.replace(/\.json$/i, '');
+    const shot = project.shots.find((s) => s.shotId === shotId);
+    const beat = shot?.visualBeats?.[0];
+    if (!shot || !beat) {
+      res.status(404).json({ error: `Shot ${shotId} with visualBeats not found.` });
+      return;
+    }
+    const promptText =
+      motionPrompt?.trim() ||
+      beat.sakugaBurst?.motionPrompt ||
+      beat.imagePrompt ||
+      'Anime sakuga climax burst with dynamic energy shards and 3D depth parallax';
+    const spec = {
+      enabled: true,
+      provider: provider as 'auto' | 'veo' | 'kling' | 'local_wan' | 'local_sakuga',
+      burstStyle: (burstStyle as ReturnType<typeof inferBurstStyleFromPrompt>) || inferBurstStyleFromPrompt(promptText),
+      durationSec: Math.max(1.0, Math.min(4.0, Number(durationSec) || 2.0)),
+      startRatio: beat.sakugaBurst?.startRatio ?? 0.14,
+      crossfadeFrames: beat.sakugaBurst?.crossfadeFrames ?? 5,
+      motionPrompt: promptText,
+      colorMatch: true,
+      cachedClip16x9: beat.sakugaBurst?.cachedClip16x9,
+      cachedClip9x16: beat.sakugaBurst?.cachedClip9x16,
+      resolvedProvider: beat.sakugaBurst?.resolvedProvider,
+    };
+    const clips: Record<string, string> = {};
+    for (const aspect of ['16:9', '9:16'] as const) {
+      const plateRel = aspect === '9:16' ? beat.still9x16 : beat.still16x9;
+      if (!plateRel) continue;
+      const plateAbs = path.resolve(process.cwd(), 'public', plateRel.replace(/^\/+/, ''));
+      if (!fs.existsSync(plateAbs)) continue;
+      const depthRel =
+        aspect === '9:16'
+          ? beat.depthCamera?.depthPackDir9x16 || beat.depthCamera?.depthPackDir
+          : beat.depthCamera?.depthPackDir16x9 || beat.depthCamera?.depthPackDir;
+      const depthAbs = depthRel
+        ? path.resolve(process.cwd(), 'public', depthRel.replace(/^\/+/, ''))
+        : undefined;
+      const out = await generateSakugaBurstClip({
+        slug,
+        beatId: beat.beatId,
+        aspect,
+        startPlateAbsPath: plateAbs,
+        depthPackAbsDir: depthAbs && fs.existsSync(depthAbs) ? depthAbs : undefined,
+        focalPoint: beat.focalPoint,
+        spec,
+        fps: project.fps || 24,
+      });
+      if (out.ok && out.relClipPath) {
+        if (aspect === '9:16') spec.cachedClip9x16 = out.relClipPath;
+        else spec.cachedClip16x9 = out.relClipPath;
+        spec.resolvedProvider = out.provider;
+        clips[aspect] = out.relClipPath;
+      }
+    }
+    beat.sakugaBurst = spec;
+    if (saveBack) {
+      fs.writeFileSync(absScript, JSON.stringify(project, null, 2), 'utf-8');
+    }
+    res.json({ ok: true, shotId, spec, clips });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
+app.post('/api/polyglot/dub', async (req, res) => {
+  try {
+    const {
+      filename,
+      languages = ['en'],
+      render = false,
+      buildAudioOnly = false,
+      formats = ['9:16', '16:9'],
+      shotFilter,
+      forceTranscreate = false,
+    } = req.body as {
+      filename?: string;
+      languages?: string[];
+      render?: boolean;
+      buildAudioOnly?: boolean;
+      formats?: VideoFormat[];
+      shotFilter?: string[];
+      forceTranscreate?: boolean;
+    };
+    if (!filename) {
+      res.status(400).json({ error: 'filename is required.' });
+      return;
+    }
+    const safeName = path.basename(filename);
+    const absScript = path.join(process.cwd(), 'episodes', safeName);
+    if (!fs.existsSync(absScript)) {
+      res.status(404).json({ error: `Script not found: episodes/${safeName}` });
+      return;
+    }
+    const validLangs: SupportedDubLanguage[] = (Array.isArray(languages) ? languages : ['en'])
+      .map((l) => String(l).toLowerCase())
+      .filter(isSupportedDubLanguage);
+    if (validLangs.length === 0) {
+      res.status(400).json({ error: `Supported languages: ${SUPPORTED_DUB_LANGUAGE_CODES.join(', ')}` });
+      return;
+    }
+    const results = await dubCinemaEpisode({
+      scriptPath: absScript,
+      languages: validLangs,
+      render: Boolean(render),
+      buildAudioOnly: Boolean(buildAudioOnly),
+      formats,
+      shotFilter,
+      forceTranscreate: Boolean(forceTranscreate),
+    });
+    res.json({
+      ok: true,
+      results: results.map((r) => ({
+        language: r.language,
+        slug: r.slug,
+        scriptPath: r.scriptPath,
+        uploadPackPath: r.uploadPackPath,
+        title: r.project.title,
+        outputs: r.render?.outputs,
+      })),
+    });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+  }
 });
 
 app.listen(PORT, () => {

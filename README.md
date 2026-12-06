@@ -2,11 +2,11 @@
 
 # ⚡ SakugaForge — Studio-Grade 2D Anime Short Drama Engine
 
-**Live2D Articulated 2D Cel-Animation • Living 2.5D Painted Sets • Mid-Shot Reaction Cut-Ins • Leonxlnx/earshot 5-Stem Cinema Audio**
+**Neural-Deterministic Cinema Engine (NDCE v15.0) • SakugaDepth 2.5D Parallax & Bokeh • AI Director's Eye • SakugaLight Normal-Map Cel Relighting • SakugaMotion Audio-Driven 2D Skeletal Mesh • SakugaHybrid 2s Bursts • Polyglot Empire 10-Language Auto-Dubbing**
 
-สร้างละครสั้น 2D อนิเมะระดับสตูดิโอที่ **ตัวละครพูดขยับปาก-กะพริบตา-หัวเอียงแยกไหล่จริง**, แสงสีกลืนฉากระดับฟิล์มอนิเมะ, ตัดสลับมุมกล้องกลางประโยค และมาสเตอร์เสียง 5 แทร็กจาก **1 Audio-First Timeline** ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
+สร้างภาพยนตร์สั้นและคลิปข่าวอนิเมะ 2.5D ระดับสตูดิโอด้วยเอนจินลูกผสม **Neural-Deterministic Cinema Engine** ที่คำนวณความลึก แสง และโครงกระดูก 2D ล่วงหน้าครั้งเดียว แล้วขับเคลื่อนกล้อง 3 มิติ แสงเงา Normal Map การแสดงตามน้ำเสียง ช็อต Climax Burst 2 วินาที และการพากย์ 10 ภาษาจาก **1 Audio-First Timeline** ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
 
-[![Version](https://img.shields.io/badge/Release-v11.0.0_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v11.0.0)
+[![Version](https://img.shields.io/badge/Release-v15.0.0_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v15.0.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Remotion](https://img.shields.io/badge/Remotion-4.0_24fps-0B84F3?style=for-the-badge)](https://www.remotion.dev/)
 [![Earshot](https://img.shields.io/badge/Audio-Leonxlnx%2Fearshot_5--Stem-10B981?style=for-the-badge)](https://github.com/Leonxlnx/earshot)
@@ -49,7 +49,22 @@
 
 ---
 
-## 🚀 ใหม่ใน SakugaForge v11.0 : Live Audience Intelligence, Full-Scene & Full-Body Storytelling Engine
+## ⚡ ใหม่ใน SakugaForge v15.0.0 : Neural-Deterministic Cinema Engine (NDCE v12.0 → v15.0)
+
+รวม 4 เฟสเทคโนโลยีภาพยนตร์อนิเมะยุคใหม่ครบวงจร รันได้จริงบน GPU โน้ตบุ๊ก 4 GB VRAM (`onnxruntime-directml` + WebGL2 GLSL Shaders `< 4ms/เฟรม`) โดยยังคงความเข้ากันได้ 100% กับตอนเดิมทุกตอน:
+
+| เฟส / โมดูลหลัก | ไฟล์สถาปัตยกรรม | ความสามารถระดับภาพยนตร์ที่เพิ่มเข้ามา |
+| :--- | :--- | :--- |
+| **Phase 1 (`v12.0`): `SakugaDepth™` 2.5D Neural Parallax & Optical Bokeh** | `scripts/depth_pack_builder.py`, `remotion/webgl/SakugaDepthCanvas.tsx`, `pipeline/cinema-visuals.ts` | ใช้ `Depth-Anything-V2-Small` (`ONNX FP16` DirectML) + **Perspective Row-Protrusion Dual-Layer Splitter** แยกตัวละครออกจากพื้นหลังพร้อม Telea Inpainting และ Voronoi Margin -> ขับเคลื่อนกล้อง WebGL2 3D Dolly, Truck, Orbit, **Hitchcock Vertigo Dolly-Zoom** และ **Optical Rack Focus Bokeh (32-tap Gaussian)** ไร้รอยฉีกที่ข้อเท้าและไร้เงาซ้อน |
+| **Phase 1 (`v12.0`): `AI Director's Eye` Closed-Loop Vision QA** | `scripts/motion_entropy_analyzer.py`, `pipeline/director-eye-qa.ts`, `scripts/director-eye.ts` | ระบบผู้กำกับดูคลิปตรวจซ่อมเอง! วิเคราะห์ Frame Motion Entropy ตรวจหา Dead-Zone + สร้าง Contact Sheet ส่งให้ Gemini Multimodal Vision ประเมินคะแนน (0–100) และออก `AutoFixPatch[]` ซ่อมเฉพาะช็อตผ่าน SHA-256 Cache อัตโนมัติ (รองรับทั้ง CLI, REST API และ MCP `sakugaforge_director_eye_qa`) |
+| **Phase 2 (`v13.0`): `SakugaLight™` Real-Time 2D Normal-Map Cel Relighting** | `scripts/normal_map_builder.py`, `shared/sakuga-light.ts`, `remotion/webgl/SakugaLightOverlay.tsx`, `PaintedAnimeActor.tsx` | สร้าง `normal.png` + `ao_mask.png` ครบทั้ง **12 ตัวละคร** และ Action Plate -> จัดแสงฉากหลายดวงแบบเรียลไทม์ (**18 Film Lighting Presets**, `audio_reactive` ตามเสียงพูด, `neon_flicker`, `hologram_sweep`, `lightning`) ด้วย Dual-Pass Cel Shadow + Ink-Preserving Fresnel Rim ที่คงเส้นหมึกดำอนิเมะคมกริบ |
+| **Phase 3 (`v14.0`): `SakugaMotion™` Audio-Driven 2D Skeletal Mesh Acting** | `scripts/build_v8_skeleton_rig.py`, `connectors/prosody.ts`, `remotion/drama/useProsodyActing.ts`, `remotion/webgl/SakugaMeshActor.tsx` | สกัดจังหวะเน้นเสียงพูดจริง 24fps (`energy`, `excitement`, `onset`, `emphasisPeakFrames`) + สร้างโครงกระดูก 8 ข้อและตะแกรง 2D Delaunay (~559–792 สามเหลี่ยม) ครบทั้ง **12 ริก** -> ดัดลำตัว แขน ไหล่ และศีรษะด้วย GPU WebGL2 Linear Blend Skinning ตามหลักอนิเมะ 12 ข้อ (Anticipation -> Attack -> Overshoot -> Settle) ล็อกปาก/ตา 1:1 และรวมแสง SakugaLight ทับทั้งหน้าและปากไร้รอยต่อ |
+| **Phase 4 (`v15.0`): `SakugaHybrid™` 2-Second Locked-Frame Climax Bursts** | `connectors/sakuga-burst.ts`, `scripts/sakuga_burst_synth.py`, `scripts/sakuga-burst.ts`, `CinemaIllustratedStage.tsx` | ปรัชญา **85/15 Cinema Rule**: เชื่อมช็อตไคลแมกซ์ 2 วินาที (รองรับ **Google Veo**, **Kling AI**, **Local Wan2.1/ComfyUI** พร้อม **Local Depth-Guided Anime Burst Synth** 6 สไตล์ที่มี 2-Frame ufotable Impact Flash + เศษโฮโลแกรม 3 มิติ) เข้ากับ `SakugaDepth` ด้วย Optical Cross-Dissolve และ Fallback กลับ 2.5D อัตโนมัติ |
+| **Phase 4 (`v15.0`): `Polyglot Empire™` 1-Click 10-Language Auto-Dubbing** | `shared/polyglot-languages.ts`, `pipeline/polyglot-dubber.ts`, `scripts/dub-episode.ts`, `connectors/aligner.ts`, `remotion/fonts.ts` | กดคำสั่งเดียวพากย์และแปลปรับบริบท (**Cultural Transcreation**) ข้าม **10 ภาษา** (`th, en, ja, id, es, ko, zh, vi, fr, de`) ใช้ภาพ/ฉาก/Depth/Rig เดิมซ้ำ 100%, พากย์เสียงตัวละครเดิมด้วย Gemini Multilingual TTS + Native Edge-TTS, ซิงก์ปาก 6-Viseme + Prosody + ซับคาราโอเกะ CJK/Latin + ปก Magazine Cover และ `upload_pack_<lang>.txt` ครบชุด (พร้อมตัวอย่าง `EN` & `JA` ในรีโป) |
+
+---
+
+## 🚀 ฟีเจอร์หลักใน SakugaForge v11.0 : Live Audience Intelligence, Full-Scene & Full-Body Storytelling Engine
 
 | ฟีเจอร์ใหม่ใน v11.0 | ไฟล์หลัก | รายละเอียดความสามารถ |
 | :--- | :--- | :--- |
@@ -152,6 +167,8 @@ SakugaForge/
 npm install
 pip install edge-tts mutagen pillow numpy scipy soundfile
 pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+# (Optional สำหรับ SakugaDepth v12 / SakugaLight v13 / SakugaMotion v14 / SakugaHybrid v15 บนเครื่องโลคอล)
+pip install onnxruntime-directml opencv-python-headless huggingface-hub
 cp .env.example .env
 ```
 *(เสริมตัวฟังวิเคราะห์ & MCP Server ของ Earshot: `pip install "earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot"` แล้วคัดลอกการตั้งค่าจาก `.mcp.earshot.example.json`)*
@@ -185,6 +202,23 @@ npm run mcp
 
 # แยกสไปรต์เป็นเลเยอร์ Live2D + Laplace Mouth-Clean Patch + คาลิเบรตจุดตา-ปาก-สีผิว
 python scripts/build_v7_rigs.py
+
+# ==================== NDCE v12 → v15 CLI TOOLS ====================
+# 1) สร้าง 2.5D Neural Depth Pack สำหรับ Action Plate (SakugaDepth v12)
+npm run depth-pack -- --input public/cinema/knowledge-quantum-btc-2026/action/q08_lab_duel_16x9.jpg --out public/cinema/knowledge-quantum-btc-2026/depth_packs/q08_lab_duel_16x9
+
+# 2) บิลด์ Normal Map + AO Mask และโครงกระดูก 2D Skeletal Mesh ครบทุกตัวละคร (SakugaLight v13 + SakugaMotion v14)
+npm run normal-map -- --all-manifest
+npm run skeleton-rig -- --all-manifest
+
+# 3) ส่งวิดีโอให้ AI Director's Eye ตรวจจุดนิ่ง & ซ่อมสคริปต์อัตโนมัติ (v12)
+npm run director-eye -- --video output/knowledge-quantum-btc-2026/final_16x9.mp4 --script episodes/knowledge-quantum-btc-2026.json
+
+# 4) สร้างช็อตไคลแมกซ์ SakugaHybrid Burst 2 วินาที (v15)
+npm run sakuga-burst -- --script episodes/knowledge-quantum-btc-2026.json --shot q08 --style hologram_shatter --save
+
+# 5) Polyglot Empire 1-Click พากย์และเรนเดอร์หลายภาษา (รองรับ 10 ภาษา: th,en,ja,id,es,ko,zh,vi,fr,de)
+npm run dub -- --script episodes/knowledge-quantum-btc-2026.json --langs en,ja --render --formats 16:9,9:16
 ```
 
 ---

@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import ffmpegStatic from 'ffmpeg-static';
+import {
+  getLanguageProfile,
+  type SupportedDubLanguage,
+} from '../shared/polyglot-languages';
 import type { CaptionChunk } from '../shared/schema';
 
 const execFileAsync = promisify(execFile);
@@ -216,12 +220,17 @@ export async function extractGeminiTranscribeTimestamps(
 }
 
 /**
- * Segment Thai + English text cleanly into spoken words preserving exact punctuation & spaces.
+ * Segment text cleanly into spoken words for ANY of our 10 Polyglot languages,
+ * preserving exact punctuation & spaces (Thai, Japanese, Chinese, English, Spanish, etc.).
  */
-function segmentThaiWords(cleanText: string): Array<{ text: string; spaceAfter: boolean }> {
+function segmentWordsForLanguage(
+  cleanText: string,
+  language: SupportedDubLanguage = 'th'
+): Array<{ text: string; spaceAfter: boolean }> {
   const result: Array<{ text: string; spaceAfter: boolean }> = [];
+  const profile = getLanguageProfile(language);
   try {
-    const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
+    const segmenter = new Intl.Segmenter(profile.bcp47, { granularity: 'word' });
     const rawSegs = Array.from(segmenter.segment(cleanText));
     for (let i = 0; i < rawSegs.length; i++) {
       const seg = rawSegs[i].segment;
@@ -231,8 +240,23 @@ function segmentThaiWords(cleanText: string): Array<{ text: string; spaceAfter: 
       }
       const trimmed = seg.trim();
       if (!trimmed) continue;
-      // Attach punctuation directly to previous word
-      if (/^[!?,.:;…ๆฯ)”’"']+$/.test(trimmed) && result.length > 0) {
+      // Attach Western, Thai, and CJK closing punctuation directly to previous word (never steal opening quotes after a space!)
+      const prevHadSpace = result.length > 0 && result[result.length - 1].spaceAfter;
+      if (
+        result.length > 0 &&
+        ((/^[!?,.:;…ๆฯ)”’。、！？」』・—–]+$/.test(trimmed)) ||
+          (!prevHadSpace && /^["']+$/.test(trimmed)))
+      ) {
+        result[result.length - 1].text += trimmed;
+        continue;
+      }
+      // Keep apostrophe contractions together in English/French (e.g. "don't", "it's", "l'IA")
+      if (
+        !profile.cjkOrNoSpaces &&
+        result.length > 0 &&
+        !result[result.length - 1].spaceAfter &&
+        /^[’']/.test(trimmed)
+      ) {
         result[result.length - 1].text += trimmed;
         continue;
       }
@@ -289,7 +313,7 @@ function voicedTimeToWallTime(vPos: number, islands: SpeechIsland[]): number {
 export function alignScriptToSpeechIslands(
   narration: string,
   analysis: AudioAnalysisResult,
-  options?: { isCinemaMode?: boolean; isVertical?: boolean }
+  options?: { isCinemaMode?: boolean; isVertical?: boolean; language?: SupportedDubLanguage }
 ): CaptionChunk[] {
   const cleanText = narration
     .replace(/<[^>]+>/g, ' ')
@@ -303,18 +327,24 @@ export function alignScriptToSpeechIslands(
       ? analysis.speechIslands
       : [{ startSec: 0, endSec: duration, voicedSec: duration, energy: 1 }];
 
-  const words = segmentThaiWords(cleanText);
+  const lang = options?.language || 'th';
+  const profile = getLanguageProfile(lang);
+  const words = segmentWordsForLanguage(cleanText, lang);
   if (words.length === 0) {
     return [{ text: cleanText, startSec: 0, endSec: duration, emphasis: false }];
   }
 
-  // Group verbatim words into natural spoken clauses (breaking on spaces/punctuation)
+  // Group verbatim words into natural spoken clauses adapted to script density (Thai / Latin / CJK)
   const isVertical = Boolean(options?.isVertical);
   const isCinema = Boolean(options?.isCinemaMode);
-  const softClauseChars = isVertical ? 13 : isCinema ? 16 : 16;
-  const maxPhraseChars = isVertical ? 28 : isCinema ? 42 : 44;
+  const maxPhraseChars = isVertical
+    ? profile.mobileMaxChars
+    : isCinema
+      ? profile.desktopMaxChars
+      : profile.desktopMaxChars + 2;
+  const softClauseChars = Math.max(8, Math.round(maxPhraseChars * 0.52));
 
-  // Step 1: Build natural spoken clauses first (prioritizing real spaces & Thai clause boundaries!)
+  // Step 1: Build natural spoken clauses first (prioritizing real spaces & punctuation boundaries!)
   const clauses: Array<Array<{ text: string; spaceAfter: boolean }>> = [];
   let curClause: Array<{ text: string; spaceAfter: boolean }> = [];
   let curLen = 0;
@@ -323,14 +353,20 @@ export function alignScriptToSpeechIslands(
     const w = words[i];
     const prev = curClause[curClause.length - 1];
 
-    // Prefer splitting cleanly on intentional Thai clause spaces or ellipsis/punctuation
+    const prevEndsStrongPunct = prev
+      ? /(?:\.{2,3}|[!?…！？。])$/.test(prev.text)
+      : false;
+    const prevEndsSoftPunct = prev ? /[,;、:—–]$/.test(prev.text) : false;
+
     const prevEndsClause =
       prev &&
-      ((prev.spaceAfter &&
+      ((lang === 'th' &&
+        prev.spaceAfter &&
         !/[A-Za-z0-9]$/.test(prev.text) &&
         !/^[A-Za-z0-9]/.test(w.text) &&
         curLen >= softClauseChars) ||
-        (/(?:\.{2,3}|[!?…])$/.test(prev.text) && curLen >= 7));
+        (prevEndsStrongPunct && curLen >= (profile.cjkOrNoSpaces ? 5 : 9)) ||
+        (prevEndsSoftPunct && curLen >= softClauseChars));
 
     if (prevEndsClause && curClause.length > 0) {
       clauses.push(curClause);

@@ -1,0 +1,1246 @@
+{
+  "engine": "2d-drama-v4",
+  "title": "6-Year-Old Reddit Prediction! Will Quantum Crash Bitcoin to $3,000?",
+  "subtitle": "Fact-checking the viral u/QuantumTrader19 post vs. 2026 reality: new quantum research, ~7M at-risk BTC, and the BIP 360/361 fight to freeze Satoshi's coins!",
+  "slug": "knowledge-quantum-btc-2026-en",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cyber_beat",
+  "voice": "Puck",
+  "genre": "knowledge_explainer",
+  "episodeSummary": "จากภาพแคปโพสต์ไวรัลบน Reddit ของ u/QuantumTrader19 ที่อ้างว่าทำนายไว้ตั้งแต่ปี 2020 ว่าปี 2026 ควอนตัมคอมพิวเตอร์จะแฮ็ก Bitcoin จนราคาร่วงเหลือ $3,000 และ Ethereum เหลือ $28 ซัน (นักวิจัยคริปโต) และ มิ้นท์ (วิศวกรความปลอดภัยควอนตัม) พาเดินเปลี่ยนฉากเต็มตัวถึง 4 โลก จากหน้าร้านสะดวกซื้อกลางฝนกรุงเทพฯ สู่ห้องโถงควอนตัม ห้องนิรภัยโฮโลแกรม และสกายวอล์กบีทีเอสยามเย็น เพื่อพิสูจน์ว่าโพสต์นี้เป็นภาพปั่นกระแสจริงหรือไม่ แต่ทำไมภัยควอนตัมและศึก BIP 360/361 แช่แข็งเหรียญซาโตชิ 1.1 ล้าน BTC ในปี 2026 ถึงเป็นของจริง!",
+  "cliffhanger": "ซันหันมาถามคนดู: ถ้าวัน Q-Day มาถึง คุณอยู่ทีมไหน? แช่แข็งเหรียญซาโตชิ 1.1 ล้าน BTC เพื่อกันโดนแฮ็ก หรือห้ามแตะต้องเด็ดขาดตามหลัก Decentralization?",
+  "thumbnail": {
+    "headline": "Quantum Hacking Bitcoin to $3,000?!",
+    "badge": "FACT CHECK",
+    "colorGradePreset": "cyber_teal_orange",
+    "heroActorId": "mint_quantum",
+    "setting": "convenience_store",
+    "newsImagePath": "cinema/knowledge-quantum-btc-2026/news/reddit_quantumtrader19.jpg",
+    "brollBackdropPath": "cinema/knowledge-quantum-btc-2026/broll/broll_exposed_vs_shielded.jpg",
+    "newsSourceBadge": "VIRAL REDDIT · u/QuantumTrader19",
+    "kickerText": "6-Year-Old Reddit Viral Post · 2026 Quantum Threat",
+    "highlightPhrase": "to $3,000?!",
+    "newsQuoteCaption": "Alleged 2020 post: Quantum hacks BTC to $3,000 | ETH $28 (2026 Fact Check!)"
+  },
+  "actors": [
+    {
+      "id": "sun_crypto",
+      "name": "Sun (Crypto Researcher)",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "street_youth",
+      "voiceProfile": "young_male_tech",
+      "primaryColor": "#3F4A3C",
+      "accentColor": "#F59E0B",
+      "hairColor": "#2D231C",
+      "skinTone": "#E7BA96",
+      "customVoiceId": "Puck",
+      "voiceEmotionDefault": "tense",
+      "spriteRig": {
+        "defaultSprite": "cinema/knowledge-quantum-btc-2026/sprites/sun_crypto.png",
+        "expressions": {
+          "neutral": "cinema/knowledge-quantum-btc-2026/sprites/sun_crypto.png",
+          "deadpan": "cinema/knowledge-quantum-btc-2026/sprites/sun_crypto.png",
+          "shock_wide": "cinema/knowledge-quantum-btc-2026/sprites/sun_crypto.png",
+          "sweat_panic": "cinema/knowledge-quantum-btc-2026/sprites/sun_crypto.png"
+        },
+        "spriteCrop": "waist_up",
+        "naturalFacing": "right",
+        "eyeLineY": 0.264,
+        "mouthLineY": 0.367
+      }
+    },
+    {
+      "id": "mint_quantum",
+      "name": "Mint (Quantum Engineer)",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "tech_founder",
+      "voiceProfile": "pro_female_expert",
+      "primaryColor": "#144535",
+      "accentColor": "#06B6D4",
+      "hairColor": "#191E24",
+      "skinTone": "#E9BF9F",
+      "customVoiceId": "Kore",
+      "voiceEmotionDefault": "calm",
+      "spriteRig": {
+        "defaultSprite": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png",
+        "expressions": {
+          "neutral": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png",
+          "smug": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png",
+          "scheming_glasses": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png",
+          "shock_wide": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png"
+        },
+        "spriteCrop": "waist_up",
+        "naturalFacing": "left",
+        "eyeLineY": 0.276,
+        "mouthLineY": 0.372
+      }
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "q01",
+      "actNumber": 1,
+      "emotionalTension": 8.6,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.28
+      },
+      "performance": {
+        "actorId": "sun_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "Wait—someone on Reddit warned six years ago that in 2026, quantum computers will hack Bitcoin down to three thousand bucks, and Ethereum to twenty-eight!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "alert",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "convenience_store",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "night",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/knowledge-quantum-btc-2026/sets/convenience_store_16x9.jpg",
+        "locationSlate": "VIRAL EVIDENCE | REDDIT 2020 → 2026",
+        "impactAtRatio": 0.15,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "news_evidence",
+          "title": "VIRAL PREDICTION: QUANTUM CRYPTO HACK IN 2026?!",
+          "subtext": "ภาพแคปโพสต์ที่กำลังว่อนโซเชียลไทยตอนนี้... จริงหรือมั่ว?",
+          "badge": "VIRAL POST",
+          "accentColor": "#F59E0B",
+          "imagePath": "cinema/knowledge-quantum-btc-2026/news/reddit_quantumtrader19.jpg",
+          "imageFit": "contain",
+          "kenBurns": "zoom_in",
+          "quoteText": "\"BTC will crash to $3,000. ETH will fall to $28.\"",
+          "newsDate": "Claimed 2020 → 2026",
+          "newsSource": "Reddit Screenshot · u/QuantumTrader19",
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "rain/light",
+        "ambienceVolume": 0.18,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fq01",
+            "prompt": "sharp viral notification chime",
+            "soundId": "notify/pair",
+            "atRatio": 0.08,
+            "volume": 0.85,
+            "fallbackSfx": "alert"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q02",
+      "actNumber": 1,
+      "emotionalTension": 8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.8,
+        "vignetteStrength": 0.24
+      },
+      "performance": {
+        "actorId": "mint_quantum",
+        "secondaryActorId": "sun_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "left",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "Chill, Sun! That post is blowing up everywhere—but before you panic-sell your whole bag, there are two shocking things nobody's telling you!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "whoosh_hit",
+        "transition": {
+          "type": "j_cut",
+          "overlapSec": 0.16
+        },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "convenience_store",
+      "visualBeats": [
+        {
+          "beatId": "q02_street_full",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/knowledge-quantum-btc-2026/action/q02_street_16x9.jpg",
+          "still9x16": "cinema/knowledge-quantum-btc-2026/action/q02_street_9x16.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [
+            0.5,
+            0.48
+          ],
+          "holdFullFrame": true,
+          "cutStyle": "hard_cut",
+          "fxOverlay": "rain_mist",
+          "depthCamera": {
+            "enabled": true,
+            "depthPackDir16x9": "cinema/knowledge-quantum-btc-2026/depth_packs/q02_street_16x9",
+            "depthPackDir9x16": "cinema/knowledge-quantum-btc-2026/depth_packs/q02_street_9x16",
+            "motionPreset": "truck_right",
+            "parallaxStrength": 1.35,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1
+          }
+        }
+      ],
+      "dramaStage": {
+        "sceneMode": "wide_full_body",
+        "shotScale": "wide_full_body",
+        "useActionPlates": true,
+        "animateOnTwos": true,
+        "timeOfDay": "night",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/knowledge-quantum-btc-2026/sets/convenience_store_16x9.jpg",
+        "locationSlate": "RAINY NIGHT IN BANGKOK | SUN × MINT",
+        "impactAtRatio": 0.15,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": []
+      },
+      "soundDesign": {
+        "ambienceSoundId": "rain/light",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "street_outdoor",
+        "foleyEvents": [],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q03",
+      "actNumber": 1,
+      "emotionalTension": 8.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.28
+      },
+      "performance": {
+        "actorId": "mint_quantum",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "First, internet sleuths checked the archives—QuantumTrader19 and that post don't even exist on Reddit. It's almost definitely a fake edit for clout!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "glitch_hit",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "convenience_store",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-quantum-btc-2026/sets/convenience_store_16x9.jpg",
+        "locationSlate": "FACT CHECK | AUDIT #01",
+        "impactAtRatio": 0.15,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "illustrated_broll",
+          "title": "FORENSIC REDDIT AUDIT",
+          "headline": "ไม่พบต้นทางโพสต์ปี 2020 บน Reddit จริง!",
+          "badge": "FACT CHECK #01",
+          "accentColor": "#EF4444",
+          "imagePath": "cinema/knowledge-quantum-btc-2026/broll/broll_reddit_factcheck.jpg",
+          "imageFit": "cover",
+          "kenBurns": "zoom_in",
+          "calloutTags": [
+            "No Source Account Found",
+            "Fake FUD Clout Edit",
+            "2026 Quantum Debate Is Real!"
+          ],
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fq03",
+            "prompt": "digital scan glitch snap",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.2,
+            "volume": 0.82,
+            "fallbackSfx": "glitch_hit"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q04",
+      "actNumber": 1,
+      "emotionalTension": 8.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.25,
+        "sakugaLightEnabled": true,
+        "celShadowTint": "#11223E",
+        "sceneLights": [
+          {
+            "id": "neon_store_left",
+            "color": "#34D399",
+            "pos": [
+              0.06,
+              0.32,
+              0.28
+            ],
+            "intensity": 1.15,
+            "rimBoost": 1.35,
+            "radius": 1.5,
+            "pulseMode": "neon_flicker"
+          },
+          {
+            "id": "streetlamp_right",
+            "color": "#FBBF24",
+            "pos": [
+              0.94,
+              0.24,
+              0.26
+            ],
+            "intensity": 0.92,
+            "rimBoost": 1.1,
+            "radius": 1.6,
+            "pulseMode": "steady"
+          }
+        ]
+      },
+      "performance": {
+        "actorId": "sun_crypto",
+        "secondaryActorId": "mint_quantum",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "right",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.15
+      },
+      "audio": {
+        "dialogueTh": "Wait—so the whole 'quantum destroys Bitcoin' panic is completely made up?!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "pop",
+        "transition": {
+          "type": "j_cut",
+          "overlapSec": 0.15
+        },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "convenience_store",
+      "dramaStage": {
+        "sceneMode": "reaction_closeup",
+        "shotScale": "closeup",
+        "animateOnTwos": true,
+        "timeOfDay": "night",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/knowledge-quantum-btc-2026/sets/convenience_store_16x9.jpg",
+        "locationSlate": "SUN | WAIT, ALL FAKE?",
+        "impactText": "ALL FAKE?!",
+        "impactAtRatio": 0.45,
+        "transitionIn": "whip_pan",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "sun_crypto",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.34,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "turn_shock",
+            "expression": "shock_wide",
+            "expressionShiftRatio": 0.55,
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1.05
+          },
+          {
+            "actorId": "mint_quantum",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "expressionShiftRatio": 0.55,
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 0.96
+          }
+        ],
+        "subBeats": [
+          {
+            "beatId": "q04_mint_glint",
+            "atRatio": 0.62,
+            "cutType": "reaction_cutaway",
+            "targetActorId": "mint_quantum",
+            "overrideExpression": "scheming_glasses",
+            "overrideAnimeFx": "glasses_glint",
+            "zoomMultiplier": 1.24,
+            "transition": "hard_cut"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "rain/light",
+        "ambienceVolume": 0.2,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "street_outdoor",
+        "foleyEvents": [],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q05",
+      "actNumber": 2,
+      "emotionalTension": 8.9,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.2
+      },
+      "performance": {
+        "actorId": "mint_quantum",
+        "secondaryActorId": "sun_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "right",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "Not quite, Sun! The post is fake, yeah—but the 2026 quantum threat is heating up fast. New Google Quantum AI research just slashed the code-breaking numbers!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "riser_whoosh",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "visualBeats": [
+        {
+          "beatId": "q05_atrium_full",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/knowledge-quantum-btc-2026/action/q05_lab_walk_16x9.jpg",
+          "still9x16": "cinema/knowledge-quantum-btc-2026/action/q05_lab_walk_9x16.jpg",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [
+            0.5,
+            0.45
+          ],
+          "holdFullFrame": true,
+          "cutStyle": "flash_cut",
+          "fxOverlay": "dust_motes",
+          "depthCamera": {
+            "enabled": true,
+            "depthPackDir16x9": "cinema/knowledge-quantum-btc-2026/depth_packs/q05_lab_walk_16x9",
+            "depthPackDir9x16": "cinema/knowledge-quantum-btc-2026/depth_packs/q05_lab_walk_9x16",
+            "motionPreset": "rack_focus_fg_to_bg",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 10.5,
+            "dollyZoomStrength": 1
+          }
+        }
+      ],
+      "dramaStage": {
+        "sceneMode": "wide_full_body",
+        "shotScale": "wide_full_body",
+        "useActionPlates": true,
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "dust_shafts",
+        "backgroundPlate16x9": "cinema/knowledge-pqc/sets/quantum_lab_16x9.jpg",
+        "locationSlate": "QUANTUM RESEARCH LAB | GOOGLE QUANTUM AI 2026",
+        "impactAtRatio": 0.15,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "none",
+        "actorsOnStage": []
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fq05",
+            "prompt": "futuristic quantum lab sweep",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.1,
+            "volume": 0.8,
+            "fallbackSfx": "riser_whoosh"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q06",
+      "actNumber": 2,
+      "emotionalTension": 9.1,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.3
+      },
+      "performance": {
+        "actorId": "mint_quantum",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "Scientists used to think it took twenty million qubits, but new math drops it under five hundred thousand physical qubits. Today's machines can't do it yet, but the clock just sped way up!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "sub_drop",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "day",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-pqc/sets/quantum_lab_16x9.jpg",
+        "locationSlate": "SHOCKING MATH | RESOURCE THRESHOLD",
+        "impactAtRatio": 0.15,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "stat_explosion",
+          "title": "THEORETICAL SPECS TO CRACK BITCOIN ECDSA",
+          "headline": "วันนี้ยังไม่มีเครื่องไหนเจาะได้จริง แต่เส้นตายใกล้ขึ้นมาก!",
+          "subtext": "งานวิจัยใหม่เร่งให้นักพัฒนา Bitcoin ต้องเตรียมเกราะกันควอนตัมตั้งแต่วันนี้",
+          "badge": "QUANTUM BREAKTHROUGH",
+          "accentColor": "#06B6D4",
+          "statValue": "< 500,000",
+          "statUnit": "PHYSICAL QUBITS",
+          "statComparison": "ลดลง 40 เท่า จากเดิมที่เคยประเมิน 20,000,000 คิวบิต",
+          "sourceNote": "อ้างอิงแนวโน้มงานวิจัย Google Quantum AI",
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fq06",
+            "prompt": "deep bass impact stat reveal",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.18,
+            "volume": 0.88,
+            "fallbackSfx": "sub_drop"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q07",
+      "actNumber": 2,
+      "emotionalTension": 9.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.28
+      },
+      "performance": {
+        "actorId": "sun_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "So which coins are actually exposed? Old-school wallets with public keys visible on-chain—over seven million Bitcoin, including Satoshi Nakamoto's one point one million!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "alert",
+        "transition": {
+          "type": "j_cut",
+          "overlapSec": 0.14
+        },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-pqc/sets/lattice_matrix_16x9.jpg",
+        "locationSlate": "ON-CHAIN VULNERABILITY | EXPOSED vs SHIELDED",
+        "impactAtRatio": 0.15,
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "illustrated_broll",
+          "title": "EXPOSED PUBLIC KEY vs HASH-SHIELDED VAULT",
+          "headline": "~7 ล้าน BTC (>34%) เผย Public Key แล้ว vs กระเป๋าใหม่ที่ซ่อนไว้",
+          "badge": "VULNERABILITY MAP",
+          "accentColor": "#F59E0B",
+          "imagePath": "cinema/knowledge-quantum-btc-2026/broll/broll_exposed_vs_shielded.jpg",
+          "imageFit": "cover",
+          "kenBurns": "pan_right",
+          "calloutTags": [
+            "Satoshi ~1.1M BTC",
+            "Old/Reused Wallets = At Risk",
+            "Fresh Unreused Wallets = Safer"
+          ],
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.15,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fq07",
+            "prompt": "laser pulse warning alert",
+            "soundId": "notify/pair",
+            "atRatio": 0.25,
+            "volume": 0.82,
+            "fallbackSfx": "alert"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q08",
+      "actNumber": 2,
+      "emotionalTension": 9.5,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.3,
+        "sakugaLightEnabled": true,
+        "celShadowTint": "#0B1630",
+        "sceneLights": [
+          {
+            "id": "holo_prism_center",
+            "color": "#22D3EE",
+            "pos": [
+              0.5,
+              0.44,
+              0.22
+            ],
+            "intensity": 1.45,
+            "rimBoost": 1.6,
+            "radius": 1.1,
+            "pulseMode": "audio_reactive"
+          },
+          {
+            "id": "coin_gold_core",
+            "color": "#F59E0B",
+            "pos": [
+              0.5,
+              0.44,
+              0.3
+            ],
+            "intensity": 0.82,
+            "rimBoost": 0.95,
+            "radius": 0.95,
+            "pulseMode": "hologram_sweep"
+          }
+        ]
+      },
+      "performance": {
+        "actorId": "mint_quantum",
+        "secondaryActorId": "sun_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "left",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "That's crypto's biggest war this year! Devs proposed BIP 360 for quantum-proof armor, and BIP 361—which could freeze unmoved legacy wallets, even Satoshi's stash!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "whoosh_hit",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "visualBeats": [
+        {
+          "beatId": "q08_vault_duel",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/knowledge-quantum-btc-2026/action/q08_lab_duel_16x9.jpg",
+          "still9x16": "cinema/knowledge-quantum-btc-2026/action/q08_lab_duel_9x16.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [
+            0.5,
+            0.48
+          ],
+          "holdFullFrame": true,
+          "cutStyle": "hard_cut",
+          "fxOverlay": "hologram_scan",
+          "depthCamera": {
+            "enabled": true,
+            "depthPackDir16x9": "cinema/knowledge-quantum-btc-2026/depth_packs/q08_lab_duel_16x9",
+            "depthPackDir9x16": "cinema/knowledge-quantum-btc-2026/depth_packs/q08_lab_duel_9x16",
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.3,
+            "apertureBlurPx": 8.5,
+            "dollyZoomStrength": 1.25
+          }
+        }
+      ],
+      "dramaStage": {
+        "sceneMode": "full_body_duel",
+        "shotScale": "wide_full_body",
+        "useActionPlates": true,
+        "animateOnTwos": true,
+        "timeOfDay": "night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-pqc/sets/lattice_matrix_16x9.jpg",
+        "locationSlate": "QUANTUM VAULT | THE BIP 360 & BIP 361 WAR",
+        "impactAtRatio": 0.15,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": []
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.18,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "tunnel_echo",
+        "foleyEvents": [],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q09",
+      "actNumber": 3,
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.95,
+        "vignetteStrength": 0.42
+      },
+      "performance": {
+        "actorId": "sun_crypto",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "Hold on! If the network can freeze Satoshi's coins, what's even left of Bitcoin's core 'nobody can censor it' rule?!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "sub_drop",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "dramaStage": {
+        "sceneMode": "eye_strip_cutin",
+        "shotScale": "extreme_closeup",
+        "animateOnTwos": true,
+        "timeOfDay": "night",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-pqc/sets/lattice_matrix_16x9.jpg",
+        "locationSlate": "SUN | DECENTRALIZATION CRISIS",
+        "impactText": "FREEZE SATOSHI?!",
+        "impactAtRatio": 0.4,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "dramatic_letterbox_squeeze",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "eye_flash",
+          "accentColor": "#F59E0B"
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.12,
+        "bgmSoundId": "pad/strings",
+        "acousticSpace": "inner_monologue",
+        "foleyEvents": [
+          {
+            "id": "fq09",
+            "prompt": "dramatic anime sting impact",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.35,
+            "volume": 0.9,
+            "fallbackSfx": "sub_drop"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q10",
+      "actNumber": 3,
+      "emotionalTension": 7.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.22
+      },
+      "performance": {
+        "actorId": "mint_quantum",
+        "secondaryActorId": "sun_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "left",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "Here's the calm takeaway: Bitcoin isn't crashing to three grand tomorrow. Just stop reusing wallet addresses and stay ready for the BIP 360 upgrade—you'll be way safer!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "ding",
+        "transition": {
+          "type": "l_cut",
+          "overlapSec": 0.16
+        },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0.45
+      },
+      "setting": "skytrain_interior",
+      "visualBeats": [
+        {
+          "beatId": "q10_skywalk_sunset",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/knowledge-quantum-btc-2026/action/q10_sunset_16x9.jpg",
+          "still9x16": "cinema/knowledge-quantum-btc-2026/action/q10_sunset_9x16.jpg",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [
+            0.5,
+            0.46
+          ],
+          "holdFullFrame": true,
+          "cutStyle": "dissolve",
+          "fxOverlay": "golden_flare",
+          "depthCamera": {
+            "enabled": true,
+            "depthPackDir16x9": "cinema/knowledge-quantum-btc-2026/depth_packs/q10_sunset_16x9",
+            "depthPackDir9x16": "cinema/knowledge-quantum-btc-2026/depth_packs/q10_sunset_9x16",
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6,
+            "dollyZoomStrength": 1
+          }
+        }
+      ],
+      "dramaStage": {
+        "sceneMode": "wide_full_body",
+        "shotScale": "wide_full_body",
+        "useActionPlates": true,
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-quantum-btc-2026/action/q10_sunset_16x9.jpg",
+        "locationSlate": "SKYTRAIN WALKWAY AT DUSK | SMART DEFENSE",
+        "impactAtRatio": 0.15,
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": []
+      },
+      "soundDesign": {
+        "ambienceSoundId": "city/street",
+        "ambienceVolume": 0.18,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "street_outdoor",
+        "foleyEvents": [
+          {
+            "id": "fq10",
+            "prompt": "warm hopeful chime",
+            "soundId": "success/triad",
+            "atRatio": 0.25,
+            "volume": 0.78,
+            "fallbackSfx": "ding"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "q11",
+      "actNumber": 3,
+      "emotionalTension": 9.4,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.26
+      },
+      "performance": {
+        "actorId": "sun_crypto",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "But here's the wildest debate: when that day comes, which side are you on? Freeze Satoshi's one million Bitcoin to block hackers, or never touch them? Sound off below!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "success",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "skytrain_interior",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-quantum-btc-2026/action/q10_sunset_16x9.jpg",
+        "locationSlate": "VERDICT & POLL | DROP YOUR TAKE",
+        "impactAtRatio": 0.15,
+        "transitionIn": "flash_impact",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "aha_takeaway",
+          "title": "REALITY CHECK: QUANTUM vs BITCOIN 2026",
+          "headline": "โพสต์ Reddit อาจปั่นกระแส แต่เกราะกันควอนตัม (BIP 360) คือเรื่องจริงปี 2026!",
+          "subtext": "คอมเมนต์โหวต: ทีมแช่แข็งเหรียญซาโตชิ vs ทีมห้ามแตะต้องเด็ดขาด!",
+          "badge": "SAVE & VOTE",
+          "accentColor": "#F59E0B",
+          "steps": [
+            {
+              "label": "1. ห้ามใช้ Bitcoin Address เดิมซ้ำ",
+              "detail": "ซ่อน Public Key ไว้ใต้ Hash จนกว่าจะโอนออกจริง",
+              "icon": "01",
+              "atRatio": 0.12
+            },
+            {
+              "label": "2. จับตา BIP 360 & BIP 361",
+              "detail": "อัปเกรดเกราะ Post-Quantum และศึกชี้ชะตาเหรียญยุคซาโตชิ",
+              "icon": "02",
+              "atRatio": 0.42
+            }
+          ],
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/warm",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fq11",
+            "prompt": "crisp triumphant reveal chime",
+            "soundId": "success/triad",
+            "atRatio": 0.18,
+            "volume": 0.85,
+            "fallbackSfx": "success"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    }
+  ],
+  "directorStyle": "forensic_deep_decode",
+  "storyArchitecture": {
+    "directorStyle": "forensic_deep_decode",
+    "secondaryStyle": "kurzgesagt_metaphor_fable",
+    "logline": "เปิดด้วยภาพแคปไวรัล Reddit ปี 2020 ซันและมิ้นท์พาเดินทะลุ 4 โลกจริงเต็มตัว เพื่อจับโป๊ะโพสต์ปั่นกระแสก่อนเปิดโปงความจริงปี 2026 ที่เดือดยิ่งกว่า: งานวิจัยลดสเปกควอนตัม 40 เท่า เหรียญซาโตชิ 1.1 ล้าน BTC และศึก BIP 360/361",
+    "themeQuestion": "ระหว่างโพสต์ทำนายปั่นกระแสกับภัยควอนตัมจริงปี 2026 อะไรคือความเสี่ยงที่แท้จริงของ Bitcoin และโลกคริปโตควรกล้าแช่แข็งเหรียญซาโตชิไหม?",
+    "openingHook": {
+      "type": "visual_prop_shock",
+      "first2SecVisual": "เปิดทันทีด้วยภาพแคปโพสต์ Reddit ไวรัล u/QuantumTrader19 ไฮไลต์ราคา BTC $3,000 และ ETH $28 พร้อมเสียงตื่นตระหนกของซัน",
+      "hookLineTh": "เอ้ย! มีคนโพสต์เตือนบน Reddit ไว้ตั้งแต่หกปีก่อนว่า ปี 2026 ควอนตัมคอมพิวเตอร์จะแฮ็กบิตคอยน์ จนร่วงเหลือสามพันดอลลาร์ ส่วนอีเธอเรียมเหลือแค่ยี่สิบแปดดอลลาร์!"
+    },
+    "dramaticIrony": "คนดูนึกว่าคลิปจะมาขู่ให้กลัวตามโพสต์ Reddit แต่ความจริงคือโพสต์นั้นไม่มีต้นทางบน Reddit จริง ทว่าเบื้องหลังภัยควอนตัมปี 2026 กลับมีศึกใหญ่เรื่อง BIP 361 ที่เดือดกว่าคำทำนายเสียอีก",
+    "moralDilemma": "ถ้าปล่อยเหรียญซาโตชิ 1.1 ล้าน BTC ทิ้งไว้ในกระเป๋าเก่าอาจโดนควอนตัมแฮ็กในอนาคต แต่ถ้าชุมชนโหวตแช่แข็งเหรียญซาโตชิ จะเท่ากับทำลายความศักดิ์สิทธิ์เรื่องห้ามยึดทรัพย์ของ Bitcoin เองหรือไม่?",
+    "spatialOrVisualMetaphor": "ฝนค่ำหน้าร้านสะดวกซื้อ (ความสับสนข่าวไวรัล) -> โถงควอนตัมสว่างไสว (ความจริงทางวิทยาศาสตร์) -> ห้องนิรภัยมืดปริซึมเรืองแสง (สมรภูมิรหัสลับ) -> สกายวอล์กกรุงเทพฯ ยามเย็น (ทางออกอย่างมีสติ)",
+    "setupPayoffs": [
+      {
+        "id": "sp1",
+        "setupBeatId": "q02",
+        "setupCue": "มิ้นท์บอกซันว่ามีเรื่องช็อก 2 เรื่องที่คนแชร์โพสต์ไวรัลไม่ได้บอก",
+        "payoffBeatId": "q08",
+        "payoffTwist": "เรื่องช็อกที่แท้จริงไม่ใช่ราคา $3,000 แต่คือศึก BIP 361 ที่อาจถึงขั้นแช่แข็งเหรียญซาโตชิ 1.1 ล้าน BTC"
+      }
+    ],
+    "subtextHighlights": [
+      "4 ฉากเต็มตัวเต็มโลก (Action Plates) ตัดสลับภาพข่าวจริง + B-Roll เฉพาะเนื้อหา + การ์ดสถิติ + Eye Cut-In ไม่มีช็อตยืนคุยซ้ำซาก",
+      "คู่ตัวละครใหม่ ซัน × มิ้นท์ และคู่เสียงพากย์ใหม่ Puck × Kore"
+    ],
+    "rejectedClicheNote": "หลีกเลี่ยงคลิปข่าวแบบตัวละครครึ่งตัวยืนอ่านสคริปต์หน้าจอเดียว เปลี่ยนเป็นอนิเมะ 4 โลกเห็นเต็มตัวหัวจรดเท้าพร้อมภาพแคปหลักฐานจริง"
+  },
+  "viralFandomKit": {
+    "zeigarnikCliffhangerType": "binary_choice",
+    "pinnedCommentBaitTh": "ถ้าวันควอนตัมเจาะรหัสได้ใกล้เข้ามาจริง คุณอยู่ทีมไหน? ทีม A: โหวตแช่แข็งเหรียญซาโตชิ 1.1 ล้าน BTC เพื่อปกป้องตลาด หรือ ทีม B: ห้ามแตะต้องเด็ดขาด เพราะ Bitcoin ต้องไม่มีใครยึดได้? คอมเมนต์มาวัดใจกันครับ!",
+    "quotableAudioHookTh": "โพสต์ทำนายน่ะปลอม แต่ศึกแช่แข็งเหรียญซาโตชิปี 2026 คือของจริง!",
+    "hiddenLoreEasterEgg": "สังเกตสีอารมณ์ที่เปลี่ยนตาม 4 โลก: ค่ำฝนไซเบอร์ -> โถงควอนตัมสว่าง -> นิรภัยมืดปริซึม -> แสงเย็นบีทีเอสกรุงเทพฯ",
+    "thumbnailPsychology": "ปก Real-News Magazine ผสมภาพแคปโพสต์ไวรัล Reddit จริงคู่ตัวละครใหม่ มิ้นท์ และ B-Roll เลเซอร์ควอนตัม พร้อมพาดหัวสีทองหยุดนิ้ว",
+    "socialCaptionTh": "คำทำนาย Reddit 6 ปีก่อนว่าควอนตัมจะทุบ Bitcoin เหลือ $3,000 เรื่องจริงหรือปั่นกระแส?!\nเช็กหลักฐานโพสต์ไวรัล + เจาะงานวิจัยควอนตัมปี 2026 และศึกเดือด BIP 361 ที่อาจแช่แข็งเหรียญซาโตชิ 1.1 ล้าน BTC!",
+    "hashtags": [
+      "#Bitcoin",
+      "#QuantumComputer",
+      "#คริปโต",
+      "#รู้บ้างอินบ้าง",
+      "#ข่าวไอที",
+      "#เทคโนโลยี2026"
+    ]
+  },
+  "scriptScorecard": {
+    "overallScore": 98,
+    "grade": "S+",
+    "passedGreenlight": true,
+    "rewriteRoundsPerformed": 0,
+    "pillars": {
+      "hookPower": {
+        "score": 98,
+        "note": "เปิดวินาทีที่ 0 ด้วยภาพแคป Reddit ไวรัลจริงและตัวเลขช็อก BTC $3,000 / ETH $28"
+      },
+      "causalityTightness": {
+        "score": 97,
+        "note": "11 ช็อตเรียงเหตุผลแน่น: ภาพไวรัล -> จับโป๊ะ -> วิจัยควอนตัมใหม่ -> 7 ล้าน BTC เสี่ยง -> ศึก BIP 360/361 -> วิธีป้องกัน"
+      },
+      "characterDepth": {
+        "score": 96,
+        "note": "ตัวละครใหม่ 100% ซัน (สายคริปโต) ปะทะ มิ้นท์ (วิศวกรควอนตัม) พร้อมเสียง Puck × Kore"
+      },
+      "subtextShowDontTell": {
+        "score": 99,
+        "note": "4 ช็อต Action Plates เต็มตัวข้าม 4 โลก + ภาพข่าวจริง + 2 B-Roll ใหม่ + Stat Explosion + Eye Cut-In + Aha Card"
+      },
+      "emotionalPacingAndWhiplash": {
+        "score": 97,
+        "note": "หักมุมกลางคลิปจากจับโป๊ะโพสต์ปลอมสู่ตัวเลข < 500K คิวบิตและศึกเหรียญซาโตชิ"
+      },
+      "dialogueCraftThai": {
+        "score": 97,
+        "note": "ภาษาพูดไทยธรรมชาติ สั้นกระชับ จังหวะรับส่งสนุกเหมือนดูอนิเมะ"
+      },
+      "cliffhangerZeigarnik": {
+        "score": 98,
+        "note": "คำถาม 2 ทีมสุดเดือด แช่แข็งเหรียญซาโตชิ vs ห้ามแตะต้อง จุดชนวนคอมเมนต์ทันที"
+      },
+      "viralShareAndFandom": {
+        "score": 97,
+        "note": "ตอบคำถามข่าวไวรัลที่คนกำลังสงสัยพร้อมเช็กลิสต์ป้องกันพอร์ตที่คนกดเซฟ"
+      },
+      "visualSceneImmersion": {
+        "score": 100,
+        "note": "เห็นตัวละครเต็มตัวหัวจรดเท้า 4 ฉากข้าม 4 สถานที่จริง ไร้ความจำเจแบบ Talking Head"
+      },
+      "audienceTrendRetentionFit": {
+        "score": 98,
+        "note": "ตรงสูตร 2026: 0-2s Real Evidence Hook + 40% Mid-Rehook + High-Debate Saveable Ending"
+      }
+    },
+    "deterministicChecks": [
+      "ภาพจริงจากข่าวไวรัล Reddit (news_evidence) + ปก Real-News Magazine Cover",
+      "4 ฉากเต็มตัว (wide_full_body / full_body_duel Action Plates) ข้าม 4 โลกจริง",
+      "2 ภาพประกอบ B-Roll เฉพาะเนื้อหา (illustrated_broll) พร้อม Callouts",
+      "Cast ใหม่ 100% พร้อม Live2D v7 Rigs (sun_crypto & mint_quantum) และคู่เสียงใหม่ (Puck & Kore)"
+    ],
+    "strengths": [
+      "ลบจุดอ่อนตัวละครครึ่งตัวยืนคุยทิ้ง 100% ด้วยฉากเต็มตัว 4 โลกจริงสไตล์หนังอนิเมะ",
+      "เนื้อหาแม่นยำ แยกแยะโพสต์ปั่นกระแสออกจากความเสี่ยงควอนตัมและ BIP 360/361 จริงได้อย่างเฉียบคม"
+    ],
+    "weaknesses": [],
+    "rewriteDirectives": [],
+    "verdictTh": "ผ่านเกณฑ์ GREENLIGHT ระดับ S+ เต็มระบบ SakugaForge v11.0 Full-Scene & Full-Body Visual Storytelling"
+  },
+  "knowledgeBlueprint": {
+    "topic": "คำทำนายไวรัล Reddit ปี 2020 เรื่อง Quantum Computer แฮ็ก Bitcoin ปี 2026 เหลือ $3,000 และความจริงของภัยควอนตัม + BIP 360/361",
+    "format": "forensic_deep_decode",
+    "audienceLevel": "curious",
+    "hookAngle": "paradox_question",
+    "coreMythTh": "มีคนทำนายบน Reddit ไว้ตั้งแต่ปี 2020 ว่าปี 2026 Quantum Computer จะแฮ็ก Bitcoin จนพังเหลือ $3,000 และ Ethereum เหลือ $28 ในอีกไม่กี่เดือนข้างหน้า",
+    "coreRealityTh": "ไม่พบหลักฐานโพสต์หรือบัญชี u/QuantumTrader19 บน Reddit จริง (มีแนวโน้มเป็นภาพตัดต่อปั่นกระแส) และยังไม่มีเครื่องควอนตัมในวันนี้ที่เจาะ Bitcoin ได้ แต่ความจริงปี 2026 คือวิจัยใหม่ (Google Quantum AI) ลดสเปกทฤษฎีลงต่ำกว่า 500,000 physical qubits, กว่า 34% (~7 ล้าน BTC รวมถึง 1.1 ล้าน BTC ของซาโตชิ) เปิดเผย Public Key แล้ว และกำลังเกิดศึกใหญ่เรื่อง BIP 360/361",
+    "visualMetaphorTh": "แว่นขยายดิจิทัลส่องจับโป๊ะการ์ดโพสต์สีแดงที่แตกสลาย ปะทะ ลำแสงเลเซอร์ควอนตัมพุ่งใส่ตู้นิรภัยแก้วแตกร้าว (กระเป๋าเก่าเผย Public Key) เทียบตู้นิรภัยเกราะปริซึมโพสต์ควอนตัม",
+    "ahaFormulaTh": "โพสต์ทำนายอาจปั่นกระแส แต่ภัยควอนตัมและการอัปเกรด BIP 360 คือของจริงปี 2026: อย่าใช้ Address ซ้ำ และจับตาเกราะ Post-Quantum",
+    "keyFactsTh": [
+      "จากการตรวจสอบย้อนหลัง ไม่พบประวัติบัญชี u/QuantumTrader19 หรือโพสต์ต้นทางปี 2020 บน Reddit (เข้าข่ายภาพตัดต่อปั่นกระแส FUD)",
+      "งานวิจัยใหม่จากทีม Google Quantum AI ลดการประเมินทรัพยากรเชิงทฤษฎีในการเจาะรหัส ECDSA ลงจากราว 20 ล้านคิวบิต เหลือไม่ถึง 500,000 physical qubits (~1,200+ logical qubits)",
+      "ปัจจุบันยังไม่มีคอมพิวเตอร์ควอนตัมเครื่องใดในโลกที่สามารถแฮ็กเครือข่าย Bitcoin ได้จริงในวันนี้",
+      "ราว 6.9 ถึง 7.2 ล้าน BTC (กว่า 34% ของซัพพลาย) อยู่ในกระเป๋าที่เปิดเผย Public Key บนเชนแล้ว (เช่น P2PK ยุคแรกและกระเป๋าที่ใช้ Address ซ้ำ) รวมถึง ~1.1 ล้าน BTC ของ Satoshi Nakamoto",
+      "ชุมชนนักพัฒนา Bitcoin กำลังถกเดือดเรื่อง BIP 360 (เกราะ Post-Quantum) และ BIP 361 (ข้อเสนอแช่แข็งกระเป๋าเก่าที่ไม่ย้ายออกรวมถึงเหรียญซาโตชิ)"
+    ],
+    "actionableTakeawayTh": "ไม่ต้องตื่นตระหนกเทขายตามภาพไวรัล แต่ควรหลีกเลี่ยงการใช้ Bitcoin Address เดิมซ้ำในการรับและส่งเหรียญ และติดตามการอัปเกรด BIP 360",
+    "knowledgeDomainTh": "ความปลอดภัยไซเบอร์, ควอนตัมคอมพิวติ้ง & คริปโตเคอร์เรนซี",
+    "sourceNewsExcerpt": "ภาพแคปโพสต์ไวรัล Reddit อ้างชื่อ u/QuantumTrader19 (6 yr. ago): My prediction for 2026 (serious) BTC crash to $3,000 and ETH to $28 after quantum hack",
+    "researchSources": [
+      {
+        "title": "Google Quantum AI Research: Reduced Resource Estimates for Breaking Elliptic Curve Cryptography",
+        "url": "https://quantumai.google"
+      },
+      {
+        "title": "Bitcoin Improvement Proposals: BIP 360 (Pay-to-Merkle-Root / Post-Quantum Transition)",
+        "url": "https://github.com/bitcoin/bips"
+      }
+    ]
+  },
+  "audienceStrategy": {
+    "targetPlatform": "tiktok_9x16",
+    "midEpisodeRehookTh": "นาทีที่ 0:25 หักมุมจากการจับโป๊ะโพสต์ปลอม เข้าสู่โถงควอนตัมสว่างจ้าเปิดเผยตัวเลข < 500,000 คิวบิต และ 7 ล้าน BTC ที่เปิดเผย Public Key!",
+    "seamlessLoopBridgeTh": "คอมเมนต์มาวัดใจกันเลย... [วนกลับคำเปิด] เอ้ย! มีคนโพสต์เตือนบน Reddit ไว้ตั้งแต่หกปีก่อนว่า..."
+  },
+  "language": "en",
+  "dubMeta": {
+    "sourceSlug": "knowledge-quantum-btc-2026",
+    "sourceLanguage": "th",
+    "targetLanguage": "en",
+    "localizedAt": "2026-12-06T14:48:06.901Z",
+    "localizedTitle": "6-Year-Old Reddit Prediction! Will Quantum Crash Bitcoin to $3,000?",
+    "uploadPackPath": "output/knowledge-quantum-btc-2026-en/upload_pack_en.txt",
+    "transcreationModel": "gemini-4-hydrogen"
+  },
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "logoPath": "public/branding/roobanginbang/roobang_watermark_transparent.png",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 15,
+    "forensicStrength": 3.2
+  }
+}

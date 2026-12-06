@@ -1,13 +1,23 @@
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import {
   generateCinemaPlate,
   type CinemaAspectRatio,
   type CinemaImageSize,
 } from '../connectors/image-gen';
+import {
+  generateSakugaBurstClip,
+  inferBurstStyleFromPrompt,
+} from '../connectors/sakuga-burst';
+import { resolvePythonExecutable } from '../connectors/tts';
 import type { CinemaProject, CinemaVisualBeat } from '../shared/cinema-schema';
 import type { VideoFormat } from '../shared/schema';
 import { DEFAULT_SETTING_PLATE_PROMPTS } from './audience-intelligence';
+
+const execFileAsync = promisify(execFile);
 
 export interface HydrateVisualsOptions {
   slug: string;
@@ -276,6 +286,164 @@ export async function hydrateCinemaVisuals(
         cloned.thumbnail.imagePrompt
       );
       if (t9 && resolvePublicFile(t9)) cloned.thumbnail.still9x16 = t9;
+    }
+  }
+
+  // Stage 1.5 (v12.0 SakugaDepth™): Auto-hydrate 2.5D Neural Depth Packs for beats with depthCamera enabled
+  const depthJobs: Array<{
+    input: string;
+    outDir: string;
+    relOutDir: string;
+    beat: CinemaVisualBeat;
+    aspect: '16x9' | '9x16';
+  }> = [];
+
+  for (const shot of cloned.shots) {
+    for (const beat of (shot.visualBeats || []) as CinemaVisualBeat[]) {
+      if (!beat.depthCamera || beat.depthCamera.enabled === false) continue;
+
+      const enqueue = (plateRel: string | undefined, aspect: '16x9' | '9x16') => {
+        if (!plateRel) return;
+        const absPlate = resolvePublicFile(plateRel);
+        if (!absPlate) return;
+
+        const existingDir =
+          aspect === '9x16'
+            ? beat.depthCamera?.depthPackDir9x16 || beat.depthCamera?.depthPackDir
+            : beat.depthCamera?.depthPackDir16x9 || beat.depthCamera?.depthPackDir;
+        const stem = path.basename(plateRel, path.extname(plateRel));
+        const targetRelDir = existingDir?.trim()
+          ? existingDir.replace(/^\/+/, '').replace(/\/+$/, '')
+          : `cinema/${options.slug}/depth_packs/${stem}`;
+        const absOutDir = path.resolve(process.cwd(), 'public', targetRelDir);
+
+        // Assign path immediately even if cached
+        if (aspect === '9x16') beat.depthCamera!.depthPackDir9x16 = targetRelDir;
+        else beat.depthCamera!.depthPackDir16x9 = targetRelDir;
+
+        const metaAbs = path.join(absOutDir, 'meta.json');
+        if (!fs.existsSync(metaAbs)) {
+          depthJobs.push({
+            input: absPlate,
+            outDir: absOutDir,
+            relOutDir: targetRelDir,
+            beat,
+            aspect,
+          });
+        }
+      };
+
+      if (options.formats.includes('16:9') || beat.still16x9) {
+        enqueue(beat.still16x9, '16x9');
+      }
+      if (options.formats.includes('9:16') || beat.still9x16) {
+        enqueue(beat.still9x16, '9x16');
+      }
+    }
+  }
+
+  if (depthJobs.length > 0) {
+    const depthScript = path.resolve(process.cwd(), 'scripts', 'depth_pack_builder.py');
+    if (fs.existsSync(depthScript)) {
+      options.onProgress?.(
+        `SakugaDepth v12.0: กำลังสร้างแผนที่ความลึก 2.5D Neural Depth Pack สำหรับ ${depthJobs.length} ภาพ...`
+      );
+      const batchFile = path.join(os.tmpdir(), `sakuga_depth_batch_${Date.now()}.json`);
+      try {
+        fs.writeFileSync(
+          batchFile,
+          JSON.stringify(depthJobs.map((j) => ({ input: j.input, outDir: j.outDir }))),
+          'utf-8'
+        );
+        const pyExe = resolvePythonExecutable();
+        await execFileAsync(pyExe, [depthScript, '--batch', batchFile], {
+          cwd: process.cwd(),
+          timeout: 180_000,
+          maxBuffer: 10 * 1024 * 1024,
+        });
+      } catch (err) {
+        warnings.push(
+          `SakugaDepth pre-bake warning (falling back cleanly to 2D where missing): ${
+            err instanceof Error ? err.message : String(err)
+          }`
+        );
+      } finally {
+        try {
+          fs.unlinkSync(batchFile);
+        } catch {
+          // ignore cleanup failure
+        }
+      }
+    }
+  }
+
+  // Stage 1.6 (v15.0 SakugaHybrid™): Auto-hydrate 2s locked-frame AI / Depth Sakuga Climax Bursts
+  for (const shot of cloned.shots) {
+    const beats = (shot.visualBeats || []) as CinemaVisualBeat[];
+    for (let bIdx = 0; bIdx < beats.length; bIdx++) {
+      const beat = beats[bIdx];
+      const spec = beat.sakugaBurst ?? (bIdx === 0 ? shot.sakugaBurst : undefined);
+      if (!spec || spec.enabled === false) continue;
+
+      const hydrateBurstAspect = async (
+        aspect: '16:9' | '9:16',
+        plateRel: string | undefined,
+        depthDirRel: string | undefined
+      ) => {
+        const absPlate = resolvePublicFile(plateRel);
+        if (!absPlate) return;
+
+        const existingClip = aspect === '9:16' ? spec.cachedClip9x16 : spec.cachedClip16x9;
+        if (existingClip && resolvePublicFile(existingClip)) {
+          cachedPlates++;
+          return;
+        }
+
+        const absDepthDir = depthDirRel
+          ? path.resolve(process.cwd(), 'public', depthDirRel.replace(/^\/+/, ''))
+          : undefined;
+        const resolvedSpec = {
+          ...spec,
+          burstStyle: spec.burstStyle || inferBurstStyleFromPrompt(spec.motionPrompt),
+        };
+        options.onProgress?.(
+          `SakugaHybrid v15.0: กำลังสร้างช็อต Climax Burst (${resolvedSpec.burstStyle}, ${aspect}) สำหรับ ${shot.shotId}...`
+        );
+        const res = await generateSakugaBurstClip({
+          slug: options.slug,
+          beatId: beat.beatId,
+          aspect,
+          startPlateAbsPath: absPlate,
+          depthPackAbsDir: absDepthDir && fs.existsSync(absDepthDir) ? absDepthDir : undefined,
+          focalPoint: beat.focalPoint,
+          spec: resolvedSpec,
+          fps: cloned.fps || 24,
+        });
+        if (res.ok && res.relClipPath) {
+          if (aspect === '9:16') spec.cachedClip9x16 = res.relClipPath;
+          else spec.cachedClip16x9 = res.relClipPath;
+          spec.resolvedProvider = res.provider;
+          if (res.cached) cachedPlates++;
+          else generatedPlates++;
+        } else if (res.warning) {
+          warnings.push(`SakugaBurst ${shot.shotId}/${beat.beatId} (${aspect}): ${res.warning}`);
+        }
+      };
+
+      if (options.formats.includes('16:9') || beat.still16x9) {
+        await hydrateBurstAspect(
+          '16:9',
+          beat.still16x9 || beat.still9x16,
+          beat.depthCamera?.depthPackDir16x9 || beat.depthCamera?.depthPackDir
+        );
+      }
+      if (options.formats.includes('9:16') && (beat.still9x16 || beat.still16x9)) {
+        await hydrateBurstAspect(
+          '9:16',
+          beat.still9x16 || beat.still16x9,
+          beat.depthCamera?.depthPackDir9x16 || beat.depthCamera?.depthPackDir
+        );
+      }
     }
   }
 

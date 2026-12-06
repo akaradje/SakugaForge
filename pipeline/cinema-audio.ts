@@ -5,6 +5,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import ffmpegStatic from 'ffmpeg-static';
 import { alignScriptToSpeechIslands, analyzeAudioWaveform } from '../connectors/aligner';
+import { extractShotProsodyTrack } from '../connectors/prosody';
 import {
   measureMasterAudioWithEarshot,
   synthesizeEarshotBatch,
@@ -20,6 +21,10 @@ import {
   type TTSProviderName,
   type TTSResultItem,
 } from '../connectors/tts';
+import {
+  getLanguageProfile,
+  type SupportedDubLanguage,
+} from '../shared/polyglot-languages';
 import type {
   AcousticSpace,
   BgmIntensity,
@@ -249,7 +254,8 @@ function inferActorGender(actor: CinemaActor | undefined, presetGender: 'male' |
 
 function buildActorVoiceDirectory(
   actors: CinemaActor[],
-  providerName: TTSProviderName
+  providerName: TTSProviderName,
+  language: SupportedDubLanguage = 'th'
 ): Map<
   string,
   {
@@ -261,6 +267,8 @@ function buildActorVoiceDirectory(
     edgeRateBase: number;
   }
 > {
+  const langProfile = getLanguageProfile(language);
+  const isThai = langProfile.code === 'th';
   const map = new Map<
     string,
     {
@@ -285,7 +293,7 @@ function buildActorVoiceDirectory(
     let edgePitchBase = preset.edgePitchBase;
     let edgeRateBase = preset.edgeRateBase;
 
-    if (actor.customVoiceId) {
+    if (actor.customVoiceId && (isThai || providerName === 'gemini-tts')) {
       voice = actor.customVoiceId;
     } else if (providerName === 'gemini-tts') {
       const preferred =
@@ -306,15 +314,16 @@ function buildActorVoiceDirectory(
     } else if (providerName === 'openai-tts') {
       voice = gender === 'female' ? 'nova' : preset.openaiVoice;
     } else {
-      // Strictly native Thai voices matching gender (ZERO farang accent speaking Thai!)
+      // Strictly native target-language neural voices matching character gender!
       if (gender === 'female') {
-        voice = 'th-TH-PremwadeeNeural';
+        voice = femaleCount.n === 0 ? langProfile.edgeVoices.female : langProfile.edgeVoices.femaleWarm;
         edgePitchBase = femaleCount.n === 0 ? 0 : 2;
         edgeRateBase = femaleCount.n === 0 ? 4 : 7;
         femaleCount.n += 1;
       } else {
-        voice = 'th-TH-NiwatNeural';
-        if (actor.role === 'antagonist' || voiceProfile === 'mature_narrator') {
+        const isDeep = actor.role === 'antagonist' || voiceProfile === 'mature_narrator';
+        voice = isDeep ? langProfile.edgeVoices.maleDeep : langProfile.edgeVoices.male;
+        if (isDeep) {
           edgePitchBase = -3;
           edgeRateBase = -2;
         } else {
@@ -326,7 +335,9 @@ function buildActorVoiceDirectory(
     }
 
     const genderLabel = gender === 'female' ? 'female' : 'male';
-    const persona = `${preset.persona}. Strict speaker identity: native Thai ${genderLabel} speaker speaking fluent Bangkok Thai with natural conversational rhythm`;
+    const persona = isThai
+      ? `${preset.persona}. Strict speaker identity: native Thai ${genderLabel} speaker speaking fluent Bangkok Thai with natural conversational rhythm`
+      : `Strict speaker identity: ${langProfile.geminiLocaleDirective[gender]}. Speak 100% fluent native ${langProfile.nameEn} (${langProfile.nativeName}) with authentic anime dialogue pacing, never Thai accent.`;
 
     map.set(actor.id, {
       voice,
@@ -480,8 +491,9 @@ export async function buildCinemaAudioMaster(
         })()
       : {};
 
+  const langProfile = getLanguageProfile(project.language);
   const actorMap = new Map(project.actors.map((a) => [a.id, a]));
-  const voiceDirectory = buildActorVoiceDirectory(project.actors, tts.name);
+  const voiceDirectory = buildActorVoiceDirectory(project.actors, tts.name, langProfile.code);
   const cloned: CinemaProject = structuredClone(project);
   cloned.voice = voiceDefault;
 
@@ -519,7 +531,8 @@ export async function buildCinemaAudioMaster(
     };
     const { voice, persona, voiceProfile } = castVoice;
     const emo = EMOTION_SPEECH_CONFIG[shot.audio.voiceEmotionTag] || EMOTION_SPEECH_CONFIG.calm;
-    const spokenText = normalizeThaiSpeechForTTS(dialogue);
+    const spokenText =
+      langProfile.code === 'th' ? normalizeThaiSpeechForTTS(dialogue) : dialogue.trim();
 
     const safeId = `shot_${String(i + 1).padStart(2, '0')}_${shot.shotId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
     const fileName = `${safeId}.mp3`;
@@ -558,7 +571,8 @@ export async function buildCinemaAudioMaster(
       .createHash('sha256')
       .update(
         JSON.stringify({
-          v: 'tts-v2-gender-rhythm',
+          v: 'tts-v3-polyglot',
+          language: langProfile.code,
           provider: tts.name,
           voice,
           voiceEmotionTag: shot.audio.voiceEmotionTag,
@@ -612,16 +626,16 @@ export async function buildCinemaAudioMaster(
     } catch (ttsErr) {
       if (tts.name !== 'edge-tts') {
         console.warn(
-          `[CinemaAudio] ${tts.name} unavailable (${ttsErr instanceof Error ? ttsErr.message : String(ttsErr)}) -> falling back to gender-locked native Thai Edge-TTS`
+          `[CinemaAudio] ${tts.name} unavailable (${ttsErr instanceof Error ? ttsErr.message : String(ttsErr)}) -> falling back to gender-locked native ${langProfile.nameEn} Edge-TTS`
         );
-        const fbDir = buildActorVoiceDirectory(project.actors, 'edge-tts');
+        const fbDir = buildActorVoiceDirectory(project.actors, 'edge-tts', langProfile.code);
         const fallbackJobs = pendingJobs.map((job) => {
           const meta = jobMeta.get(job.sceneId);
           const shot = meta ? cloned.shots[meta.shotIdx] : undefined;
           const fbVoice = shot ? fbDir.get(shot.performance.actorId) : undefined;
           return {
             ...job,
-            voice: fbVoice?.voice || 'th-TH-NiwatNeural',
+            voice: fbVoice?.voice || langProfile.edgeVoices.male,
             pitch: formatSigned(fbVoice?.edgePitchBase ?? 0, 'Hz'),
             rate: formatSigned(fbVoice?.edgeRateBase ?? 4, '%'),
           };
@@ -686,6 +700,7 @@ export async function buildCinemaAudioMaster(
         buildKineticCaptions(dialogue, res.duration, res.timings, {
           isCinemaMode: true,
           isVertical: false,
+          language: langProfile.code,
         })
       );
       rawCaptions9x16ByShot.set(
@@ -693,6 +708,7 @@ export async function buildCinemaAudioMaster(
         buildKineticCaptions(dialogue, res.duration, res.timings, {
           isCinemaMode: true,
           isVertical: true,
+          language: langProfile.code,
         })
       );
     } else {
@@ -703,6 +719,7 @@ export async function buildCinemaAudioMaster(
         alignScriptToSpeechIslands(dialogue, wave, {
           isCinemaMode: true,
           isVertical: false,
+          language: langProfile.code,
         })
       );
       rawCaptions9x16ByShot.set(
@@ -710,9 +727,20 @@ export async function buildCinemaAudioMaster(
         alignScriptToSpeechIslands(dialogue, wave, {
           isCinemaMode: true,
           isVertical: true,
+          language: langProfile.code,
         })
       );
       shot.voiceEnvelope = wave.voiceEnvelope;
+    }
+
+    // v14.0 SakugaMotion™: Extract 24fps vocal prosody (energy, excitement, onsets & emphasis peaks)
+    const prosody = await extractShotProsodyTrack(
+      res.output,
+      fps,
+      shot.performance.prePauseSec ?? 0.35
+    );
+    if (prosody) {
+      shot.prosodyTrack = prosody;
     }
   }
 

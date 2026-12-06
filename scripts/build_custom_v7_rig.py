@@ -196,6 +196,27 @@ def build_rig_from_spec(spec: dict):
     mouth_clean.save(out_dir / "mouth_clean.png", "PNG")
     parts["mouthClean"] = f"{rel_base}/mouth_clean.png"
 
+    # v13.0 SakugaLight™: Automatically bake tangent-space normal map + AO mask for new cast rigs!
+    try:
+        from normal_map_builder import compute_anime_normal_and_ao
+        norm_rgb, ao_u8 = compute_anime_normal_and_ao(arr)
+        Image.fromarray(norm_rgb, mode="RGB").save(out_dir / "normal.png", "PNG", optimize=True)
+        Image.fromarray(ao_u8, mode="L").save(out_dir / "ao_mask.png", "PNG", optimize=True)
+        parts["normalMap"] = f"{rel_base}/normal.png"
+        parts["aoMask"] = f"{rel_base}/ao_mask.png"
+    except Exception as exc:
+        print(f"WARN_NORMAL_MAP ({name}): {exc}")
+
+    # v14.0 SakugaMotion™: Automatically bake 2D Delaunay skeletal mesh rig for new cast!
+    try:
+        from build_v8_skeleton_rig import build_mesh_rig_for_sprite
+        np_hint = (spec["neckPivot"]["x"], spec["neckPivot"]["y"]) if spec.get("neckPivot") else None
+        is_fb = spec.get("spriteCrop") == "full_body"
+        m_res = build_mesh_rig_for_sprite(src_path, full_body=is_fb, neck_pivot_hint=np_hint, force=True)
+        parts["meshRig"] = m_res["meshRig"]
+    except Exception as exc:
+        print(f"WARN_MESH_RIG ({name}): {exc}")
+
     if spec.get("headPoly") and spec.get("bodyCutPoly"):
         hmask = polygon_mask(w, h, spec["headPoly"], feather=1.4)
         bcut = polygon_mask(w, h, spec["bodyCutPoly"], feather=1.4)

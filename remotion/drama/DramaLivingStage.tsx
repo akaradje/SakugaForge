@@ -612,6 +612,14 @@ const DramaViewportContent: React.FC<{
           blurPx={blurPx}
           dimFactor={dimFactor}
           preferFullBody={usePaintedFullBody}
+          sceneLights={shot.lighting.sceneLights}
+          sakugaLightEnabled={shot.lighting.sakugaLightEnabled}
+          celShadowTint={shot.lighting.celShadowTint}
+          actorStageX={normX}
+          isSpeaker={isSpeaker}
+          prosodyTrack={shot.prosodyTrack}
+          voiceEnvelope={shot.voiceEnvelope}
+          prosodyActing={shot.performance.prosodyActing}
         />
       </div>
     );

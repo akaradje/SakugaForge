@@ -14,5 +14,7 @@ if (typeof document !== 'undefined') {
   })).then(() => continueRender(handle)).catch(cancelRender);
 }
 
-export const FONT_HEADING = '"Kanit", "Sarabun", sans-serif';
-export const FONT_BODY = '"Sarabun", "Kanit", sans-serif';
+export const FONT_HEADING =
+  '"Kanit", "Sarabun", "Noto Sans JP", "Yu Gothic UI", "Meiryo UI", "Malgun Gothic", "Microsoft YaHei", "Segoe UI", sans-serif';
+export const FONT_BODY =
+  '"Sarabun", "Kanit", "Noto Sans JP", "Yu Gothic UI", "Meiryo UI", "Malgun Gothic", "Microsoft YaHei", "Segoe UI", sans-serif';

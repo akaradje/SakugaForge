@@ -7,6 +7,10 @@ import { promisify } from 'node:util';
 import ffmpegStatic from 'ffmpeg-static';
 import ffprobeStatic from 'ffprobe-static';
 import { alignSceneAudio, analyzeAudioWaveform } from './aligner';
+import {
+  getLanguageProfile,
+  type SupportedDubLanguage,
+} from '../shared/polyglot-languages';
 import type {
   CaptionChunk,
   DeliveryStyle,
@@ -606,7 +610,7 @@ export function buildKineticCaptions(
   narration: string,
   durationSec: number,
   rawTimings?: RawWordTiming[],
-  options?: { isCinemaMode?: boolean; isVertical?: boolean }
+  options?: { isCinemaMode?: boolean; isVertical?: boolean; language?: SupportedDubLanguage }
 ): CaptionChunk[] {
   const cleanText = narration
     .replace(/<[^>]+>/g, ' ')
@@ -617,13 +621,16 @@ export function buildKineticCaptions(
 
   const isCinema = Boolean(options?.isCinemaMode);
   const isVertical = Boolean(options?.isVertical);
-  const visualGlyphLen = (s: string) => s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\s.!?,…]/g, '').length;
+  const langProfile = getLanguageProfile(options?.language);
+  const visualGlyphLen = (s: string) => s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\s.!?,…！？。、]/g, '').length;
 
-  // Target readable chunk size:
-  // - 16:9 Cinema: crisp 1-2 Netflix/A24 lines (~36-42 Thai base glyphs max)
-  // - 9:16 TikTok/Reels: punchy 1-2 natural Thai clauses (~26-30 base glyphs max, zero mid-compound breaks!)
-  const softClauseChars = isVertical ? 11 : isCinema ? 16 : 16;
-  const maxPhraseChars = isVertical ? 28 : isCinema ? 42 : 44;
+  // Target readable chunk size adapted to script density (Thai / Latin / CJK)
+  const maxPhraseChars = isVertical
+    ? langProfile.mobileMaxChars
+    : isCinema
+      ? langProfile.desktopMaxChars
+      : langProfile.desktopMaxChars + 2;
+  const softClauseChars = Math.max(7, Math.round(maxPhraseChars * 0.44));
   const maxPhraseWords = isVertical ? 9 : isCinema ? 14 : 13;
   const STICKY_PREFIX_RE =
     /^(เพื่อ|ความ|การ|ครั้ง|ยี่|ทั้ง|ของ|ใน|ที่|จะ|ไม่|คือ|ตัว|กับ|และ|หรือ|แต่|ได้|ระบบ|คะแนน|เพิ่ง|ตั้ง|กำลัง|ต้อง|ขอ|ช่วย|รับ|เซ็น|ให้|เป็น|เข้า|ออก|บริษัท|อัตรา|ล็อก|ที่ปรึกษา)$/;
@@ -833,7 +840,7 @@ export function buildKineticCaptions(
   // === PATH B: FALLBACK FOR PROVIDERS WITHOUT WORD TIMESTAMPS (Gemini / ElevenLabs / OpenAI) ===
   let tokens: string[] = [];
   try {
-    const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
+    const segmenter = new Intl.Segmenter(langProfile.bcp47, { granularity: 'word' });
     for (const seg of segmenter.segment(cleanText)) {
       const s = seg.segment.trim();
       if (s) tokens.push(s);

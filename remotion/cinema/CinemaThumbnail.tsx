@@ -233,9 +233,17 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
             <div
               style={{
                 fontFamily: FONT_HEADING,
-                fontSize: 86,
+                fontSize: (() => {
+                  const h = thumb.headline || '';
+                  // Count CJK full-width characters as 1.85x width so Japanese/Chinese/Korean never wrap awkwardly!
+                  const visualW = Array.from(h).reduce(
+                    (sum, ch) => sum + (/[\u3000-\u9FFF\uAC00-\uD7AF\uFF01-\uFF60]/.test(ch) ? 1.85 : 1),
+                    0
+                  );
+                  return visualW > 32 ? 64 : visualW > 24 ? 72 : 84;
+                })(),
                 fontWeight: 900,
-                lineHeight: 1.08,
+                lineHeight: 1.06,
                 textAlign: 'center',
                 textShadow: '0 10px 34px rgba(0,0,0,0.98)',
                 display: 'flex',
@@ -251,12 +259,17 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
               <div
                 style={{
                   maxWidth: 920,
+                  maxHeight: 68,
                   fontFamily: FONT_HEADING,
-                  fontSize: 27,
+                  fontSize: 24,
                   fontWeight: 600,
                   color: '#E2E8F0',
                   textAlign: 'center',
-                  lineHeight: 1.3,
+                  lineHeight: 1.25,
+                  display: '-webkit-box',
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
                   textShadow: '0 4px 16px rgba(0,0,0,0.98)',
                 }}
               >

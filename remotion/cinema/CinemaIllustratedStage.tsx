@@ -4,6 +4,8 @@ import {
   AbsoluteFill,
   Easing,
   Img,
+  OffthreadVideo,
+  Sequence,
   interpolate,
   staticFile,
   useCurrentFrame,
@@ -15,13 +17,24 @@ import type {
   CinemaOverlayEffect,
   CinemaShot,
   CinemaVisualBeat,
+  SakugaBurstSpec,
 } from '../../shared/cinema-schema';
 import { FONT_BODY, FONT_HEADING } from '../fonts';
+import { SakugaDepthCanvas } from '../webgl/SakugaDepthCanvas';
 import { COLOR_GRADE_PALETTES } from './CinemaLighting';
 
 interface CinemaIllustratedStageProps {
   shot: CinemaShot;
   primaryActor: CinemaActor;
+}
+
+function resolveDepthPackDir(beat: CinemaVisualBeat, isVertical: boolean): string | null {
+  const dc = beat.depthCamera;
+  if (!dc || dc.enabled === false) return null;
+  const chosen = isVertical
+    ? dc.depthPackDir9x16 || dc.depthPackDir || dc.depthPackDir16x9
+    : dc.depthPackDir16x9 || dc.depthPackDir || dc.depthPackDir9x16;
+  return chosen && chosen.trim().length > 0 ? chosen.replace(/^\/+/, '') : null;
 }
 
 function resolvePlateSrc(beat: CinemaVisualBeat, isVertical: boolean): string | null {
@@ -31,6 +44,65 @@ function resolvePlateSrc(beat: CinemaVisualBeat, isVertical: boolean): string | 
   if (!chosen || !chosen.trim()) return null;
   return staticFile(chosen.replace(/^\/+/, ''));
 }
+
+function resolveSakugaBurst(
+  beat: CinemaVisualBeat,
+  shot: CinemaShot,
+  isVertical: boolean
+): { spec: SakugaBurstSpec; src: string } | null {
+  const spec = beat.sakugaBurst ?? (beat.atRatio === 0 ? shot.sakugaBurst : undefined);
+  if (!spec || spec.enabled === false) return null;
+  const rel = isVertical
+    ? spec.cachedClip9x16 || spec.cachedClip16x9
+    : spec.cachedClip16x9 || spec.cachedClip9x16;
+  if (!rel || !rel.trim()) return null;
+  return { spec, src: staticFile(rel.replace(/^\/+/, '')) };
+}
+
+/**
+ * SakugaHybrid™ v15.0 — Surgical 2-Second Locked-Frame Climax Burst Bridge
+ * Cross-dissolves seamlessly FROM SakugaDepth™ 2.5D into the cached 24fps AI/Depth burst MP4
+ * and smoothly BACK into the deterministic stage with zero flicker or framing jump.
+ */
+const SakugaBurstOverlay: React.FC<{
+  src: string;
+  durationInFrames: number;
+  crossfadeFrames: number;
+  holdFullFrame: boolean;
+  isVertical: boolean;
+  focalPoint: [number, number];
+}> = ({ src, durationInFrames, crossfadeFrames, holdFullFrame, isVertical, focalPoint }) => {
+  const burstFrame = useCurrentFrame();
+  const cf = Math.max(2, Math.min(Math.floor(durationInFrames / 3), crossfadeFrames));
+  const fadeIn = interpolate(burstFrame, [0, cf], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.cubic),
+  });
+  const fadeOut = interpolate(burstFrame, [durationInFrames - cf, durationInFrames], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.in(Easing.cubic),
+  });
+  const opacity = Math.min(fadeIn, fadeOut);
+
+  const [fx, fy] = focalPoint;
+  // Match SakugaDepthCanvas edge-to-edge (100% cover, zero pillarbox strips during impact frames!)
+  const videoStyle: React.CSSProperties = {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    objectPosition: holdFullFrame
+      ? '50% 50%'
+      : `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`,
+  };
+
+  return (
+    <AbsoluteFill style={{ opacity, pointerEvents: 'none', backgroundColor: 'transparent' }}>
+      <OffthreadVideo src={src} muted style={videoStyle} />
+    </AbsoluteFill>
+  );
+};
 
 function computeCameraTransform(
   cameraMove: CameraMove,
@@ -533,7 +605,7 @@ const FxOverlayLayer: React.FC<{
           voiceEnvelope={shot.voiceEnvelope}
           accent="#F59E0B"
           isVertical={isVertical}
-          hideBadge={Boolean(beat.insertMeta?.stamp || beat.kind === 'casefile_insert')}
+          hideBadge={Boolean(beat.insertMeta?.stamp || beat.kind === 'casefile_insert' || shot.dramaStage?.useActionPlates)}
         />
       );
     case 'red_alarm_strobe': {
@@ -602,7 +674,28 @@ const IllustratedPlateViewport: React.FC<{
   const beatProgress = Math.min(1, localFrame / beatSpanFrames);
 
   const activeSrc = resolvePlateSrc(activeBeat, isVertical);
+  const activeDepthDir = resolveDepthPackDir(activeBeat, isVertical);
+  const activeBurst = resolveSakugaBurst(activeBeat, shot, isVertical);
   const prevSrc = prevBeat ? resolvePlateSrc(prevBeat, isVertical) : null;
+
+  const burstStartLocal = activeBurst
+    ? Math.max(
+        0,
+        Math.min(
+          beatSpanFrames - 14,
+          Math.floor((activeBurst.spec.startRatio ?? 0.14) * beatSpanFrames)
+        )
+      )
+    : 0;
+  const burstSpanFrames = activeBurst
+    ? Math.max(
+        12,
+        Math.min(
+          beatSpanFrames - burstStartLocal,
+          Math.round((activeBurst.spec.durationSec ?? 2.0) * fps)
+        )
+      )
+    : 0;
   const fullFrameStyle: React.CSSProperties = {
     position: 'absolute',
     top: isVertical ? 0 : 72,
@@ -665,8 +758,31 @@ const IllustratedPlateViewport: React.FC<{
         </AbsoluteFill>
       )}
 
-      {/* Active painted cinema plate with focal-point locked camera choreography */}
-      {activeSrc && (
+      {/* Active painted cinema plate: SakugaDepth v12 + SakugaLight v13 WebGL2 OR 2D focal-point choreography */}
+      {activeSrc && activeDepthDir && activeBeat.depthCamera ? (
+        <AbsoluteFill style={{ opacity: dissolveOpacity }}>
+          <SakugaDepthCanvas
+            plateSrc={activeSrc}
+            depthPackDir={activeDepthDir}
+            depthCamera={activeBeat.depthCamera}
+            beatProgress={beatProgress}
+            localFrame={localFrame}
+            focalPoint={[fx, fy]}
+            holdFullFrame={Boolean(activeBeat.holdFullFrame)}
+            emotionalTension={shot.emotionalTension}
+            setting={shot.setting}
+            sceneLights={shot.lighting.sceneLights}
+            sakugaLightEnabled={shot.lighting.sakugaLightEnabled !== false}
+            celShadowTint={shot.lighting.celShadowTint}
+            rimLightIntensity={shot.lighting.rimLightIntensity}
+            speechEnergy={
+              shot.voiceEnvelope && shot.voiceEnvelope.length > 0
+                ? shot.voiceEnvelope[Math.min(shot.voiceEnvelope.length - 1, Math.max(0, frame))] ?? 0
+                : 0.45 + 0.35 * Math.abs(Math.sin(frame * 0.22))
+            }
+          />
+        </AbsoluteFill>
+      ) : activeSrc ? (
         <AbsoluteFill
           style={{
             opacity: dissolveOpacity,
@@ -685,6 +801,24 @@ const IllustratedPlateViewport: React.FC<{
             }}
           />
         </AbsoluteFill>
+      ) : null}
+
+      {/* SakugaHybrid™ v15.0 Surgical 2s Locked-Frame AI / Depth Climax Burst Bridge */}
+      {activeBurst && burstSpanFrames >= 12 && (
+        <Sequence
+          from={activeStartFrame + burstStartLocal}
+          durationInFrames={burstSpanFrames}
+          layout="none"
+        >
+          <SakugaBurstOverlay
+            src={activeBurst.src}
+            durationInFrames={burstSpanFrames}
+            crossfadeFrames={activeBurst.spec.crossfadeFrames ?? 5}
+            holdFullFrame={Boolean(activeBeat.holdFullFrame)}
+            isVertical={isVertical}
+            focalPoint={[fx, fy]}
+          />
+        </Sequence>
       )}
 
       {/* Optional Backlit Vault Silhouette Reveal (mysterious trench-coat & fedora figure inside Gate B9 golden mist!) */}

@@ -9,6 +9,9 @@ import type {
   DramaActorExpression,
   DramaAnimeFx,
   DramaHeldProp,
+  ProsodyActingSpec,
+  SceneLightSource,
+  ShotProsodyTrack,
 } from '../../shared/cinema-schema';
 import type { MouthViseme, ProceduralActingState } from '../cinema/useProceduralActing';
 import { PaintedAnimeActor } from './PaintedAnimeActor';
@@ -35,6 +38,16 @@ export interface DramaActor2DProps {
   dimFactor?: number;
   /** v11.0 Render head-to-toe full-body painted sprite grounded on floor plane when available */
   preferFullBody?: boolean;
+  /** v13.0 SakugaLight™ real-time normal-map anime cel relighting */
+  sceneLights?: SceneLightSource[];
+  sakugaLightEnabled?: boolean;
+  celShadowTint?: string;
+  actorStageX?: number;
+  /** v14.0 SakugaMotion™ audio-driven procedural skeletal acting */
+  isSpeaker?: boolean;
+  prosodyTrack?: ShotProsodyTrack;
+  voiceEnvelope?: number[];
+  prosodyActing?: ProsodyActingSpec;
 }
 
 const INK = '#0B1020';
@@ -445,6 +458,14 @@ export const DramaActor2D: React.FC<DramaActor2DProps> = ({
   blurPx = 0,
   dimFactor = 1,
   preferFullBody = false,
+  sceneLights,
+  sakugaLightEnabled = true,
+  celShadowTint,
+  actorStageX = 0.5,
+  isSpeaker = true,
+  prosodyTrack,
+  voiceEnvelope,
+  prosodyActing,
 }) => {
   const isLeftFacing = angle === 'three_quarter_left' || angle === 'side_left';
   const isThreeQuarter =
@@ -473,6 +494,14 @@ export const DramaActor2D: React.FC<DramaActor2DProps> = ({
         blurPx={blurPx}
         dimFactor={dimFactor}
         preferFullBody={preferFullBody}
+        sceneLights={sceneLights}
+        sakugaLightEnabled={sakugaLightEnabled}
+        celShadowTint={celShadowTint}
+        actorStageX={actorStageX}
+        isSpeaker={isSpeaker}
+        prosodyTrack={prosodyTrack}
+        voiceEnvelope={voiceEnvelope}
+        prosodyActing={prosodyActing}
       />
     );
   }

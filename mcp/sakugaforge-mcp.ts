@@ -35,7 +35,10 @@ import {
 } from '../pipeline/cinema-agents';
 import { auditionCinemaLine } from '../pipeline/cinema-audio';
 import { runCinemaPipeline } from '../pipeline/cinema-index';
+import { applyDirectorEyePatches, runDirectorEyeQA } from '../pipeline/director-eye-qa';
 import { listDirectorStyles } from '../pipeline/director-styles';
+import { dubCinemaEpisode } from '../pipeline/polyglot-dubber';
+import { generateSakugaBurstClip, inferBurstStyleFromPrompt } from '../connectors/sakuga-burst';
 import {
   getNextEpisodeNumber,
   listSeriesBibles,
@@ -50,8 +53,16 @@ import type { TargetPlatform } from '../shared/audience-intelligence-schema';
 import {
   CinemaProjectSchema,
   type AcousticSpace,
+  type SakugaBurstProvider,
+  type SakugaBurstSpec,
+  type SakugaBurstStyle,
   type VoiceEmotionTag,
 } from '../shared/cinema-schema';
+import {
+  isSupportedDubLanguage,
+  SUPPORTED_DUB_LANGUAGE_CODES,
+  type SupportedDubLanguage,
+} from '../shared/polyglot-languages';
 import type { VideoFormat, VoiceProfile } from '../shared/schema';
 import type { DirectorStyleId } from '../shared/writers-room-schema';
 
@@ -481,6 +492,20 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
       },
     },
     {
+      name: 'sakugaforge_director_eye_qa',
+      description:
+        'Run SakugaForge v12.0 AI Director Eye Closed-Loop Vision QA on a rendered episode video (measures motion entropy, detects visual dead zones & UI collisions on a real contact sheet via Multimodal Vision, and optionally applies AutoFixPatch JSON repairs).',
+      inputSchema: {
+        type: 'object',
+        required: ['slug'],
+        properties: {
+          slug: { type: 'string', description: 'Output folder slug under output/<slug>' },
+          format: { type: 'string', enum: ['9:16', '16:9'], description: 'Rendered video aspect to inspect (default 9:16)' },
+          applyFixesToFilename: { type: 'string', description: 'Optional episodes/<filename> to apply AutoFixPatch[] repairs onto.' },
+        },
+      },
+    },
+    {
       name: 'sakugaforge_audit_script',
       description:
         'Audit any saved episode JSON in episodes/ with the 8-Pillar Festival & Viral Script Doctor and display the interactive Scorecard.',
@@ -525,6 +550,59 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
             description: 'Aspect ratios to render (default ["9:16", "16:9"]).',
           },
           voice: { type: 'string', description: 'Optional Thai voice override.' },
+        },
+      },
+    },
+    {
+      name: 'sakugaforge_sakuga_burst',
+      description:
+        'SakugaHybrid v15.0: Generate and attach a surgical 2-second locked-frame AI / Depth-Guided Sakuga Climax Burst clip (Veo / Kling / Wan2.1 / Local Depth Sakuga Synth) to a climax shot in episodes/.',
+      inputSchema: {
+        type: 'object',
+        required: ['filename', 'shotId'],
+        properties: {
+          filename: { type: 'string', description: 'Script filename inside episodes/' },
+          shotId: { type: 'string', description: 'Target shotId (e.g. "q08")' },
+          burstStyle: {
+            type: 'string',
+            enum: ['hologram_shatter', 'rain_splash_rush', 'speed_charge', 'impact_flash', 'chromatic_glitch', 'golden_wind'],
+          },
+          provider: {
+            type: 'string',
+            enum: ['auto', 'veo', 'kling', 'local_wan', 'local_sakuga'],
+          },
+          durationSec: { type: 'number', description: 'Clip duration in seconds (default 2.0)' },
+          motionPrompt: { type: 'string', description: 'Descriptive English sakuga motion prompt' },
+          saveBack: { type: 'boolean', description: 'Persist burst clip paths back into script JSON (default true)' },
+        },
+      },
+    },
+    {
+      name: 'sakugaforge_dub_episode',
+      description:
+        'Polyglot Empire v15.0: 1-Click Global Auto-Dubbing into 10 languages (en, ja, id, es, ko, zh, vi, fr, de, th) — culturally transcreates dialogue, covers, cards & Upload Kits, re-syncs lip-sync/prosody, and optionally renders MP4s.',
+      inputSchema: {
+        type: 'object',
+        required: ['filename', 'languages'],
+        properties: {
+          filename: { type: 'string', description: 'Source script filename inside episodes/' },
+          languages: {
+            type: 'array',
+            items: { type: 'string', enum: SUPPORTED_DUB_LANGUAGE_CODES },
+            description: 'Target language codes (e.g. ["en", "ja", "id"]).',
+          },
+          render: { type: 'boolean', description: 'Render MP4 videos & localized covers after transcreation (default false).' },
+          buildAudioOnly: { type: 'boolean', description: 'Run native TTS + Lip-Sync + Prosody retiming without full video render.' },
+          formats: {
+            type: 'array',
+            items: { type: 'string', enum: ['9:16', '16:9'] },
+          },
+          shotFilter: {
+            type: 'array',
+            items: { type: 'string' },
+            description: 'Optional shotIds subset for fast preview dubs.',
+          },
+          forceTranscreate: { type: 'boolean' },
         },
       },
     },
@@ -807,6 +885,33 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
       };
     }
 
+    if (name === 'sakugaforge_director_eye_qa') {
+      const slug = String(args.slug || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      const fmt = args.format === '16:9' ? '16x9' : '9x16';
+      const videoPath = path.join(WORKSPACE_ROOT, 'output', slug, `final_${fmt}.mp4`);
+      const report = await runDirectorEyeQA({ videoPath });
+      let applied: string[] = [];
+      if (args.applyFixesToFilename) {
+        const safe = sanitizeScriptFilename(String(args.applyFixesToFilename));
+        const absScript = path.join(EPISODES_DIR, safe);
+        if (fs.existsSync(absScript)) {
+          const parsed = CinemaProjectSchema.parse(JSON.parse(fs.readFileSync(absScript, 'utf-8')));
+          const patched = applyDirectorEyePatches(parsed, report);
+          fs.writeFileSync(absScript, JSON.stringify(patched.project, null, 2), 'utf-8');
+          applied = patched.applied;
+        }
+      }
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `AI Director's Eye QA (${slug}): ${report.overallScore}/100 (${report.passedDirectorBar ? 'PASS' : 'NEEDS POLISH'}) | DeadZones=${report.deadZones.length} | Patches=${report.autoFixPatches.length} (Applied=${applied.length}) — ${report.summaryTh}`,
+          },
+        ],
+        structuredContent: { slug, report, applied },
+      };
+    }
+
     if (name === 'sakugaforge_audit_script') {
       const safe = sanitizeScriptFilename(String(args.filename));
       const absPath = path.join(EPISODES_DIR, safe);
@@ -889,6 +994,130 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
           slug: out.slug,
           title: out.project.title,
           outputs: out.render.outputs,
+        },
+      };
+    }
+
+    if (name === 'sakugaforge_sakuga_burst') {
+      const safe = sanitizeScriptFilename(String(args.filename));
+      const absPath = path.join(EPISODES_DIR, safe);
+      if (!fs.existsSync(absPath)) throw new Error(`Script not found: episodes/${safe}`);
+      const project = CinemaProjectSchema.parse(JSON.parse(fs.readFileSync(absPath, 'utf-8')));
+      const slug = project.slug || safe.replace(/\.json$/i, '');
+      const shot = project.shots.find((s) => s.shotId === String(args.shotId));
+      if (!shot) throw new Error(`Shot not found: ${args.shotId}`);
+      const beat = shot.visualBeats?.[0];
+      if (!beat) throw new Error(`Shot ${args.shotId} has no visualBeats with Action Plate.`);
+
+      const motionPrompt =
+        typeof args.motionPrompt === 'string' && args.motionPrompt.trim()
+          ? args.motionPrompt.trim()
+          : beat.sakugaBurst?.motionPrompt ||
+            beat.imagePrompt ||
+            'Anime sakuga climax burst with dynamic lighting and depth parallax';
+      const spec: SakugaBurstSpec = {
+        enabled: true,
+        provider: (args.provider as SakugaBurstProvider) || 'auto',
+        burstStyle:
+          (args.burstStyle as SakugaBurstStyle) || inferBurstStyleFromPrompt(motionPrompt),
+        durationSec: typeof args.durationSec === 'number' ? args.durationSec : 2.0,
+        startRatio: beat.sakugaBurst?.startRatio ?? 0.14,
+        crossfadeFrames: beat.sakugaBurst?.crossfadeFrames ?? 5,
+        motionPrompt,
+        colorMatch: true,
+      };
+
+      const clips: Record<string, string> = {};
+      for (const aspect of ['16:9', '9:16'] as const) {
+        const plateRel = aspect === '9:16' ? beat.still9x16 : beat.still16x9;
+        if (!plateRel) continue;
+        const plateAbs = path.resolve(WORKSPACE_ROOT, 'public', plateRel.replace(/^\/+/, ''));
+        if (!fs.existsSync(plateAbs)) continue;
+        const depthRel =
+          aspect === '9:16'
+            ? beat.depthCamera?.depthPackDir9x16 || beat.depthCamera?.depthPackDir
+            : beat.depthCamera?.depthPackDir16x9 || beat.depthCamera?.depthPackDir;
+        const depthAbs = depthRel
+          ? path.resolve(WORKSPACE_ROOT, 'public', depthRel.replace(/^\/+/, ''))
+          : undefined;
+        const res = await generateSakugaBurstClip({
+          slug,
+          beatId: beat.beatId,
+          aspect,
+          startPlateAbsPath: plateAbs,
+          depthPackAbsDir: depthAbs && fs.existsSync(depthAbs) ? depthAbs : undefined,
+          focalPoint: beat.focalPoint,
+          spec,
+          fps: project.fps || 24,
+        });
+        if (res.ok && res.relClipPath) {
+          if (aspect === '9:16') spec.cachedClip9x16 = res.relClipPath;
+          else spec.cachedClip16x9 = res.relClipPath;
+          spec.resolvedProvider = res.provider;
+          clips[aspect] = res.relClipPath;
+        }
+      }
+      beat.sakugaBurst = spec;
+      if (args.saveBack !== false) {
+        fs.writeFileSync(absPath, JSON.stringify(project, null, 2), 'utf-8');
+      }
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `สร้าง SakugaHybrid Burst (${spec.burstStyle} | ${spec.resolvedProvider || spec.provider}) ให้ช็อต ${shot.shotId} เรียบร้อย (${Object.keys(clips).join(' + ')})`,
+          },
+        ],
+        structuredContent: { ok: true, shotId: shot.shotId, spec, clips },
+      };
+    }
+
+    if (name === 'sakugaforge_dub_episode') {
+      const safe = sanitizeScriptFilename(String(args.filename));
+      const absPath = path.join(EPISODES_DIR, safe);
+      if (!fs.existsSync(absPath)) throw new Error(`Script not found: episodes/${safe}`);
+      const rawLangs = Array.isArray(args.languages) ? args.languages.map(String) : ['en'];
+      const languages: SupportedDubLanguage[] = rawLangs
+        .map((l) => l.toLowerCase())
+        .filter(isSupportedDubLanguage);
+      if (languages.length === 0) {
+        throw new Error(`No valid target languages. Supported: ${SUPPORTED_DUB_LANGUAGE_CODES.join(', ')}`);
+      }
+      const formats = Array.isArray(args.formats)
+        ? (args.formats.filter((f) => f === '9:16' || f === '16:9') as VideoFormat[])
+        : (['9:16', '16:9'] as VideoFormat[]);
+      const shotFilter = Array.isArray(args.shotFilter)
+        ? args.shotFilter.map(String).filter(Boolean)
+        : undefined;
+
+      const results = await dubCinemaEpisode({
+        scriptPath: absPath,
+        languages,
+        render: Boolean(args.render),
+        buildAudioOnly: Boolean(args.buildAudioOnly),
+        formats,
+        shotFilter,
+        forceTranscreate: Boolean(args.forceTranscreate),
+      });
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `Polyglot Empire พากย์/แปลตอน episodes/${safe} สำเร็จ ${results.length} ภาษา (${results.map((r) => r.language.toUpperCase()).join(', ')})`,
+          },
+        ],
+        structuredContent: {
+          ok: true,
+          results: results.map((r) => ({
+            language: r.language,
+            slug: r.slug,
+            scriptPath: r.scriptPath,
+            uploadPackPath: r.uploadPackPath,
+            title: r.project.title,
+            audioDurationSec: r.audioMaster?.totalDurationSec,
+            outputs: r.render?.outputs,
+          })),
         },
       };
     }

@@ -49,6 +49,137 @@ export const CinemaOverlayEffectSchema = z.enum([
   'dust_motes',
 ]);
 
+export const DepthCameraMotionPresetSchema = z.enum([
+  'dolly_push_3d',
+  'truck_left',
+  'truck_right',
+  'orbit_subtle',
+  'vertigo_dolly_zoom',
+  'rack_focus_fg_to_bg',
+  'rack_focus_bg_to_fg',
+]);
+
+export const DepthCameraSpecSchema = z.object({
+  enabled: z.boolean().default(true),
+  /** Optional shared depth pack dir under public/ */
+  depthPackDir: z.string().optional(),
+  /** Dedicated 16:9 depth pack dir under public/ (auto-hydrated by SakugaDepth builder) */
+  depthPackDir16x9: z.string().optional(),
+  /** Dedicated 9:16 depth pack dir under public/ (auto-hydrated by SakugaDepth builder) */
+  depthPackDir9x16: z.string().optional(),
+  motionPreset: DepthCameraMotionPresetSchema.default('dolly_push_3d'),
+  parallaxStrength: z.number().min(0).max(2.5).default(1.0),
+  focusDepthStart: z.number().min(0).max(1).optional(),
+  focusDepthEnd: z.number().min(0).max(1).optional(),
+  apertureBlurPx: z.number().min(0).max(18).default(6.0),
+  dollyZoomStrength: z.number().min(0).max(2.0).default(1.0),
+});
+
+export const DirectorEyeAutoFixPatchSchema = z.object({
+  shotId: z.string().min(1),
+  issueType: z.enum([
+    'visual_dead_zone',
+    'ui_collision',
+    'flat_staging',
+    'framing_crop',
+    'pacing_drag',
+  ]),
+  severity: z.enum(['low', 'medium', 'high']).default('medium'),
+  reasonTh: z.string().min(1),
+  patchType: z.enum([
+    'enable_depth_camera',
+    'add_camera_punch_subbeat',
+    'adjust_focal_point',
+    'upgrade_camera_move',
+  ]),
+  params: z.record(z.string(), z.unknown()).default({}),
+});
+
+export const DirectorEyeReportSchema = z.object({
+  version: z.string().default('12.0'),
+  auditedAt: z.string(),
+  videoPath: z.string().optional(),
+  contactSheetPath: z.string().optional(),
+  visionUsed: z.boolean().default(false),
+  overallScore: z.number().min(0).max(100),
+  passedDirectorBar: z.boolean(),
+  deadZones: z.array(
+    z.object({
+      startSec: z.number(),
+      endSec: z.number(),
+      durationSec: z.number(),
+      meanMotion: z.number(),
+      noteTh: z.string(),
+    })
+  ),
+  collisionAlerts: z.array(z.string()),
+  retentionRisksTh: z.array(z.string()),
+  strengthsTh: z.array(z.string()),
+  autoFixPatches: z.array(DirectorEyeAutoFixPatchSchema),
+  summaryTh: z.string(),
+});
+
+export const SakugaBurstProviderSchema = z.enum([
+  'auto',
+  'veo',
+  'kling',
+  'local_wan',
+  'local_sakuga',
+]);
+
+export const SakugaBurstStyleSchema = z.enum([
+  'hologram_shatter',
+  'rain_splash_rush',
+  'speed_charge',
+  'impact_flash',
+  'chromatic_glitch',
+  'golden_wind',
+]);
+
+export const SakugaBurstSpecSchema = z.object({
+  enabled: z.boolean().default(true),
+  provider: SakugaBurstProviderSchema.default('auto'),
+  burstStyle: SakugaBurstStyleSchema.default('hologram_shatter'),
+  /** Duration of the surgical climax burst clip in seconds (default 2.0s per 85/15 Rule) */
+  durationSec: z.number().min(1.0).max(4.0).default(2.0),
+  /** Where inside the beat/shot the burst fires [0..0.75] (default 0.14 right as beat settles) */
+  startRatio: z.number().min(0).max(0.75).default(0.14),
+  /** Optical cross-dissolve bridge frames entering & exiting the burst clip */
+  crossfadeFrames: z.number().int().min(2).max(12).default(5),
+  /** Descriptive English motion prompt for Veo / Kling / Wan2.1 I2V or Local Sakuga FX */
+  motionPrompt: z.string().min(1),
+  /** Cached relative MP4 paths under public/cinema/<slug>/sakuga_bursts/ */
+  cachedClip16x9: z.string().optional(),
+  cachedClip9x16: z.string().optional(),
+  /** Provider actually used to bake the cached clip */
+  resolvedProvider: z.string().optional(),
+  /** Match output color mean/contrast back to startFrame plate via FFmpeg LUT normalization */
+  colorMatch: z.boolean().default(true),
+});
+
+export const ProjectLanguageSchema = z.enum([
+  'th',
+  'en',
+  'ja',
+  'id',
+  'es',
+  'ko',
+  'zh',
+  'vi',
+  'fr',
+  'de',
+]);
+
+export const DubMetadataSchema = z.object({
+  sourceSlug: z.string().min(1),
+  sourceLanguage: ProjectLanguageSchema.default('th'),
+  targetLanguage: ProjectLanguageSchema,
+  localizedAt: z.string().optional(),
+  localizedTitle: z.string().optional(),
+  uploadPackPath: z.string().optional(),
+  transcreationModel: z.string().optional(),
+});
+
 export const CinemaVisualBeatSchema = z.object({
   beatId: z.string().min(1),
   /** Fraction [0..0.95] of the shot duration when this visual cut begins */
@@ -75,6 +206,10 @@ export const CinemaVisualBeatSchema = z.object({
   cutStyle: z.enum(['hard_cut', 'flash_cut', 'dissolve', 'whip_cut']).default('hard_cut'),
   /** Atmospheric living overlay composited over the painted still */
   fxOverlay: CinemaOverlayEffectSchema.default('none'),
+  /** v12.0 SakugaDepth™ 2.5D Neural Depth-Parallax Camera & Optical Bokeh Rack Focus */
+  depthCamera: DepthCameraSpecSchema.optional(),
+  /** v15.0 SakugaHybrid™ Surgical 2s Locked-Frame AI / Depth Sakuga Climax Burst */
+  sakugaBurst: SakugaBurstSpecSchema.optional(),
   /** Optional diegetic insert metadata (casefile stamp, biometric lock, live ECG BPM) */
   insertMeta: z
     .object({
@@ -100,6 +235,55 @@ export const CinemaVisualStyleSchema = z.object({
   referenceImagePath: z.string().optional(),
   imageModel: z.string().default('gemini-nano-banana-2.1'),
   imageSize: z.enum(['512', '1K', '2K']).default('2K'),
+});
+
+export const ProsodyGestureStyleSchema = z.enum([
+  'calm_explainer',
+  'energetic_debate',
+  'dramatic_reveal',
+  'deadpan',
+]);
+
+export const ProsodyActingSpecSchema = z.object({
+  enabled: z.boolean().default(true),
+  gestureStyle: ProsodyGestureStyleSchema.default('energetic_debate'),
+  emphasisThreshold: z.number().min(0.35).max(0.95).default(0.68),
+  secondaryPhysicsDamping: z.number().min(0.1).max(1.0).default(0.45),
+  armGestureGain: z.number().min(0).max(2.0).default(1.0),
+  leanGain: z.number().min(0).max(2.0).default(1.0),
+});
+
+export const ShotProsodyTrackSchema = z.object({
+  fps: z.number().int().min(12).max(60).default(24),
+  /** Per-frame normalized RMS loudness energy [0..1] */
+  energy: z.array(z.number()),
+  /** Per-frame normalized vocal brightness / pitch-excitement proxy [0..1] */
+  excitement: z.array(z.number()),
+  /** Per-frame onset / syllable punch impulse [0..1] */
+  onset: z.array(z.number()),
+  /** Frame indices where strong Thai speech emphasis peaks occur (triggers arm gestures & listener recoil!) */
+  emphasisPeakFrames: z.array(z.number().int()),
+});
+
+export const SceneLightPulseModeSchema = z.enum([
+  'steady',
+  'audio_reactive',
+  'neon_flicker',
+  'hologram_sweep',
+  'lightning',
+]);
+
+export const SceneLightSourceSchema = z.object({
+  id: z.string().min(1),
+  /** Hex color of the light source (e.g. "#06B6D4" hologram cyan, "#F59E0B" sunset gold) */
+  color: z.string().default('#38BDF8'),
+  /** Normalized 3D position [x (0=left..1=right), y (0=top..1=bottom), z (0.1=grazing..1.0=frontal)] */
+  pos: z.tuple([z.number().min(-0.5).max(1.5), z.number().min(-0.5).max(1.5), z.number().min(0.05).max(1.5)]),
+  intensity: z.number().min(0).max(2.5).default(0.95),
+  rimBoost: z.number().min(0).max(2.5).default(0.85),
+  /** Distance falloff radius in normalized screen units (higher = global sun, lower = local hologram/lamp) */
+  radius: z.number().min(0.15).max(4.0).default(1.6),
+  pulseMode: SceneLightPulseModeSchema.default('steady'),
 });
 
 export const ColorGradePresetSchema = z.enum([
@@ -578,6 +762,12 @@ export const CinemaShotSchema = z.object({
     colorGradePreset: ColorGradePresetSchema,
     rimLightIntensity: z.number().min(0).max(1),
     vignetteStrength: z.number().min(0).max(1),
+    /** v13.0 SakugaLight™ real-time 2D normal-map multi-light cel relighting (auto-defaults by setting when omitted) */
+    sakugaLightEnabled: z.boolean().optional(),
+    /** Optional shadow tint hex for 2-tone anime cel shadow band */
+    celShadowTint: z.string().optional(),
+    /** Optional explicit scene lights overriding setting defaults (up to 3 hardware-accelerated lights) */
+    sceneLights: z.array(SceneLightSourceSchema).max(3).optional(),
   }),
   performance: z.object({
     actorId: z.string().min(1),
@@ -586,6 +776,8 @@ export const CinemaShotSchema = z.object({
     eyeDartTarget: EyeDartTargetSchema,
     prePauseSec: z.number().min(0).max(3).default(0.4),
     postHoldSec: z.number().min(0).max(4).default(1.0),
+    /** v14.0 SakugaMotion™ audio-driven procedural full-body & skeletal acting controls */
+    prosodyActing: ProsodyActingSpecSchema.optional(),
   }),
   audio: z.object({
     dialogueTh: z.string().optional(),
@@ -633,6 +825,10 @@ export const CinemaShotSchema = z.object({
   /** Dedicated mobile-shaped Thai captions (max ~20 glyphs/phrase, 1-2 lines) for 9:16 TikTok/Reels */
   captions9x16: z.array(CaptionChunkSchema).optional(),
   voiceEnvelope: z.array(z.number()).optional(),
+  /** v14.0 SakugaMotion™ 24fps speech prosody telemetry (energy, excitement, onsets, emphasis peaks) */
+  prosodyTrack: ShotProsodyTrackSchema.optional(),
+  /** v15.0 SakugaHybrid™ shot-level 2s climax burst override (applies cleanly to primary visual beat) */
+  sakugaBurst: SakugaBurstSpecSchema.optional(),
 });
 
 export const CinemaActorSchema = z.object({
@@ -733,6 +929,11 @@ export const CinemaProjectSchema = z.object({
   audienceStrategy: EpisodeAudienceStrategySchema.optional(),
   /** v11.0 Deterministic Full-Scene & Full-Body Visual Immersion Audit Telemetry */
   visualImmersionAudit: EpisodeVisualStoryAuditSchema.optional(),
+  /** v12.0 AI Director's Eye Closed-Loop Vision QA Report */
+  directorEyeReport: DirectorEyeReportSchema.optional(),
+  /** v15.0 Polyglot Empire™ target episode language & dubbing provenance */
+  language: ProjectLanguageSchema.optional(),
+  dubMeta: DubMetadataSchema.optional(),
   /** v9.9 3-Layer Channel Watermark Shield (Glass-Etched Anti-Crop Bug + Invisible 2D-DCT Spread-Spectrum + Signed MP4 Metadata) */
   channelWatermark: z
     .object({
@@ -752,10 +953,24 @@ export type Layout9x16 = z.infer<typeof Layout9x16Schema>;
 export type Layout16x9 = z.infer<typeof Layout16x9Schema>;
 export type CameraMove = z.infer<typeof CameraMoveSchema>;
 export type CinemaOverlayEffect = z.infer<typeof CinemaOverlayEffectSchema>;
+export type DepthCameraMotionPreset = z.infer<typeof DepthCameraMotionPresetSchema>;
+export type DepthCameraSpec = z.infer<typeof DepthCameraSpecSchema>;
+export type SakugaBurstProvider = z.infer<typeof SakugaBurstProviderSchema>;
+export type SakugaBurstStyle = z.infer<typeof SakugaBurstStyleSchema>;
+export type SakugaBurstSpec = z.infer<typeof SakugaBurstSpecSchema>;
+export type ProjectLanguage = z.infer<typeof ProjectLanguageSchema>;
+export type DubMetadata = z.infer<typeof DubMetadataSchema>;
+export type DirectorEyeAutoFixPatch = z.infer<typeof DirectorEyeAutoFixPatchSchema>;
+export type DirectorEyeReport = z.infer<typeof DirectorEyeReportSchema>;
 export type CinemaVisualBeat = z.infer<typeof CinemaVisualBeatSchema>;
 export type CinemaShotType = z.infer<typeof CinemaShotTypeSchema>;
 export type CinemaVisualStyle = z.infer<typeof CinemaVisualStyleSchema>;
 export type ColorGradePreset = z.infer<typeof ColorGradePresetSchema>;
+export type SceneLightPulseMode = z.infer<typeof SceneLightPulseModeSchema>;
+export type SceneLightSource = z.infer<typeof SceneLightSourceSchema>;
+export type ProsodyGestureStyle = z.infer<typeof ProsodyGestureStyleSchema>;
+export type ProsodyActingSpec = z.infer<typeof ProsodyActingSpecSchema>;
+export type ShotProsodyTrack = z.infer<typeof ShotProsodyTrackSchema>;
 export type RigState = z.infer<typeof RigStateSchema>;
 export type EyeDartTarget = z.infer<typeof EyeDartTargetSchema>;
 export type VoiceEmotionTag = z.infer<typeof VoiceEmotionTagSchema>;

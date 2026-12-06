@@ -19,6 +19,9 @@ episodes/*-voice/
 /*.wav
 *.log
 .remotion/
+.cache/
+public/cinema/*/depth_packs/
+public/cinema/*/sakuga_bursts/
 __pycache__/
 *.pyc
 .venv/

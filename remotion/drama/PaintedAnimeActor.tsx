@@ -7,8 +7,13 @@ import type {
   DramaActorAngle,
   DramaActorExpression,
   DramaAnimeFx,
+  ProsodyActingSpec,
+  SceneLightSource,
+  ShotProsodyTrack,
 } from '../../shared/cinema-schema';
 import type { MouthViseme, ProceduralActingState } from '../cinema/useProceduralActing';
+import { SakugaLightOverlay } from '../webgl/SakugaLightOverlay';
+import { SakugaMeshActor } from '../webgl/SakugaMeshActor';
 import { lookupV7Rig, type V7SpriteRigEntry } from './v7RigManifest';
 
 export interface PaintedAnimeActorProps {
@@ -28,6 +33,16 @@ export interface PaintedAnimeActorProps {
   dimFactor?: number;
   /** v11.0 When true and fullBodySprite (or spriteCrop='full_body') is present, render head-to-toe with floor shadow */
   preferFullBody?: boolean;
+  /** v13.0 SakugaLight™ real-time normal-map anime cel relighting */
+  sceneLights?: SceneLightSource[];
+  sakugaLightEnabled?: boolean;
+  celShadowTint?: string;
+  actorStageX?: number;
+  /** v14.0 SakugaMotion™ audio-driven 2D skeletal mesh deformation */
+  isSpeaker?: boolean;
+  prosodyTrack?: ShotProsodyTrack;
+  voiceEnvelope?: number[];
+  prosodyActing?: ProsodyActingSpec;
 }
 
 const INK = '#161822';
@@ -180,8 +195,21 @@ const LitSpriteLayer: React.FC<{
   url: string;
   envLight: EnvLightProfile;
   isBackSilhouette: boolean;
+  sakugaLight?: {
+    normalMapRelPath: string;
+    aoMaskRelPath?: string;
+    setting: CinemaSetting;
+    sceneLights?: SceneLightSource[];
+    celShadowTint?: string;
+    rimLightIntensity: number;
+    speechEnergy: number;
+    flipX: boolean;
+    actorStageX: number;
+    boxW: number;
+    boxH: number;
+  };
   children?: React.ReactNode;
-}> = ({ url, envLight, isBackSilhouette, children }) => {
+}> = ({ url, envLight, isBackSilhouette, sakugaLight, children }) => {
   const maskStyle: React.CSSProperties = {
     position: 'absolute',
     inset: 0,
@@ -210,7 +238,22 @@ const LitSpriteLayer: React.FC<{
       />
       {/* Facial overlays (seamless Laplace mouth patch + anime mouth + blinking eyelids) inherit exact room lighting! */}
       {children}
-      {!isBackSilhouette && (
+      {!isBackSilhouette && sakugaLight ? (
+        <SakugaLightOverlay
+          spriteUrl={url}
+          normalMapRelPath={sakugaLight.normalMapRelPath}
+          aoMaskRelPath={sakugaLight.aoMaskRelPath}
+          setting={sakugaLight.setting}
+          sceneLights={sakugaLight.sceneLights}
+          celShadowTint={sakugaLight.celShadowTint}
+          rimLightIntensity={sakugaLight.rimLightIntensity}
+          speechEnergy={sakugaLight.speechEnergy}
+          flipX={sakugaLight.flipX}
+          actorStageX={sakugaLight.actorStageX}
+          boxW={sakugaLight.boxW}
+          boxH={sakugaLight.boxH}
+        />
+      ) : !isBackSilhouette ? (
         <>
           {/* 1. Ambient Room Atmosphere Integration (face, shirt & mouth patch absorb room color temperature identically!) */}
           <div
@@ -229,7 +272,7 @@ const LitSpriteLayer: React.FC<{
             }}
           />
         </>
-      )}
+      ) : null}
     </div>
   );
 };
@@ -934,6 +977,14 @@ export const PaintedAnimeActor: React.FC<PaintedAnimeActorProps> = ({
   blurPx = 0,
   dimFactor = 1,
   preferFullBody = false,
+  sceneLights,
+  sakugaLightEnabled = true,
+  celShadowTint,
+  actorStageX = 0.5,
+  isSpeaker = true,
+  prosodyTrack,
+  voiceEnvelope,
+  prosodyActing,
 }) => {
   const rig = actor.spriteRig!;
   const isBackSilhouette = angle === 'back_silhouette';
@@ -1099,6 +1150,28 @@ export const PaintedAnimeActor: React.FC<PaintedAnimeActorProps> = ({
   const fxPivotY = v7Rig ? v7Rig.neckPivot.y * 100 : 38;
   const fxHeadRot = shouldMirror ? -headRotDeg : headRotDeg;
 
+  const sakugaLightCfg =
+    sakugaLightEnabled !== false && v7Rig?.parts.normalMap && setting
+      ? {
+          normalMapRelPath: v7Rig.parts.normalMap,
+          aoMaskRelPath: v7Rig.parts.aoMask,
+          setting,
+          sceneLights,
+          celShadowTint,
+          rimLightIntensity,
+          speechEnergy: acting.speechEnergy,
+          flipX: shouldMirror,
+          actorStageX,
+          boxW: imgW,
+          boxH: imgH,
+        }
+      : undefined;
+
+  const useSkeletalMesh = Boolean(
+    v7Rig?.parts.meshRig &&
+      prosodyActing?.enabled !== false
+  );
+
   const facialOverlay = v7Rig ? (
     <V8FacialAnimationLayer
       v7Rig={v7Rig}
@@ -1151,55 +1224,85 @@ export const PaintedAnimeActor: React.FC<PaintedAnimeActorProps> = ({
           filter: outerFilterChain,
         }}
       >
-        {/* LAYER 1 (BACK): Secondary-Physics Ponytail */}
-        {ponytailUrl && v7Rig?.ponytailPivot && (
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              transformOrigin: `${(v7Rig.ponytailPivot.x * 100).toFixed(2)}% ${(v7Rig.ponytailPivot.y * 100).toFixed(2)}%`,
-              transform: `rotate(${ponytailRotDeg.toFixed(2)}deg)`,
-            }}
-          >
-            <LitSpriteLayer url={ponytailUrl} envLight={envLight} isBackSilhouette={false} />
-          </div>
-        )}
+        {useSkeletalMesh && v7Rig?.parts.meshRig ? (
+          <SakugaMeshActor
+            spriteUrl={spriteUrl}
+            meshRigRelPath={v7Rig.parts.meshRig}
+            normalMapRelPath={v7Rig.parts.normalMap}
+            aoMaskRelPath={v7Rig.parts.aoMask}
+            setting={setting}
+            sceneLights={sceneLights}
+            sakugaLightEnabled={sakugaLightEnabled}
+            celShadowTint={celShadowTint}
+            rimLightIntensity={rimLightIntensity}
+            actFrame={actFrame}
+            isSpeaker={isSpeaker}
+            facing={v7Rig.facing}
+            flipX={shouldMirror}
+            actorStageX={actorStageX}
+            action={action}
+            expression={expression}
+            prosodyTrack={prosodyTrack}
+            voiceEnvelope={voiceEnvelope}
+            speechEnergy={acting.speechEnergy}
+            prosodyActing={prosodyActing}
+            boxW={imgW}
+            boxH={imgH}
+            facialOverlay={facialOverlay}
+          />
+        ) : (
+          <>
+            {/* LAYER 1 (BACK): Secondary-Physics Ponytail */}
+            {ponytailUrl && v7Rig?.ponytailPivot && (
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  transformOrigin: `${(v7Rig.ponytailPivot.x * 100).toFixed(2)}% ${(v7Rig.ponytailPivot.y * 100).toFixed(2)}%`,
+                  transform: `rotate(${ponytailRotDeg.toFixed(2)}deg)`,
+                }}
+              >
+                <LitSpriteLayer url={ponytailUrl} envLight={envLight} isBackSilhouette={false} sakugaLight={sakugaLightCfg} />
+              </div>
+            )}
 
-        {/* LAYER 2 (TORSO): Articulated Body + Neck Stump (hosts facial layer INSIDE lighting for singlePiece sprites!) */}
-        <div style={{ position: 'absolute', inset: 0 }}>
-          <LitSpriteLayer url={bodyUrl} envLight={envLight} isBackSilhouette={false}>
-            {!headUrl && facialOverlay}
-          </LitSpriteLayer>
-        </div>
+            {/* LAYER 2 (TORSO): Articulated Body + Neck Stump (hosts facial layer INSIDE lighting for singlePiece sprites!) */}
+            <div style={{ position: 'absolute', inset: 0 }}>
+              <LitSpriteLayer url={bodyUrl} envLight={envLight} isBackSilhouette={false} sakugaLight={sakugaLightCfg}>
+                {!headUrl && facialOverlay}
+              </LitSpriteLayer>
+            </div>
 
-        {/* LAYER 3 (GESTURE ARM): Independent Pointing / Expressive Arm */}
-        {gestureArmUrl && v7Rig?.gestureArmPivot && (
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              transformOrigin: `${(v7Rig.gestureArmPivot.x * 100).toFixed(2)}% ${(v7Rig.gestureArmPivot.y * 100).toFixed(2)}%`,
-              transform: `translate3d(0, ${gestureArmTy.toFixed(1)}px, 0) rotate(${gestureArmRotDeg.toFixed(2)}deg)`,
-            }}
-          >
-            <LitSpriteLayer url={gestureArmUrl} envLight={envLight} isBackSilhouette={false} />
-          </div>
-        )}
+            {/* LAYER 3 (GESTURE ARM): Independent Pointing / Expressive Arm */}
+            {gestureArmUrl && v7Rig?.gestureArmPivot && (
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  transformOrigin: `${(v7Rig.gestureArmPivot.x * 100).toFixed(2)}% ${(v7Rig.gestureArmPivot.y * 100).toFixed(2)}%`,
+                  transform: `translate3d(0, ${gestureArmTy.toFixed(1)}px, 0) rotate(${gestureArmRotDeg.toFixed(2)}deg)`,
+                }}
+              >
+                <LitSpriteLayer url={gestureArmUrl} envLight={envLight} isBackSilhouette={false} sakugaLight={sakugaLightCfg} />
+              </div>
+            )}
 
-        {/* LAYER 4 (INDEPENDENT HEAD + UNIFIED-LIGHTING BLINKING EYES & 6-VISEME TALKING MOUTH!) */}
-        {headUrl && v7Rig && (
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              transformOrigin: `${(v7Rig.neckPivot.x * 100).toFixed(2)}% ${(v7Rig.neckPivot.y * 100).toFixed(2)}%`,
-              transform: `translate3d(0, ${headNodY.toFixed(1)}px, 0) rotate(${headRotDeg.toFixed(2)}deg)`,
-            }}
-          >
-            <LitSpriteLayer url={headUrl} envLight={envLight} isBackSilhouette={false}>
-              {facialOverlay}
-            </LitSpriteLayer>
-          </div>
+            {/* LAYER 4 (INDEPENDENT HEAD + UNIFIED-LIGHTING BLINKING EYES & 6-VISEME TALKING MOUTH!) */}
+            {headUrl && v7Rig && (
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  transformOrigin: `${(v7Rig.neckPivot.x * 100).toFixed(2)}% ${(v7Rig.neckPivot.y * 100).toFixed(2)}%`,
+                  transform: `translate3d(0, ${headNodY.toFixed(1)}px, 0) rotate(${headRotDeg.toFixed(2)}deg)`,
+                }}
+              >
+                <LitSpriteLayer url={headUrl} envLight={envLight} isBackSilhouette={false} sakugaLight={sakugaLightCfg}>
+                  {facialOverlay}
+                </LitSpriteLayer>
+              </div>
+            )}
+          </>
         )}
       </div>
 

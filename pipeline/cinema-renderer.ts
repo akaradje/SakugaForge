@@ -94,11 +94,30 @@ export function computeCinemaShotHash(
 
   const visualBeatHashes = (shot.visualBeats || []).map((b) => {
     const primaryPlate = format === '9:16' ? b.still9x16 || b.still16x9 : b.still16x9 || b.still9x16;
+    const depthDir = b.depthCamera?.enabled
+      ? format === '9:16'
+        ? b.depthCamera.depthPackDir9x16 || b.depthCamera.depthPackDir || b.depthCamera.depthPackDir16x9
+        : b.depthCamera.depthPackDir16x9 || b.depthCamera.depthPackDir || b.depthCamera.depthPackDir9x16
+      : undefined;
+    const burstClip =
+      b.sakugaBurst?.enabled !== false
+        ? format === '9:16'
+          ? b.sakugaBurst?.cachedClip9x16 || b.sakugaBurst?.cachedClip16x9
+          : b.sakugaBurst?.cachedClip16x9 || b.sakugaBurst?.cachedClip9x16
+        : undefined;
     return {
       beatId: b.beatId,
       plateHash: primaryPlate
         ? hashFileQuick(path.resolve(process.cwd(), 'public', primaryPlate.replace(/^\/+/, '')))
         : 'none',
+      depthPackHash: depthDir
+        ? hashFileQuick(path.resolve(process.cwd(), 'public', depthDir.replace(/^\/+/, ''), 'meta.json'))
+        : 'none',
+      depthCamera: b.depthCamera || null,
+      sakugaBurstHash: burstClip
+        ? hashFileQuick(path.resolve(process.cwd(), 'public', burstClip.replace(/^\/+/, '')))
+        : 'none',
+      sakugaBurst: b.sakugaBurst || null,
     };
   });
 
@@ -148,7 +167,7 @@ export function computeCinemaShotHash(
     .createHash('sha256')
     .update(
       JSON.stringify({
-        engineVersion: '2d-drama-v11.0-full-scene',
+        engineVersion: '2d-drama-v15.0-ndce-complete',
         blockingRevision:
           shot.dramaStage?.useActionPlates ||
           ['action_walk', 'establishing', 'wide_full_body', 'full_body_duel'].includes(
@@ -391,6 +410,7 @@ export async function renderCinemaProject(
             '--pixel-format=yuv420p',
             '--crf=16',
             '--concurrency=2',
+            '--gl=angle',
             '--log=error',
           ],
           { cwd: process.cwd(), maxBuffer: 25 * 1024 * 1024 }

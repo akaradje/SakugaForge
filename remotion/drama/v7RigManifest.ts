@@ -17,6 +17,12 @@ export interface V7SpriteRigEntry {
     ponytail?: string;
     gestureArm?: string;
     eyeStrip: string;
+    /** v13.0 SakugaLight™ tangent-space 2D surface normal map */
+    normalMap?: string;
+    /** v13.0 SakugaLight™ soft ambient occlusion mask */
+    aoMask?: string;
+    /** v14.0 SakugaMotion™ 2D triangulated skeletal mesh rig JSON */
+    meshRig?: string;
   };
   neckPivot: V7Pivot;
   maxHeadRotDeg: number;
@@ -47,7 +53,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/office-family/sprites/v7_rig/ton_tired/eye_strip.png",
       "mouthClean": "cinema/office-family/sprites/v7_rig/ton_tired/mouth_clean.png",
       "head": "cinema/office-family/sprites/v7_rig/ton_tired/head.png",
-      "body": "cinema/office-family/sprites/v7_rig/ton_tired/body.png"
+      "body": "cinema/office-family/sprites/v7_rig/ton_tired/body.png",
+      "normalMap": "cinema/office-family/sprites/v7_rig/ton_tired/normal.png",
+      "aoMask": "cinema/office-family/sprites/v7_rig/ton_tired/ao_mask.png",
+      "meshRig": "cinema/office-family/sprites/v7_rig/ton_tired/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.545,
@@ -96,7 +105,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/office-family/sprites/v7_rig/ton_shock/eye_strip.png",
       "mouthClean": "cinema/office-family/sprites/v7_rig/ton_shock/mouth_clean.png",
       "head": "cinema/office-family/sprites/v7_rig/ton_shock/head.png",
-      "body": "cinema/office-family/sprites/v7_rig/ton_shock/body.png"
+      "body": "cinema/office-family/sprites/v7_rig/ton_shock/body.png",
+      "normalMap": "cinema/office-family/sprites/v7_rig/ton_shock/normal.png",
+      "aoMask": "cinema/office-family/sprites/v7_rig/ton_shock/ao_mask.png",
+      "meshRig": "cinema/office-family/sprites/v7_rig/ton_shock/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.545,
@@ -145,7 +157,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/office-family/sprites/v7_rig/boss_smug/eye_strip.png",
       "mouthClean": "cinema/office-family/sprites/v7_rig/boss_smug/mouth_clean.png",
       "head": "cinema/office-family/sprites/v7_rig/boss_smug/head.png",
-      "body": "cinema/office-family/sprites/v7_rig/boss_smug/body.png"
+      "body": "cinema/office-family/sprites/v7_rig/boss_smug/body.png",
+      "normalMap": "cinema/office-family/sprites/v7_rig/boss_smug/normal.png",
+      "aoMask": "cinema/office-family/sprites/v7_rig/boss_smug/ao_mask.png",
+      "meshRig": "cinema/office-family/sprites/v7_rig/boss_smug/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.44,
@@ -194,7 +209,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/office-family/sprites/v7_rig/boss_panic/eye_strip.png",
       "mouthClean": "cinema/office-family/sprites/v7_rig/boss_panic/mouth_clean.png",
       "body": "cinema/office-family/sprites/boss_panic.png",
-      "head": null
+      "head": null,
+      "normalMap": "cinema/office-family/sprites/v7_rig/boss_panic/normal.png",
+      "aoMask": "cinema/office-family/sprites/v7_rig/boss_panic/ao_mask.png",
+      "meshRig": "cinema/office-family/sprites/v7_rig/boss_panic/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.455,
@@ -244,7 +262,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "mouthClean": "cinema/office-family/sprites/v7_rig/may_smug/mouth_clean.png",
       "ponytail": "cinema/office-family/sprites/v7_rig/may_smug/ponytail.png",
       "head": "cinema/office-family/sprites/v7_rig/may_smug/head.png",
-      "body": "cinema/office-family/sprites/v7_rig/may_smug/body.png"
+      "body": "cinema/office-family/sprites/v7_rig/may_smug/body.png",
+      "normalMap": "cinema/office-family/sprites/v7_rig/may_smug/normal.png",
+      "aoMask": "cinema/office-family/sprites/v7_rig/may_smug/ao_mask.png",
+      "meshRig": "cinema/office-family/sprites/v7_rig/may_smug/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.52,
@@ -298,7 +319,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "ponytail": "cinema/office-family/sprites/v7_rig/may_serious/ponytail.png",
       "gestureArm": "cinema/office-family/sprites/v7_rig/may_serious/gesture_arm.png",
       "head": "cinema/office-family/sprites/v7_rig/may_serious/head.png",
-      "body": "cinema/office-family/sprites/v7_rig/may_serious/body.png"
+      "body": "cinema/office-family/sprites/v7_rig/may_serious/body.png",
+      "normalMap": "cinema/office-family/sprites/v7_rig/may_serious/normal.png",
+      "aoMask": "cinema/office-family/sprites/v7_rig/may_serious/ao_mask.png",
+      "meshRig": "cinema/office-family/sprites/v7_rig/may_serious/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.485,
@@ -353,7 +377,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/eye_strip.png",
       "mouthClean": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/mouth_clean.png",
       "head": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/head.png",
-      "body": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/body.png"
+      "body": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/body.png",
+      "normalMap": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/normal.png",
+      "aoMask": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/ao_mask.png",
+      "meshRig": "cinema/knowledge-pqc/sprites/v7_rig/khao_curious/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.525,
@@ -402,7 +429,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/knowledge-pqc/sprites/v7_rig/cipher_smug/eye_strip.png",
       "mouthClean": "cinema/knowledge-pqc/sprites/v7_rig/cipher_smug/mouth_clean.png",
       "head": null,
-      "body": "cinema/knowledge-pqc/sprites/cipher_smug.png"
+      "body": "cinema/knowledge-pqc/sprites/cipher_smug.png",
+      "normalMap": "cinema/knowledge-pqc/sprites/v7_rig/cipher_smug/normal.png",
+      "aoMask": "cinema/knowledge-pqc/sprites/v7_rig/cipher_smug/ao_mask.png",
+      "meshRig": "cinema/knowledge-pqc/sprites/v7_rig/cipher_smug/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.515,
@@ -451,7 +481,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/knowledge-money-2036/sprites/v7_rig/prim_econ/eye_strip.png",
       "mouthClean": "cinema/knowledge-money-2036/sprites/v7_rig/prim_econ/mouth_clean.png",
       "head": null,
-      "body": "cinema/knowledge-money-2036/sprites/prim_econ.png"
+      "body": "cinema/knowledge-money-2036/sprites/prim_econ.png",
+      "normalMap": "cinema/knowledge-money-2036/sprites/v7_rig/prim_econ/normal.png",
+      "aoMask": "cinema/knowledge-money-2036/sprites/v7_rig/prim_econ/ao_mask.png",
+      "meshRig": "cinema/knowledge-money-2036/sprites/v7_rig/prim_econ/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.515,
@@ -500,7 +533,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/knowledge-money-2036/sprites/v7_rig/ray_futurist/eye_strip.png",
       "mouthClean": "cinema/knowledge-money-2036/sprites/v7_rig/ray_futurist/mouth_clean.png",
       "head": null,
-      "body": "cinema/knowledge-money-2036/sprites/ray_futurist.png"
+      "body": "cinema/knowledge-money-2036/sprites/ray_futurist.png",
+      "normalMap": "cinema/knowledge-money-2036/sprites/v7_rig/ray_futurist/normal.png",
+      "aoMask": "cinema/knowledge-money-2036/sprites/v7_rig/ray_futurist/ao_mask.png",
+      "meshRig": "cinema/knowledge-money-2036/sprites/v7_rig/ray_futurist/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.495,
@@ -550,7 +586,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/eye_strip.png",
       "mouthClean": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/mouth_clean.png",
       "head": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/head.png",
-      "body": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/body.png"
+      "body": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/body.png",
+      "normalMap": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/normal.png",
+      "aoMask": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/ao_mask.png",
+      "meshRig": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.465,
@@ -600,7 +639,10 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeStrip": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/mint_quantum/eye_strip.png",
       "mouthClean": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/mint_quantum/mouth_clean.png",
       "head": null,
-      "body": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png"
+      "body": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png",
+      "normalMap": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/mint_quantum/normal.png",
+      "aoMask": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/mint_quantum/ao_mask.png",
+      "meshRig": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/mint_quantum/mesh_rig.json"
     },
     "neckPivot": {
       "x": 0.45,
