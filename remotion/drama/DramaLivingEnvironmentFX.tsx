@@ -281,6 +281,101 @@ export const LivingSetMidgroundFX: React.FC<{
     );
   }
 
+  if (setting === 'thai_night_market') {
+    const glow = 0.72 + 0.24 * Math.sin(frame * 0.11);
+    return (
+      <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+        <defs>
+          <radialGradient id="v11-nm-lantern" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FEF08A" stopOpacity={0.48} />
+            <stop offset="55%" stopColor="#FB923C" stopOpacity={0.14} />
+            <stop offset="100%" stopColor="#FB923C" stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        {[0.2, 0.5, 0.8].map((rx, idx) => (
+          <circle
+            key={`nml-${idx}`}
+            cx={width * rx}
+            cy={height * 0.18}
+            r={isVertical ? 110 : 140}
+            fill="url(#v11-nm-lantern)"
+            opacity={glow}
+          />
+        ))}
+        {[0, 1, 2].map((si) => {
+          const drift = (frame * 1.6 + si * 55) % 160;
+          const sx = width * (0.22 + si * 0.28);
+          const sy = height * 0.72 - drift;
+          return (
+            <path
+              key={`nms-${si}`}
+              d={`M ${sx} ${sy + 70} Q ${sx + Math.sin(frame * 0.1 + si) * 18} ${sy + 35} ${sx} ${sy}`}
+              fill="none"
+              stroke="#FFF7ED"
+              strokeWidth={12}
+              strokeLinecap="round"
+              opacity={Math.sin((drift / 160) * Math.PI) * 0.16}
+            />
+          );
+        })}
+      </svg>
+    );
+  }
+
+  if (setting === 'daylight_studio' || setting === 'school_rooftop') {
+    return (
+      <AbsoluteFill style={{ pointerEvents: 'none' }}>
+        <AbsoluteFill
+          style={{
+            background:
+              'linear-gradient(126deg, rgba(254, 249, 195, 0.22) 0%, rgba(254, 243, 199, 0.08) 38%, transparent 72%)',
+            opacity: 0.76 + 0.18 * Math.sin(frame * 0.06),
+            mixBlendMode: 'screen',
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
+
+  if (setting === 'skytrain_interior') {
+    return (
+      <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+        {[0, 1, 2, 3].map((i) => {
+          const sx = ((((i * 340) - frame * 26) % (width + 260)) + (width + 260)) % (width + 260) - 130;
+          return (
+            <rect
+              key={`sky-streak-${i}`}
+              x={sx}
+              y={height * (0.32 + (i % 3) * 0.09)}
+              width={110}
+              height={6}
+              rx={3}
+              fill="#FDE68A"
+              opacity={0.28}
+            />
+          );
+        })}
+      </svg>
+    );
+  }
+
+  if (setting === 'high_tech_lab' || setting === 'convenience_store') {
+    const shimmer = 0.65 + 0.2 * Math.sin(frame * 0.09);
+    return (
+      <AbsoluteFill
+        style={{
+          background:
+            setting === 'high_tech_lab'
+              ? 'radial-gradient(ellipse at 50% 25%, rgba(34, 211, 238, 0.16) 0%, transparent 62%)'
+              : 'linear-gradient(180deg, rgba(224, 242, 254, 0.14) 0%, transparent 45%)',
+          opacity: shimmer,
+          mixBlendMode: 'screen',
+          pointerEvents: 'none',
+        }}
+      />
+    );
+  }
+
   return null;
 };
 
@@ -359,6 +454,33 @@ export const LivingSetForegroundOccluders: React.FC<{
           stroke="#38BDF8"
           strokeWidth={2.5}
           strokeOpacity={0.4}
+        />
+      </svg>
+    );
+  }
+
+  if (setting === 'thai_night_market') {
+    return (
+      <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+        <path
+          d={`M -30 ${height * (isVertical ? 0.95 : 0.92)} L ${width + 30} ${height * (isVertical ? 0.935 : 0.905)} L ${width + 30} ${height + 30} L -30 ${height + 30} Z`}
+          fill="#26140C"
+          opacity={0.92}
+          stroke="#FB923C"
+          strokeOpacity={0.35}
+          strokeWidth={2.5}
+        />
+      </svg>
+    );
+  }
+
+  if (setting === 'daylight_studio') {
+    return (
+      <svg width={width} height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+        <path
+          d={`M -30 ${height * (isVertical ? 0.955 : 0.925)} L ${width + 30} ${height * (isVertical ? 0.945 : 0.915)} L ${width + 30} ${height + 30} L -30 ${height + 30} Z`}
+          fill="#4A3520"
+          opacity={0.88}
         />
       </svg>
     );

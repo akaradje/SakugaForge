@@ -1,13 +1,15 @@
 {
   "name": "sakugaforge",
-  "version": "10.0.1",
-  "description": "SakugaForge v10.0 : Visual Diversity & Real-News 2D Anime Studio Engine (Real News Evidence Cards, Editorial Illustrated B-Roll Panels, Reusable Fresh-Cast Live2D v7 Rig Builder, Anti-Repetition Variety SOP, Gemini 3.8 Multi-Cast TTS, Earshot 5-Stem Audio & 3-Layer 2D-DCT Forensic Watermark)",
+  "version": "11.0.0",
+  "description": "SakugaForge v11.0 : Live Audience Intelligence, Full-Scene & Full-Body 2D Anime Studio Engine (Web-Grounded Trend Pulse, 10-Pillar Script Doctor, Visual Immersion Auditor, 18 Living 2.5D Sets, Wide Full-Body / Duel Staging, Action Plates, Real-News Covers, Live2D v7 Rigs, Earshot 5-Stem Audio & 3-Layer Forensic Watermark)",
   "private": true,
   "scripts": {
     "studio": "tsx dashboard/server.ts",
     "pipeline": "tsx scripts/run-pipeline.ts",
     "cinema": "tsx scripts/run-cinema.ts",
+    "scene-brief": "tsx scripts/scene-brief.ts",
     "writers-room": "tsx scripts/writers-room.ts",
+    "audience-pulse": "tsx scripts/audience-pulse.ts",
     "build:mcp-app": "tsx mcp/build-app.ts",
     "mcp": "tsx mcp/sakugaforge-mcp.ts",
     "remotion:studio": "remotion studio remotion/index.ts",

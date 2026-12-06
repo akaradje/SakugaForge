@@ -6,7 +6,7 @@
 
 สร้างละครสั้น 2D อนิเมะระดับสตูดิโอที่ **ตัวละครพูดขยับปาก-กะพริบตา-หัวเอียงแยกไหล่จริง**, แสงสีกลืนฉากระดับฟิล์มอนิเมะ, ตัดสลับมุมกล้องกลางประโยค และมาสเตอร์เสียง 5 แทร็กจาก **1 Audio-First Timeline** ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
 
-[![Version](https://img.shields.io/badge/Release-v10.0.1_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v10.0.1)
+[![Version](https://img.shields.io/badge/Release-v11.0.0_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v11.0.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Remotion](https://img.shields.io/badge/Remotion-4.0_24fps-0B84F3?style=for-the-badge)](https://www.remotion.dev/)
 [![Earshot](https://img.shields.io/badge/Audio-Leonxlnx%2Fearshot_5--Stem-10B981?style=for-the-badge)](https://github.com/Leonxlnx/earshot)
@@ -49,12 +49,25 @@
 
 ---
 
+## 🚀 ใหม่ใน SakugaForge v11.0 : Live Audience Intelligence, Full-Scene & Full-Body Storytelling Engine
+
+| ฟีเจอร์ใหม่ใน v11.0 | ไฟล์หลัก | รายละเอียดความสามารถ |
+| :--- | :--- | :--- |
+| **Live Audience Intelligence & Self-Updating Trend Pulse** | `shared/audience-intelligence-schema.ts`, `pipeline/audience-intelligence.ts`, `scripts/audience-pulse.ts` | ระบบวิจัยพฤติกรรมผู้ชมสดผ่าน **Gemini Google Search Grounding** (`npm run audience-pulse -- --refresh`) + หน่วยความจำผลลัพธ์ของช่อง (`--feedback`) รู้ว่าคนดูปัจจุบันชอบ Hook, Pacing, Re-Hook และ Comment-Trigger แบบไหน โดยไม่อิงสูตรเก่า |
+| **Full-Scene & Full-Body Visual Immersion Engine (18 Living Sets)** | `remotion/drama/DramaLivingStage.tsx`, `DramaLivingSets.tsx`, `DramaLivingEnvironmentFX.tsx`, `PaintedAnimeActor.tsx` | จบปัญหาตัวละครครึ่งตัวยืนคุย! เพิ่มโหมด **`wide_full_body`** & **`full_body_duel`**, รองรับ `fullBodySprite` + เงาพื้น Contact Shadow, ขยายฉาก 2.5D มีชีวิตอีก **6 ฉากใหม่** (`thai_night_market`, `daylight_studio`, `skytrain_interior`, `convenience_store`, `school_rooftop`, `high_tech_lab` รวม 18 ฉาก) + Auto-Hydrate ฉากวาดและ B-Roll ครบทุกช็อต |
+| **10-Pillar Script Doctor & Visual Immersion Auditor (0–100)** | `pipeline/writers-room.ts`, `pipeline/cinema-agents.ts`, `shared/writers-room-schema.ts` | ขยาย Script Doctor เป็น **10 เสาหลัก** (เพิ่ม `visualSceneImmersion` + `audienceTrendRetentionFit`), บังคับ Shot-Scale Funnel + จำกัด Talking-Head Streak ไม่เกิน 2 ช็อตติดกัน พร้อมตัวตรวจ `auditVisualImmersionAndStaging()` + 3 MCP Tools & REST API ใหม่ |
+| **Flagship v11.0 Episode: Quantum vs Bitcoin 2026** | `episodes/knowledge-quantum-btc-2026.json`, `public/cinema/knowledge-quantum-btc-2026/*`, `remotion/drama/v7RigManifest.ts` | ตอนข่าวไวรัล Reddit 6 ปีก่อน (`Visual Immersion Audit 100/100 PASS`) เห็นตัวละครใหม่เต็มตัวข้าม **4 โลกจริง** (ซัน `Puck` × มิ้นท์ `Kore` + Live2D v7 Rigs) ผสานภาพแคปข่าวจริง, 2 B-Roll ใหม่, Persona-5 Eye Cut-In และปก Real-News Magazine |
+
+---
+
 ## 🌟 ใหม่ใน SakugaForge v10.0 : Real News Visual Evidence, Editorial Illustrated B-Roll, Fresh-Cast Rig Builder & Anti-Repetition SOP
 
 | ฟีเจอร์ใหม่ใน v10.0 | ไฟล์หลัก | รายละเอียดความสามารถ |
 | :--- | :--- | :--- |
 | **Real News Visual Evidence Card (`news_evidence`)** | `shared/cinema-schema.ts`, `remotion/drama/DramaPropInserts.tsx`, `pipeline/cinema-renderer.ts` | นำ **ภาพจริงจากข่าว / สกรีนช็อตโพสต์ต้นทาง / ภาพบุคคลบนเวทีจริง** มาแสดงในวิดีโอด้วยกรอบ Broadcast ระดับข่าว พร้อมป้ายแหล่งข่าว/วันที่จริง, Ken Burns motion, ภาพ Inset คู่, ไฮไลต์คำพูดแบบ Sweep และ Host PIP Badge |
 | **Editorial Illustrated B-Roll Engine (`illustrated_broll`)** | `shared/cinema-schema.ts`, `remotion/drama/DramaPropInserts.tsx`, `pipeline/cinema-renderer.ts` | แสดง **ภาพประกอบเฉพาะเนื้อหา** สไตล์อนิเมะพร้อม Ken Burns, Floating Callout Chips และ Host PIP — ปรับเลย์เอาต์อัตโนมัติทั้ง **9:16 Cinema Frame ไม่ครอปขอบ** และ **16:9 Widescreen เต็มจอ** พ้น Safe Zone ลายน้ำและซับไตเติ้ล 100% + SHA-256 hash ระดับไฟล์ภาพ |
+| **ภาพประกอบกระดาษพับ** | `dramaStage.propInsert` หรือ `subBeats[].propInsert` | ตั้ง `type: "illustrated_broll"` และ `artReveal: "paper_unfold"` เพื่อคลี่ภาพวาดสี่พับตามจังหวะช็อต ใช้ `imageFit: "contain"` เพื่อเก็บขอบภาพครบ หรือ `"cover"` เพื่อเดินกล้องต่อ ตัวอย่างอยู่ที่ช็อต `m05` ใน `episodes/knowledge-musk-money-obsolete-2036.json` |
+| **ฉากเล่าเรื่องด้วยการกระทำ** | `dramaStage` และ `shot.visualBeats` | ใช้ `establishing` หรือ `action_walk` กับนักแสดงเวกเตอร์เพื่อเห็นเท้าและเส้นทางเดิน สำหรับท่าเฉพาะ เช่น ปลดบัตรหรือหมุนเครื่อง ให้ตั้ง `useActionPlates: true` ใน `dramaStage` แล้วเรียงภาพ `illustrated` ใน `visualBeats` ตาม `atRatio` ถ้าต้องเห็นภาพครบ ให้ตั้ง `holdFullFrame: true` ในบีต ดูช็อต `m06` ของตอนเศรษฐกิจและฉากคืนบัตรพนักงานในตอนออฟฟิศ |
 | **Reusable Fresh-Cast Live2D v7 Rig Builder (`build_custom_v7_rig.py`)** | `scripts/build_custom_v7_rig.py`, `scripts/chroma_cutout.py`, `remotion/drama/v7RigManifest.ts` | เครื่องมือ CLI ถาวรสำหรับสร้างตัวละครใหม่พร้อมริก Live2D v7 (`--debug-grid` คาลิเบรตตา/ปาก, Laplace `mouth_clean.png`, `eye_strip.png`, merge เข้า `v7RigManifest.ts` โดยไม่กระทบริกเดิม) ประเดิมด้วยคู่ตัวละครใหม่ **ปริม (`prim_econ`)** & **เรย์ (`ray_futurist`)** |
 | **Real-News × Anime Magazine Covers (`CinemaThumbnail`)** | `remotion/cinema/CinemaThumbnail.tsx`, `shared/cinema-schema.ts`, `pipeline/cinema-renderer.ts` | โหมดออกแบบปกข่าวระดับนิตยสารทั้ง **9:16 TikTok** และ **16:9 YouTube**: ผสานภาพจริงจากข่าว (`newsImagePath`), การ์ดโพสต์ต้นทาง (`newsPostImagePath`), ภาพ B-Roll พื้นหลัง, พาดหัวไฮไลต์ 2 สีตัดคำไทยปลอดภัย (`Intl.Segmenter('th')`), ตัวละครอนิเมะคู่โฮสต์ และตราช่องวงกลม |
 | **Permanent Anti-Repetition Variety SOP & Flagship Episode** | `AGENTS.md`, `pipeline/knowledge-engine.ts`, `pipeline/cinema-agents.ts`, `episodes/knowledge-musk-money-obsolete-2036.json` | บันทึกกฎ 4 เสาหลักความหลากหลาย (`news_evidence` + Real-News Magazine Cover + `illustrated_broll` + Fresh Cast Rotation + Anti-Repetition Matrix) เป็นขั้นตอนหลักของระบบ ประเดิมด้วยตอน *"อีก 10 ปี เงินอาจหมดความหมาย?!"* (Tesla Live 2026) โทน Daylight Loft สว่างสดใหม่ + เสียงใหม่ (`Aoede` × `Fenrir`) |

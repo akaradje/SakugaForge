@@ -1,0 +1,50 @@
+{
+  "name": "mint_quantum",
+  "width": 803,
+  "height": 1193,
+  "aspect": 0.6731,
+  "facing": "left",
+  "mouthStyle": "smug",
+  "spriteCrop": "waist_up",
+  "parts": {
+    "eyeStrip": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/mint_quantum/eye_strip.png",
+    "mouthClean": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/mint_quantum/mouth_clean.png",
+    "head": null,
+    "body": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png"
+  },
+  "neckPivot": {
+    "x": 0.45,
+    "y": 0.43
+  },
+  "maxHeadRotDeg": 0.0,
+  "ponytailPivot": null,
+  "gestureArmPivot": null,
+  "leftEye": {
+    "cx": 0.256,
+    "cy": 0.278,
+    "w": 0.056,
+    "h": 0.028
+  },
+  "rightEye": {
+    "cx": 0.399,
+    "cy": 0.274,
+    "w": 0.088,
+    "h": 0.028
+  },
+  "hasGlasses": true,
+  "hasPaintedSweat": false,
+  "mouth": {
+    "cx": 0.338,
+    "cy": 0.372,
+    "w": 0.1,
+    "h": 0.022,
+    "baseOpen": false,
+    "tiltDeg": -3.5
+  },
+  "colors": {
+    "mouthSkin": "#E9BF9F",
+    "mouthShadow": "#C99E80",
+    "eyeSkin": "#E8BFA1",
+    "eyeShadow": "#C89E82"
+  }
+}

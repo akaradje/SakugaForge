@@ -1,21 +1,37 @@
 {
   "engine": "2d-drama-v4",
-  "title": "เราอยู่กันแบบครอบครัว — EP.1: สี่ทุ่มคืนวันศุกร์",
-  "subtitle": "Hybrid 2D Anime Short Drama • Painted Sets + Live 12fps Acting + Earshot 5-Stem",
-  "slug": "thai-office-ot-drama-v4",
-  "genre": "satire_comedy",
+  "title": "เราอยู่กันแบบครอบครัว EP.1 · เก็บเก้าอี้ให้ผมตัวนึง",
+  "subtitle": "สี่ทุ่มที่ร้านโจ๊ก",
+  "slug": "office-supper-cut",
+  "genre": "slice_of_life",
   "fps": 24,
+  "viralFandomKit": {
+    "socialCaptionTh": "สามคืนแล้วที่แม่ห่อโจ๊กกลับบ้าน คืนนี้ต้นขอให้แม่เก็บเก้าอี้ไว้ตัวนึง",
+    "hashtags": [
+      "#รู้บ้างอินบ้าง",
+      "#ละครสั้น",
+      "#มนุษย์เงินเดือน",
+      "#ชีวิตออฟฟิศ",
+      "#อนิเมะไทย"
+    ],
+    "pinnedCommentBaitTh": "ครั้งล่าสุดที่มีคนเก็บกับข้าวไว้รอคุณ เขาเก็บอะไรไว้ให้?",
+    "quotableAudioHookTh": "คืนนี้ผมรับปากแกไว้แล้ว",
+    "hiddenLoreEasterEgg": "เก้าอี้แดงตัวที่ว่างอยู่ต้นเรื่องคือตัวที่ต้นดึงมานั่งตอนจบ",
+    "thumbnailPsychology": "ฝาครอบชามกับเก้าอี้ว่างทำให้คนดูสงสัยว่าใครยังมาไม่ถึง"
+  },
   "bgmMode": "earshot_adaptive",
   "bgmTrack": "upbeat",
   "voice": "th-TH-NiwatNeural",
-  "episodeSummary": "ต้นพนักงานออฟฟิศกำลังจะปิดคอมกลับบ้านตอนสี่ทุ่มคืนวันศุกร์ แต่เจอบอสชัยทักไลน์ขอแก้งานด่วนพร้อมวลีเด็ด 'เราอยู่กันแบบครอบครัว' ก่อนต้นจะสวนกลับด้วยไฟล์ที่บอสไม่มีวันลืม",
-  "cliffhanger": "ต้นเดินออกจากตึกอย่างผู้ชนะ ปล่อยบอสชัยโทรตามง้อให้ขึ้นเงินเดือนสามร้อยบาท!",
+  "episodeSummary": "สามคืนแล้วที่แม่ต้องห่อโจ๊กกลับบ้าน คืนที่ต้นรับปากว่าจะไปกินที่ร้าน บอสยื่นแฟ้มให้ตรงประตู ต้นเกือบรับมันอีกครั้ง",
+  "cliffhanger": "บอสเสนอขึ้นเงินเดือนสามร้อยบาทตอนต้นคืนบัตร ต้นยังไม่ได้ตอบ",
   "thumbnail": {
-    "headline": "อยู่กันแบบครอบครัว?!",
-    "badge": "ละครสั้น 2D • EP.1",
-    "colorGradePreset": "pop_satire",
+    "headline": "คืนนี้ไม่ต้องห่อ",
+    "still16x9": "cinema/office-family/action/late-supper/covered.webp",
+    "badge": "เราอยู่กันแบบครอบครัว · EP.1",
+    "colorGradePreset": "warm_hope",
     "heroActorId": "ton",
-    "setting": "office_night"
+    "setting": "bangkok_street",
+    "still9x16": "cinema/office-family/action/late-supper/covered-portrait.webp"
   },
   "actors": [
     {
@@ -29,7 +45,23 @@
       "primaryColor": "#1E293B",
       "accentColor": "#38BDF8",
       "hairColor": "#0F172A",
-      "skinTone": "#F3C8A4"
+      "skinTone": "#F3C8A4",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/ton_tired.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/ton_tired.png",
+          "deadpan": "cinema/office-family/sprites/ton_tired.png",
+          "exhausted": "cinema/office-family/sprites/ton_tired.png",
+          "smug": "cinema/office-family/sprites/ton_tired.png",
+          "forced_smile": "cinema/office-family/sprites/ton_tired.png",
+          "shock_wide": "cinema/office-family/sprites/ton_shock.png",
+          "sweat_panic": "cinema/office-family/sprites/ton_shock.png",
+          "angry_vein": "cinema/office-family/sprites/ton_shock.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.25,
+        "mouthLineY": 0.34
+      }
     },
     {
       "id": "boss_chai",
@@ -42,7 +74,22 @@
       "primaryColor": "#172554",
       "accentColor": "#EF4444",
       "hairColor": "#1E293B",
-      "skinTone": "#E8B992"
+      "skinTone": "#E8B992",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/boss_smug.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/boss_smug.png",
+          "smug": "cinema/office-family/sprites/boss_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/boss_smug.png",
+          "shock_wide": "cinema/office-family/sprites/boss_panic.png",
+          "sweat_panic": "cinema/office-family/sprites/boss_panic.png",
+          "angry_vein": "cinema/office-family/sprites/boss_panic.png",
+          "heartbreak": "cinema/office-family/sprites/boss_panic.png"
+        },
+        "naturalFacing": "left",
+        "eyeLineY": 0.23,
+        "mouthLineY": 0.33
+      }
     },
     {
       "id": "may",
@@ -55,160 +102,91 @@
       "primaryColor": "#92400E",
       "accentColor": "#FACC15",
       "hairColor": "#271812",
-      "skinTone": "#F6D1B3"
+      "skinTone": "#F6D1B3",
+      "spriteRig": {
+        "defaultSprite": "cinema/office-family/sprites/may_smug.png",
+        "expressions": {
+          "neutral": "cinema/office-family/sprites/may_smug.png",
+          "smug": "cinema/office-family/sprites/may_smug.png",
+          "deadpan": "cinema/office-family/sprites/may_smug.png",
+          "forced_smile": "cinema/office-family/sprites/may_smug.png",
+          "scheming_glasses": "cinema/office-family/sprites/may_serious.png",
+          "angry_vein": "cinema/office-family/sprites/may_serious.png",
+          "shock_wide": "cinema/office-family/sprites/may_serious.png"
+        },
+        "naturalFacing": "right",
+        "eyeLineY": 0.27,
+        "mouthLineY": 0.36
+      }
     }
   ],
   "shots": [
     {
-      "shotId": "d01_clock_establish",
+      "shotId": "s01_cover_the_bowl",
       "actNumber": 1,
-      "shotType": "insert_evidence",
-      "emotionalTension": 3.5,
-      "silentDurationSec": 2.4,
+      "shotType": "action_silent",
+      "emotionalTension": 2,
+      "silentDurationSec": 2.6,
       "framing": {
         "layout9x16": "full_vertical_scale",
         "layout16x9": "wide_establishing",
-        "cameraMove": "slow_push_in",
+        "cameraMove": "static_hold",
         "dutchAngleDeg": 0,
         "motionBlurSamples": 0
       },
       "lighting": {
-        "colorGradePreset": "office_fluorescent",
-        "rimLightIntensity": 0.72,
-        "vignetteStrength": 0.65
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.38,
+        "vignetteStrength": 0.28
       },
       "performance": {
         "actorId": "ton",
         "rigState": "idle_tense",
-        "eyeDartTarget": "camera",
-        "prePauseSec": 0.2,
-        "postHoldSec": 0.3
+        "eyeDartTarget": "right"
       },
       "audio": {
         "voiceEmotionTag": "calm",
         "sfxStinger": "none",
-        "transition": { "type": "hard_cut", "overlapSec": 0 },
-        "bgmIntensity": "act1",
-        "hardSilenceDropSec": 0
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act1"
       },
-      "setting": "office_night",
-      "dramaStage": {
-        "sceneMode": "prop_insert",
-        "animateOnTwos": true,
-        "timeOfDay": "late_night",
-        "weather": "rain_light",
-        "backgroundPlate16x9": "cinema/thai-office-ot-drama-v4/sets/office_night_16x9.jpg",
-        "locationSlate": "วันศุกร์ 21:59 น. • ออฟฟิศชั้น 18",
-        "transitionIn": "dissolve",
-        "sakugaFx": "none",
-        "impactAtRatio": 0.5,
-        "actorsOnStage": [],
-        "propInsert": {
-          "type": "wall_clock",
-          "clockFrom": "21:59",
-          "clockTo": "22:00",
-          "subtext": "อีกหนึ่งนาที... จะได้กลับบ้านแล้ว!",
-          "accentColor": "#38BDF8"
+      "setting": "bangkok_street",
+      "visualBeats": [
+        {
+          "beatId": "covered",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/office-family/action/late-supper/covered.webp",
+          "still9x16": "cinema/office-family/action/late-supper/covered-portrait.webp",
+          "holdFullFrame": true,
+          "cameraMove": "static_hold",
+          "focalPoint": [
+            0.5,
+            0.5
+          ]
         }
-      },
+      ],
       "soundDesign": {
-        "ambiencePrompt": "rain on office window glass ambience loop",
-        "ambienceSoundId": "rain/window",
-        "ambienceVolume": 0.34,
-        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
-        "bgmSoundId": "bed/playful",
-        "acousticSpace": "office_room",
+        "ambienceSoundId": "city/street",
+        "ambienceVolume": 0.22,
         "foleyEvents": [
           {
-            "id": "clock_tick",
-            "prompt": "mechanical wall clock ticking",
-            "soundId": "clock/mechanical",
-            "atRatio": 0.08,
-            "volume": 0.85,
-            "maxDurationSec": 2.1,
+            "id": "steel_lid",
+            "prompt": "one light metal lid touching a ceramic bowl",
+            "atRatio": 0.31,
+            "volume": 0.32,
+            "maxDurationSec": 0.3,
             "fallbackSfx": "tick"
           }
         ]
-      }
-    },
-    {
-      "shotId": "d02_ton_typing_hope",
-      "actNumber": 1,
-      "shotType": "dialogue",
-      "emotionalTension": 4.2,
-      "framing": {
-        "layout9x16": "full_vertical_scale",
-        "layout16x9": "wide_establishing",
-        "cameraMove": "pan_right",
-        "dutchAngleDeg": 0,
-        "motionBlurSamples": 0
       },
-      "lighting": {
-        "colorGradePreset": "office_fluorescent",
-        "rimLightIntensity": 0.78,
-        "vignetteStrength": 0.6
-      },
-      "performance": {
-        "actorId": "ton",
-        "rigState": "idle_tense",
-        "eyeDartTarget": "right",
-        "prePauseSec": 0.25,
-        "postHoldSec": 0.45
-      },
-      "audio": {
-        "dialogueTh": "ปิดไฟล์สุดท้ายเสร็จพอดี! คืนนี้แหละ... ผมจะได้นอนครบหกชั่วโมงสักที",
-        "voiceEmotionTag": "calm",
-        "sfxStinger": "none",
-        "transition": { "type": "hard_cut", "overlapSec": 0 },
-        "bgmIntensity": "act1",
-        "hardSilenceDropSec": 0
-      },
-      "setting": "office_night",
-      "dramaStage": {
-        "sceneMode": "dialogue_staging",
-        "animateOnTwos": true,
-        "timeOfDay": "late_night",
-        "weather": "rain_light",
-        "backgroundPlate16x9": "cinema/thai-office-ot-drama-v4/sets/office_night_16x9.jpg",
-        "transitionIn": "hard_cut",
-        "sakugaFx": "none",
-        "impactAtRatio": 0.2,
-        "actorsOnStage": [
-          {
-            "actorId": "ton",
-            "roleInShot": "speaker",
-            "angle": "three_quarter_right",
-            "xStart": 0.49,
-            "yOffset": 34,
-            "depthZ": "midground",
-            "action": "sit_typing",
-            "expression": "exhausted",
-            "expressionAfter": "forced_smile",
-            "expressionShiftRatio": 0.55,
-            "heldProp": "coffee_cup",
-            "animeFx": "none",
-            "scaleMultiplier": 1.04
-          }
-        ]
-      },
-      "soundDesign": {
-        "ambiencePrompt": "rain on office window glass ambience loop",
-        "ambienceSoundId": "rain/window",
-        "ambienceVolume": 0.28,
-        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
-        "bgmSoundId": "bed/playful",
-        "acousticSpace": "office_room",
-        "foleyEvents": [
-          {
-            "id": "typing_fast",
-            "prompt": "mechanical keyboard typing fast",
-            "soundId": "keyboard/mechanical",
-            "atRatio": 0.04,
-            "volume": 0.78,
-            "maxDurationSec": 1.4,
-            "fallbackSfx": "tick"
-          }
-        ]
+      "storyBeat": {
+        "action": "แม่ครอบฝาชามโจ๊ก เก้าอี้แดงฝั่งตรงข้ามยังว่าง",
+        "cutOn": "ค้างเก้าอี้ว่างไว้ครู่หนึ่งก่อนเห็นข้อความจากแม่",
+        "carryForward": "โจ๊กยังร้อน แม่เก็บเก้าอี้ไว้หนึ่งตัว"
       }
     },
     {
@@ -216,21 +194,21 @@
       "actNumber": 1,
       "shotType": "insert_evidence",
       "emotionalTension": 6.4,
-      "silentDurationSec": 3.5,
+      "silentDurationSec": 4.4,
       "framing": {
         "layout9x16": "extreme_closeup",
         "layout16x9": "extreme_closeup",
-        "cameraMove": "crash_zoom",
-        "dutchAngleDeg": -2,
+        "cameraMove": "static_hold",
+        "dutchAngleDeg": 0,
         "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "pop_satire",
-        "rimLightIntensity": 0.85,
-        "vignetteStrength": 0.7
+        "rimLightIntensity": 0.38,
+        "vignetteStrength": 0.28
       },
       "performance": {
-        "actorId": "boss_chai",
+        "actorId": "ton",
         "rigState": "idle_tense",
         "eyeDartTarget": "camera",
         "prePauseSec": 0.2,
@@ -239,7 +217,10 @@
       "audio": {
         "voiceEmotionTag": "sarcastic",
         "sfxStinger": "none",
-        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
         "bgmIntensity": "act2",
         "hardSilenceDropSec": 0
       },
@@ -249,31 +230,30 @@
         "animateOnTwos": true,
         "timeOfDay": "late_night",
         "weather": "rain_light",
-        "backgroundPlate16x9": "cinema/thai-office-ot-drama-v4/sets/office_night_16x9.jpg",
-        "impactText": "ติ๊ง!!",
+        "backgroundPlate16x9": "cinema/office-family/sets/office_night_16x9.jpg",
         "impactAtRatio": 0.14,
-        "transitionIn": "flash_impact",
+        "transitionIn": "hard_cut",
         "sakugaFx": "none",
         "actorsOnStage": [],
         "propInsert": {
           "type": "phone_chat",
-          "sender": "บอสชัย (VIP ด่วน)",
+          "sender": "แม่",
           "clockTo": "22:01",
-          "accentColor": "#EF4444",
+          "accentColor": "#477b70",
           "messages": [
             {
               "from": "other",
-              "senderName": "บอสชัย",
-              "text": "ต้นครับ ฝากแก้สไลด์นิดเดียว พรุ่งนี้เช้า 8 โมงนะ ✌️",
+              "senderName": "แม่",
+              "text": "คืนนี้ห่อกลับเหมือนเดิมไหมลูก",
               "time": "22:01",
-              "atRatio": 0.12
+              "atRatio": 0.04
             },
             {
-              "from": "other",
-              "senderName": "บอสชัย",
-              "text": "เราอยู่กันแบบครอบครัว สู้ๆ นะคนเก่ง 😊",
+              "from": "me",
+              "senderName": "ต้น",
+              "text": "ไม่ต้องห่อแม่ เก็บเก้าอี้ให้ผมตัวนึง",
               "time": "22:01",
-              "atRatio": 0.56
+              "atRatio": 0.42
             }
           ]
         }
@@ -282,8 +262,6 @@
         "ambiencePrompt": "rain on office window glass ambience loop",
         "ambienceSoundId": "rain/window",
         "ambienceVolume": 0.24,
-        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
-        "bgmSoundId": "bed/playful",
         "acousticSpace": "office_room",
         "foleyEvents": [
           {
@@ -291,92 +269,15 @@
             "prompt": "notification chime ding",
             "soundId": "notify/pair",
             "atRatio": 0.12,
-            "volume": 1.0,
-            "fallbackSfx": "ding"
-          },
-          {
-            "id": "ping_2",
-            "prompt": "notification chime ding",
-            "soundId": "notify/pair",
-            "atRatio": 0.56,
-            "volume": 1.05,
+            "volume": 0.45,
             "fallbackSfx": "ding"
           }
         ]
-      }
-    },
-    {
-      "shotId": "d04_ton_soul_leaves",
-      "actNumber": 2,
-      "shotType": "dialogue",
-      "emotionalTension": 7.0,
-      "framing": {
-        "layout9x16": "extreme_closeup",
-        "layout16x9": "extreme_closeup",
-        "cameraMove": "pull_back_reveal",
-        "dutchAngleDeg": -4,
-        "motionBlurSamples": 0
       },
-      "lighting": {
-        "colorGradePreset": "cold_thriller",
-        "rimLightIntensity": 0.84,
-        "vignetteStrength": 0.76
-      },
-      "performance": {
-        "actorId": "ton",
-        "rigState": "shock_recoil",
-        "eyeDartTarget": "camera",
-        "prePauseSec": 0.28,
-        "postHoldSec": 0.5
-      },
-      "audio": {
-        "dialogueTh": "คำว่าครอบครัว... แต่ไม่เคยแบ่งมรดกให้ผมเลยสักบาท",
-        "voiceEmotionTag": "deadpan",
-        "sfxStinger": "none",
-        "transition": { "type": "hard_cut", "overlapSec": 0 },
-        "bgmIntensity": "act2",
-        "hardSilenceDropSec": 0
-      },
-      "setting": "office_night",
-      "dramaStage": {
-        "sceneMode": "reaction_closeup",
-        "animateOnTwos": true,
-        "timeOfDay": "late_night",
-        "weather": "rain_light",
-        "backgroundPlate16x9": "cinema/thai-office-ot-drama-v4/sets/office_night_16x9.jpg",
-        "impactText": "ช็อค!!",
-        "impactAtRatio": 0.08,
-        "transitionIn": "whip_pan",
-        "sakugaFx": "comic_freeze_tint",
-        "actorsOnStage": [
-          {
-            "actorId": "ton",
-            "roleInShot": "speaker",
-            "angle": "front",
-            "xStart": 0.5,
-            "yOffset": 14,
-            "depthZ": "midground",
-            "action": "check_phone",
-            "expression": "deadpan",
-            "expressionAfter": "shock_wide",
-            "expressionShiftRatio": 0.5,
-            "heldProp": "smartphone",
-            "animeFx": "soul_leaving",
-            "scaleMultiplier": 1.05
-          }
-        ]
-      },
-      "soundDesign": {
-        "ambiencePrompt": "rain on office window glass ambience loop",
-        "ambienceSoundId": "rain/window",
-        "ambienceVolume": 0.22,
-        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
-        "bgmSoundId": "bed/playful",
-        "acousticSpace": "inner_monologue",
-        "stingerPrompt": "dramatic cinematic whoosh impact hit",
-        "stingerSoundId": "slam/title",
-        "stingerVolume": 0.85,
-        "foleyEvents": []
+      "storyBeat": {
+        "action": "ต้นตอบแม่ว่าจะมากินที่ร้าน",
+        "cutOn": "รอให้อ่านคำว่าเก้าอี้จบแล้วตัดไปเห็นตัวต้นที่ประตู",
+        "carryForward": "แม่ยังรอ ต้นตั้งใจออกจากตึก"
       }
     },
     {
@@ -386,15 +287,15 @@
       "emotionalTension": 7.6,
       "framing": {
         "layout9x16": "split_duel",
-        "layout16x9": "over_the_shoulder",
-        "cameraMove": "slow_push_in",
-        "dutchAngleDeg": 3,
+        "layout16x9": "wide_establishing",
+        "cameraMove": "static_hold",
+        "dutchAngleDeg": 0,
         "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "pop_satire",
-        "rimLightIntensity": 0.9,
-        "vignetteStrength": 0.68
+        "rimLightIntensity": 0.38,
+        "vignetteStrength": 0.28
       },
       "performance": {
         "actorId": "boss_chai",
@@ -405,20 +306,24 @@
         "postHoldSec": 0.45
       },
       "audio": {
-        "dialogueTh": "อ้าว ยังไม่กลับเหรอต้น? นี่แหละสปิริตคนรุ่นใหม่... เดี๋ยวปลายปีพี่พิจารณาโบนัสให้เป็นพิเศษเลย!",
+        "dialogueTh": "จะกลับแล้วเหรอต้น? ฝากแฟ้มนี้ด้วยสิ พรุ่งนี้เช้าพี่มารับ... เดี๋ยวปลายปีพี่ดูโบนัสให้",
         "voiceEmotionTag": "sarcastic",
         "sfxStinger": "none",
-        "transition": { "type": "j_cut", "overlapSec": 0.28 },
+        "transition": {
+          "type": "j_cut",
+          "overlapSec": 0.28
+        },
         "bgmIntensity": "act2",
         "hardSilenceDropSec": 0
       },
       "setting": "office_night",
       "dramaStage": {
-        "sceneMode": "over_the_shoulder",
+        "sceneMode": "action_walk",
         "animateOnTwos": true,
         "timeOfDay": "late_night",
         "weather": "rain_light",
-        "backgroundPlate16x9": "cinema/thai-office-ot-drama-v4/sets/office_night_16x9.jpg",
+        "backgroundPlate16x9": "cinema/office-family/action/night-exit-hall.webp",
+        "backgroundPlate9x16": "cinema/office-family/action/night-exit-hall-portrait.webp",
         "transitionIn": "hard_cut",
         "sakugaFx": "none",
         "impactAtRatio": 0.35,
@@ -427,28 +332,67 @@
             "actorId": "boss_chai",
             "roleInShot": "speaker",
             "angle": "three_quarter_left",
-            "xStart": 0.88,
-            "xEnd": 0.64,
+            "xStart": 0.76,
+            "xEnd": 0.67,
             "yOffset": 0,
             "depthZ": "midground",
             "action": "walk_in",
             "expression": "scheming_glasses",
             "heldProp": "document",
-            "animeFx": "glasses_glint",
+            "animeFx": "none",
             "scaleMultiplier": 1.06
           },
           {
             "actorId": "ton",
             "roleInShot": "listener",
-            "angle": "back_silhouette",
-            "xStart": 0.16,
-            "yOffset": 80,
-            "depthZ": "foreground",
-            "action": "sigh_slump",
+            "angle": "side_right",
+            "xStart": 0.29,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "walk_across",
             "expression": "deadpan",
             "heldProp": "none",
             "animeFx": "none",
-            "scaleMultiplier": 1.08
+            "scaleMultiplier": 1.08,
+            "xEnd": 0.32,
+            "expressionAfter": "exhausted"
+          }
+        ],
+        "actingCels": [
+          {
+            "imagePath": "cinema/office-family/action/late-supper/offer-0.webp",
+            "atRatio": 0,
+            "framing": "full"
+          },
+          {
+            "imagePath": "cinema/office-family/action/late-supper/offer-1.webp",
+            "atRatio": 0.1,
+            "framing": "full"
+          },
+          {
+            "imagePath": "cinema/office-family/action/late-supper/offer-2.webp",
+            "atRatio": 0.22,
+            "framing": "full"
+          },
+          {
+            "imagePath": "cinema/office-family/action/late-supper/offer-2.webp",
+            "atRatio": 0.36,
+            "framing": "hands"
+          },
+          {
+            "imagePath": "cinema/office-family/action/late-supper/offer-3.webp",
+            "atRatio": 0.47,
+            "framing": "hands"
+          },
+          {
+            "imagePath": "cinema/office-family/action/late-supper/offer-4.webp",
+            "atRatio": 0.68,
+            "framing": "hands"
+          },
+          {
+            "imagePath": "cinema/office-family/action/late-supper/offer-4.webp",
+            "atRatio": 0.82,
+            "framing": "full"
           }
         ]
       },
@@ -456,8 +400,6 @@
         "ambiencePrompt": "rain on office window glass ambience loop",
         "ambienceSoundId": "rain/window",
         "ambienceVolume": 0.24,
-        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
-        "bgmSoundId": "bed/playful",
         "acousticSpace": "office_room",
         "foleyEvents": [
           {
@@ -470,190 +412,140 @@
             "fallbackSfx": "tick"
           },
           {
-            "id": "glasses_shine",
-            "prompt": "bright crystal sparkle chime",
-            "soundId": "gem/sparkle",
-            "atRatio": 0.42,
-            "volume": 0.72,
-            "fallbackSfx": "ding"
+            "id": "folder",
+            "prompt": "paper folder rustle",
+            "atRatio": 0.22,
+            "volume": 0.36,
+            "maxDurationSec": 0.4,
+            "fallbackSfx": "tick"
           }
         ]
+      },
+      "storyBeat": {
+        "action": "บอสขวางทางและยื่นแฟ้ม ต้นเอื้อมมือไปตามความเคยชินก่อนดึงกลับ",
+        "cutOn": "ตัดเข้ามือเมื่อแฟ้มลอยค้างระหว่างสองคน แล้วเปิดภาพกว้างหลังต้นถอนมือ",
+        "carryForward": "แฟ้มอยู่กับบอส ต้นยังคล้องบัตร"
       }
     },
     {
-      "shotId": "d06_split_comedy_may",
+      "shotId": "s04_turn_away",
       "actNumber": 2,
       "shotType": "dialogue",
-      "emotionalTension": 8.0,
+      "emotionalTension": 7.6,
       "framing": {
         "layout9x16": "split_duel",
-        "layout16x9": "over_the_shoulder",
-        "cameraMove": "whip_pan",
-        "dutchAngleDeg": -3,
-        "motionBlurSamples": 8
-      },
-      "lighting": {
-        "colorGradePreset": "warm_cafe",
-        "rimLightIntensity": 0.88,
-        "vignetteStrength": 0.64
-      },
-      "performance": {
-        "actorId": "may",
-        "secondaryActorId": "ton",
-        "rigState": "speaking_urgent",
-        "eyeDartTarget": "right",
-        "prePauseSec": 0.18,
-        "postHoldSec": 0.45
-      },
-      "audio": {
-        "dialogueTh": "โบนัสพิเศษของบอสเมื่อปีก่อน... คือพิซซ่าสองถาด กับคำว่าขอบใจนะต้น!",
-        "voiceEmotionTag": "sarcastic",
-        "sfxStinger": "none",
-        "transition": { "type": "j_cut", "overlapSec": 0.25 },
-        "bgmIntensity": "act2",
-        "hardSilenceDropSec": 0
-      },
-      "setting": "meeting_room",
-      "dramaStage": {
-        "sceneMode": "split_comedy",
-        "animateOnTwos": true,
-        "timeOfDay": "night",
-        "weather": "clear",
-        "backgroundPlate16x9": "cinema/thai-office-ot-drama-v4/sets/meeting_room_16x9.jpg",
-        "transitionIn": "shutter_wipe",
-        "sakugaFx": "none",
-        "impactAtRatio": 0.15,
-        "actorsOnStage": [
-          {
-            "actorId": "may",
-            "roleInShot": "speaker",
-            "angle": "three_quarter_right",
-            "xStart": 0.3,
-            "yOffset": 0,
-            "depthZ": "midground",
-            "action": "sip_coffee",
-            "expression": "smug",
-            "heldProp": "coffee_cup",
-            "animeFx": "sweat_drop",
-            "scaleMultiplier": 1.02
-          },
-          {
-            "actorId": "ton",
-            "roleInShot": "listener",
-            "angle": "three_quarter_left",
-            "xStart": 0.72,
-            "yOffset": 0,
-            "depthZ": "midground",
-            "action": "sigh_slump",
-            "expression": "forced_smile",
-            "expressionAfter": "angry_vein",
-            "expressionShiftRatio": 0.55,
-            "heldProp": "none",
-            "animeFx": "gloom_lines",
-            "scaleMultiplier": 1.02
-          }
-        ]
-      },
-      "soundDesign": {
-        "ambiencePrompt": "quiet office room tone ambience loop",
-        "ambienceSoundId": "room_tone/quiet",
-        "ambienceVolume": 0.2,
-        "bgmPrompt": "playful light comedy marimba pizzicato bed loop",
-        "bgmSoundId": "bed/playful",
-        "acousticSpace": "office_room",
-        "stingerPrompt": "fast swoosh swipe transition",
-        "stingerSoundId": "whoosh/fast",
-        "stingerVolume": 0.82,
-        "foleyEvents": []
-      }
-    },
-    {
-      "shotId": "d07_eye_strip_awakening",
-      "actNumber": 3,
-      "shotType": "reveal_climax",
-      "emotionalTension": 9.4,
-      "framing": {
-        "layout9x16": "extreme_closeup",
-        "layout16x9": "extreme_closeup",
-        "cameraMove": "crash_zoom",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "static_hold",
         "dutchAngleDeg": 0,
         "motionBlurSamples": 0
       },
       "lighting": {
-        "colorGradePreset": "crimson_alert",
-        "rimLightIntensity": 0.96,
-        "vignetteStrength": 0.85
+        "colorGradePreset": "pop_satire",
+        "rimLightIntensity": 0.38,
+        "vignetteStrength": 0.28
       },
       "performance": {
         "actorId": "ton",
         "rigState": "idle_tense",
-        "eyeDartTarget": "camera",
-        "prePauseSec": 0.85,
+        "eyeDartTarget": "right",
+        "prePauseSec": 0.25,
         "postHoldSec": 0.45
       },
       "audio": {
-        "dialogueTh": "บอสครับ... งั้นคืนนี้ผมขอส่งไฟล์สำคัญที่สุดในชีวิตให้บอสเลยนะครับ",
+        "dialogueTh": "สามคืนแล้วครับที่แม่ผมห่อข้าวกลับ คืนนี้ผมรับปากแกไว้แล้ว",
         "voiceEmotionTag": "calm",
         "sfxStinger": "none",
-        "transition": { "type": "hard_cut", "overlapSec": 0 },
-        "bgmIntensity": "act3",
-        "hardSilenceDropSec": 0.8
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
       },
       "setting": "office_night",
       "dramaStage": {
-        "sceneMode": "eye_strip_cutin",
+        "sceneMode": "action_walk",
         "animateOnTwos": true,
         "timeOfDay": "late_night",
-        "weather": "clear",
-        "backgroundPlate16x9": "cinema/thai-office-ot-drama-v4/sets/office_night_16x9.jpg",
-        "impactText": "ตึง!!",
-        "impactAtRatio": 0.08,
-        "transitionIn": "flash_impact",
-        "sakugaFx": "impact_flash_bw",
-        "actorsOnStage": [],
-        "propInsert": {
-          "type": "eye_flash",
-          "accentColor": "#FACC15"
-        }
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/office-family/action/night-exit-hall.webp",
+        "backgroundPlate9x16": "cinema/office-family/action/night-exit-hall-portrait.webp",
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "impactAtRatio": 0.35,
+        "actorsOnStage": [
+          {
+            "actorId": "boss_chai",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.76,
+            "xEnd": 0.67,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "walk_in",
+            "expression": "scheming_glasses",
+            "heldProp": "document",
+            "animeFx": "none",
+            "scaleMultiplier": 1.06
+          },
+          {
+            "actorId": "ton",
+            "roleInShot": "listener",
+            "angle": "side_right",
+            "xStart": 0.29,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "walk_across",
+            "expression": "deadpan",
+            "heldProp": "none",
+            "animeFx": "none",
+            "scaleMultiplier": 1.08,
+            "xEnd": 0.32,
+            "expressionAfter": "exhausted"
+          }
+        ],
+        "actingCels": [
+          {
+            "imagePath": "cinema/office-family/action/late-supper/offer-4.webp",
+            "atRatio": 0,
+            "framing": "full"
+          },
+          {
+            "imagePath": "cinema/office-family/action/late-supper/offer-5.webp",
+            "atRatio": 0.63,
+            "framing": "full"
+          }
+        ]
       },
       "soundDesign": {
         "ambiencePrompt": "rain on office window glass ambience loop",
         "ambienceSoundId": "rain/window",
-        "ambienceVolume": 0.18,
-        "bgmPrompt": "dark tense cinematic drone loop",
-        "bgmSoundId": "drone/dark",
+        "ambienceVolume": 0.24,
         "acousticSpace": "office_room",
-        "stingerPrompt": "heavy dramatic slam impact crash",
-        "stingerSoundId": "impact/slam",
-        "stingerVolume": 0.95,
-        "foleyEvents": [
-          {
-            "id": "heartbeat_drop",
-            "prompt": "deep bass pulse thump",
-            "soundId": "note/round_bass",
-            "atRatio": 0.02,
-            "volume": 0.9,
-            "fallbackSfx": "heartbeat"
-          }
-        ]
+        "foleyEvents": []
+      },
+      "storyBeat": {
+        "action": "ต้นมองหน้าอีกฝ่าย พูดถึงข้าวห่อสามคืนแล้วหันไหล่ออกจากแฟ้ม",
+        "cutOn": "ให้ต้นพูดจบก่อนตัดจากหัวไหล่ไปที่หน้าจอ",
+        "carryForward": "ต้นปฏิเสธงาน บอสยังถือแฟ้ม"
       }
     },
     {
       "shotId": "d08_laptop_resign_insert",
       "actNumber": 3,
-      "shotType": "reveal_climax",
+      "shotType": "insert_evidence",
       "emotionalTension": 9.8,
       "framing": {
         "layout9x16": "full_vertical_scale",
         "layout16x9": "wide_establishing",
-        "cameraMove": "slow_push_in",
-        "dutchAngleDeg": -2,
+        "cameraMove": "static_hold",
+        "dutchAngleDeg": 0,
         "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "pop_satire",
-        "rimLightIntensity": 0.95,
-        "vignetteStrength": 0.72
+        "rimLightIntensity": 0.38,
+        "vignetteStrength": 0.28
       },
       "performance": {
         "actorId": "ton",
@@ -663,10 +555,12 @@
         "postHoldSec": 0.55
       },
       "audio": {
-        "dialogueTh": "กดส่งเรียบร้อย! ขอบคุณครอบครัวนี้ ที่สอนให้ผมรีบกดหางานใหม่ครับ!",
         "voiceEmotionTag": "shouting",
         "sfxStinger": "none",
-        "transition": { "type": "j_cut", "overlapSec": 0.22 },
+        "transition": {
+          "type": "j_cut",
+          "overlapSec": 0.22
+        },
         "bgmIntensity": "act3",
         "hardSilenceDropSec": 0
       },
@@ -676,47 +570,42 @@
         "animateOnTwos": true,
         "timeOfDay": "late_night",
         "weather": "clear",
-        "backgroundPlate16x9": "cinema/thai-office-ot-drama-v4/sets/office_night_16x9.jpg",
-        "impactText": "ส่งแล้ว!!",
+        "backgroundPlate16x9": "cinema/office-family/sets/office_night_16x9.jpg",
         "impactAtRatio": 0.52,
         "transitionIn": "hard_cut",
-        "sakugaFx": "speed_lines",
+        "sakugaFx": "none",
         "actorsOnStage": [],
         "propInsert": {
           "type": "laptop_slide",
-          "title": "MAIL // ส่งถึง HR & บอสชัย",
-          "headline": "เรื่อง: ขอลาออกมีผลทันที!",
-          "subtext": "แนบไฟล์: สไลด์พรุ่งนี้ (ทำเองนะครับคนในครอบครัว ✌️)",
-          "badge": "ส่งอีเมลแล้ว ✓",
-          "accentColor": "#22C55E"
+          "title": "ถึง ฝ่ายบุคคล · สำเนา บอสชัย",
+          "headline": "ขอลาออกจากตำแหน่ง",
+          "subtext": "บันทึกร่างครั้งแรก 3 พฤศจิกายน",
+          "badge": "ส่งจดหมายแล้ว",
+          "accentColor": "#9abbb2",
+          "badgeAtRatio": 0.62
         }
       },
       "soundDesign": {
         "ambiencePrompt": "rain on office window glass ambience loop",
         "ambienceSoundId": "rain/window",
         "ambienceVolume": 0.2,
-        "bgmPrompt": "dark tense cinematic drone loop",
-        "bgmSoundId": "drone/dark",
         "acousticSpace": "office_room",
         "foleyEvents": [
           {
-            "id": "resign_typing",
-            "prompt": "mechanical keyboard typing fast",
-            "soundId": "keyboard/mechanical",
-            "atRatio": 0.04,
-            "volume": 0.85,
-            "maxDurationSec": 1.3,
+            "id": "send",
+            "prompt": "one laptop key pressed",
+            "atRatio": 0.62,
+            "volume": 0.53,
+            "maxDurationSec": 0.24,
             "fallbackSfx": "tick"
-          },
-          {
-            "id": "send_success",
-            "prompt": "bright triumphant success chime",
-            "soundId": "success/triad",
-            "atRatio": 0.52,
-            "volume": 1.0,
-            "fallbackSfx": "success"
           }
         ]
+      },
+      "silentDurationSec": 3.15,
+      "storyBeat": {
+        "action": "ต้นเปิดจดหมายที่ร่างไว้นานแล้วและกดส่ง",
+        "cutOn": "ให้สถานะส่งแล้วปรากฏพร้อมเสียงปุ่ม",
+        "carryForward": "ฝ่ายบุคคลกับบอสได้รับจดหมาย ต้นยังต้องคืนบัตร"
       }
     },
     {
@@ -727,14 +616,14 @@
       "framing": {
         "layout9x16": "full_vertical_scale",
         "layout16x9": "wide_establishing",
-        "cameraMove": "pan_left",
+        "cameraMove": "static_hold",
         "dutchAngleDeg": 0,
         "motionBlurSamples": 0
       },
       "lighting": {
         "colorGradePreset": "sunset_nostalgia",
-        "rimLightIntensity": 0.9,
-        "vignetteStrength": 0.54
+        "rimLightIntensity": 0.38,
+        "vignetteStrength": 0.28
       },
       "performance": {
         "actorId": "boss_chai",
@@ -748,7 +637,10 @@
         "dialogueTh": "เฮ้ยต้น! กลับมาคุยกันก่อน! พี่ขึ้นเงินเดือนให้สามร้อยก็ได้!!",
         "voiceEmotionTag": "panicked",
         "sfxStinger": "none",
-        "transition": { "type": "l_cut", "overlapSec": 0.28 },
+        "transition": {
+          "type": "l_cut",
+          "overlapSec": 0.28
+        },
         "bgmIntensity": "act1",
         "hardSilenceDropSec": 0
       },
@@ -756,11 +648,10 @@
       "dramaStage": {
         "sceneMode": "action_walk",
         "animateOnTwos": true,
-        "timeOfDay": "sunset",
-        "weather": "wind_leaves",
-        "backgroundPlate16x9": "cinema/thai-office-ot-drama-v4/sets/bangkok_street_16x9.jpg",
-        "locationSlate": "อิสระในที่สุด • สถานี BTS",
-        "transitionIn": "dissolve",
+        "timeOfDay": "late_night",
+        "weather": "rain_light",
+        "backgroundPlate16x9": "cinema/office-family/sets/bangkok_street_16x9.jpg",
+        "transitionIn": "hard_cut",
         "sakugaFx": "none",
         "impactAtRatio": 0.2,
         "actorsOnStage": [
@@ -774,31 +665,149 @@
             "depthZ": "midground",
             "action": "walk_across",
             "expression": "smug",
-            "heldProp": "coffee_cup",
-            "animeFx": "sparkle_smug",
+            "heldProp": "none",
+            "animeFx": "none",
             "scaleMultiplier": 0.96
           }
-        ]
+        ],
+        "useActionPlates": true
       },
       "soundDesign": {
         "ambiencePrompt": "evening city street outdoor traffic ambience loop",
         "ambienceSoundId": "city/street",
         "ambienceVolume": 0.3,
-        "bgmPrompt": "warm uplifting acoustic resolution bed loop",
-        "bgmSoundId": "bed/warm",
         "acousticSpace": "phone_speaker",
         "foleyEvents": [
           {
-            "id": "walk_out_steps",
-            "prompt": "footsteps on pavement",
-            "soundId": "step/concrete",
-            "atRatio": 0.08,
-            "volume": 0.82,
-            "maxDurationSec": 2.4,
+            "id": "badge_on_counter",
+            "prompt": "single small plastic badge clacking softly against a wooden counter",
+            "atRatio": 0.44,
+            "volume": 0.65,
+            "maxDurationSec": 0.35,
             "fallbackSfx": "tick"
           }
         ]
+      },
+      "visualBeats": [
+        {
+          "beatId": "unclip_lanyard",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/office-family/action/lobby.webp",
+          "cameraMove": "static_hold",
+          "focalPoint": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "beatId": "release_badge",
+          "atRatio": 0.42,
+          "kind": "illustrated",
+          "still16x9": "cinema/office-family/action/badge.webp",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [
+            0.48,
+            0.77
+          ]
+        }
+      ],
+      "storyBeat": {
+        "action": "เสียงบอสตามมา ต้นปลดสายคล้องแล้วทิ้งบัตรไว้บนเคาน์เตอร์",
+        "cutOn": "ค้างมือที่ปล่อยบัตร แล้วตัดไปยังมือที่ดึงเก้าอี้",
+        "carryForward": "บัตรอยู่ล็อบบี้ แฟ้มอยู่กับบอส ข้อเสนอสามร้อยยังไร้คำตอบ"
+      }
+    },
+    {
+      "shotId": "s07_pull_up_a_stool",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 2,
+      "silentDurationSec": 4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "static_hold",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.38,
+        "vignetteStrength": 0.28
+      },
+      "performance": {
+        "actorId": "ton",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "right"
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": {
+          "type": "hard_cut",
+          "overlapSec": 0
+        },
+        "bgmIntensity": "act1"
+      },
+      "setting": "bangkok_street",
+      "visualBeats": [
+        {
+          "beatId": "stool",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/office-family/action/late-supper/stool.webp",
+          "still9x16": "cinema/office-family/action/late-supper/stool-portrait.webp",
+          "holdFullFrame": true,
+          "cameraMove": "static_hold",
+          "focalPoint": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "beatId": "supper",
+          "atRatio": 0.48,
+          "kind": "illustrated",
+          "still16x9": "cinema/office-family/action/late-supper/supper.webp",
+          "still9x16": "cinema/office-family/action/late-supper/supper-portrait.webp",
+          "holdFullFrame": true,
+          "cameraMove": "static_hold",
+          "focalPoint": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "city/street",
+        "ambienceVolume": 0.22,
+        "foleyEvents": [
+          {
+            "id": "stool",
+            "prompt": "plastic stool slides on damp pavement",
+            "atRatio": 0.06,
+            "volume": 0.35,
+            "maxDurationSec": 0.45,
+            "fallbackSfx": "tick"
+          },
+          {
+            "id": "spoon",
+            "prompt": "quiet spoon touching ceramic bowl",
+            "atRatio": 0.67,
+            "volume": 0.33,
+            "maxDurationSec": 0.35,
+            "fallbackSfx": "tick"
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ต้นดึงเก้าอี้แดงมานั่ง แม่เปิดฝาชามแล้วกินพร้อมลูก",
+        "cutOn": "ให้คนดูเห็นไอโจ๊กและช้อนสองคันก่อนจบ",
+        "carryForward": "ต้นมาทันมื้อดึก ไม่มีบัตรพนักงานคล้องคอ"
       }
     }
-  ]
+  ],
+  "seriesId": "office-family-chronicles",
+  "episodeNumber": 1
 }

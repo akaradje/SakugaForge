@@ -1,0 +1,50 @@
+{
+  "name": "sun_crypto",
+  "width": 896,
+  "height": 1193,
+  "aspect": 0.751,
+  "facing": "right",
+  "mouthStyle": "deadpan",
+  "spriteCrop": "waist_up",
+  "parts": {
+    "eyeStrip": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/eye_strip.png",
+    "mouthClean": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/mouth_clean.png",
+    "head": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/head.png",
+    "body": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/body.png"
+  },
+  "neckPivot": {
+    "x": 0.465,
+    "y": 0.44
+  },
+  "maxHeadRotDeg": 4.5,
+  "ponytailPivot": null,
+  "gestureArmPivot": null,
+  "leftEye": {
+    "cx": 0.478,
+    "cy": 0.264,
+    "w": 0.075,
+    "h": 0.03
+  },
+  "rightEye": {
+    "cx": 0.602,
+    "cy": 0.265,
+    "w": 0.056,
+    "h": 0.03
+  },
+  "hasGlasses": false,
+  "hasPaintedSweat": false,
+  "mouth": {
+    "cx": 0.549,
+    "cy": 0.367,
+    "w": 0.068,
+    "h": 0.024,
+    "baseOpen": true,
+    "tiltDeg": -1.5
+  },
+  "colors": {
+    "mouthSkin": "#E7BA96",
+    "mouthShadow": "#C89A79",
+    "eyeSkin": "#E6B993",
+    "eyeShadow": "#BA886B"
+  }
+}

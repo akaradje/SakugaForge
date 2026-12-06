@@ -1,0 +1,58 @@
+[
+  {
+    "spriteRelPath": "cinema/knowledge-quantum-btc-2026/sprites/sun_crypto.png",
+    "name": "sun_crypto",
+    "facing": "right",
+    "mouthStyle": "deadpan",
+    "spriteCrop": "waist_up",
+    "hasGlasses": false,
+    "hasPaintedSweat": false,
+    "eyeStripBox": [0.38, 0.22, 0.67, 0.305],
+    "leftEye": { "cx": 0.478, "cy": 0.264, "w": 0.075, "h": 0.03 },
+    "rightEye": { "cx": 0.602, "cy": 0.265, "w": 0.056, "h": 0.03 },
+    "mouth": { "cx": 0.549, "cy": 0.367, "w": 0.068, "h": 0.024, "baseOpen": true, "tiltDeg": -1.5 },
+    "mouthErase": { "cx": 0.549, "cy": 0.371, "rx": 0.044, "ry": 0.022 },
+    "neckPivot": { "x": 0.465, "y": 0.44 },
+    "maxHeadRotDeg": 4.5,
+    "headPoly": [
+      [0.21, 0.02],
+      [0.73, 0.02],
+      [0.72, 0.33],
+      [0.63, 0.385],
+      [0.575, 0.422],
+      [0.54, 0.43],
+      [0.45, 0.408],
+      [0.375, 0.385],
+      [0.36, 0.408],
+      [0.31, 0.39],
+      [0.21, 0.3]
+    ],
+    "bodyCutPoly": [
+      [0.2, 0.01],
+      [0.74, 0.01],
+      [0.73, 0.32],
+      [0.63, 0.375],
+      [0.572, 0.408],
+      [0.535, 0.415],
+      [0.445, 0.385],
+      [0.365, 0.355],
+      [0.2, 0.3]
+    ]
+  },
+  {
+    "spriteRelPath": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png",
+    "name": "mint_quantum",
+    "facing": "left",
+    "mouthStyle": "smug",
+    "spriteCrop": "waist_up",
+    "hasGlasses": true,
+    "hasPaintedSweat": false,
+    "eyeStripBox": [0.17, 0.225, 0.5, 0.315],
+    "leftEye": { "cx": 0.256, "cy": 0.278, "w": 0.056, "h": 0.028 },
+    "rightEye": { "cx": 0.399, "cy": 0.274, "w": 0.088, "h": 0.028 },
+    "mouth": { "cx": 0.338, "cy": 0.372, "w": 0.1, "h": 0.022, "baseOpen": false, "tiltDeg": -3.5 },
+    "mouthErase": { "cx": 0.338, "cy": 0.376, "rx": 0.062, "ry": 0.024 },
+    "neckPivot": { "x": 0.45, "y": 0.43 },
+    "maxHeadRotDeg": 0.0
+  }
+]

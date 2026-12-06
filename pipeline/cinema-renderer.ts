@@ -121,20 +121,21 @@ export function computeCinemaShotHash(
   const spriteHashes = involvedActors.map((a) => {
     const rig = a.spriteRig;
     if (!rig) return 'svg';
-    const paths = [rig.defaultSprite, ...Object.values(rig.expressions || {})];
+    const paths = [
+      rig.defaultSprite,
+      ...Object.values(rig.expressions || {}),
+      ...(rig.fullBodySprite ? [rig.fullBodySprite] : []),
+      ...Object.values(rig.fullBodyExpressions || {}),
+    ];
     return paths
       .map((p) => hashFileQuick(path.resolve(process.cwd(), 'public', p.replace(/^\/+/, ''))))
       .join(',');
   });
 
-  const propInsertImagePaths = [
-    shot.dramaStage?.propInsert?.imagePath,
-    shot.dramaStage?.propInsert?.secondaryImagePath,
-    ...(shot.dramaStage?.subBeats || []).flatMap((sb) => [
-      sb.propInsert?.imagePath,
-      sb.propInsert?.secondaryImagePath,
-    ]),
-  ].filter((p): p is string => Boolean(p && p.trim().length > 0));
+  const inserts = [shot.dramaStage?.propInsert, ...(shot.dramaStage?.subBeats ?? []).map(b => b.propInsert)];
+  const propInsertImagePaths = inserts
+    .flatMap(insert => [insert?.imagePath, insert?.secondaryImagePath])
+    .filter((p): p is string => Boolean(p && p.trim().length > 0));
   const propInsertImageHashes = propInsertImagePaths.map((p) =>
     hashFileQuick(path.resolve(process.cwd(), 'public', p.replace(/^\/+/, '')))
   );
@@ -147,7 +148,17 @@ export function computeCinemaShotHash(
     .createHash('sha256')
     .update(
       JSON.stringify({
-        engineVersion: '2d-drama-v10.0-visual-diversity',
+        engineVersion: '2d-drama-v11.0-full-scene',
+        blockingRevision:
+          shot.dramaStage?.useActionPlates ||
+          ['action_walk', 'establishing', 'wide_full_body', 'full_body_duel'].includes(
+            shot.dramaStage?.sceneMode ?? ''
+          )
+            ? 'grounded-fullbody-3'
+            : undefined,
+        artworkRevision: inserts.some(i => i?.type === 'illustrated_broll' && i.imageFit === 'contain')
+          ? 'uncropped-contain'
+          : undefined,
         format,
         fps: project.fps || 24,
         shot,
@@ -158,6 +169,8 @@ export function computeCinemaShotHash(
         visualBeatHashes,
         dramaBgHash,
         propInsertImageHashes,
+        actingCelHashes: shot.dramaStage?.actingCels?.map(cel =>
+          hashFileQuick(path.resolve(process.cwd(), 'public', cel.imagePath.replace(/^\/+/, '')))),
         spriteHashes,
         rigManifestHash,
       })

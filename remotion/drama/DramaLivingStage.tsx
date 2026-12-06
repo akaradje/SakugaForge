@@ -21,6 +21,7 @@ import {
   type DramaSubBeat,
 } from '../../shared/cinema-schema';
 import { COLOR_GRADE_PALETTES } from '../cinema/CinemaLighting';
+import { slateFadeFrames } from '../cinema/slateTiming';
 import { computeProceduralActing } from '../cinema/useProceduralActing';
 import { FONT_BODY, FONT_HEADING } from '../fonts';
 import { DramaActor2D } from './DramaActor2D';
@@ -202,6 +203,24 @@ const DramaViewportContent: React.FC<{
       ? activeSubBeat.propInsert
       : stage.propInsert;
   const effectiveSakugaFx = activeSubBeat?.sakugaFx || stage.sakugaFx;
+  const actingCel = !activeSubBeat && !effectivePropInsert
+    ? stage.actingCels?.filter(cel => progress >= cel.atRatio).at(-1)
+    : undefined;
+  const handInsert = actingCel?.framing === 'hands';
+  const celSize = handInsert ? Math.max(width * 1.62, height * 1.85) : Math.min(width * 0.94, height * 0.64);
+  const wideBlocking =
+    (effectiveSceneMode === 'action_walk' ||
+      effectiveSceneMode === 'establishing' ||
+      effectiveSceneMode === 'wide_full_body' ||
+      effectiveSceneMode === 'full_body_duel' ||
+      stage.shotScale === 'wide_full_body' ||
+      stage.shotScale === 'extreme_wide') &&
+    !activeSubBeat &&
+    !effectivePropInsert;
+  const mediumFullBlocking =
+    stage.shotScale === 'medium_full' && !activeSubBeat && !effectivePropInsert;
+  const isFullBodyDuel =
+    effectiveSceneMode === 'full_body_duel' && !activeSubBeat && !effectivePropInsert;
   const subZoomBoost = activeSubBeat?.zoomMultiplier ?? (activeSubBeat?.cutType === 'camera_punch' ? 1.24 : 1.0);
 
   // ==================== 1. SMOOTH 24FPS 2.5D CAMERA CHOREOGRAPHY ====================
@@ -398,7 +417,10 @@ const DramaViewportContent: React.FC<{
 
     // Smooth locomotion X traversal across the stage (e.g. boss walking into frame!)
     const xEnd = staged.xEnd ?? staged.xStart;
-    const walkEase = Easing.out(Easing.cubic)(Math.min(1, progress / 0.72));
+    const journey = Math.min(1, progress / 0.72);
+    const walkEase = wideBlocking ? Easing.inOut(Easing.sin)(journey) : Easing.out(Easing.cubic)(journey);
+    const arrived = wideBlocking && staged.xEnd !== undefined && journey >= 1
+      && (staged.action === 'walk_in' || staged.action === 'walk_across');
     let normX = interpolate(walkEase, [0, 1], [staged.xStart, xEnd]);
 
     const isOtsSilhouette = staged.depthZ === 'foreground' && staged.angle === 'back_silhouette';
@@ -414,14 +436,22 @@ const DramaViewportContent: React.FC<{
           // Give main speaker crisp rule-of-thirds breathing room away from OTS corner!
           normX = Math.max(0.38, Math.min(0.64, normX));
         }
-      } else if (effectiveSceneMode === 'two_shot') {
+      } else if (effectiveSceneMode === 'two_shot' || isFullBodyDuel) {
         normX = Math.max(0.24, Math.min(0.76, 0.5 + (normX - 0.5) * 1.18));
-      } else {
+      } else if (!wideBlocking) {
         normX = 0.5 + (normX - 0.5) * 0.68;
       }
     }
 
     const hasPaintedSprite = Boolean(actorDef.spriteRig?.defaultSprite);
+    const hasPaintedFullBody = Boolean(
+      actorDef.spriteRig?.fullBodySprite ||
+      actorDef.spriteRig?.spriteCrop === 'full_body'
+    );
+    const usePaintedFullBody =
+      hasPaintedSprite && hasPaintedFullBody && (wideBlocking || mediumFullBlocking);
+    const groundFullFigure =
+      (wideBlocking || mediumFullBlocking) && !hasPaintedSprite && !actorDef.riveSrc;
 
     // Scene-mode & depth-based cinematic scale
     const modeScaleBoost =
@@ -429,25 +459,31 @@ const DramaViewportContent: React.FC<{
         ? hasPaintedSprite
           ? 1.24
           : 1.38
-        : effectiveSceneMode === 'two_shot' && isVertical && hasPaintedSprite
-          ? 0.72
-          : effectiveSceneMode === 'establishing'
-            ? 0.72
+        : (effectiveSceneMode === 'two_shot' || isFullBodyDuel) && isVertical && hasPaintedSprite
+          ? isFullBodyDuel
+            ? 0.66
+            : 0.72
+          : effectiveSceneMode === 'establishing' || effectiveSceneMode === 'wide_full_body'
+            ? hasPaintedSprite
+              ? isVertical
+                ? 0.68
+                : 0.72
+              : 0.72
             : effectiveSceneMode === 'climax_sakuga'
               ? 1.22
               : 1.0;
 
     const depthScale =
       staged.depthZ === 'background'
-        ? 0.75
+        ? 0.72
         : isOtsSilhouette
           ? isVertical
             ? 0.92
             : 1.12
           : staged.depthZ === 'foreground'
             ? hasPaintedSprite
-              ? 1.22
-              : 1.30
+              ? 1.18
+              : 1.26
             : 1.0;
 
     const baseAspectScale = hasPaintedSprite
@@ -457,7 +493,19 @@ const DramaViewportContent: React.FC<{
       : isVertical
         ? 1.66
         : 1.15;
-    const finalScale = baseAspectScale * modeScaleBoost * depthScale * (staged.scaleMultiplier || 1);
+    const finalScale = groundFullFigure
+      ? (height / 720) *
+        Math.min(
+          isVertical ? (mediumFullBlocking ? 0.58 : 0.50) : (mediumFullBlocking ? 0.68 : 0.60),
+          (mediumFullBlocking ? 0.56 : 0.50) * depthScale * (staged.scaleMultiplier ?? 1)
+        )
+      : usePaintedFullBody
+        ? (height / 690) *
+          Math.min(
+            isVertical ? 0.62 : 0.76,
+            (isVertical ? 0.54 : 0.68) * depthScale * (staged.scaleMultiplier ?? 1)
+          )
+        : baseAspectScale * modeScaleBoost * depthScale * (staged.scaleMultiplier || 1);
 
     // Mid-shot expression twist (e.g. forced_smile -> shock_wide at 55% of shot!)
     const activeExpression =
@@ -491,8 +539,26 @@ const DramaViewportContent: React.FC<{
 
     const leftPx = normX * width;
 
-    // Painted waist-up anime sprites anchor cleanly to the bottom frame / cinema matte bar (ZERO floating waist cutoff!)
-    const positionStyle: React.CSSProperties = hasPaintedSprite
+    // Painted waist-up sprites anchor to bottom frame; full-body sprites & vector actors ground feet cleanly on the room floor!
+    const positionStyle: React.CSSProperties = groundFullFigure
+      ? {
+          position: 'absolute',
+          left: leftPx,
+          top: height * (staged.depthZ === 'background' ? 0.68 : 0.79) - 694 * finalScale
+            + Math.max(-height * 0.05, Math.min(height * 0.04, staged.yOffset ?? 0)),
+          transform: 'translateX(-50%)',
+          zIndex: depthRank[staged.depthZ] * 10 + (isSpeaker ? 5 : 2),
+        }
+      : usePaintedFullBody
+        ? {
+            position: 'absolute',
+            left: leftPx,
+            top: height * (staged.depthZ === 'background' ? 0.72 : isVertical ? 0.80 : 0.86) - 690 * finalScale
+              + Math.max(-height * 0.05, Math.min(height * 0.04, staged.yOffset ?? 0)),
+            transform: 'translateX(-50%)',
+            zIndex: depthRank[staged.depthZ] * 10 + (isSpeaker ? 5 : 2),
+          }
+        : hasPaintedSprite
       ? {
           position: 'absolute',
           left: leftPx,
@@ -532,7 +598,7 @@ const DramaViewportContent: React.FC<{
           actor={actorDef}
           acting={acting}
           angle={staged.angle}
-          action={staged.action}
+          action={arrived ? 'idle' : staged.action}
           expression={activeExpression}
           heldProp={staged.heldProp}
           animeFx={staged.animeFx}
@@ -545,6 +611,7 @@ const DramaViewportContent: React.FC<{
           scale={finalScale}
           blurPx={blurPx}
           dimFactor={dimFactor}
+          preferFullBody={usePaintedFullBody}
         />
       </div>
     );
@@ -617,7 +684,8 @@ const DramaViewportContent: React.FC<{
               height: '100%',
               objectFit: 'cover',
               filter:
-                effectivePropInsert || effectiveSceneMode === 'reaction_closeup'
+                wideBlocking ? 'brightness(0.98) contrast(1.02)'
+                : effectivePropInsert || effectiveSceneMode === 'reaction_closeup'
                   ? 'blur(4.2px) brightness(0.76) contrast(1.06)'
                   : effectiveSceneMode === 'split_comedy'
                     ? 'blur(2.8px) brightness(0.84) contrast(1.05)'
@@ -669,7 +737,17 @@ const DramaViewportContent: React.FC<{
       )}
 
       {/* PLANE 2: LIVE MULTI-POSE 2D ACTORS STAGE */}
-      {!effectivePropInsert && !isSplitComedy && (
+      {actingCel && (
+        <AbsoluteFill style={{ transform: planeTransform(1.0), pointerEvents: 'none' }}>
+          <Img src={staticFile(actingCel.imagePath.replace(/^\/+/, ''))} style={{
+            position: 'absolute', left: (width - celSize) / 2,
+            top: handInsert ? height * 0.48 - celSize * 0.38 : height * 0.78 - celSize * 0.96,
+            width: celSize, height: celSize, objectFit: 'contain',
+            filter: 'drop-shadow(2px 5px 3px rgba(15, 20, 27, 0.32))',
+          }} />
+        </AbsoluteFill>
+      )}
+      {!actingCel && !effectivePropInsert && !isSplitComedy && (
         <AbsoluteFill style={{ transform: planeTransform(1.0) }}>
           {sortedActors.map((staged, idx) => renderStagedActor(staged, idx))}
           {/* Live Foreground Office Desk Occluder when a character is sitting & typing — grounds them INSIDE the room! */}
@@ -732,7 +810,7 @@ const DramaViewportContent: React.FC<{
       )}
 
       {/* SPECIAL MODE: SPLIT COMEDY / DUEL PANEL (Expressive Diagonal Clash!) */}
-      {!effectivePropInsert && isSplitComedy && (
+      {!actingCel && !effectivePropInsert && isSplitComedy && (
         <AbsoluteFill style={{ transform: planeTransform(1.0) }}>
           <div
             style={{
@@ -824,7 +902,7 @@ const DramaViewportContent: React.FC<{
           disabled={
             Boolean(effectivePropInsert) ||
             Boolean(shot.titleCard) ||
-            isSplitComedy ||
+            wideBlocking || isSplitComedy ||
             effectiveSceneMode === 'over_the_shoulder' ||
             sortedActors.some((a) => a.action === 'sit_typing')
           }
@@ -887,7 +965,7 @@ const DramaViewportContent: React.FC<{
             backdropFilter: 'blur(6px)',
             opacity: interpolate(
               frame,
-              [4, 14, Math.max(18, dur - 12), dur],
+              slateFadeFrames(dur, 12),
               [0, 0.96, 0.96, 0],
               { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
             ),

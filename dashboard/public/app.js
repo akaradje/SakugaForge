@@ -64,15 +64,16 @@ const VIEW_META = {
 };
 
 const SCENE_MODE_OPTIONS = [
-  'establishing', 'dialogue_staging', 'two_shot', 'over_the_shoulder',
-  'reaction_closeup', 'eye_strip_cutin', 'action_walk', 'prop_insert',
+  'establishing', 'wide_full_body', 'full_body_duel', 'dialogue_staging', 'two_shot',
+  'over_the_shoulder', 'reaction_closeup', 'eye_strip_cutin', 'action_walk', 'prop_insert',
   'split_comedy', 'climax_sakuga',
 ];
 
 const SETTING_OPTIONS = [
   'meeting_room', 'office_night', 'cafe_rain', 'condo_bedroom', 'bangkok_street',
-  'corridor_door', 'war_room', 'rooftop_rain', 'server_vault', 'cyber_alley',
-  'sunset_bridge', 'void_interrogation',
+  'corridor_door', 'thai_night_market', 'daylight_studio', 'skytrain_interior',
+  'convenience_store', 'school_rooftop', 'high_tech_lab', 'war_room', 'rooftop_rain',
+  'server_vault', 'cyber_alley', 'sunset_bridge', 'void_interrogation',
 ];
 
 const EMOTION_OPTIONS = ['deadpan', 'calm', 'sarcastic', 'tense', 'panicked', 'shouting', 'whisper'];
@@ -126,6 +127,12 @@ const SETTING_BACKDROPS = {
   cyber_alley: '#1E1629',
   sunset_bridge: '#2B1A16',
   void_interrogation: '#141416',
+  thai_night_market: '#261510',
+  daylight_studio: '#342F25',
+  skytrain_interior: '#222638',
+  convenience_store: '#192634',
+  school_rooftop: '#1C3042',
+  high_tech_lab: '#102430',
 };
 
 const KNOWLEDGE_INSERT_TYPES = new Set([
@@ -154,6 +161,8 @@ const PILLAR_DEFS = [
   ['dialogueCraftThai', '6. ภาษาพูดไทย', 'Thai Craft'],
   ['cliffhangerZeigarnik', '7. จบค้าง Zeigarnik', 'Cliffhanger'],
   ['viralShareAndFandom', '8. ศักยภาพแชร์และแฟนด้อม', 'Viral'],
+  ['visualSceneImmersion', '9. ฉากจริงและการจัดวางเต็มตัว', 'Full-Scene'],
+  ['audienceTrendRetentionFit', '10. จังหวะรั้งคนดูและเทรนด์ล่าสุด', 'Trend Fit'],
 ];
 
 const $ = (id) => document.getElementById(id);

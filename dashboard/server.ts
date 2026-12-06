@@ -15,6 +15,14 @@ import {
 } from '../connectors/llm';
 import { resolvePythonExecutable, THAI_VOICE_OPTIONS } from '../connectors/tts';
 import {
+  auditVisualImmersionAndStaging,
+  buildAudienceIntelligencePromptBlock,
+  loadAudienceMemory,
+  loadAudiencePulse,
+  recordAudienceFeedback,
+  refreshAudiencePulse,
+} from '../pipeline/audience-intelligence';
+import {
   generateCinemaProjectWithAgents,
   punchUpCinemaProjectEndToEnd,
 } from '../pipeline/cinema-agents';
@@ -43,6 +51,7 @@ import {
   auditExistingCinemaProject,
   forgeSeriesUniverseWithWritersRoom,
 } from '../pipeline/writers-room';
+import type { TargetPlatform } from '../shared/audience-intelligence-schema';
 import {
   CinemaProjectSchema,
   type AcousticSpace,
@@ -506,6 +515,90 @@ app.get('/api/assets', (_req, res) => {
   res.json(scanCinemaAssets());
 });
 
+// ==================== v11.0 LIVE AUDIENCE INTELLIGENCE & VISUAL AUDIT API ====================
+app.get('/api/audience/pulse', (_req, res) => {
+  const pulseState = loadAudiencePulse();
+  const memory = loadAudienceMemory();
+  res.json({
+    ...pulseState,
+    memory,
+    promptBrief: buildAudienceIntelligencePromptBlock(),
+  });
+});
+
+app.post('/api/audience/refresh', async (req, res) => {
+  const { focusNiche, market, llmProvider, llmApiKey, llmModel, llmBaseUrl } = (req.body || {}) as {
+    focusNiche?: string;
+    market?: string;
+    llmProvider?: LLMProviderName;
+    llmApiKey?: string;
+    llmModel?: string;
+    llmBaseUrl?: string;
+  };
+  try {
+    const progressLog: string[] = [];
+    const result = await refreshAudiencePulse({
+      focusNiche,
+      market,
+      llm: resolveEffectiveLlm({ llmProvider, llmApiKey, llmModel, llmBaseUrl }),
+      onProgress: (msg) => progressLog.push(msg),
+    });
+    res.json({
+      ok: true,
+      ...result,
+      progressLog,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
+app.post('/api/audience/feedback', (req, res) => {
+  try {
+    const body = req.body as Record<string, unknown>;
+    if (!body?.slug || !body?.title) {
+      res.status(400).json({ error: 'กรุณาระบุ slug และ title ของตอนที่ต้องการบันทึกผลลัพธ์' });
+      return;
+    }
+    const saved = recordAudienceFeedback({
+      slug: String(body.slug),
+      title: String(body.title),
+      platform: (body.platform as TargetPlatform) || 'tiktok_9x16',
+      genre: body.genre ? String(body.genre) : undefined,
+      directorStyle: body.directorStyle ? String(body.directorStyle) : undefined,
+      hookType: body.hookType ? String(body.hookType) : undefined,
+      views: body.views ? Number(body.views) : 0,
+      completionRatePct: body.completionRatePct !== undefined ? Number(body.completionRatePct) : undefined,
+      avgWatchSec: body.avgWatchSec !== undefined ? Number(body.avgWatchSec) : undefined,
+      shares: body.shares ? Number(body.shares) : 0,
+      saves: body.saves ? Number(body.saves) : 0,
+      comments: body.comments ? Number(body.comments) : 0,
+      followsGained: body.followsGained ? Number(body.followsGained) : 0,
+      sceneDiversityScore: body.sceneDiversityScore !== undefined ? Number(body.sceneDiversityScore) : undefined,
+      notesTh: body.notesTh ? String(body.notesTh) : undefined,
+    });
+    res.json({ ok: true, entry: saved.entry, totalLogged: saved.store.entries.length });
+  } catch (err) {
+    res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
+app.get('/api/scripts/:filename/visual-audit', (req, res) => {
+  try {
+    const safe = sanitizeJsonFilename(req.params.filename);
+    const fullPath = path.join(episodesDir, safe);
+    if (!fs.existsSync(fullPath)) {
+      res.status(404).json({ error: `ไม่พบไฟล์บท episodes/${safe}` });
+      return;
+    }
+    const project = CinemaProjectSchema.parse(JSON.parse(fs.readFileSync(fullPath, 'utf-8')));
+    const audit = auditVisualImmersionAndStaging(project);
+    res.json({ ok: true, filename: safe, title: project.title, audit });
+  } catch (err) {
+    res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
 // ==================== ANTIGRAVITY TWO-WAY BRIDGE ====================
 function getAntigravityEnv() {
   const lsAddress = process.env.ANTIGRAVITY_LS_ADDRESS || '';
@@ -901,6 +994,8 @@ app.post('/api/writers-room/jobs/episode', (req, res) => {
     directorStyle,
     secondaryStyle,
     targetSeconds,
+    targetPlatform,
+    refreshTrendsIfStale,
     enableRewritePass,
     minScriptScore,
     saveToLibrary = true,
@@ -916,6 +1011,8 @@ app.post('/api/writers-room/jobs/episode', (req, res) => {
     directorStyle?: DirectorStyleId;
     secondaryStyle?: DirectorStyleId;
     targetSeconds?: number;
+    targetPlatform?: TargetPlatform;
+    refreshTrendsIfStale?: boolean;
     enableRewritePass?: boolean;
     minScriptScore?: number;
     saveToLibrary?: boolean;
@@ -948,6 +1045,8 @@ app.post('/api/writers-room/jobs/episode', (req, res) => {
         directorStyle: directorStyle || settings.defaultDirectorStyle,
         secondaryStyle: secondaryStyle || undefined,
         targetSeconds: Number(targetSeconds) || settings.defaultTargetSeconds,
+        targetPlatform: targetPlatform || 'dual',
+        refreshTrendsIfStale: Boolean(refreshTrendsIfStale),
         enableRewritePass:
           enableRewritePass !== undefined ? Boolean(enableRewritePass) : settings.autoRewritePass,
         minScriptScore: Number(minScriptScore) || settings.minGreenlightScore,
@@ -1065,6 +1164,8 @@ app.post('/api/writers-room/jobs/knowledge', (req, res) => {
     seriesId,
     episodeNumber,
     targetSeconds,
+    targetPlatform,
+    refreshTrendsIfStale,
     minScriptScore,
     enableRewritePass,
     saveToLibrary = true,
@@ -1086,6 +1187,8 @@ app.post('/api/writers-room/jobs/knowledge', (req, res) => {
     seriesId?: string;
     episodeNumber?: number;
     targetSeconds?: number;
+    targetPlatform?: TargetPlatform;
+    refreshTrendsIfStale?: boolean;
     minScriptScore?: number;
     enableRewritePass?: boolean;
     saveToLibrary?: boolean;
@@ -1132,6 +1235,8 @@ app.post('/api/writers-room/jobs/knowledge', (req, res) => {
         seriesId: seriesId || undefined,
         episodeNumber: episodeNumber ? Number(episodeNumber) : undefined,
         targetSeconds: Number(targetSeconds) || settings.defaultTargetSeconds,
+        targetPlatform: targetPlatform || 'dual',
+        refreshTrendsIfStale: Boolean(refreshTrendsIfStale),
         minScriptScore: Number(minScriptScore) || settings.minGreenlightScore,
         enableRewritePass:
           enableRewritePass !== undefined ? Boolean(enableRewritePass) : settings.autoRewritePass,

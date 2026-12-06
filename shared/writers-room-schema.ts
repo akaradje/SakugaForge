@@ -226,6 +226,8 @@ export const ViralFandomKitSchema = z.object({
   /** Ready-to-post TikTok / Reels / Shorts Thai caption */
   socialCaptionTh: z.string().min(1),
   hashtags: z.array(z.string()).default([]),
+  /** Optional seamless rewatch loop closing bridge back into the opening 0-2s frame/line */
+  seamlessLoopBridgeTh: z.string().optional(),
 });
 
 export type ViralFandomKit = z.infer<typeof ViralFandomKitSchema>;
@@ -260,6 +262,10 @@ export const StoryArchitectureSchema = z.object({
   subtextHighlights: z.array(z.string()).default([]),
   /** Selected winning angle vs rejected clichés (shows writers' room deliberation!) */
   rejectedClicheNote: z.string().optional(),
+  /** v11.0 Mid-episode retention re-hook planned around 35-55% of runtime */
+  midEpisodeRehookTh: z.string().optional(),
+  /** v11.0 World & full-body spatial progression plan across 2+ settings/zones */
+  visualWorldPlanTh: z.string().optional(),
 });
 
 export type StoryArchitecture = z.infer<typeof StoryArchitectureSchema>;
@@ -286,6 +292,10 @@ export const ScriptScorecardSchema = z.object({
     dialogueCraftThai: PillarScoreSchema,
     cliffhangerZeigarnik: PillarScoreSchema,
     viralShareAndFandom: PillarScoreSchema,
+    /** v11.0 Pillar 9: Real environments, full-body staging & anti-talking-head discipline */
+    visualSceneImmersion: PillarScoreSchema.optional(),
+    /** v11.0 Pillar 10: Alignment with live audience retention, re-hook & loop trends */
+    audienceTrendRetentionFit: PillarScoreSchema.optional(),
   }),
   deterministicChecks: z.array(z.string()).default([]),
   strengths: z.array(z.string()).default([]),

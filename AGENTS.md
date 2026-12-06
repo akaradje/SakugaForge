@@ -1,5 +1,7 @@
 # SakugaForge Project Rules (Mandatory)
 
+สำหรับการรับช่วงซีรีส์ออฟฟิศ เปิด [บันทึกส่งต่องานกำกับ](docs/office-family-handoff.md) และอ่านสถานะท้ายช็อตจากบทตอนที่กำลังแก้ด้วย `npm.cmd run --silent scene-brief -- <episode.json>` ก่อนวาดภาพหรือเปลี่ยนลำดับช็อต
+
 ## 1. Mandatory GitHub Release on Every Push (ห้ามลืมเด็ดขาด!)
 - **EVERY time changes are pushed to GitHub (`git push origin main`) for SakugaForge**, you MUST ALSO:
   1. Ensure `package.json` `"version"` and the Release badge in `README.md` match the new semantic version `vX.Y.Z` (bump patch/minor/major appropriately if releasing new changes after an existing tag).

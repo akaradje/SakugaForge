@@ -1,15 +1,18 @@
-import { loadFont as loadKanit } from '@remotion/google-fonts/Kanit';
-import { loadFont as loadSarabun } from '@remotion/google-fonts/Sarabun';
+import { cancelRender, continueRender, delayRender, staticFile } from 'remotion';
 
-const kanit = loadKanit('normal', {
-  weights: ['500', '700', '800'],
-  subsets: ['thai', 'latin'],
-});
+const faces = [
+  ['Kanit', '500', 'Medium'], ['Kanit', '700', 'Bold'], ['Kanit', '800', 'ExtraBold'],
+  ['Sarabun', '400', 'Regular'], ['Sarabun', '600', 'SemiBold'], ['Sarabun', '700', 'Bold'],
+];
 
-const sarabun = loadSarabun('normal', {
-  weights: ['400', '600', '700'],
-  subsets: ['thai', 'latin'],
-});
+if (typeof document !== 'undefined') {
+  const handle = delayRender('Loading bundled Thai fonts');
+  Promise.all(faces.map(async ([family, weight, style]) => {
+    const src = staticFile(`fonts/${family.toLowerCase()}/${family}-${style}.ttf`);
+    const face = new FontFace(family, `url("${src}")`, { weight });
+    document.fonts.add(await face.load());
+  })).then(() => continueRender(handle)).catch(cancelRender);
+}
 
-export const FONT_HEADING = `${kanit.fontFamily}, "Kanit", "Sarabun", sans-serif`;
-export const FONT_BODY = `${sarabun.fontFamily}, "Sarabun", "Kanit", sans-serif`;
+export const FONT_HEADING = '"Kanit", "Sarabun", sans-serif';
+export const FONT_BODY = '"Sarabun", "Kanit", sans-serif';

@@ -12,6 +12,7 @@ import {
 import type { CinemaActor, DramaPropInsert } from '../../shared/cinema-schema';
 import { FONT_BODY, FONT_HEADING } from '../fonts';
 import { lookupV7Rig } from './v7RigManifest';
+import { IllustratedArtwork } from './IllustratedArtwork';
 
 export interface DramaPropInsertViewProps {
   insert: DramaPropInsert;
@@ -502,7 +503,7 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
             </div>
           )}
 
-          {insert.badge && (
+          {insert.badge && progress >= (insert.badgeAtRatio ?? 0) && (
             <div
               style={{
                 alignSelf: 'flex-end',
@@ -1876,27 +1877,10 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
   // ==================== 11. v10.0 ILLUSTRATED CONTENT B-ROLL PANEL (Bespoke Editorial Art + Ken Burns + Callouts!) ====================
   if (insert.type === 'illustrated_broll') {
     const enter = spring({ frame, fps, config: { damping: 15, stiffness: 150 } });
-    const kb = insert.kenBurns || 'zoom_in';
-    const bScale =
-      kb === 'zoom_out'
-        ? interpolate(progress, [0, 1], [1.12, 1.01])
-        : kb === 'zoom_in'
-          ? interpolate(progress, [0, 1], [1.01, 1.11])
-          : 1.06;
-    const bX =
-      kb === 'pan_left'
-        ? interpolate(progress, [0, 1], [2.4, -2.4])
-        : kb === 'pan_right'
-          ? interpolate(progress, [0, 1], [-2.4, 2.4])
-          : 0;
-    const bY =
-      kb === 'focus_top'
-        ? interpolate(progress, [0, 1], [2.2, -1.8])
-        : kb === 'focus_bottom'
-          ? interpolate(progress, [0, 1], [-2.2, 1.8])
-          : 0;
-
     const artSrc = insert.imagePath ? staticFile(insert.imagePath.replace(/^\/+/, '')) : '';
+    const artwork = artSrc && (
+      <IllustratedArtwork src={artSrc} insert={insert} frame={frame} fps={fps} duration={localDuration ?? durationInFrames} />
+    );
     const pipSprite =
       insert.showSpeakerPip && primaryActor?.spriteRig?.defaultSprite
         ? staticFile(primaryActor.spriteRig.defaultSprite.replace(/^\/+/, ''))
@@ -2016,16 +2000,7 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
                   flexShrink: 0,
                 }}
               >
-                <Img
-                  src={artSrc}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    transform: `scale(${bScale.toFixed(3)}) translate(${bX.toFixed(2)}%, ${bY.toFixed(2)}%)`,
-                    filter: 'contrast(1.06) saturate(1.08)',
-                  }}
-                />
+                {artwork}
                 {pipSprite && (
                   <div
                     style={{
@@ -2132,20 +2107,7 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
     // 16:9 Widescreen YouTube/Cinema Full-Bleed Editorial B-Roll (Safe-Zone Offset Below Top Slate & Above Bottom Watermark)
     return (
       <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#050814' }}>
-        {artSrc && (
-          <Img
-            src={artSrc}
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: insert.imageFit || 'cover',
-              transform: `scale(${bScale.toFixed(3)}) translate(${bX.toFixed(2)}%, ${bY.toFixed(2)}%)`,
-              filter: 'contrast(1.06) saturate(1.08)',
-            }}
-          />
-        )}
+        {artwork}
 
         <AbsoluteFill
           style={{

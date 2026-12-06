@@ -1,4 +1,8 @@
 import { z } from 'zod';
+import {
+  EpisodeAudienceStrategySchema,
+  EpisodeVisualStoryAuditSchema,
+} from './audience-intelligence-schema';
 import { CaptionChunkSchema, VoiceProfileSchema } from './schema';
 import {
   CharacterPsychologySchema,
@@ -63,6 +67,8 @@ export const CinemaVisualBeatSchema = z.object({
   focalPoint: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).default([0.5, 0.45]),
   /** Optional base zoom multiplier (e.g. 1.55 for dramatic macro eyes-closeup or 2.2 for deep vault door reveal) */
   baseScale: z.number().min(1).max(2.8).optional(),
+  /** Hold the complete painting inside the cinema matte, including the actor's feet. */
+  holdFullFrame: z.boolean().optional(),
   /** Optional backlit mystery silhouette emerging inside a golden doorway reveal */
   silhouetteReveal: z.boolean().optional(),
   /** Cut transition style entering this beat */
@@ -174,6 +180,13 @@ export const CinemaSettingSchema = z.enum([
   'bangkok_street',
   'meeting_room',
   'corridor_door',
+  // v11.0 Expanded Immersive Thai & Modern Anime Environments
+  'thai_night_market',
+  'daylight_studio',
+  'skytrain_interior',
+  'convenience_store',
+  'school_rooftop',
+  'high_tech_lab',
 ]);
 
 export const CinemaActorArchetypeSchema = z.enum([
@@ -205,6 +218,8 @@ export const CinemaBgmTrackSchema = z.enum([
 
 export const DramaSceneModeSchema = z.enum([
   'establishing',
+  'wide_full_body',
+  'full_body_duel',
   'dialogue_staging',
   'two_shot',
   'over_the_shoulder',
@@ -214,6 +229,16 @@ export const DramaSceneModeSchema = z.enum([
   'prop_insert',
   'split_comedy',
   'climax_sakuga',
+]);
+
+export const DramaShotScaleSchema = z.enum([
+  'extreme_wide',
+  'wide_full_body',
+  'medium_full',
+  'medium_waist',
+  'closeup',
+  'extreme_closeup',
+  'insert_cutaway',
 ]);
 
 export const DramaTimeOfDaySchema = z.enum([
@@ -353,6 +378,7 @@ export const DramaPropInsertSchema = z.object({
   headline: z.string().optional(),
   subtext: z.string().optional(),
   badge: z.string().optional(),
+  badgeAtRatio: z.number().min(0).max(1).optional(),
   clockFrom: z.string().optional(),
   clockTo: z.string().optional(),
   accentColor: z.string().optional(),
@@ -367,8 +393,11 @@ export const DramaPropInsertSchema = z.object({
   sourceNote: z.string().optional(),
   // v10.0 Visual Media Fields (Real News Screenshots / Photos + Bespoke Content B-Roll)
   imagePath: z.string().optional(),
+  /** Optional prompt so hydrateCinemaVisuals auto-generates bespoke illustrated_broll artwork */
+  imagePrompt: z.string().optional(),
   secondaryImagePath: z.string().optional(),
   imageFit: z.enum(['cover', 'contain']).optional(),
+  artReveal: z.literal('paper_unfold').optional(),
   kenBurns: z
     .enum(['zoom_in', 'zoom_out', 'pan_left', 'pan_right', 'focus_top', 'focus_bottom'])
     .optional(),
@@ -427,6 +456,12 @@ export const PaintedSpriteRigSchema = z.object({
   defaultSprite: z.string().min(1),
   /** Expression -> transparent painted PNG path map (e.g. deadpan, shock_wide, smug, scheming_glasses) */
   expressions: z.record(z.string(), z.string()).default({}),
+  /** Optional head-to-toe full-body painted PNG under public/ for wide_full_body & establishing shots */
+  fullBodySprite: z.string().optional(),
+  /** Optional expression -> full-body transparent painted PNG map */
+  fullBodyExpressions: z.record(z.string(), z.string()).optional(),
+  /** Framing crop of defaultSprite so DramaLivingStage knows whether to anchor waist-up or ground feet on floor */
+  spriteCrop: z.enum(['waist_up', 'three_quarter', 'full_body']).default('waist_up'),
   /** Natural horizontal facing of the base painted sprite so Remotion mirrors cleanly when needed */
   naturalFacing: z.enum(['right', 'left', 'front']).default('right'),
   /** Normalized [0..1] eye-line height on sprite for anchoring anime FX (sweat_drop, anger_vein, soul_leaving) */
@@ -437,6 +472,17 @@ export const PaintedSpriteRigSchema = z.object({
 
 export const DramaStageSchema = z.object({
   sceneMode: DramaSceneModeSchema.default('dialogue_staging'),
+  /** v11.0 Explicit cinematic shot scale controlling full-body grounding, room depth & lens blur */
+  shotScale: DramaShotScaleSchema.optional(),
+  /** Use the shot's illustrated beats when the full sequence is available. */
+  useActionPlates: z.boolean().optional(),
+  actingCels: z.array(z.object({
+    imagePath: z.string().min(1),
+    atRatio: z.number().min(0).lt(1),
+    framing: z.enum(['full', 'hands']).default('full'),
+  })).min(1).refine(cels => cels[0].atRatio === 0 &&
+    cels.every((cel, i) => i === 0 || cel.atRatio > cels[i - 1].atRatio),
+  'Start the first acting cel at zero and place subsequent cels in increasing time order').optional(),
   /** Authentic 2D anime "on-twos" (12fps) character acting cadence over smooth 24fps camera! */
   animateOnTwos: z.boolean().default(true),
   timeOfDay: DramaTimeOfDaySchema.default('night'),
@@ -514,6 +560,11 @@ export const CinemaSoundDesignSchema = z.object({
  */
 export const CinemaShotSchema = z.object({
   shotId: z.string().min(1),
+  storyBeat: z.object({
+    action: z.string().min(1),
+    cutOn: z.string().min(1),
+    carryForward: z.string().min(1),
+  }).optional(),
   actNumber: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   emotionalTension: z.number().min(0).max(10),
   framing: z.object({
@@ -678,6 +729,10 @@ export const CinemaProjectSchema = z.object({
   scriptScorecard: ScriptScorecardSchema.optional(),
   /** v9.7 Next-Gen Knowledge Storytelling Blueprint (Myth vs Reality, Metaphor, Key Facts & Saveable Takeaway) */
   knowledgeBlueprint: KnowledgeBlueprintSchema.optional(),
+  /** v11.0 Live Audience Retention Strategy & Seamless Loop Engineering Metadata */
+  audienceStrategy: EpisodeAudienceStrategySchema.optional(),
+  /** v11.0 Deterministic Full-Scene & Full-Body Visual Immersion Audit Telemetry */
+  visualImmersionAudit: EpisodeVisualStoryAuditSchema.optional(),
   /** v9.9 3-Layer Channel Watermark Shield (Glass-Etched Anti-Crop Bug + Invisible 2D-DCT Spread-Spectrum + Signed MP4 Metadata) */
   channelWatermark: z
     .object({
@@ -715,6 +770,7 @@ export type CinemaActor = z.infer<typeof CinemaActorSchema>;
 export type ContinuityReport = z.infer<typeof ContinuityReportSchema>;
 export type CinemaProject = z.infer<typeof CinemaProjectSchema>;
 export type DramaSceneMode = z.infer<typeof DramaSceneModeSchema>;
+export type DramaShotScale = z.infer<typeof DramaShotScaleSchema>;
 export type DramaTimeOfDay = z.infer<typeof DramaTimeOfDaySchema>;
 export type DramaWeather = z.infer<typeof DramaWeatherSchema>;
 export type DramaActorAngle = z.infer<typeof DramaActorAngleSchema>;

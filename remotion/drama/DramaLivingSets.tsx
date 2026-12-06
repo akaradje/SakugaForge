@@ -29,6 +29,13 @@ const V4_SETTINGS = new Set<CinemaSetting>([
   'bangkok_street',
   'meeting_room',
   'corridor_door',
+  // v11.0 Expanded Immersive Thai & Modern Anime Living Sets
+  'thai_night_market',
+  'daylight_studio',
+  'skytrain_interior',
+  'convenience_store',
+  'school_rooftop',
+  'high_tech_lab',
 ]);
 
 export function isV4LivingSetting(setting: CinemaSetting): boolean {
@@ -217,6 +224,128 @@ export const DramaPlane0Backdrop: React.FC<DramaSetPlaneProps> = (props) => {
           <g>
             <rect x={0} y={0} width={1920} height={1920} fill="#0F1C2E" />
             <polygon points="0,0 780,0 1120,1920 260,1920" fill="url(#drama-moonbeam)" />
+          </g>
+        )}
+
+        {/* v11.0 Thai Night Market warm tungsten night sky */}
+        {setting === 'thai_night_market' && (
+          <g>
+            <rect x={0} y={0} width={1920} height={1920} fill="#140C18" />
+            <radialGradient id="market-warm-glow" cx="50%" cy="56%" r="58%">
+              <stop offset="0%" stopColor="#FB923C" stopOpacity={0.44 * pulse} />
+              <stop offset="52%" stopColor="#EA580C" stopOpacity={0.18} />
+              <stop offset="100%" stopColor="#140C18" stopOpacity={0} />
+            </radialGradient>
+            <rect x={0} y={0} width={1920} height={1920} fill="url(#market-warm-glow)" />
+          </g>
+        )}
+
+        {/* v11.0 Daylight Studio sunlit morning sky + drifting clouds */}
+        {setting === 'daylight_studio' && (
+          <g>
+            <linearGradient id="studio-day-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="58%" stopColor="#BAE6FD" />
+              <stop offset="100%" stopColor="#FEF3C7" />
+            </linearGradient>
+            <rect x={0} y={0} width={1920} height={1920} fill="url(#studio-day-sky)" />
+            {[
+              { x: 320, y: 340, rx: 320, ry: 58, sp: 0.6 },
+              { x: 1180, y: 260, rx: 380, ry: 66, sp: 0.45 },
+              { x: 1580, y: 460, rx: 280, ry: 48, sp: 0.8 },
+            ].map((c, idx) => (
+              <ellipse
+                key={`ds-c-${idx}`}
+                cx={((c.x + frame * c.sp) % 2300) - 200}
+                cy={c.y}
+                rx={c.rx}
+                ry={c.ry}
+                fill="#FFFFFF"
+                opacity={0.72}
+              />
+            ))}
+          </g>
+        )}
+
+        {/* v11.0 BTS Skytrain Interior rushing Bangkok skyline parallax outside windows */}
+        {setting === 'skytrain_interior' && (
+          <g>
+            <linearGradient id="bts-sky-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#1E1B4B" />
+              <stop offset="48%" stopColor="#9D174D" />
+              <stop offset="100%" stopColor="#FB923C" />
+            </linearGradient>
+            <rect x={0} y={0} width={1920} height={1920} fill="url(#bts-sky-grad)" />
+            {Array.from({ length: 12 }).map((_, bi) => {
+              const bx = ((((bi * 260) - frame * 22) % 3120) + 3120) % 3120 - 300;
+              const bh = 420 + (bi % 4) * 140;
+              return (
+                <g key={`bts-b-${bi}`}>
+                  <rect x={bx} y={1180 - bh} width={180} height={bh} fill="#1E1B4B" opacity={0.82} />
+                  <rect x={bx + 24} y={1210 - bh} width={132} height={14} fill="#FEF08A" opacity={0.4} />
+                  <rect x={bx + 24} y={1255 - bh} width={96} height={14} fill="#FDBA74" opacity={0.32} />
+                </g>
+              );
+            })}
+          </g>
+        )}
+
+        {/* v11.0 Convenience Store cool rainy night street outside front glass */}
+        {setting === 'convenience_store' && (
+          <g>
+            <rect x={0} y={0} width={1920} height={1920} fill="#091326" />
+            <radialGradient id="cvs-street-glow" cx="50%" cy="62%" r="60%">
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity={0.28} />
+              <stop offset="55%" stopColor="#22C55E" stopOpacity={0.12} />
+              <stop offset="100%" stopColor="#091326" stopOpacity={0} />
+            </radialGradient>
+            <rect x={0} y={0} width={1920} height={1920} fill="url(#cvs-street-glow)" />
+          </g>
+        )}
+
+        {/* v11.0 School Rooftop vast Makoto Shinkai cumulus cloud sky */}
+        {setting === 'school_rooftop' && (
+          <g>
+            <linearGradient id="roof-sky-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#0284C7" />
+              <stop offset="52%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#E0F2FE" />
+            </linearGradient>
+            <rect x={0} y={0} width={1920} height={1920} fill="url(#roof-sky-grad)" />
+            {/* Towering billowing anime cumulus clouds */}
+            {[
+              { x: 460, y: 740, r: 220 },
+              { x: 640, y: 630, r: 250 },
+              { x: 840, y: 720, r: 210 },
+              { x: 1380, y: 690, r: 230 },
+              { x: 1580, y: 780, r: 190 },
+            ].map((cl, ci) => (
+              <circle
+                key={`rc-${ci}`}
+                cx={cl.x + Math.sin(frame * 0.015 + ci) * 26}
+                cy={cl.y}
+                r={cl.r}
+                fill="#FFFFFF"
+                opacity={0.86}
+              />
+            ))}
+          </g>
+        )}
+
+        {/* v11.0 High-Tech Lab clean luminous sci-fi atrium */}
+        {setting === 'high_tech_lab' && (
+          <g>
+            <linearGradient id="lab-bg-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#082F49" />
+              <stop offset="55%" stopColor="#0F172A" />
+              <stop offset="100%" stopColor="#020617" />
+            </linearGradient>
+            <rect x={0} y={0} width={1920} height={1920} fill="url(#lab-bg-grad)" />
+            <radialGradient id="lab-core-glow" cx="50%" cy="42%" r="48%">
+              <stop offset="0%" stopColor="#22D3EE" stopOpacity={0.32 * pulse} />
+              <stop offset="100%" stopColor="#082F49" stopOpacity={0} />
+            </radialGradient>
+            <rect x={0} y={0} width={1920} height={1920} fill="url(#lab-core-glow)" />
           </g>
         )}
       </svg>
@@ -634,6 +763,213 @@ export const DramaPlane1Set: React.FC<DramaSetPlaneProps> = (props) => {
                 </g>
               );
             })()}
+          </g>
+        )}
+
+        {/* ==================== 7. THAI NIGHT MARKET (Warm Street Stall & Lanterns) ==================== */}
+        {setting === 'thai_night_market' && (
+          <g>
+            {/* Overhead string lights catenary */}
+            <path d="M 0 260 Q 960 440 1920 260" fill="none" stroke="#1C1917" strokeWidth={6} />
+            {[220, 480, 740, 960, 1180, 1440, 1700].map((lx, idx) => {
+              const ly = 290 + Math.sin(((lx / 1920) * Math.PI)) * 96;
+              return (
+                <g key={`nm-bulb-${idx}`}>
+                  <circle cx={lx} cy={ly + 14} r={78} fill="url(#warm-lamp)" opacity={0.72 + 0.18 * Math.sin(frame * 0.1 + idx)} />
+                  <circle cx={lx} cy={ly + 14} r={14} fill="#FEF08A" stroke="#78350F" strokeWidth={3} />
+                </g>
+              );
+            })}
+            {/* Left & right market stall striped awnings */}
+            <polygon points="0,340 520,440 470,560 0,520" fill="#DC2626" stroke="#1C1917" strokeWidth={5} />
+            <polygon points="1920,340 1400,440 1450,560 1920,520" fill="#EA580C" stroke="#1C1917" strokeWidth={5} />
+            {/* Stainless noodle cart & rising steam on left */}
+            <rect x={80} y={960} width={440} height={420} rx={8} fill="#CBD5E1" stroke="#0F172A" strokeWidth={6} />
+            <rect x={110} y={840} width={380} height={120} rx={6} fill="#FEF3C7" opacity={0.28} stroke="#F59E0B" strokeWidth={4} />
+            {[180, 290, 390].map((sx, si) => (
+              <path
+                key={`nm-st-${si}`}
+                d={`M ${sx} 840 Q ${sx + Math.sin(frame * 0.12 + si) * 26} 700 ${sx - 12} 560`}
+                fill="none"
+                stroke="#FFF7ED"
+                strokeWidth={14}
+                strokeLinecap="round"
+                opacity={0.28}
+              />
+            ))}
+            {/* Wet alley pavement floor with warm lantern reflections */}
+            <rect x={0} y={1340} width={1920} height={580} fill="#181216" />
+            <line x1={0} y1={1340} x2={1920} y2={1340} stroke="#44403C" strokeWidth={6} />
+            <ellipse cx={640} cy={1560} rx={260} ry={24} fill="#FB923C" opacity={0.22} />
+            <ellipse cx={1360} cy={1620} rx={300} ry={26} fill="#FACC15" opacity={0.18} />
+            {/* Iconic Thai red plastic stools grounded on right */}
+            {[1360, 1520].map((rx, ri) => (
+              <g key={`stool-${ri}`} transform={`translate(${rx}, 1270)`}>
+                <rect x={0} y={0} width={92} height={24} rx={8} fill="#DC2626" stroke="#1C1917" strokeWidth={4} />
+                <line x1={14} y1={24} x2={8} y2={116} stroke="#B91C1C" strokeWidth={11} strokeLinecap="round" />
+                <line x1={78} y1={24} x2={84} y2={116} stroke="#B91C1C" strokeWidth={11} strokeLinecap="round" />
+              </g>
+            ))}
+          </g>
+        )}
+
+        {/* ==================== 8. DAYLIGHT STUDIO (Bright Warm Creative Loft) ==================== */}
+        {setting === 'daylight_studio' && (
+          <g>
+            {/* Sunlit plaster architectural walls framing tall studio windows */}
+            <rect x={0} y={0} width={260} height={1340} fill="#F5F0E6" stroke="#D6D3D1" strokeWidth={4} />
+            <rect x={1660} y={0} width={260} height={1340} fill="#F5F0E6" stroke="#D6D3D1" strokeWidth={4} />
+            <rect x={0} y={0} width={1920} height={210} fill="#EDE7DB" />
+            {/* Black steel loft window mullions */}
+            {[260, 720, 1200, 1660].map((wx) => (
+              <rect key={`ds-m-${wx}`} x={wx - 10} y={210} width={20} height={1130} fill="#292524" />
+            ))}
+            <rect x={260} y={760} width={1400} height={16} fill="#292524" />
+            {/* Diagonal golden daylight sunbeams across the studio */}
+            <polygon points="280,210 920,210 1420,1680 620,1680" fill="#FEF9C3" opacity={0.22} />
+            {/* Warm oak wood plank studio floor (grounded plane for full-body actors!) */}
+            <rect x={0} y={1320} width={1920} height={600} fill="#C29B6C" />
+            <line x1={0} y1={1320} x2={1920} y2={1320} stroke="#785A3A" strokeWidth={6} />
+            {[1430, 1560, 1710].map((fy) => (
+              <line key={`oak-${fy}`} x1={0} y1={fy} x2={1920} y2={fy} stroke="#A17B4F" strokeWidth={3} opacity={0.55} />
+            ))}
+            {/* Potted Monstera studio plant on left */}
+            <rect x={140} y={1200} width={110} height={130} rx={12} fill="#D6D3D1" stroke="#44403C" strokeWidth={4} />
+            <ellipse cx={165} cy={1130} rx={58} ry={34} fill="#15803D" transform="rotate(-24, 165, 1130)" />
+            <ellipse cx={230} cy={1110} rx={62} ry={34} fill="#16A34A" transform="rotate(20, 230, 1110)" />
+          </g>
+        )}
+
+        {/* ==================== 9. SKYTRAIN INTERIOR (Moving Bangkok BTS Carriage) ==================== */}
+        {setting === 'skytrain_interior' && (
+          <g>
+            {/* Carriage ceiling & LED strip light */}
+            <rect x={0} y={0} width={1920} height={310} fill="#E2E8F0" stroke="#334155" strokeWidth={6} />
+            <rect x={260} y={110} width={1400} height={38} rx={18} fill="#FFFFFF" opacity={0.95} />
+            {/* Side wall panels & panoramic window frames */}
+            <rect x={0} y={310} width={170} height={1060} fill="#CBD5E1" stroke="#334155" strokeWidth={6} />
+            <rect x={1750} y={310} width={170} height={1060} fill="#CBD5E1" stroke="#334155" strokeWidth={6} />
+            <rect x={890} y={310} width={140} height={1060} fill="#CBD5E1" stroke="#334155" strokeWidth={6} />
+            {/* Lower bench & stainless vertical grab poles */}
+            <rect x={0} y={1040} width={1920} height={220} fill="#94A3B8" stroke="#334155" strokeWidth={6} />
+            <rect x={190} y={1040} width={680} height={74} rx={12} fill="#FACC15" stroke="#1E293B" strokeWidth={5} />
+            <rect x={1050} y={1040} width={680} height={74} rx={12} fill="#FACC15" stroke="#1E293B" strokeWidth={5} />
+            {[420, 960, 1500].map((px) => (
+              <rect key={`pole-${px}`} x={px - 10} y={260} width={20} height={1060} fill="#E2E8F0" stroke="#475569" strokeWidth={3} />
+            ))}
+            {/* Gently swaying overhead BTS hand straps */}
+            {[310, 560, 740, 1180, 1360, 1610].map((hx, hi) => {
+              const sway = Math.sin(frame * 0.14 + hi * 0.5) * 8;
+              return (
+                <g key={`strap-${hi}`} transform={`rotate(${sway.toFixed(1)}, ${hx}, 300)`}>
+                  <line x1={hx} y1={300} x2={hx} y2={420} stroke="#334155" strokeWidth={6} />
+                  <circle cx={hx} cy={456} r={34} fill="none" stroke="#F8FAFC" strokeWidth={10} />
+                </g>
+              );
+            })}
+            {/* Clean grounded train floor */}
+            <rect x={0} y={1255} width={1920} height={665} fill="#475569" />
+            <line x1={0} y1={1310} x2={1920} y2={1310} stroke="#FACC15" strokeWidth={10} opacity={0.78} />
+          </g>
+        )}
+
+        {/* ==================== 10. CONVENIENCE STORE (Late-Night Bright Aisles) ==================== */}
+        {setting === 'convenience_store' && (
+          <g>
+            {/* Bright fluorescent ceiling grid */}
+            <rect x={0} y={0} width={1920} height={240} fill="#F1F5F9" />
+            {[240, 780, 1320].map((lx) => (
+              <rect key={`cvs-l-${lx}`} x={lx} y={96} width={360} height={32} rx={8} fill="#FFFFFF" />
+            ))}
+            {/* Classic convenience store green-orange-red stripe banner */}
+            <rect x={0} y={240} width={1920} height={26} fill="#16A34A" />
+            <rect x={0} y={266} width={1920} height={20} fill="#F97316" />
+            <rect x={0} y={286} width={1920} height={18} fill="#DC2626" />
+            {/* Left beverage chiller & right snack shelving */}
+            <rect x={60} y={360} width={480} height={960} rx={10} fill="#E0F2FE" stroke="#1E293B" strokeWidth={8} />
+            <rect x={1380} y={360} width={480} height={960} rx={10} fill="#1E293B" stroke="#0F172A" strokeWidth={8} />
+            {[460, 620, 780, 940, 1100].map((sy, si) => (
+              <g key={`shelf-${si}`}>
+                <line x1={80} y1={sy} x2={520} y2={sy} stroke="#38BDF8" strokeWidth={6} />
+                <line x1={1400} y1={sy} x2={1840} y2={sy} stroke="#64748B" strokeWidth={6} />
+                <rect x={1430} y={sy - 72} width={88} height={66} rx={6} fill={si % 2 === 0 ? '#FACC15' : '#FB7185'} />
+                <rect x={1540} y={sy - 72} width={88} height={66} rx={6} fill={si % 2 === 0 ? '#38BDF8' : '#4ADE80'} />
+                <rect x={1650} y={sy - 72} width={88} height={66} rx={6} fill="#F97316" />
+              </g>
+            ))}
+            {/* Glossy tiled floor */}
+            <rect x={0} y={1320} width={1920} height={600} fill="#CBD5E1" />
+            <line x1={0} y1={1320} x2={1920} y2={1320} stroke="#475569" strokeWidth={6} />
+          </g>
+        )}
+
+        {/* ==================== 11. SCHOOL ROOFTOP (Shinkai Sky & Chain-Link Fence) ==================== */}
+        {setting === 'school_rooftop' && (
+          <g>
+            {/* Distant urban city silhouette along horizon */}
+            {[80, 260, 480, 720, 1020, 1280, 1520, 1740].map((bx, bi) => (
+              <rect
+                key={`rf-city-${bi}`}
+                x={bx}
+                y={960 + (bi % 3) * 45}
+                width={150}
+                height={380}
+                fill="#7DD3FC"
+                opacity={0.48}
+              />
+            ))}
+            {/* Perimeter chain-link rooftop fence */}
+            <line x1={0} y1={560} x2={1920} y2={560} stroke="#475569" strokeWidth={10} />
+            <line x1={0} y1={1180} x2={1920} y2={1180} stroke="#475569" strokeWidth={12} />
+            {[160, 560, 960, 1360, 1760].map((fx) => (
+              <line key={`rf-p-${fx}`} x1={fx} y1={560} x2={fx} y2={1260} stroke="#334155" strokeWidth={12} />
+            ))}
+            {Array.from({ length: 16 }).map((_, di) => (
+              <line
+                key={`rf-d-${di}`}
+                x1={di * 140 - 100}
+                y1={560}
+                x2={di * 140 + 260}
+                y2={1180}
+                stroke="#64748B"
+                strokeWidth={2}
+                opacity={0.45}
+              />
+            ))}
+            {/* Concrete parapet & sunlit rooftop floor */}
+            <rect x={0} y={1180} width={1920} height={150} fill="#94A3B8" stroke="#475569" strokeWidth={5} />
+            <rect x={0} y={1330} width={1920} height={590} fill="#CBD5E1" />
+            <polygon points="0,1330 620,1330 420,1920 0,1920" fill="#94A3B8" opacity={0.35} />
+          </g>
+        )}
+
+        {/* ==================== 12. HIGH-TECH LAB (Future AI & Robotics Studio) ==================== */}
+        {setting === 'high_tech_lab' && (
+          <g>
+            {/* Architectural glass panels & glowing structural ribs */}
+            <polygon points="0,0 440,220 440,1235 0,1680" fill="#0F172A" stroke="#1E293B" strokeWidth={6} />
+            <polygon points="1920,0 1480,220 1480,1235 1920,1680" fill="#0F172A" stroke="#1E293B" strokeWidth={6} />
+            {/* Central floating holographic telemetry array (positioned cleanly for both 16:9 & 9:16!) */}
+            <rect x={540} y={480} width={840} height={360} rx={16} fill="#082F49" opacity={0.62} stroke="#22D3EE" strokeWidth={4} />
+            {[0, 1, 2, 3, 4, 5].map((bi) => {
+              const barH = 72 + Math.abs(Math.sin(frame * 0.09 + bi * 0.9)) * 165;
+              return (
+                <rect
+                  key={`lab-b-${bi}`}
+                  x={610 + bi * 116}
+                  y={800 - barH}
+                  width={68}
+                  height={barH}
+                  rx={6}
+                  fill={bi % 2 === 0 ? '#22D3EE' : '#38BDF8'}
+                  opacity={0.78}
+                />
+              );
+            })}
+            {/* Polished reflective laboratory floor */}
+            <rect x={0} y={1235} width={1920} height={685} fill="#0B192C" />
+            <line x1={0} y1={1235} x2={1920} y2={1235} stroke="#22D3EE" strokeWidth={4} opacity={0.65} />
+            <ellipse cx={960} cy={1420} rx={520} ry={46} fill="#22D3EE" opacity={0.14} />
           </g>
         )}
       </svg>

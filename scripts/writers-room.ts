@@ -2,12 +2,14 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { LLMProviderName } from '../connectors/llm';
+import { auditVisualImmersionAndStaging } from '../pipeline/audience-intelligence';
 import { generateCinemaProjectWithAgents } from '../pipeline/cinema-agents';
 import { listDirectorStyles } from '../pipeline/director-styles';
 import {
   auditExistingCinemaProject,
   forgeSeriesUniverseWithWritersRoom,
 } from '../pipeline/writers-room';
+import type { TargetPlatform } from '../shared/audience-intelligence-schema';
 import { CinemaProjectSchema } from '../shared/cinema-schema';
 import { DirectorStyleIdSchema, type DirectorStyleId, type ScriptScorecard } from '../shared/writers-room-schema';
 
@@ -46,6 +48,12 @@ function printScorecard(sc: ScriptScorecard) {
     ['7. Zeigarnik Cliffhanger      ', p.cliffhangerZeigarnik.score, p.cliffhangerZeigarnik.note],
     ['8. Viral Share & Fandom Kit   ', p.viralShareAndFandom.score, p.viralShareAndFandom.note],
   ];
+  if (p.visualSceneImmersion) {
+    rows.push(['9. Full-Scene & Full-Body     ', p.visualSceneImmersion.score, p.visualSceneImmersion.note]);
+  }
+  if (p.audienceTrendRetentionFit) {
+    rows.push(['10. Audience Trend & Loop Fit ', p.audienceTrendRetentionFit.score, p.audienceTrendRetentionFit.note]);
+  }
   for (const [label, score, note] of rows) {
     console.log(`   ${label} : ${String(score).padStart(3)}/100 — ${note}`);
   }
@@ -137,10 +145,12 @@ async function main() {
     const seriesId = args.series;
     const episodeNumber = args.episode ? Number(args.episode) : undefined;
     const targetSeconds = args.seconds ? Number(args.seconds) : 65;
+    const targetPlatform = (args.platform as TargetPlatform) || 'dual';
+    const refreshTrendsIfStale = args['refresh-trends'] === 'true';
     const minScriptScore = args['min-score'] ? Number(args['min-score']) : 85;
     const enableRewritePass = args['no-rewrite'] !== 'true';
 
-    console.log('\n🎬 SakugaForge Auteur Writers’ Room v9 — Developing Episode Screenplay...\n');
+    console.log('\n🎬 SakugaForge Auteur Writers’ Room v11.0 — Developing Full-Scene Episode Screenplay...\n');
     const project = await generateCinemaProjectWithAgents({
       concept,
       seriesId,
@@ -148,6 +158,8 @@ async function main() {
       directorStyle: style,
       secondaryStyle,
       targetSeconds,
+      targetPlatform,
+      refreshTrendsIfStale,
       minScriptScore,
       enableRewritePass,
       llm,
@@ -159,6 +171,13 @@ async function main() {
     if (project.scriptScorecard) {
       printScorecard(project.scriptScorecard);
     }
+
+    const visualAudit = project.visualImmersionAudit || auditVisualImmersionAndStaging(project);
+    console.log('🎥 VISUAL FULL-SCENE & FULL-BODY AUDIT:');
+    console.log(`   Immersion Score: ${visualAudit.visualImmersionScore}/100 (${visualAudit.passedCinematicBar ? 'PASS' : 'NEEDS MORE SCENES'})`);
+    console.log(`   Settings Used  : ${visualAudit.uniqueSettings} (${visualAudit.settingsUsed.join(', ')})`);
+    console.log(`   Full-Body/Wide : ${visualAudit.fullBodyOrWideShots}/${visualAudit.totalShots} shots | Talking-Head Streak Max: ${visualAudit.maxConsecutiveTalkingHeads}`);
+    console.log('');
 
     if (project.storyArchitecture) {
       console.log('📖 STORY ARCHITECTURE:');
@@ -206,20 +225,22 @@ async function main() {
     console.log(`\n🔍 Auditing "${project.title}" (${project.shots.length} shots)...`);
     const scorecard = await auditExistingCinemaProject(project, { directorStyle: style, llm });
     printScorecard(scorecard);
+    const visualAudit = auditVisualImmersionAndStaging(project);
+    console.log(`🎥 Visual Immersion Score: ${visualAudit.visualImmersionScore}/100 | Settings: ${visualAudit.uniqueSettings} | Full-Body/Wide: ${visualAudit.fullBodyOrWideShots}/${visualAudit.totalShots} | Talking-Head Ratio: ${visualAudit.talkingHeadRatioPct}%\n`);
     return;
   }
 
   console.log(`
-🎬 AutoCartoon Auteur Writers' Room CLI (v9)
---------------------------------------------
-Synthesizes Hollywood (Pixar, Harmon, Gilligan, Sorkin), Indie/Festival (A24, Bong Joon-ho,
-GDH, Makoto Shinkai, Satoshi Kon), and Viral Short-Form Serialized Retention Mechanics.
+🎬 SakugaForge Auteur Writers' Room CLI (v11.0 : Audience Intelligence + Full-Scene Storytelling)
+-----------------------------------------------------------------------------------------------
+Synthesizes Live Audience Retention Psychology, Full-Body Scene Staging, Hollywood/Indie Auteur
+Craft, and 10-Pillar Script Doctor Auditing.
 
 Usage:
-  npm run writers-room -- --mode styles
-  npm run writers-room -- --mode series --concept "คาเฟ่กลางคืนที่รับแลกความทรงจำกับกาแฟ 1 แก้ว" --style a24_indie_subtext
-  npm run writers-room -- --mode episode --series office-family-chronicles --concept "บอสชัยใส่ร้ายต้นต่อหน้า CEO..." --style hybrid_viral_auteur --save episodes/ep3.json
-  npm run writers-room -- --mode audit --script episodes/thai-office-ot-drama-ep2.json --style bong_parasite_satire
+  npm.cmd run writers-room -- --mode styles
+  npm.cmd run writers-room -- --mode series --concept "คาเฟ่กลางคืนที่รับแลกความทรงจำกับกาแฟ 1 แก้ว" --style a24_indie_subtext
+  npm.cmd run writers-room -- --mode episode --series office-family-chronicles --concept "บอสชัยใส่ร้ายต้นต่อหน้า CEO..." --style hybrid_viral_auteur --platform tiktok_9x16 --save episodes/ep3.json
+  npm.cmd run writers-room -- --mode audit --script episodes/thai-office-ot-drama-ep2.json --style bong_parasite_satire
 
 Options:
   --mode <styles|series|episode|audit>
@@ -228,6 +249,8 @@ Options:
   --episode <num>           Override episode number
   --style <directorStyle>   Primary Auteur Director DNA
   --secondary-style <id>    Optional second Director DNA to blend
+  --platform <p>            dual | tiktok_9x16 | youtube_shorts | youtube_16x9
+  --refresh-trends          Auto-refresh Audience Trend Pulse from web if stale
   --seconds <num>           Target episode runtime (default 65)
   --min-score <num>         Greenlight score threshold before auto-rewrite (default 85)
   --no-rewrite              Skip Stage 4 Script Doctor Rewrite

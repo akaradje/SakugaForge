@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { LLMConfig } from '../connectors/llm';
 import type { TTSProviderName } from '../connectors/tts';
+import type { TargetPlatform } from '../shared/audience-intelligence-schema';
 import {
   CinemaProjectSchema,
   type CinemaProject,
@@ -49,6 +50,8 @@ export interface RunCinemaPipelineOptions {
   minScriptScore?: number;
   slug?: string;
   targetSeconds?: number;
+  targetPlatform?: TargetPlatform;
+  refreshTrendsIfStale?: boolean;
   fps?: number;
   formats?: VideoFormat[];
   voice?: string;
@@ -117,6 +120,8 @@ export async function runCinemaPipeline(
       enableRewritePass: options.enableRewritePass,
       minScriptScore: options.minScriptScore,
       targetSeconds: options.targetSeconds ?? 60,
+      targetPlatform: options.targetPlatform,
+      refreshTrendsIfStale: options.refreshTrendsIfStale,
       fps: options.fps ?? 24,
       voice: options.voice,
       llm: options.llm,

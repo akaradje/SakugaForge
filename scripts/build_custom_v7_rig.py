@@ -35,8 +35,8 @@ def rgb_to_hex(rgb):
     )
 
 
-def save_debug_grid(sprite_path: Path, out_path: Path):
-    """Draws normalized [0.00..1.00] coordinate grid over top-half of sprite for exact eye/mouth calibration."""
+def save_debug_grid(sprite_path: Path, out_path: Path, full_body: bool = False):
+    """Draws normalized [0.00..1.00] coordinate grid over sprite for exact eye/mouth/body calibration."""
     im = Image.open(sprite_path).convert("RGBA")
     bg = Image.new("RGBA", im.size, (32, 36, 44, 255))
     comp = Image.alpha_composite(bg, im).convert("RGB")
@@ -50,10 +50,10 @@ def save_debug_grid(sprite_path: Path, out_path: Path):
         draw.line([(0, y), (w, y)], fill=color, width=1)
         draw.text((x + 2, 4), f"{i*5:02d}", fill=color)
         draw.text((4, y + 2), f"{i*5:02d}", fill=color)
-    crop = comp.crop((0, 0, w, int(h * 0.55)))
+    crop = comp if full_body else comp.crop((0, 0, w, int(h * 0.55)))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     crop.save(out_path, "JPEG", quality=92)
-    print(f"SAVED_DEBUG_GRID: {out_path} (sprite={w}x{h})")
+    print(f"SAVED_DEBUG_GRID: {out_path} (sprite={w}x{h}, full_body={full_body})")
 
 
 def sample_skin_color(arr: np.ndarray, cx_n: float, cy_n: float, rx_n: float, ry_n: float):
@@ -224,6 +224,7 @@ def build_rig_from_spec(spec: dict):
         "aspect": round(w / float(h), 4),
         "facing": spec.get("facing", "right"),
         "mouthStyle": spec.get("mouthStyle", "smug"),
+        "spriteCrop": spec.get("spriteCrop", "waist_up"),
         "parts": parts,
         "neckPivot": spec["neckPivot"],
         "maxHeadRotDeg": spec.get("maxHeadRotDeg", 5.0 if parts["head"] else 0.0),
@@ -265,12 +266,13 @@ def main():
     parser = argparse.ArgumentParser(description="SakugaForge v10.0 Reusable Fresh-Cast Live2D v7 Rig Builder")
     parser.add_argument("--spec", type=Path, help="JSON file containing list of rig specs (or single rig spec object)")
     parser.add_argument("--debug-grid", type=Path, help="Generate normalized coordinate grid preview for sprite calibration")
+    parser.add_argument("--full-body", action="store_true", help="Show full-height coordinate grid for full-body sprites")
     parser.add_argument("--out", type=Path, help="Output JPEG path for --debug-grid")
     args = parser.parse_args()
 
     if args.debug_grid:
         out_path = args.out or args.debug_grid.with_suffix(".grid.jpg")
-        save_debug_grid(args.debug_grid, out_path)
+        save_debug_grid(args.debug_grid, out_path, full_body=args.full_body)
         return
 
     if not args.spec:

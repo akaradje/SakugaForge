@@ -23,6 +23,13 @@ process.chdir(WORKSPACE_ROOT);
 
 import 'dotenv/config';
 import {
+  auditVisualImmersionAndStaging,
+  loadAudienceMemory,
+  loadAudiencePulse,
+  recordAudienceFeedback,
+  refreshAudiencePulse,
+} from '../pipeline/audience-intelligence';
+import {
   generateCinemaProjectWithAgents,
   punchUpCinemaProjectEndToEnd,
 } from '../pipeline/cinema-agents';
@@ -39,6 +46,7 @@ import {
   auditExistingCinemaProject,
   forgeSeriesUniverseWithWritersRoom,
 } from '../pipeline/writers-room';
+import type { TargetPlatform } from '../shared/audience-intelligence-schema';
 import {
   CinemaProjectSchema,
   type AcousticSpace,
@@ -251,7 +259,7 @@ const APP_ONLY_META = {
 };
 
 const server = new Server(
-  { name: 'sakugaforge-studio-mcp', version: '9.5.0' },
+  { name: 'sakugaforge-studio-mcp', version: '11.0.0' },
   { capabilities: { tools: {}, resources: {} } }
 );
 
@@ -383,7 +391,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     {
       name: 'sakugaforge_write_episode',
       description:
-        'Run the full 5-stage SakugaForge Auteur Writers Room v9 (Story Architect -> Bangkok Screenwriter -> 8-Pillar Script Doctor -> Auto Surgical Punch-Up -> Cinematographer & Continuity) and save the ready-to-render CinemaProject JSON to episodes/.',
+        'Run the full v11.0 SakugaForge Audience-Aware & Full-Scene Writers Room (Live Audience Pulse -> Story Architect -> Scene-First Screenwriter -> 10-Pillar Script Doctor -> Auto Surgical Punch-Up -> Full-Body Blocking Cinematographer & Anti-Talking-Head Continuity) and save the ready-to-render CinemaProject JSON to episodes/.',
       inputSchema: {
         type: 'object',
         required: ['concept'],
@@ -401,14 +409,76 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
               'sorkin_verbal_duel',
               'satoshi_kon_mindbender',
               'microdrama_retention_max',
+              'anime_edu_mythbuster',
+              'kurzgesagt_metaphor_fable',
+              'forensic_deep_decode',
+              'thai_street_wisdom_duel',
             ],
           },
           secondaryStyle: { type: 'string' },
+          targetPlatform: {
+            type: 'string',
+            enum: ['dual', 'tiktok_9x16', 'youtube_shorts', 'youtube_16x9'],
+            description: 'Target distribution platform for retention pacing (default dual).',
+          },
+          refreshTrendsIfStale: {
+            type: 'boolean',
+            description: 'Automatically run live web search refresh if cached Audience Pulse is older than 7 days.',
+          },
           targetSeconds: { type: 'number', description: 'Target runtime in seconds (default 65).' },
           filename: { type: 'string', description: 'Optional output filename inside episodes/.' },
         },
       },
       _meta: INLINE_META,
+    },
+    {
+      name: 'sakugaforge_audience_pulse',
+      description:
+        'Inspect or live-refresh the SakugaForge v11.0 Audience Intelligence & Trend Pulse (latest TikTok/YouTube Shorts viewer retention benchmarks, viral anime/edutainment formats, Thai audience signals, and channel performance memory).',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          refresh: {
+            type: 'boolean',
+            description: 'Set true to run live Google Search grounding and refresh series/_audience_pulse.json.',
+          },
+          focusNiche: { type: 'string', description: 'Optional niche focus for live trend refresh.' },
+        },
+      },
+    },
+    {
+      name: 'sakugaforge_log_audience_feedback',
+      description:
+        'Record real viewer performance metrics (views, completion %, shares, saves, comments, follows) for a published episode so SakugaForge learns what this channel audience responds to best.',
+      inputSchema: {
+        type: 'object',
+        required: ['slug', 'title'],
+        properties: {
+          slug: { type: 'string' },
+          title: { type: 'string' },
+          platform: { type: 'string', enum: ['tiktok_9x16', 'youtube_shorts', 'youtube_16x9', 'dual'] },
+          views: { type: 'number' },
+          completionRatePct: { type: 'number' },
+          shares: { type: 'number' },
+          saves: { type: 'number' },
+          comments: { type: 'number' },
+          followsGained: { type: 'number' },
+          hookType: { type: 'string' },
+          notesTh: { type: 'string' },
+        },
+      },
+    },
+    {
+      name: 'sakugaforge_audit_visual_staging',
+      description:
+        'Run a deterministic Full-Scene & Full-Body Visual Immersion Audit on any episode script in episodes/ (checks wide/full-body ratio, setting variety, talking-head streak ceiling, and painted scene readiness).',
+      inputSchema: {
+        type: 'object',
+        required: ['filename'],
+        properties: {
+          filename: { type: 'string', description: 'Script filename in episodes/' },
+        },
+      },
     },
     {
       name: 'sakugaforge_audit_script',
@@ -623,6 +693,8 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
         episodeNumber: args.episodeNumber ? Number(args.episodeNumber) : undefined,
         directorStyle: (args.directorStyle as DirectorStyleId) || settings.defaultDirectorStyle,
         secondaryStyle: (args.secondaryStyle as DirectorStyleId) || undefined,
+        targetPlatform: (args.targetPlatform as TargetPlatform) || 'dual',
+        refreshTrendsIfStale: Boolean(args.refreshTrendsIfStale),
         targetSeconds: args.targetSeconds ? Number(args.targetSeconds) : settings.defaultTargetSeconds,
         enableRewritePass: settings.autoRewritePass,
         minScriptScore: settings.minGreenlightScore,
@@ -656,6 +728,82 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
           scorecard: sc,
           title: project.title,
         },
+      };
+    }
+
+    if (name === 'sakugaforge_audience_pulse') {
+      if (args.refresh === true) {
+        const refreshed = await refreshAudiencePulse({
+          focusNiche: args.focusNiche ? String(args.focusNiche) : undefined,
+        });
+        const memory = loadAudienceMemory();
+        return {
+          content: [
+            {
+              type: 'text',
+              text: `อัปเดต Audience Intelligence Pulse สำเร็จ (${refreshed.pulse.sourceMethod} | แหล่งอ้างอิง ${refreshed.pulse.sources.length} | บันทึกที่ ${refreshed.savedPath})`,
+            },
+          ],
+          structuredContent: {
+            pulse: refreshed.pulse,
+            liveSearchUsed: refreshed.liveSearchUsed,
+            savedPath: refreshed.savedPath,
+            memoryCount: memory.entries.length,
+          },
+        };
+      }
+      const status = loadAudiencePulse();
+      const memory = loadAudienceMemory();
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({ ...status, channelMemoryCount: memory.entries.length, recentMemory: memory.entries.slice(0, 5) }, null, 2),
+          },
+        ],
+        structuredContent: { ...status, memory },
+      };
+    }
+
+    if (name === 'sakugaforge_log_audience_feedback') {
+      const res = recordAudienceFeedback({
+        slug: String(args.slug),
+        title: String(args.title),
+        platform: (args.platform as TargetPlatform) || 'tiktok_9x16',
+        views: args.views ? Number(args.views) : 0,
+        completionRatePct: args.completionRatePct !== undefined ? Number(args.completionRatePct) : undefined,
+        shares: args.shares ? Number(args.shares) : 0,
+        saves: args.saves ? Number(args.saves) : 0,
+        comments: args.comments ? Number(args.comments) : 0,
+        followsGained: args.followsGained ? Number(args.followsGained) : 0,
+        hookType: args.hookType ? String(args.hookType) : undefined,
+        notesTh: args.notesTh ? String(args.notesTh) : undefined,
+      });
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `บันทึกผลลัพธ์ผู้ชมของ "${res.entry.title}" ลงหน่วยความจำช่องแล้ว (รวม ${res.store.entries.length} ตอน)`,
+          },
+        ],
+        structuredContent: { ok: true, entry: res.entry, totalLogged: res.store.entries.length },
+      };
+    }
+
+    if (name === 'sakugaforge_audit_visual_staging') {
+      const safe = sanitizeScriptFilename(String(args.filename));
+      const absPath = path.join(EPISODES_DIR, safe);
+      if (!fs.existsSync(absPath)) throw new Error(`Script not found: episodes/${safe}`);
+      const project = CinemaProjectSchema.parse(JSON.parse(fs.readFileSync(absPath, 'utf-8')));
+      const audit = auditVisualImmersionAndStaging(project);
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `Visual Immersion Audit "${project.title}": ${audit.visualImmersionScore}/100 (${audit.passedCinematicBar ? 'PASS' : 'NEEDS MORE FULL-BODY/SCENES'}) | ${audit.uniqueSettings} ฉาก | เต็มตัว/กว้าง ${audit.fullBodyOrWideShots}/${audit.totalShots} ช็อต | ยืนพูด ${audit.talkingHeadRatioPct}%`,
+          },
+        ],
+        structuredContent: { filename: safe, title: project.title, audit },
       };
     }
 

@@ -12,7 +12,13 @@ import {
   type Layout16x9,
   type Layout9x16,
 } from '../shared/cinema-schema';
+import type { TargetPlatform } from '../shared/audience-intelligence-schema';
 import type { DirectorStyleId } from '../shared/writers-room-schema';
+import {
+  DEFAULT_SETTING_PLATE_PROMPTS,
+  auditVisualImmersionAndStaging,
+  inferShotScale,
+} from './audience-intelligence';
 import { buildDirectorCinematographyBlock } from './director-styles';
 import {
   getNextEpisodeNumber,
@@ -45,6 +51,8 @@ export interface MultiAgentDirectorOptions {
   enableRewritePass?: boolean;
   minScriptScore?: number;
   targetSeconds?: number;
+  targetPlatform?: TargetPlatform;
+  refreshTrendsIfStale?: boolean;
   fps?: number;
   voice?: string;
   llm?: Partial<LLMConfig>;
@@ -89,8 +97,19 @@ const SFX_STINGERS = new Set([
   'tick', 'alert', 'ding', 'fail', 'success',
 ]);
 const SCENE_MODES = new Set([
-  'establishing', 'dialogue_staging', 'two_shot', 'over_the_shoulder', 'reaction_closeup',
-  'eye_strip_cutin', 'action_walk', 'prop_insert', 'split_comedy', 'climax_sakuga',
+  'establishing', 'wide_full_body', 'full_body_duel', 'dialogue_staging', 'two_shot',
+  'over_the_shoulder', 'reaction_closeup', 'eye_strip_cutin', 'action_walk',
+  'prop_insert', 'split_comedy', 'climax_sakuga',
+]);
+const SHOT_SCALES = new Set([
+  'extreme_wide', 'wide_full_body', 'medium_full', 'medium_waist',
+  'closeup', 'extreme_closeup', 'insert_cutaway',
+]);
+const SETTINGS_V11 = new Set([
+  'office_night', 'meeting_room', 'cafe_rain', 'condo_bedroom', 'bangkok_street',
+  'corridor_door', 'thai_night_market', 'daylight_studio', 'skytrain_interior',
+  'convenience_store', 'school_rooftop', 'high_tech_lab', 'cyber_alley',
+  'war_room', 'rooftop_rain', 'server_vault', 'sunset_bridge', 'void_interrogation',
 ]);
 const EXPRESSIONS = new Set([
   'neutral', 'forced_smile', 'smug', 'deadpan', 'sweat_panic', 'shock_wide', 'angry_vein',
@@ -122,8 +141,8 @@ const EARSHOT_BGM_IDS = new Set(['bed/playful', 'bed/warm', 'pad/strings', 'dron
 const EARSHOT_AMBIENCE_IDS = new Set([
   'room_tone/quiet', 'rain/window', 'city/street', 'cafe/busy', 'night/crickets',
 ]);
-const TIME_OF_DAY = new Set(['morning', 'day', 'sunset', 'night', 'late_night']);
-const WEATHERS = new Set(['clear', 'rain_light', 'rain_heavy', 'neon_mist']);
+const TIME_OF_DAY = new Set(['day', 'sunset', 'night', 'late_night']);
+const WEATHERS = new Set(['clear', 'rain_light', 'rain_heavy', 'wind_leaves', 'dust_shafts', 'steam_cozy']);
 const PROP_INSERT_TYPES = new Set([
   'phone_chat',
   'incoming_call',
@@ -193,6 +212,9 @@ function sanitizeAgent2ShotsRaw(raw: unknown): unknown {
     if (!item || typeof item !== 'object') return item;
     const shot = { ...(item as Record<string, unknown>) };
 
+    if (shot.setting !== undefined) {
+      shot.setting = sanitizeEnum(shot.setting, SETTINGS_V11, 'office_night');
+    }
     if (shot.framing && typeof shot.framing === 'object') {
       const f = { ...(shot.framing as Record<string, unknown>) };
       f.layout9x16 = sanitizeEnum(f.layout9x16, LAYOUTS_9X16, 'full_vertical_scale');
@@ -239,6 +261,9 @@ function sanitizeAgent2ShotsRaw(raw: unknown): unknown {
     if (shot.dramaStage && typeof shot.dramaStage === 'object') {
       const ds = { ...(shot.dramaStage as Record<string, unknown>) };
       ds.sceneMode = sanitizeEnum(ds.sceneMode, SCENE_MODES, 'dialogue_staging');
+      if (ds.shotScale !== undefined) {
+        ds.shotScale = sanitizeEnum(ds.shotScale, SHOT_SCALES, 'medium_waist');
+      }
       ds.timeOfDay = sanitizeEnum(ds.timeOfDay, TIME_OF_DAY, 'day');
       ds.weather = sanitizeEnum(ds.weather, WEATHERS, 'clear');
       ds.transitionIn = sanitizeEnum(ds.transitionIn, TRANSITIONS_IN, 'hard_cut');
@@ -321,47 +346,41 @@ async function runWithZodRetry<T>(
   throw new Error(`${label} failed after ${maxAttempts} attempts: ${lastErr}`);
 }
 
-const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้กำกับอนิเมชั่น 2D, Blocking DP และ Sound Designer (Earshot Foley Spotter)" ระดับสตูดิโอ
-แปลงทุก beat จาก Agent 1 เป็นรายการ \`shots\` ที่ผ่าน \`CinemaShotSchema\` 100% โดย**ทุกช็อตต้องมีทั้ง \`dramaStage\` (การกำกับฉากและตัวละคร 2D) และ \`soundDesign\` (สเปกเสียงสำหรับ Leonxlnx/earshot)**!
+const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้กำกับอนิเมชั่น 2D, Full-Scene Blocking DP และ Sound Designer (Earshot Foley Spotter)" ระดับสตูดิโอ (SakugaForge v11.0)
+แปลงทุก beat จาก Agent 1 เป็นรายการ \`shots\` ที่ผ่าน \`CinemaShotSchema\` 100% โดย**ทุกช็อตต้องมีทั้ง \`dramaStage\` (การกำกับฉากจริงและตัวละคร 2D เต็มตัว) และ \`soundDesign\` (สเปกเสียงสำหรับ Leonxlnx/earshot)**!
 
-กฎเหล็กการกำกับ \`dramaStage\` (ทำให้เป็นอนิเมชั่น 2D แท้ ไม่ใช่ตัวละครยืนแข็ง):
-1. \`animateOnTwos: true\` เพื่อให้จังหวะการแสดงตัวละครคมแบบอนิเมะ 12fps บนกล้อง 24fps
-2. \`actorsOnStage\`: จัดวางตัวละครที่อยู่ในฉากจริง (1–2 คน) ด้วย:
+กฎเหล็ก SakugaForge v11.0 (ANTI-TALKING-HEAD & FULL-SCENE CINEMA):
+1. **ต้องเห็นฉากจริงและตัวละครเต็มตัว (Full-Body & World Immersion)**:
+   - ทุกช็อตต้องระบุ \`dramaStage.shotScale\` ("extreme_wide" | "wide_full_body" | "medium_full" | "medium_waist" | "closeup" | "extreme_closeup" | "insert_cutaway")
+   - อย่างน้อย **30% ของช็อตทั้งหมด** ต้องเป็นช็อตเห็นเต็มตัวหรือฉากกว้าง (\`sceneMode: "establishing" | "wide_full_body" | "full_body_duel" | "action_walk"\`) ที่เห็นพื้น เท้า ระยะห่างตัวละคร และสถาปัตยกรรมฉากชัดเต็มเฟรม!
+   - ทุกสถานที่ที่ปรากฏในตอน ต้องใส่ \`dramaStage.backgroundPlatePrompt\` (ภาษาอังกฤษบรรยายฉากอนิเมะเปล่าแบบ Makoto Shinkai / Kyoto Animation ที่เห็นพื้นและมิติห้องชัดเจน ห้ามมีคนในฉาก!) เพื่อให้ระบบสร้างฉากวาดจริง 16:9 + 9:16 อัตโนมัติ!
+   - **ห้ามมีช็อตตัวละครครึ่งตัวยืนพูดติดกันเกิน 2 ช็อตเด็ดขาด!** สลับตามสูตร Scale-In Funnel (กว้างเต็มตัว -> ระยะกลาง -> เจาะอารมณ์ใกล้ / คัตอิน / B-Roll -> กลับฉากกว้างหายใจ)!
+   - เมื่อ beat ระบุ \`useActionPlates: true\` หรือการกระทำต้องเห็นทั้งตัว/มือจับพร็อพที่ริกทำไม่ได้ ให้ตั้ง \`dramaStage.useActionPlates: true\` และใส่ \`visualBeats\` ระดับ shot เริ่ม \`atRatio: 0\` (ใช้ \`kind: "illustrated"\`, \`holdFullFrame: true\`, และ \`imagePrompt\` ภาษาอังกฤษระบุตัวละคร เสื้อผ้า ท่าทางเต็มตัว พื้นใต้เท้า และฉากหลังชัดเจน) พร้อมใส่ \`actorsOnStage\` สำรองไว้ด้วย!
+   - รองรับ 18 ฉากจริงใน \`setting\`: "office_night" | "meeting_room" | "cafe_rain" | "condo_bedroom" | "bangkok_street" | "corridor_door" | "thai_night_market" | "daylight_studio" | "skytrain_interior" | "convenience_store" | "school_rooftop" | "high_tech_lab" | "cyber_alley" | "war_room" | "rooftop_rain" | "server_vault" | "sunset_bridge" | "void_interrogation"
+2. ใส่ \`storyBeat\` ในระดับ shot โดยเขียน \`action\` เป็นสิ่งที่เห็นจริงบนจอ, \`cutOn\` เป็นมือ เสียง หรือการตัดสินใจที่พาไปช็อตหน้า, \`carryForward\` เป็นสภาพสิ่งของ ตำแหน่ง และสิ่งที่ตัวละครรู้เมื่อจบช็อต ใช้ภาพ \`actingCels\` เฉพาะเมื่อมีไฟล์ต้นฉบับครบ
+3. \`animateOnTwos: true\` เพื่อให้จังหวะการแสดงตัวละครคมแบบอนิเมะ 12fps บนกล้อง 24fps
+4. \`actorsOnStage\`: จัดวางตัวละครที่อยู่ในฉากจริง (1 ถึง 2 คน) ด้วย:
    - \`angle\`: "three_quarter_right" | "three_quarter_left" | "front" | "side_left" | "side_right" | "back_silhouette" (ใช้ \`back_silhouette\` + \`depthZ: "foreground"\` สำหรับช็อต Over-the-Shoulder!)
-   - \`xStart\` และ \`xEnd\`: ใช้ค่าต่างกันเมื่อตัวละครเดินเข้าเฟรม (\`action: "walk_in"\` เช่น \`xStart: 0.92, xEnd: 0.64\`)
+   - \`xStart\` และ \`xEnd\`: ใช้ค่าต่างกันเมื่อตัวละครเดินเข้าเฟรมหรือเดินขวางในฉากเต็มตัว (\`action: "walk_in" | "walk_across"\` เช่น \`xStart: 0.90, xEnd: 0.62\`)
    - \`action\`: "idle" | "walk_in" | "walk_across" | "sit_typing" | "sip_coffee" | "check_phone" | "slam_desk" | "lean_in" | "step_back" | "turn_shock" | "sigh_slump" | "point_accuse" | "clasp_hands"
    - \`expression\` (และ \`expressionAfter\` เพื่อเปลี่ยนสีหน้ากลางช็อต!): "neutral" | "forced_smile" | "smug" | "deadpan" | "sweat_panic" | "shock_wide" | "angry_vein" | "exhausted" | "scheming_glasses" | "heartbreak"
    - \`heldProp\`: "none" | "smartphone" | "coffee_cup" | "laptop" | "document" | "umbrella" | "cash_envelope" | "car_keys"
-   - \`animeFx\`: "none" | "sweat_drop" | "anger_vein" | "gloom_lines" | "sparkle_smug" | "shock_bolts" | "glasses_glint" | "soul_leaving" (ใช้เท่าที่เข้ากับอารมณ์จริง: ห้ามใส่ \`sparkle_smug\` กับตัวละครหน้าตาย/เหนื่อย/ตึงเครียด — ใช้ "none" เป็นค่าตั้งต้นและใส่ FX เฉพาะจังหวะพีคหรือตบมุก!)
-3. เมื่อ \`sceneMode === "prop_insert"\` หรือ \`"eye_strip_cutin"\` ให้ใส่ \`propInsert\` ที่ครบรายละเอียด:
+   - \`animeFx\`: "none" | "sweat_drop" | "anger_vein" | "gloom_lines" | "sparkle_smug" | "shock_bolts" | "glasses_glint" | "soul_leaving"
+5. เมื่อ \`sceneMode === "prop_insert"\` หรือ \`"eye_strip_cutin"\` ให้ใส่ \`propInsert\` ที่ครบรายละเอียด:
    - โหมดดราม่า: \`"phone_chat" | "incoming_call" | "wall_clock" | "laptop_slide" | "bank_balance" | "door_creak" | "eye_flash"\`
-   - โหมดเล่าเรื่องให้ความรู้แนวใหม่ (Knowledge Storytelling — ใช้ได้ทั้งใน \`prop_insert\` และ \`subBeats prop_flash\`!):
-     * \`"myth_vs_fact"\`: การ์ดปะทะความเชื่อผิด vs ความจริง! ใส่ \`title\`, \`mythText\` (ความเชื่อที่คนส่วนใหญ่เข้าใจผิด), \`factText\` (ความจริงที่พลิกมุมมอง), \`sourceNote\` (ไม่บังคับ)
-     * \`"stat_explosion"\`: การ์ดกระแทกตัวเลขช็อก! ใส่ \`title\`, \`statValue\` (เช่น "92%", "3,000x", "0.18"), \`statUnit\` (เช่น "วินาที", "เท่า"), \`headline\` (ความหมายชวนอึ้ง), \`statComparison\` (เทียบกับของใกล้ตัว)
-     * \`"metaphor_diagram"\`: การ์ดผังกลไก 3–4 ขั้นแบบอนิเมะ! ใส่ \`title\`, \`headline\`, \`steps: [{ label: "1. สิ่งเร้า", detail: "แจ้งเตือนเด้ง", icon: "📱", atRatio: 0.08 }, ...]\`
-     * \`"timeline_zoom"\`: การ์ดไทม์ไลน์ข้ามเวลา/ลำดับเหตุการณ์! ใส่ \`title\`, \`steps: [{ label: "1997", detail: "จุดเริ่มต้น...", value: "Phase 1", atRatio: 0.1 }, ...]\`
-     * \`"aha_takeaway"\`: การ์ดสูตรจำทองคำปิดจบให้คนดู Save! ใส่ \`title\`, \`headline\` (สูตรจำ 1 ประโยค), \`badge: "SAVE THIS"\`, \`steps: [{ label: "กฎข้อ 1", detail: "..." }, ...]\`
-     * \`"news_evidence"\`: การ์ดภาพจริงจากข่าว! ใส่ \`imagePath\` (ภาพข่าว/สกรีนช็อตจริงใต้ public/), \`secondaryImagePath\` (ภาพข่าวเสริม เช่น สกรีนช็อตโพสต์ต้นทาง), \`newsSource\`, \`newsDate\`, \`quoteText\`, \`kenBurns\`, \`showSpeakerPip: true\`
-     * \`"illustrated_broll"\`: ภาพประกอบเฉพาะเนื้อหาแบบอนิเมะ (Editorial B-Roll เต็มเฟรม)! ใส่ \`imagePath\` (ภาพวาดอธิบายแนวคิดใต้ public/), \`badge\`, \`title\`, \`headline\`, \`calloutTags: ["ประเด็น 1", "ประเด็น 2"]\`, \`kenBurns\`, \`showSpeakerPip: true\`
-   - **กฎความหลากหลาย v10.0 (Anti-Repetition)**: ห้ามซ้ำโครงสร้างเดิมทุกตอน! ทุกคลิปข่าว/ความรู้ควรผสานภาพจริงจากข่าว (\`news_evidence\`) + ภาพประกอบเนื้อหา (\`illustrated_broll\`) + กราฟิกความรู้ + ตัวละครใหม่ที่ขยับสด สลับมุมกล้อง โทนสี และจังหวะเปิดเรื่องให้สดใหม่เสมอ!
+   - โหมดความรู้/B-Roll: \`"myth_vs_fact" | "stat_explosion" | "metaphor_diagram" | "timeline_zoom" | "aha_takeaway" | "news_evidence" | "illustrated_broll"\`
+   - **สำคัญสำหรับ \`illustrated_broll\`**: ใส่ \`imagePrompt\` ภาษาอังกฤษบรรยายภาพวาดอนิเมะอธิบายแนวคิด/อุปมาเต็มเฟรมไว้ด้วยเสมอ เพื่อให้ระบบสร้างภาพ B-Roll ให้อัตโนมัติแม้ยังไม่มีไฟล์ \`imagePath\`!
    - สำหรับ \`phone_chat\` ให้ใส่ \`sender\`, \`messages: [{ from: "other"|"me", text: "...", time: "22:00", atRatio: 0.15 }]\` เป็นภาษาไทย!
-4. ใส่ \`sakugaFx\` ("speed_lines" | "impact_flash_bw" | "dramatic_letterbox_squeeze" | "comic_freeze_tint" | "heartbeat_vignette" | "none") และ \`impactText\` (เช่น "ติ๊ง!!", "ห๊ะ?!", "ตึง!!") ในช็อตพีค/ตบมุก
-4.5 **จังหวะตัดต่อไวแบบอนิเมะ/TikTok (\`dramaStage.subBeats[]\`)**: สำหรับช็อตบทพูดที่ยาวกว่า 3 วินาที ให้แทรก \`subBeats\` 1–2 คัตกลางประโยค (โดยเสียงพูดยังไหลต่อเนื่อง!) เช่น:
-   - \`cutType: "reaction_cutaway"\` ตัดไปรับหน้าคนฟัง (\`targetActorId\`) กลางประโยคที่ \`atRatio: 0.52\` พร้อม \`overrideExpression\`, \`overrideAnimeFx\` (\`"soul_leaving"\` / \`"sweat_drop"\`) และ \`impactText\`!
-   - \`cutType: "camera_punch"\` ซูมกระแทก \`zoomMultiplier: 1.28\` + \`sakugaFx: "speed_lines"\` ตรงคำตบมุก!
-   - \`cutType: "prop_flash"\` แฟลชคัตอินพร็อพกลางประโยค!
-5. **กฎ Earshot Sound Design (\`soundDesign\`) ทุกช็อต**:
-   - \`ambiencePrompt\` + \`ambienceSoundId\`: เสียงบรรยากาศสำหรับ \`earshot\` เช่น \`"rain/window"\`, \`"room_tone/quiet"\`, \`"city/street"\`, \`"cafe/busy"\`, \`"night/crickets"\`
-   - \`bgmSoundId\`: เพลงประกอบเครื่องดนตรีจริงจาก Earshot เปลี่ยนตามอารมณ์ฉากได้ เช่น \`"bed/playful"\` (ตลกเสียดสี), \`"bed/warm"\` (อบอุ่น/คลี่คลาย), \`"pad/strings"\` (ดราม่า), \`"drone/dark"\` (ลุ้นระทึกก่อนหักมุม)
+6. **จังหวะตัดต่อไวแบบอนิเมะ/TikTok (\`dramaStage.subBeats[]\`)**: สำหรับช็อตบทพูดที่ยาวกว่า 3 วินาที ให้แทรก \`subBeats\` 1 ถึง 2 คัตกลางประโยค (\`reaction_cutaway\`, \`camera_punch\`, \`prop_flash\`, \`split_clash\`) เพื่อคงจังหวะเปลี่ยนภาพทุก 2.5 ถึง 4 วินาที!
+7. **กฎ Earshot Sound Design (\`soundDesign\`) ทุกช็อต**:
+   - \`ambiencePrompt\` + \`ambienceSoundId\`: \`"rain/window"\`, \`"room_tone/quiet"\`, \`"city/street"\`, \`"cafe/busy"\`, \`"night/crickets"\`
+   - \`bgmSoundId\`: \`"bed/playful"\`, \`"bed/warm"\`, \`"pad/strings"\`, \`"drone/dark"\`
    - \`acousticSpace\`: "office_room" | "cafe_warm" | "street_outdoor" | "tunnel_echo" | "phone_speaker" | "inner_monologue" | "studio_clean"
-   - \`foleyEvents\`: 1–3 เสียง Foley ซิงก์จังหวะภาพ (คำอธิบายภาษาอังกฤษสั้นชัด + \`soundId\` ถ้าตรง เช่น \`"clock/mechanical"\`, \`"keyboard/mechanical"\`, \`"notify/pair"\`, \`"step/floorboard"\`, \`"step/concrete"\`, \`"gem/sparkle"\`, \`"impact/slam"\`, \`"success/triad"\`, \`"whoosh/fast"\`) พร้อม \`atRatio\` (0..0.95) และ \`fallbackSfx\`
-   - ถ้าต้องการฉากวาดอนิเมะ (Hybrid Set) ให้ใส่ \`dramaStage.backgroundPlatePrompt\` เป็นคำอธิบายฉากเปล่า (ห้ามมีคนในฉาก) เพื่อวางตัวละคร 2D ที่ขยับจริงลงไปด้านหน้า!
-6. **จังหวะตัดต่อเสียงฮอลลีวูด**:
-   - สลับ \`cameraMove\` ไม่ให้ซ้ำติดกัน
-   - ใช้ \`j_cut\` (0.25–0.35s) / \`l_cut\` (0.3s) ในช็อตโต้ตอบ และใส่ \`hardSilenceDropSec: 0.8\` 1 ครั้งก่อนประโยคหักมุมหรือตบมุกองก์ 3!
-   - ช็อตไร้บทพูดให้ใส่ \`silentDurationSec\` (2.0–3.2 วินาที)
-7. **กฎเหล็กห้ามละทิ้งบทพูด (\`audio.dialogueTh\`)**:
-   - สำหรับทุก beat ที่มี \`dialogueTh\` ต้องคัดลอกข้อความภาษาไทยลงใน \`shot.audio.dialogueTh\` และคัดลอกอารมณ์เสียงลง \`shot.audio.voiceEmotionTag\` ให้ครบ 100% ห้ามลบหรือทำหายเด็ดขาด!
+   - \`foleyEvents\`: 1 ถึง 3 เสียง Foley ซิงก์จังหวะภาพพร้อม \`atRatio\` และ \`fallbackSfx\`
+8. **จังหวะตัดต่อเสียงฮอลลีวูด & กฎรักษาบทพูด 100%**:
+   - สลับ \`cameraMove\` ไม่ให้ซ้ำติดกัน, ใช้ \`j_cut\` (0.25 ถึง 0.35s) / \`l_cut\` (0.3s) และ \`hardSilenceDropSec: 0.8\` 1 ครั้งก่อนหมัดฮุกองก์ 3
+   - ช็อตไร้บทพูดให้ใส่ \`silentDurationSec\` (2.0 ถึง 3.2 วินาที)
+   - สำหรับทุก beat ที่มี \`dialogueTh\` ต้องคัดลอกข้อความภาษาไทยลงใน \`shot.audio.dialogueTh\` ครบ 100% ห้ามทำหายเด็ดขาด!
 
 โครงสร้างตัวอย่างของแต่ละช็อตใน \`{ "shots": [ ... ] }\`:
 {
@@ -517,7 +536,7 @@ export function auditAndRefineCinemaContinuity(
       fixes.push(`Shot ${shot.shotId}: boosted Motion Blur samples to 10 on whip_pan`);
     }
 
-    // 3.5 Validate v4 DramaStage actor references & auto-fill missing staging on v4 projects
+    // 3.5 Validate v4/v11 DramaStage actor references, auto-hydrate missing staging, shotScale & painted set prompts
     if (shot.dramaStage) {
       for (const staged of shot.dramaStage.actorsOnStage) {
         if (!actorIds.has(staged.actorId)) {
@@ -527,12 +546,35 @@ export function auditAndRefineCinemaContinuity(
           staged.actorId = shot.performance.actorId;
         }
       }
+      if (!shot.dramaStage.shotScale) {
+        shot.dramaStage.shotScale = inferShotScale(shot);
+      }
+      if (
+        !shot.dramaStage.backgroundPlate16x9 &&
+        !shot.dramaStage.backgroundPlate9x16 &&
+        !shot.dramaStage.backgroundPlatePrompt &&
+        !shot.dramaStage.useActionPlates &&
+        shot.dramaStage.sceneMode !== 'prop_insert'
+      ) {
+        const defaultPrompt = DEFAULT_SETTING_PLATE_PROMPTS[shot.setting];
+        if (defaultPrompt) {
+          shot.dramaStage.backgroundPlatePrompt = defaultPrompt;
+          fixes.push(`Shot ${shot.shotId}: auto-filled painted environment prompt for "${shot.setting}"`);
+        }
+      }
     } else if (cloned.engine === '2d-drama-v4' && (!shot.visualBeats || shot.visualBeats.length === 0)) {
+      const isOpeningWide = i === 0;
       shot.dramaStage = {
-        sceneMode: shot.performance.secondaryActorId ? 'two_shot' : 'dialogue_staging',
+        sceneMode: isOpeningWide
+          ? 'wide_full_body'
+          : shot.performance.secondaryActorId
+            ? 'two_shot'
+            : 'dialogue_staging',
+        shotScale: isOpeningWide ? 'wide_full_body' : 'medium_waist',
         animateOnTwos: true,
         timeOfDay: 'night',
         weather: shot.setting === 'cafe_rain' || shot.setting === 'office_night' ? 'rain_light' : 'clear',
+        backgroundPlatePrompt: DEFAULT_SETTING_PLATE_PROMPTS[shot.setting],
         transitionIn: 'hard_cut',
         sakugaFx: shot.emotionalTension >= 8.5 ? 'speed_lines' : 'none',
         impactAtRatio: 0.15,
@@ -541,10 +583,11 @@ export function auditAndRefineCinemaContinuity(
             actorId: shot.performance.actorId,
             roleInShot: 'speaker',
             angle: 'three_quarter_right',
-            xStart: shot.performance.secondaryActorId ? 0.36 : 0.5,
+            xStart: isOpeningWide ? 0.28 : shot.performance.secondaryActorId ? 0.36 : 0.5,
+            xEnd: isOpeningWide ? 0.48 : undefined,
             yOffset: 0,
             depthZ: 'midground',
-            action: 'idle',
+            action: isOpeningWide ? 'walk_in' : 'idle',
             expression: shot.emotionalTension >= 8 ? 'shock_wide' : 'neutral',
             expressionShiftRatio: 0.55,
             heldProp: 'none',
@@ -553,7 +596,53 @@ export function auditAndRefineCinemaContinuity(
           },
         ],
       };
-      fixes.push(`Shot ${shot.shotId}: auto-hydrated v4 Living DramaStage`);
+      fixes.push(`Shot ${shot.shotId}: auto-hydrated v11 Living DramaStage with painted scene prompt`);
+    }
+  }
+
+  // 3.8 v11.0 Deterministic Anti-Talking-Head Guardrail (auto-breaks 3+ consecutive static talking-head shots!)
+  const visualUpgrades: string[] = [];
+  const staticTalkModes = new Set(['dialogue_staging', 'two_shot', 'over_the_shoulder', 'reaction_closeup', 'split_comedy']);
+  const wideFullModes = new Set(['establishing', 'wide_full_body', 'full_body_duel', 'action_walk']);
+  let talkStreak = 0;
+
+  for (let i = 0; i < cloned.shots.length; i++) {
+    const shot = cloned.shots[i];
+    const ds = shot.dramaStage;
+    const isCustomVisual = Boolean(
+      ds?.useActionPlates ||
+      (ds?.actingCels && ds.actingCels.length > 0) ||
+      ds?.propInsert ||
+      (!ds && shot.visualBeats && shot.visualBeats.length > 0)
+    );
+    const isWideFull = Boolean(
+      ds &&
+      (wideFullModes.has(ds.sceneMode) ||
+        ds.shotScale === 'extreme_wide' ||
+        ds.shotScale === 'wide_full_body' ||
+        ds.shotScale === 'medium_full')
+    );
+
+    if (!isCustomVisual && !isWideFull && ds && staticTalkModes.has(ds.sceneMode) && shot.audio.dialogueTh?.trim()) {
+      talkStreak++;
+      if (talkStreak >= 3) {
+        const hasTwo = ds.actorsOnStage.length >= 2;
+        ds.sceneMode = hasTwo ? 'full_body_duel' : 'wide_full_body';
+        ds.shotScale = 'wide_full_body';
+        if (ds.actorsOnStage.length > 0 && ds.actorsOnStage[0].action === 'idle') {
+          ds.actorsOnStage[0].action = hasTwo ? 'lean_in' : 'walk_in';
+          if (!hasTwo && ds.actorsOnStage[0].xEnd === undefined) {
+            ds.actorsOnStage[0].xStart = Math.max(0.24, ds.actorsOnStage[0].xStart - 0.14);
+            ds.actorsOnStage[0].xEnd = 0.5;
+          }
+        }
+        const note = `Shot ${shot.shotId}: broke 3x talking-head streak -> upgraded to ${ds.sceneMode} (full-body scene framing)`;
+        fixes.push(note);
+        visualUpgrades.push(note);
+        talkStreak = 0;
+      }
+    } else {
+      talkStreak = 0;
     }
   }
 
@@ -604,6 +693,9 @@ export function auditAndRefineCinemaContinuity(
     }
   }
 
+  const visualAudit = auditVisualImmersionAndStaging(cloned, visualUpgrades);
+  cloned.visualImmersionAudit = visualAudit;
+
   const tensionCurve = cloned.shots.map((s) => Number(s.emotionalTension.toFixed(1)));
   const report: ContinuityReport = {
     passed: true,
@@ -611,8 +703,8 @@ export function auditAndRefineCinemaContinuity(
     tensionCurve,
     reviewerNotes:
       fixes.length === 0
-        ? 'ผ่านมาตรฐานความต่อเนื่อง 100% — มุมกล้องไม่ซ้ำ กราฟความตึงเครียดไต่ระดับสู่จุดพีคในองก์ 3'
-        : `ตรวจสอบและปรับจูนอัตโนมัติ ${fixes.length} จุด เพื่อให้มุมกล้องลื่นไหลและประหยัดเวลาเรนเดอร์ Motion Blur`,
+        ? `ผ่านมาตรฐานความต่อเนื่อง 100% | Visual Immersion ${visualAudit.visualImmersionScore}/100 (${visualAudit.fullBodyOrWideShots}/${visualAudit.totalShots} ช็อตเต็มตัว/ฉากกว้าง)`
+        : `ตรวจสอบและปรับจูนอัตโนมัติ ${fixes.length} จุด | Visual Immersion ${visualAudit.visualImmersionScore}/100 (${visualAudit.fullBodyOrWideShots}/${visualAudit.totalShots} ช็อตเต็มตัว/ฉากกว้าง)`,
   };
   cloned.continuityReport = report;
   return { project: cloned, report };
@@ -645,6 +737,8 @@ export async function generateCinemaProjectWithAgents(
     seriesId: options.seriesId,
     episodeNumber: resolvedEpisodeNum,
     targetSeconds,
+    targetPlatform: options.targetPlatform,
+    refreshTrendsIfStale: options.refreshTrendsIfStale,
     directorStyle: effectiveDirectorStyle,
     secondaryStyle: options.secondaryStyle,
     enableRewritePass: options.enableRewritePass ?? true,
@@ -778,6 +872,7 @@ export async function generateCinemaProjectWithAgents(
     directorStyle: effectiveDirectorStyle,
     storyArchitecture: screenplay.storyArchitecture,
     viralFandomKit: screenplay.viralFandomKit,
+    audienceStrategy: screenplay.audienceStrategy,
     scriptScorecard: scorecard,
   });
 
@@ -863,6 +958,12 @@ export async function punchUpCinemaProjectEndToEnd(
         role: 'user',
         content:
           `${directingBlock}\n\n` +
+          `ภาพและพร็อพเดิมตาม shotId ใช้ซ้ำได้เมื่อสถานที่ ท่าทาง และเจ้าของพร็อพตรงกับบทใหม่ ห้ามสร้างชื่อไฟล์ภาพขึ้นเอง:\n` +
+          JSON.stringify(existingProject.shots.filter(s => s.storyBeat || s.dramaStage?.actingCels).map(s => ({
+            shotId: s.shotId, setting: s.setting, storyBeat: s.storyBeat, actingCels: s.dramaStage?.actingCels,
+            backgroundPlate16x9: s.dramaStage?.backgroundPlate16x9,
+            backgroundPlate9x16: s.dramaStage?.backgroundPlate9x16, visualBeats: s.visualBeats,
+          }))) + '\n\n' +
           `นี่คือบทฉบับผ่าตัดเกลาใหม่ (${afterScorecard.overallScore}/100):\n` +
           `${JSON.stringify({ ...screenplay, actors: mergedActors }, null, 2)}\n\n` +
           `จงแปลงทุก beat เป็นรายการ shots ที่มีจำนวนเท่ากับ beats (${screenplay.beats.length} ช็อต) โดยรักษา audio.dialogueTh จากทุก beat ครบ 100%!`,
@@ -925,6 +1026,7 @@ export async function punchUpCinemaProjectEndToEnd(
     directorStyle: effectiveDirectorStyle,
     storyArchitecture: screenplay.storyArchitecture,
     viralFandomKit: screenplay.viralFandomKit,
+    audienceStrategy: screenplay.audienceStrategy || existingProject.audienceStrategy,
     scriptScorecard: afterScorecard,
   });
 

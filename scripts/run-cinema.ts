@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { LLMProviderName } from '../connectors/llm';
 import type { TTSProviderName } from '../connectors/tts';
 import { runCinemaPipeline } from '../pipeline/cinema-index';
+import type { TargetPlatform } from '../shared/audience-intelligence-schema';
 import type { VideoFormat } from '../shared/schema';
 import type { DirectorStyleId } from '../shared/writers-room-schema';
 
@@ -39,6 +40,8 @@ async function main() {
   const model = args.model;
   const directorStyle = args.style as DirectorStyleId | undefined;
   const secondaryStyle = args['secondary-style'] as DirectorStyleId | undefined;
+  const targetPlatform = args.platform as TargetPlatform | undefined;
+  const refreshTrendsIfStale = args['refresh-trends'] === 'true';
   const concurrency = args.concurrency ? Number(args.concurrency) : 2;
 
   // --formats=both | 9:16 | 16:9 | 9:16,16:9
@@ -91,6 +94,8 @@ Options:
     episodeNumber,
     directorStyle,
     secondaryStyle,
+    targetPlatform,
+    refreshTrendsIfStale,
     slug,
     targetSeconds,
     fps,

@@ -603,6 +603,18 @@ const IllustratedPlateViewport: React.FC<{
 
   const activeSrc = resolvePlateSrc(activeBeat, isVertical);
   const prevSrc = prevBeat ? resolvePlateSrc(prevBeat, isVertical) : null;
+  const fullFrameStyle: React.CSSProperties = {
+    position: 'absolute',
+    top: isVertical ? 0 : 72,
+    width: '100%',
+    height: isVertical ? '100%' : 'calc(100% - 144px)',
+    objectFit: 'contain',
+  };
+  // Subtle living cinema drift even when holdFullFrame protects feet/hands from being cropped
+  const fullFrameMotion =
+    activeBeat.holdFullFrame && activeBeat.cameraMove !== 'static_hold'
+      ? `scale(${interpolate(beatProgress, [0, 1], [1.0, 1.032]).toFixed(4)}) translate3d(0, ${interpolate(beatProgress, [0, 1], [0, -6]).toFixed(1)}px, 0)`
+      : undefined;
 
   const [fx, fy] = activeBeat.focalPoint || [0.5, 0.45];
   const cam = computeCameraTransform(
@@ -647,6 +659,7 @@ const IllustratedPlateViewport: React.FC<{
               objectFit: 'cover',
               objectPosition: `${((prevBeat.focalPoint?.[0] ?? 0.5) * 100).toFixed(1)}% ${((prevBeat.focalPoint?.[1] ?? 0.45) * 100).toFixed(1)}%`,
               transform: 'scale(1.12)',
+              ...(prevBeat.holdFullFrame ? fullFrameStyle : {}),
             }}
           />
         </AbsoluteFill>
@@ -657,7 +670,7 @@ const IllustratedPlateViewport: React.FC<{
         <AbsoluteFill
           style={{
             opacity: dissolveOpacity,
-            transform: cam.transform,
+            transform: activeBeat.holdFullFrame ? fullFrameMotion : cam.transform,
             transformOrigin: `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`,
           }}
         >
@@ -668,6 +681,7 @@ const IllustratedPlateViewport: React.FC<{
               height: '100%',
               objectFit: 'cover',
               objectPosition: `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`,
+              ...(activeBeat.holdFullFrame ? fullFrameStyle : {}),
             }}
           />
         </AbsoluteFill>

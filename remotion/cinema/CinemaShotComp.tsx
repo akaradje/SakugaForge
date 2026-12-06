@@ -21,6 +21,7 @@ import { CinemaCameraRig } from './CinemaCameraRig';
 import { CinemaCaptions } from './CinemaCaptions';
 import { CinemaIllustratedStage } from './CinemaIllustratedStage';
 import { COLOR_GRADE_PALETTES, CinemaLighting } from './CinemaLighting';
+import { slateFadeFrames } from './slateTiming';
 
 export interface CinemaShotCompProps {
   project: CinemaProject;
@@ -56,7 +57,7 @@ const ShotFrame: React.FC<{
     : project.actors.find((a) => a.id !== primaryActor.id);
 
   // Crisp 4-frame cinema exposure fade-in on Act starts
-  const hudOpacity = interpolate(frame, [4, 14, Math.max(18, durationInFrames - 10), durationInFrames], [0, 0.92, 0.92, 0], {
+  const hudOpacity = interpolate(frame, slateFadeFrames(durationInFrames, 10), [0, 0.92, 0.92, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.out(Easing.quad),
@@ -66,7 +67,11 @@ const ShotFrame: React.FC<{
   const prePauseFrames = Math.max(0, Math.round(voiceOffsetSec * fps));
   const startFromFrames = voiceOffsetSec < 0 ? Math.round(Math.abs(voiceOffsetSec) * fps) : 0;
 
-  const hasDramaStage = Boolean(shot.dramaStage);
+  const beats = shot.visualBeats ?? [];
+  const hasActionSequence = shot.dramaStage?.useActionPlates && beats.length > 0 &&
+    beats.every(b => b.kind === 'illustrated' && (b.still16x9 || b.still9x16));
+  const hasDramaStage = Boolean(shot.dramaStage) && !hasActionSequence;
+  const locationNote = hasActionSequence ? shot.dramaStage?.locationSlate || shot.hudNote : shot.hudNote;
   const hasIllustratedPlates = Boolean(
     !hasDramaStage &&
       shot.visualBeats &&
@@ -102,7 +107,7 @@ const ShotFrame: React.FC<{
       />
 
       {/* Minimal Diegetic Cinema Slate / Location Note (Suppressed when v4 locationSlate owns top-left!) */}
-      {shot.hudNote && !shot.titleCard && !shot.dramaStage?.locationSlate && (
+      {locationNote && !shot.titleCard && !(hasDramaStage && shot.dramaStage?.locationSlate) && (
         <div
           style={{
             position: 'absolute',
@@ -129,7 +134,7 @@ const ShotFrame: React.FC<{
             }}
           />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-            <span
+            {!hasActionSequence && <span
               style={{
                 fontFamily: FONT_HEADING,
                 fontSize: isVertical ? 15 : 14,
@@ -139,7 +144,7 @@ const ShotFrame: React.FC<{
               }}
             >
               {ACT_ROMAN[shot.actNumber]} • {shot.shotId.toUpperCase()}
-            </span>
+            </span>}
             <span
               style={{
                 fontFamily: FONT_HEADING,
@@ -150,7 +155,7 @@ const ShotFrame: React.FC<{
                 textShadow: '0 2px 10px rgba(0,0,0,0.95)',
               }}
             >
-              {shot.hudNote}
+              {locationNote}
             </span>
           </div>
         </div>

@@ -7,6 +7,7 @@ import {
 } from '../connectors/image-gen';
 import type { CinemaProject, CinemaVisualBeat } from '../shared/cinema-schema';
 import type { VideoFormat } from '../shared/schema';
+import { DEFAULT_SETTING_PLATE_PROMPTS } from './audience-intelligence';
 
 export interface HydrateVisualsOptions {
   slug: string;
@@ -29,7 +30,8 @@ function resolvePublicFile(relPath: string | undefined): string | null {
   if (!relPath || !relPath.trim()) return null;
   const cleaned = relPath.replace(/^\/+/, '');
   const abs = path.resolve(process.cwd(), 'public', cleaned);
-  return fs.existsSync(abs) && fs.statSync(abs).size > 4096 ? abs : null;
+  const stat = fs.statSync(abs, { throwIfNoEntry: false });
+  return stat?.isFile() && stat.size > 0 ? abs : null;
 }
 
 function defaultPlateRelPath(slug: string, beatId: string, format: VideoFormat): string {
@@ -90,7 +92,7 @@ export async function hydrateCinemaVisuals(
 
     if (!prompt?.trim() || !allowGen || apiQuotaBlocked) {
       missingPlates++;
-      return currentRel;
+      return undefined;
     }
 
     const outAbs = path.resolve(process.cwd(), 'public', candidateRel);
@@ -129,28 +131,97 @@ export async function hydrateCinemaVisuals(
   };
 
   const hydratedSettingPlate = new Map<string, string>();
+  const hydratedBrollPlate = new Map<string, string>();
 
   for (const shot of cloned.shots) {
-    // Engine v4/v5: Hydrate EMPTY painted anime set plates for DramaLivingStage (deduplicated per setting!)
-    if (shot.dramaStage && (shot.dramaStage.backgroundPlate16x9 || shot.dramaStage.backgroundPlatePrompt)) {
+    const missingCel = shot.dramaStage?.actingCels?.find(cel => !resolvePublicFile(cel.imagePath));
+    if (missingCel && shot.dramaStage) {
+      warnings.push(`${shot.shotId}: missing acting cel ${missingCel.imagePath}, using staged actors`);
+      missingPlates++;
+      delete shot.dramaStage.actingCels;
+    }
+
+    // Engine v4/v11: Hydrate DUAL-ASPECT (16:9 + 9:16) EMPTY painted anime set plates for DramaLivingStage!
+    if (shot.dramaStage && !shot.dramaStage.useActionPlates) {
+      const effectiveBgPrompt =
+        shot.dramaStage.backgroundPlatePrompt?.trim() ||
+        (!shot.dramaStage.backgroundPlate16x9 &&
+        !shot.dramaStage.backgroundPlate9x16 &&
+        shot.dramaStage.sceneMode !== 'prop_insert'
+          ? DEFAULT_SETTING_PLATE_PROMPTS[shot.setting]
+          : undefined);
+
+      if (shot.dramaStage.backgroundPlate16x9 || effectiveBgPrompt) {
+        totalBeats++;
+        const cacheKey16 = `16:9:${shot.setting}:${shot.dramaStage.backgroundPlate16x9 || effectiveBgPrompt}`;
+        if (hydratedSettingPlate.has(cacheKey16)) {
+          shot.dramaStage.backgroundPlate16x9 = hydratedSettingPlate.get(cacheKey16);
+          cachedPlates++;
+        } else {
+          const prompt16 = effectiveBgPrompt
+            ? `${effectiveBgPrompt}. Wide 16:9 EMPTY anime background environment with visible floor plane and architectural depth, ZERO people and ZERO characters, high-budget Makoto Shinkai painted 2D anime style.`
+            : undefined;
+          const resolvedSet16 = await ensurePlate(
+            `set_${shot.setting}`,
+            '16:9',
+            shot.dramaStage.backgroundPlate16x9,
+            prompt16
+          );
+          if (resolvedSet16 && resolvePublicFile(resolvedSet16)) {
+            shot.dramaStage.backgroundPlate16x9 = resolvedSet16;
+            hydratedSettingPlate.set(cacheKey16, resolvedSet16);
+          }
+        }
+      }
+
+      if (options.formats.includes('9:16') && (shot.dramaStage.backgroundPlate9x16 || effectiveBgPrompt)) {
+        totalBeats++;
+        const cacheKey9 = `9:16:${shot.setting}:${shot.dramaStage.backgroundPlate9x16 || effectiveBgPrompt}`;
+        if (hydratedSettingPlate.has(cacheKey9)) {
+          shot.dramaStage.backgroundPlate9x16 = hydratedSettingPlate.get(cacheKey9);
+          cachedPlates++;
+        } else {
+          const prompt9 = effectiveBgPrompt
+            ? `${effectiveBgPrompt}. Tall vertical 9:16 EMPTY anime background environment composed for mobile full-body staging with visible floor plane at bottom and ceiling/sky overhead, ZERO people and ZERO characters, Makoto Shinkai painted 2D anime style.`
+            : undefined;
+          const resolvedSet9 = await ensurePlate(
+            `set_${shot.setting}`,
+            '9:16',
+            shot.dramaStage.backgroundPlate9x16,
+            prompt9
+          );
+          if (resolvedSet9 && resolvePublicFile(resolvedSet9)) {
+            shot.dramaStage.backgroundPlate9x16 = resolvedSet9;
+            hydratedSettingPlate.set(cacheKey9, resolvedSet9);
+          }
+        }
+      }
+    }
+
+    // Engine v11.0: Auto-hydrate bespoke editorial illustrated_broll artwork from propInsert.imagePrompt!
+    const propInsert = shot.dramaStage?.propInsert;
+    if (
+      propInsert &&
+      propInsert.type === 'illustrated_broll' &&
+      propInsert.imagePrompt?.trim() &&
+      !resolvePublicFile(propInsert.imagePath)
+    ) {
       totalBeats++;
-      const cacheKey = `${shot.setting}:${shot.dramaStage.backgroundPlate16x9 || shot.dramaStage.backgroundPlatePrompt}`;
-      if (hydratedSettingPlate.has(cacheKey)) {
-        shot.dramaStage.backgroundPlate16x9 = hydratedSettingPlate.get(cacheKey);
+      const brollKey = propInsert.imagePrompt.trim();
+      const targetFmt: VideoFormat = options.formats.includes('16:9') ? '16:9' : '9:16';
+      if (hydratedBrollPlate.has(brollKey)) {
+        propInsert.imagePath = hydratedBrollPlate.get(brollKey);
         cachedPlates++;
       } else {
-        const prompt = shot.dramaStage.backgroundPlatePrompt
-          ? `${shot.dramaStage.backgroundPlatePrompt}. EMPTY background environment art with ZERO people and ZERO characters, high-budget Makoto Shinkai painted 2D anime style.`
-          : undefined;
-        const resolvedSet = await ensurePlate(
-          `set_${shot.setting}`,
-          '16:9',
-          shot.dramaStage.backgroundPlate16x9,
-          prompt
+        const resolvedBroll = await ensurePlate(
+          `broll_${shot.shotId}`,
+          targetFmt,
+          propInsert.imagePath,
+          `${brollKey}. Editorial feature-film 2D anime illustration, crisp storytelling composition, rich lighting, NO text or watermarks.`
         );
-        if (resolvedSet && resolvePublicFile(resolvedSet)) {
-          shot.dramaStage.backgroundPlate16x9 = resolvedSet;
-          hydratedSettingPlate.set(cacheKey, resolvedSet);
+        if (resolvedBroll && resolvePublicFile(resolvedBroll)) {
+          propInsert.imagePath = resolvedBroll;
+          hydratedBrollPlate.set(brollKey, resolvedBroll);
         }
       }
     }
@@ -161,18 +232,27 @@ export async function hydrateCinemaVisuals(
       if (beat.kind === 'vector_stage') continue;
       totalBeats++;
 
+      const fullBodySuffix = beat.holdFullFrame
+        ? ' Full-body framing from head to shoes with generous floor margin visible beneath feet, clear environmental storytelling background, never crop feet or hands.'
+        : '';
+      const effectiveBeatPrompt = beat.imagePrompt ? `${beat.imagePrompt}${fullBodySuffix}` : undefined;
+
       if (options.formats.includes('16:9') || !beat.still16x9) {
-        const resolved16 = await ensurePlate(beat.beatId, '16:9', beat.still16x9, beat.imagePrompt);
+        const resolved16 = await ensurePlate(beat.beatId, '16:9', beat.still16x9, effectiveBeatPrompt);
         if (resolved16 && resolvePublicFile(resolved16)) {
           beat.still16x9 = resolved16;
         }
       }
 
       if (options.formats.includes('9:16')) {
-        const resolved9 = await ensurePlate(beat.beatId, '9:16', beat.still9x16, beat.imagePrompt);
+        const resolved9 = await ensurePlate(beat.beatId, '9:16', beat.still9x16, effectiveBeatPrompt);
         if (resolved9 && resolvePublicFile(resolved9)) {
           beat.still9x16 = resolved9;
         }
+      }
+      if (shot.dramaStage?.useActionPlates) {
+        if (!resolvePublicFile(beat.still9x16)) delete beat.still9x16;
+        if (!resolvePublicFile(beat.still16x9)) delete beat.still16x9;
       }
     }
   }

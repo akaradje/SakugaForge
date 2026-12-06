@@ -33,6 +33,8 @@ export interface DramaActor2DProps {
   scale?: number;
   blurPx?: number;
   dimFactor?: number;
+  /** v11.0 Render head-to-toe full-body painted sprite grounded on floor plane when available */
+  preferFullBody?: boolean;
 }
 
 const INK = '#0B1020';
@@ -442,6 +444,7 @@ export const DramaActor2D: React.FC<DramaActor2DProps> = ({
   scale = 1,
   blurPx = 0,
   dimFactor = 1,
+  preferFullBody = false,
 }) => {
   const isLeftFacing = angle === 'three_quarter_left' || angle === 'side_left';
   const isThreeQuarter =
@@ -469,6 +472,7 @@ export const DramaActor2D: React.FC<DramaActor2DProps> = ({
         scale={scale}
         blurPx={blurPx}
         dimFactor={dimFactor}
+        preferFullBody={preferFullBody}
       />
     );
   }

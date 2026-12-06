@@ -5,8 +5,19 @@ import {
   CinemaBgmTrackSchema,
   CinemaSettingSchema,
   ColorGradePresetSchema,
+  DramaSceneModeSchema,
+  DramaShotScaleSchema,
   type CinemaProject,
 } from '../shared/cinema-schema';
+import {
+  EpisodeAudienceStrategySchema,
+  type TargetPlatform,
+} from '../shared/audience-intelligence-schema';
+import {
+  buildAudienceIntelligencePromptBlock,
+  loadAudiencePulse,
+  refreshAudiencePulse,
+} from './audience-intelligence';
 import { SeriesBibleSchema, type SeriesBible } from '../shared/series-bible';
 import {
   CausalityConnectorSchema,
@@ -52,24 +63,21 @@ export const WritersRoomBeatSchema = z.object({
   /** Explicit Hollywood causality link from previous beat (bans "and then..." drift!) */
   connectorFromPrev: CausalityConnectorSchema.default('THEREFORE'),
   targetTension: z.number().min(0).max(10),
-  sceneMode: z
-    .enum([
-      'establishing',
-      'dialogue_staging',
-      'two_shot',
-      'over_the_shoulder',
-      'reaction_closeup',
-      'eye_strip_cutin',
-      'action_walk',
-      'prop_insert',
-      'split_comedy',
-      'climax_sakuga',
-    ])
-    .default('dialogue_staging'),
+  sceneMode: DramaSceneModeSchema.default('dialogue_staging'),
+  /** v11.0 Explicit cinematic shot scale (wide_full_body -> medium_full -> closeup -> insert_cutaway) */
+  shotScale: DramaShotScaleSchema.optional(),
   speakerActorId: z.string().min(1),
   secondaryActorId: z.string().optional(),
   setting: CinemaSettingSchema.default('office_night'),
   actionSummary: z.string().min(1),
+  /** Concrete full-body or hand physical action happening inside the environment */
+  physicalAction: z.string().optional(),
+  /** Architectural, prop, weather, or world detail visible in the scene */
+  environmentDetail: z.string().optional(),
+  /** True when this beat should render painted full-body action plates (visualBeats) */
+  useActionPlates: z.boolean().optional(),
+  /** Optional English prompt for full-body action plate generation */
+  actionPlatePrompt: z.string().optional(),
   /** What the character truly means / feels underneath the spoken words (Iceberg Subtext!) */
   subtextIntent: z.string().optional(),
   visualStorytellingCue: z.string().optional(),
@@ -113,6 +121,7 @@ export const WritersRoomScreenplaySchema = z.object({
   beats: z.array(WritersRoomBeatSchema).min(5).max(20),
   storyArchitecture: StoryArchitectureSchema,
   viralFandomKit: ViralFandomKitSchema,
+  audienceStrategy: EpisodeAudienceStrategySchema.optional(),
 });
 
 export type WritersRoomScreenplay = z.infer<typeof WritersRoomScreenplaySchema>;
@@ -132,6 +141,7 @@ const Stage1ArchitectOutputSchema = z.object({
     .default('satire_comedy'),
   storyArchitecture: StoryArchitectureSchema,
   viralFandomKit: ViralFandomKitSchema,
+  audienceStrategy: EpisodeAudienceStrategySchema.optional(),
   characterArcsInEpisode: z
     .array(
       z.object({
@@ -181,6 +191,8 @@ const CriticEvaluationRawSchema = z.object({
     dialogueCraftThai: PillarScoreSchema,
     cliffhangerZeigarnik: PillarScoreSchema,
     viralShareAndFandom: PillarScoreSchema,
+    visualSceneImmersion: PillarScoreSchema.optional(),
+    audienceTrendRetentionFit: PillarScoreSchema.optional(),
   }),
   strengths: z.array(z.string()).default([]),
   weaknesses: z.array(z.string()).default([]),
@@ -219,6 +231,9 @@ export interface WritersRoomOptions {
   seriesId?: string;
   episodeNumber?: number;
   targetSeconds?: number;
+  targetPlatform?: TargetPlatform;
+  /** Automatically refresh cached Audience Pulse via web search if older than 7 days */
+  refreshTrendsIfStale?: boolean;
   directorStyle?: DirectorStyleId;
   secondaryStyle?: DirectorStyleId;
   /** Automatically run Stage 4 Script Doctor Rewrite if score < minPassScore (default true) */
@@ -252,6 +267,8 @@ function extractJsonObject(raw: string): unknown {
 
 const VALID_SCENE_MODES = new Set([
   'establishing',
+  'wide_full_body',
+  'full_body_duel',
   'dialogue_staging',
   'two_shot',
   'over_the_shoulder',
@@ -261,6 +278,16 @@ const VALID_SCENE_MODES = new Set([
   'prop_insert',
   'split_comedy',
   'climax_sakuga',
+]);
+
+const VALID_SHOT_SCALES = new Set([
+  'extreme_wide',
+  'wide_full_body',
+  'medium_full',
+  'medium_waist',
+  'closeup',
+  'extreme_closeup',
+  'insert_cutaway',
 ]);
 
 const VALID_SETTINGS = new Set([
@@ -276,6 +303,12 @@ const VALID_SETTINGS = new Set([
   'server_vault',
   'sunset_bridge',
   'void_interrogation',
+  'thai_night_market',
+  'daylight_studio',
+  'skytrain_interior',
+  'convenience_store',
+  'school_rooftop',
+  'high_tech_lab',
 ]);
 
 const VALID_VOICE_EMOTIONS = new Set([
@@ -319,7 +352,9 @@ const VALID_CONNECTORS = new Set([
 function coerceSceneMode(val: unknown): string {
   const s = String(val ?? '').trim().toLowerCase();
   if (VALID_SCENE_MODES.has(s)) return s;
-  if (s.includes('prop') || s.includes('insert') || s.includes('screen') || s.includes('phone')) return 'prop_insert';
+  if (s.includes('full_body_duel') || (s.includes('full') && s.includes('duel'))) return 'full_body_duel';
+  if (s.includes('full_body') || s.includes('full body') || s.includes('wide_full')) return 'wide_full_body';
+  if (s.includes('prop') || s.includes('insert') || s.includes('screen') || s.includes('phone') || s.includes('broll')) return 'prop_insert';
   if (s.includes('eye') || s.includes('strip') || s.includes('cutin')) return 'eye_strip_cutin';
   if (s.includes('split')) return 'split_comedy';
   if (s.includes('shoulder') || s.includes('ots')) return 'over_the_shoulder';
@@ -331,9 +366,32 @@ function coerceSceneMode(val: unknown): string {
   return 'dialogue_staging';
 }
 
+function coerceShotScale(val: unknown, sceneMode: string): string {
+  const s = String(val ?? '').trim().toLowerCase();
+  if (VALID_SHOT_SCALES.has(s)) return s;
+  if (sceneMode === 'establishing') return 'extreme_wide';
+  if (sceneMode === 'wide_full_body' || sceneMode === 'full_body_duel' || sceneMode === 'action_walk') {
+    return 'wide_full_body';
+  }
+  if (sceneMode === 'prop_insert') return 'insert_cutaway';
+  if (sceneMode === 'eye_strip_cutin') return 'extreme_closeup';
+  if (sceneMode === 'reaction_closeup' || sceneMode === 'climax_sakuga') return 'closeup';
+  if (s.includes('wide')) return 'wide_full_body';
+  if (s.includes('full')) return 'medium_full';
+  if (s.includes('extreme')) return 'extreme_closeup';
+  if (s.includes('close')) return 'closeup';
+  return 'medium_waist';
+}
+
 function coerceSetting(val: unknown): string {
   const s = String(val ?? '').trim().toLowerCase();
   if (VALID_SETTINGS.has(s)) return s;
+  if (s.includes('market') || s.includes('stall') || s.includes('food')) return 'thai_night_market';
+  if (s.includes('loft') || s.includes('studio') || s.includes('daylight')) return 'daylight_studio';
+  if (s.includes('bts') || s.includes('train') || s.includes('skytrain') || s.includes('subway')) return 'skytrain_interior';
+  if (s.includes('convenience') || s.includes('7-11') || s.includes('minimart') || s.includes('store')) return 'convenience_store';
+  if (s.includes('school') || s.includes('campus')) return 'school_rooftop';
+  if (s.includes('lab') || s.includes('science') || s.includes('quantum') || s.includes('robotics')) return 'high_tech_lab';
   if (s.includes('meeting') || s.includes('board')) return 'meeting_room';
   if (s.includes('cafe') || s.includes('coffee')) return 'cafe_rain';
   if (s.includes('condo') || s.includes('bed') || s.includes('room')) return 'condo_bedroom';
@@ -424,7 +482,9 @@ function sanitizeWritersRoomScreenplayRaw(
         beat.connectorFromPrev ?? matchedOutline?.connectorFromPrev,
         idx
       );
-      beat.sceneMode = coerceSceneMode(beat.sceneMode ?? matchedOutline?.recommendedMode);
+      const normalizedMode = coerceSceneMode(beat.sceneMode ?? matchedOutline?.recommendedMode);
+      beat.sceneMode = normalizedMode;
+      beat.shotScale = coerceShotScale(beat.shotScale, normalizedMode);
       beat.setting = coerceSetting(beat.setting);
       beat.voiceEmotionTag = coerceVoiceEmotion(beat.voiceEmotionTag);
       if (!beat.actionSummary || typeof beat.actionSummary !== 'string') {
@@ -443,6 +503,9 @@ function sanitizeWritersRoomScreenplayRaw(
   }
   if (!obj.viralFandomKit && stage1?.viralFandomKit) {
     obj.viralFandomKit = stage1.viralFandomKit;
+  }
+  if (!obj.audienceStrategy && stage1?.audienceStrategy) {
+    obj.audienceStrategy = stage1.audienceStrategy;
   }
 
   return obj;
@@ -490,6 +553,10 @@ export function runDeterministicScreenplayAudit(input: {
     connectorFromPrev?: string;
     targetTension: number;
     sceneMode?: string;
+    shotScale?: string;
+    setting?: string;
+    useActionPlates?: boolean;
+    physicalAction?: string;
     dialogueTh?: string;
   }>;
   storyArchitecture?: StoryArchitecture;
@@ -502,6 +569,70 @@ export function runDeterministicScreenplayAudit(input: {
   let penalty = 0;
 
   const { beats } = input;
+  const dialogueModes = new Set(['dialogue_staging', 'two_shot', 'over_the_shoulder', 'reaction_closeup', 'split_comedy']);
+  const wideFullModes = new Set(['establishing', 'wide_full_body', 'full_body_duel', 'action_walk']);
+  const wideFullScales = new Set(['extreme_wide', 'wide_full_body', 'medium_full']);
+
+  let consecutiveDialogue = 0;
+  let maxDialogueStreak = 0;
+  let fullBodyOrWideCount = 0;
+  const uniqueSettings = new Set<string>();
+  const uniqueScales = new Set<string>();
+
+  for (const beat of beats) {
+    if (beat.setting) uniqueSettings.add(beat.setting);
+    if (beat.shotScale) uniqueScales.add(beat.shotScale);
+
+    const isWideFull =
+      wideFullModes.has(beat.sceneMode ?? '') ||
+      wideFullScales.has(beat.shotScale ?? '') ||
+      Boolean(beat.useActionPlates);
+    if (isWideFull) fullBodyOrWideCount++;
+
+    const isTalkingOnly =
+      Boolean(beat.dialogueTh?.trim()) &&
+      dialogueModes.has(beat.sceneMode ?? '') &&
+      !isWideFull;
+    consecutiveDialogue = isTalkingOnly ? consecutiveDialogue + 1 : 0;
+    maxDialogueStreak = Math.max(maxDialogueStreak, consecutiveDialogue);
+  }
+
+  if (maxDialogueStreak >= 3) {
+    penalty += Math.min(12, (maxDialogueStreak - 2) * 5);
+    missingHints.push(
+      `พบช็อตตัวละครยืนพูดครึ่งตัวติดกัน ${maxDialogueStreak} ช็อต ต้องคั่นด้วยช็อตเห็นเต็มตัว (wide_full_body / full_body_duel / action_walk / useActionPlates) หรือ prop_insert`
+    );
+  } else {
+    checks.push(`✓ คุมจังหวะไม่ให้ยืนพูดครึ่งตัวติดกันเกิน 2 ช็อต (สูงสุด ${maxDialogueStreak} ช็อตติด)`);
+  }
+
+  // Full-Body & Real Scene Staging Check (v11.0 Mandatory Anti-Talking-Head Bar)
+  const fullBodyRatio = beats.length > 0 ? fullBodyOrWideCount / beats.length : 0;
+  if (fullBodyOrWideCount >= 2 && fullBodyRatio >= 0.28) {
+    checks.push(
+      `✓ เห็นตัวละครเต็มตัวและฉากกว้างชัดเจน (${fullBodyOrWideCount}/${beats.length} บีต | ${Math.round(fullBodyRatio * 100)}%)`
+    );
+  } else if (fullBodyOrWideCount === 1) {
+    penalty += 6;
+    missingHints.push(
+      `มีช็อตเห็นเต็มตัวหรือฉากกว้างแค่ 1 บีต ควรเพิ่ม wide_full_body / full_body_duel / action_walk หรือ useActionPlates อย่างน้อย 2 ถึง 3 บีต`
+    );
+  } else {
+    penalty += 12;
+    missingHints.push(
+      'ไม่มีช็อตเห็นตัวละครเต็มตัวหรือฉากกว้างเลย เสี่ยงกลายเป็นคลิปตัวละครครึ่งตัวยืนพูดบนฉากว่าง'
+    );
+  }
+
+  // Multi-Location Spatial Variety Check
+  if (beats.length >= 6) {
+    if (uniqueSettings.size >= 2) {
+      checks.push(`✓ มีการเปลี่ยนฉาก/สถานที่หลากหลาย (${uniqueSettings.size} โซน: ${Array.from(uniqueSettings).join(', ')})`);
+    } else {
+      penalty += 6;
+      missingHints.push('ทั้งเรื่องอยู่แค่สถานที่เดียว ควรย้ายฉากหรือสลับมุมสถานที่อย่างน้อย 2 โซนให้เหมือนอนิเมะจริง');
+    }
+  }
   const acts = new Set(beats.map((b) => b.actNumber));
   if (acts.has(1) && acts.has(2) && acts.has(3)) {
     checks.push(`✓ โครงสร้าง 3 องก์ครบถ้วน (${beats.length} บีต)`);
@@ -593,6 +724,24 @@ export function runDeterministicScreenplayAudit(input: {
 }
 
 function computeWeightedScore(pillars: ScriptScorecard['pillars'], detPenalty: number): number {
+  const hasV11 = Boolean(pillars.visualSceneImmersion || pillars.audienceTrendRetentionFit);
+  if (hasV11) {
+    const visualScore = pillars.visualSceneImmersion?.score ?? pillars.subtextShowDontTell.score;
+    const trendScore = pillars.audienceTrendRetentionFit?.score ?? pillars.viralShareAndFandom.score;
+    const raw =
+      pillars.hookPower.score * 0.13 +
+      pillars.causalityTightness.score * 0.10 +
+      pillars.characterDepth.score * 0.10 +
+      pillars.subtextShowDontTell.score * 0.10 +
+      pillars.emotionalPacingAndWhiplash.score * 0.10 +
+      pillars.dialogueCraftThai.score * 0.11 +
+      pillars.cliffhangerZeigarnik.score * 0.08 +
+      pillars.viralShareAndFandom.score * 0.08 +
+      visualScore * 0.11 +
+      trendScore * 0.09;
+    return Math.max(0, Math.min(100, Math.round(raw - detPenalty * 0.35)));
+  }
+
   const raw =
     pillars.hookPower.score * 0.16 +
     pillars.causalityTightness.score * 0.13 +
@@ -605,21 +754,21 @@ function computeWeightedScore(pillars: ScriptScorecard['pillars'], detPenalty: n
   return Math.max(0, Math.min(100, Math.round(raw - detPenalty * 0.35)));
 }
 
-const STAGE1_ARCHITECT_PROMPT = `คุณคือ "Showrunner & Story Architect ระดับออสการ์ / ปาล์มทองคำ + นักปั้นซีรีส์ไวรัล" ของ SakugaForge Writers' Room v9
-หน้าที่ของคุณคือวาง "สถาปัตยกรรมเรื่อง (Story Architecture)" และ "จิตวิทยาตัวละครเชิงลึก" ก่อนเริ่มเขียนบทจริง
+const STAGE1_ARCHITECT_PROMPT = `คุณคือ "Showrunner, Audience Strategist & Visual Story Architect" ของ SakugaForge Writers' Room v11.0
+หน้าที่ของคุณคือวาง "สถาปัตยกรรมเรื่อง (Story Architecture)", "แผนฉากจริงและตัวละครเต็มตัว (Visual World Plan)", "กลยุทธ์รั้งคนดูยุคปัจจุบัน (Audience Strategy)" และ "จิตวิทยาตัวละครเชิงลึก" ก่อนเริ่มเขียนบทจริง
 
-กระบวนการคิดในห้องเขียนบท (บังคับทำในหัวก่อนสรุป JSON):
-1. คิดพล็อต 3 มุมที่แตกต่างกัน -> ตัดมุมที่ซ้ำซาก/เดาทางง่ายทิ้ง (บันทึกเหตุผลไว้ใน \`rejectedClicheNote\`) แล้วเลือกมุมที่ทั้ง "ลึก คม หักมุม สะใจ และคนไทยแชร์ต่อ" ที่สุด!
-2. ออกแบบ **Opening Hook 0–2.5 วินาที**: ต้องดึงความสนใจด้วยภาพ/Prop/ความไม่ยุติธรรม/คำพูดช็อกทันที ห้ามเปิดแบบเกริ่นเรื่อยเปื่อย
-3. สร้าง **But / Therefore Causality Chain**: บีตทุกอันต้องระบุ \`connectorFromPrev\` ("HOOK" | "THEREFORE" | "BUT" | "MEANWHILE_IRONY" | "TWIST_REVERSAL") ห้ามเล่าแบบ "แล้วก็... แล้วก็..."
-4. วาง **Chekhov's Gun (Setup → Payoff)** อย่างน้อย 1–2 คู่ ที่ปูไว้เนียนๆ ในองก์ 1 แล้วฟาดคืนอย่างเจ็บแสบในองก์ 3
-5. วาง **Dramatic Irony** (คนดูรู้ความลับก่อนตัวร้าย) + **Moral Dilemma** (ทางเลือกที่บีบหัวใจ) + **Spatial/Visual Metaphor** (สัญลักษณ์ภาพแบบบงจุนโฮ/A24/GDH)
-6. สร้าง **Character Psychology** ให้ตัวละครหลักครบทุกคน: \`externalWant\`, \`internalNeed\`, \`ghostWound\`, \`theLie\`, \`fatalFlaw\`, \`speechPattern\` (สำเนียงและจังหวะพูดไทยที่แยกออกได้แม้ไม่เห็นชื่อ!), \`catchphrase\`, \`visualSignatureProp\`, \`secretOrHiddenCard\`
-7. สร้าง **Viral Fandom Kit**:
-   - \`zeigarnikCliffhangerType\`: ประเภทการตัดจบค้างคาที่ทำให้คนดูต้องกดติดตามตอนต่อไป
-   - \`pinnedCommentBaitTh\`: คำถามปักหมุดใต้คลิปที่แบ่งทีม/กระตุ้นคนไทยคอมเมนต์ถล่ม
-   - \`quotableAudioHookTh\`: 1 ประโยคทองที่คมจนคนเอาเสียงไปทำคลิป/มีมต่อได้
-   - \`hiddenLoreEasterEgg\`: รายละเอียดลับที่ซ่อนให้แฟนคลับแกะทฤษฎีและวนดูซ้ำ!
+กฎเหล็ก SakugaForge v11.0 (ห้ามทำคลิปที่มีแต่ตัวละครยืนพูด!):
+1. **Visual-First & Full-Scene Architecture (เห็นโลกจริง + เห็นตัวละครเต็มตัว)**:
+   - วางเหตุการณ์ที่เล่าเข้าใจได้แม้ปิดเสียง: ใครอยากได้อะไรในสถานที่นี้ ใครหรืออะไรขวางอยู่ และหลังลงมือแล้วอะไรในภาพเปลี่ยนไป
+   - วางแผนฉากอย่างน้อย **2 สถานที่ / โซนพื้นที่** (ระบุใน \`visualWorldPlanTh\`) และบังคับให้ **30%+ ของบีตทั้งหมดเป็นช็อตเห็นเต็มตัวหรือฉากกว้าง** (\`establishing\`, \`wide_full_body\`, \`full_body_duel\`, \`action_walk\` หรือ Action Plates เต็มเฟรม) ตามสูตร Scale-In Funnel (กว้างเต็มตัว -> ระยะกลาง -> เจาะอารมณ์ใกล้)!
+2. **Live Audience Retention Science (ออกแบบเพื่อคนดูยุค 2026)**:
+   - **0 ถึง 1.8 วิแรก (Pattern Interrupt Hook)**: ห้ามเปิดแบบเกริ่นเรื่อยเปื่อย ต้องเปิดด้วยภาพฉาก/การกระทำเต็มตัว/Prop/ความไม่ยุติธรรมทันที!
+   - **Mid-Episode Re-Hook (ช่วง 35% ถึง 55% ของตอน)**: ต้องวางจุดหักหรือข้อมูลใหม่กลางเรื่อง (ระบุใน \`midEpisodeRehookTh\`) กันคนดูปัดหนี!
+   - **Seamless Loop & Zeigarnik Cliffhanger**: ออกแบบ \`seamlessLoopBridgeTh\` ให้ประโยคหรือภาพจบเชื่อมย้อนกลับเข้าสู่เฟรมแรกได้เนียนเพื่อกระตุ้นการวนดูซ้ำ และสร้างคำถามปักหมุดที่กระตุ้น Comment Velocity สูง!
+3. คิดพล็อต 3 มุมที่แตกต่างกัน -> ตัดมุมซ้ำซาก/เดาทางง่ายทิ้ง (บันทึกใน \`rejectedClicheNote\`) แล้วเลือกมุมที่ลึก คม สะใจ และคนไทยอยากแชร์ที่สุด!
+4. สร้าง **But / Therefore Causality Chain**: บีตทุกอันต้องระบุ \`connectorFromPrev\` ("HOOK" | "THEREFORE" | "BUT" | "MEANWHILE_IRONY" | "TWIST_REVERSAL")
+5. วาง **Chekhov's Gun (Setup -> Payoff)** อย่างน้อย 1 ถึง 2 คู่, **Dramatic Irony**, **Moral Dilemma**, และ **Spatial/Visual Metaphor**
+6. สร้าง **Character Psychology** ให้ตัวละครหลักครบทุกคน: \`externalWant\`, \`internalNeed\`, \`ghostWound\`, \`theLie\`, \`fatalFlaw\`, \`speechPattern\`, \`catchphrase\`, \`visualSignatureProp\`, \`secretOrHiddenCard\`
 
 ส่งออกเป็น JSON object ล้วนเท่านั้นตาม schema:
 {
@@ -628,11 +777,11 @@ const STAGE1_ARCHITECT_PROMPT = `คุณคือ "Showrunner & Story Architec
   "genre": "satire_comedy | thriller | slice_of_life | romance | anime_action | knowledge_explainer",
   "storyArchitecture": {
     "directorStyle": "hybrid_viral_auteur",
-    "logline": "1 ประโยค pitch แบบฮอลลีวูด (ตัวละคร + จุดแตกหัก + เดิมพัน + มุมหัก)",
+    "logline": "1 ประโยค pitch (ตัวละคร + จุดแตกหัก + เดิมพัน + มุมหัก)",
     "themeQuestion": "คำถามทางศีลธรรม/สังคมที่หนังตั้งไว้โดยไม่เทศนา",
     "openingHook": {
       "type": "visual_prop_shock | in_media_res | ironic_contrast | moral_injustice | mystery_question",
-      "first2SecVisual": "ภาพและเสียงใน 0–2 วินาทีแรก",
+      "first2SecVisual": "ภาพเต็มฉาก/การกระทำเต็มตัว และเสียงใน 0 ถึง 2 วินาทีแรก",
       "hookLineTh": "ประโยคเปิดชวนอึ้ง (ถ้ามี)"
     },
     "dramaticIrony": "ความลับที่คนดูรู้ก่อนตัวละครเป้าหมาย",
@@ -642,16 +791,29 @@ const STAGE1_ARCHITECT_PROMPT = `คุณคือ "Showrunner & Story Architec
       { "id": "sp1", "setupBeatId": "b01", "setupCue": "...", "payoffBeatId": "b07", "payoffTwist": "..." }
     ],
     "subtextHighlights": ["ฉากที่ปากพูดอย่างหนึ่งแต่ใจหมายถึงอีกอย่างหนึ่ง"],
-    "rejectedClicheNote": "มุมซ้ำซากที่ตัดทิ้งเพราะ..."
+    "rejectedClicheNote": "มุมซ้ำซากที่ตัดทิ้งเพราะ...",
+    "midEpisodeRehookTh": "จุดพลิกดึงความสนใจรอบสองช่วงกลางตอน",
+    "visualWorldPlanTh": "การเดินทางผ่าน 2 ถึง 3 ฉากจริงและช็อตเต็มตัวที่จะเห็นตลอดตอน"
+  },
+  "audienceStrategy": {
+    "targetPlatform": "dual",
+    "selectedTrendFormatId": "plott_micro_anime_universe | vertical_microdrama_3_7_21 | tiktokuni_story_edutainment | cinematic_slice_of_life_loop",
+    "selectedHookArchetype": "in_media_res_full_action | contrarian_myth_paradox | real_news_cold_open | thai_pov_scenario",
+    "first2SecPatternInterruptTh": "สิ่งที่ดึงสายตาและหูทันทีใน 1.8 วินาทีแรก",
+    "midEpisodeRehookBeatId": "b04",
+    "midEpisodeRehookTh": "จุดหักกลางตอนกันคนปัดหนี",
+    "seamlessLoopBridgeTh": "วิธีเชื่อมภาพ/ประโยคจบย้อนกลับเข้าต้นเรื่องให้คนดูวนซ้ำ",
+    "primaryShareOrSaveTriggerTh": "เหตุผลที่คนดูจะกด Share ให้เพื่อนหรือ Save เก็บไว้"
   },
   "viralFandomKit": {
     "zeigarnikCliffhangerType": "ironic_reversal | reveal_cut | threat_suspended | reaction_freeze | binary_choice",
     "pinnedCommentBaitTh": "คำถามปักหมุดชวนถกเถียง",
     "quotableAudioHookTh": "ประโยคทองไวรัลสั้นคม",
-    "hiddenLoreEasterEgg": "เบาะแสลับสำหรับแฟนคลับสายแกะ Lore",
+    "hiddenLoreEasterEgg": "เบาะแสลับในฉากสำหรับสายวนดูซ้ำ",
     "thumbnailPsychology": "เหตุผลเชิงจิตวิทยาที่ปกนี้หยุดนิ้วคนได้",
     "socialCaptionTh": "แคปชันโพสต์ TikTok/Reels/Shorts",
-    "hashtags": ["#ละครสั้น2D", "#อนิเมะไทย"]
+    "hashtags": ["#ละครสั้น2D", "#อนิเมะไทย"],
+    "seamlessLoopBridgeTh": "ประโยคหรือภาพเชื่อมจบกลับต้นเรื่อง"
   },
   "characterArcsInEpisode": [
     {
@@ -682,48 +844,56 @@ const STAGE1_ARCHITECT_PROMPT = `คุณคือ "Showrunner & Story Architec
       "connectorFromPrev": "HOOK",
       "purpose": "...",
       "targetTension": 4.5,
-      "recommendedMode": "prop_insert"
+      "recommendedMode": "wide_full_body"
     }
   ]
 }`;
 
-const STAGE2_SCREENWRITER_PROMPT = `คุณคือ "Head Screenwriter & Thai Dialogue Master" ของ SakugaForge Writers' Room v9
-หน้าที่ของคุณคือแปลง \`StoryArchitecture\` จาก Stage 1 ให้กลายเป็นบทหนังสั้น 2D ฉบับสมบูรณ์ที่**ทุกบรรทัดเฉียบคมเหมือนหนังโรง GDH / Bong Joon-ho / Pixar ผสานจังหวะไวรัล**
+const STAGE2_SCREENWRITER_PROMPT = `คุณคือ "Head Screenwriter, Visual Storyboarder & Thai Dialogue Master" ของ SakugaForge Writers' Room v11.0
+หน้าที่ของคุณคือแปลง \`StoryArchitecture\` จาก Stage 1 ให้กลายเป็นบทอนิเมะสั้น 2D ฉบับสมบูรณ์ที่มี **ฉากจริงหลากหลาย เห็นตัวละครเต็มตัวเคลื่อนไหวลงมือทำจริง และภาษาพูดไทยธรรมชาติระดับหนังโรง**
 
-กฎเหล็กการเขียนบทระดับรางวัล:
-1. **รักษาวงจร But / Therefore 100%**: ระบุ \`connectorFromPrev\` ให้ตรงทุกบีต
-2. **Show, Don't Tell แท้จริง**:
-   - ต้องมีอย่างน้อย 1–2 บีตที่เป็น \`prop_insert\` (แชทมือถือ, นาฬิกา, หน้าจอแล็ปท็อป, ยอดเงิน, คัตอินดวงตา) หรือช็อตเงียบไร้บทพูด (\`dialogueTh\` ว่าง) ให้ภาพ + เสียง Foley เล่าเรื่องเอง!
-   - ใส่ \`subtextIntent\` ในทุกบีตบทสนทนา เพื่อบอก Agent 2 (Cinematographer) ว่าสีหน้า/สายตาต้องแสดงอารมณ์ซ่อนเร้นอะไร!
-3. **บทพูดภาษาไทยธรรมชาติระดับหนังโรง (ห้ามเหมือนแปลจากอังกฤษ!)**:
-   - ใช้คำพูดคนไทยจริง กระชับ ช็อตละ 1–2 ประโยค (8–22 คำ, ห้ามเกิน 140 ตัวอักษรต่อช็อต!)
-   - แยกน้ำเสียงตัวละครตาม \`speechPattern\` ใน Psychology ชัดเจน (เช่น ต้นพูดหน้าตายประชดนิ่ม, บอสพูดหวานเคลือบยาพิษ, เมย์พูดตรงแทงใจ)
-   - ใช้เครื่องหมาย \`...\`, \`!\`, \`?\` และเว้นวรรคระหว่างประโยคให้ชัดเจน (ระบบซับไตเติ้ล v8 จะแสดงเครื่องหมายเหล่านี้เป๊ะๆ!)
-   - บรรจุ \`quotableAudioHookTh\` จาก Fandom Kit ลงในจุดพีคอย่างเป็นธรรมชาติ
-4. **ค่า Enum ที่ใช้ได้เท่านั้น**:
-   - \`setting\`: "office_night" | "meeting_room" | "cafe_rain" | "condo_bedroom" | "bangkok_street" | "corridor_door" | "cyber_alley" | "war_room" | "rooftop_rain" | "server_vault" | "sunset_bridge" | "void_interrogation"
+กฎเหล็กการเขียนบท v11.0 (ANTI-TALKING-HEAD & FULL-SCENE MANDATE):
+1. **บังคับเห็นเต็มตัวและฉากจริงอย่างน้อย 30% ของตอน**:
+   - ต้องมีอย่างน้อย 2 ถึง 4 บีตที่ใช้ \`sceneMode\` เป็น \`"establishing"\`, \`"wide_full_body"\`, \`"full_body_duel"\` หรือ \`"action_walk"\` (และระบุ \`shotScale: "extreme_wide" | "wide_full_body" | "medium_full"\`)!
+   - สำหรับฉากที่ตัวละครต้องขยับทั้งตัว ใช้มือจับสิ่งของ หรือมีปฏิสัมพันธ์กับสภาพแวดล้อมชัดเจน ให้ตั้ง \`useActionPlates: true\` พร้อมเขียน \`actionPlatePrompt\` ภาษาอังกฤษระบุท่าทางเต็มตัว เสื้อผ้า พื้นใต้เท้า พร็อพ และฉากหลัง!
+   - **ห้ามวางช็อตตัวละครยืนพูดครึ่งตัว (\`dialogue_staging\` / \`two_shot\` / \`reaction_closeup\`) ติดกันเกิน 2 บีตเด็ดขาด!** ต้องคั่นด้วยช็อตเต็มตัวเดิน/ลงมือทำ, เปลี่ยนฉาก, \`prop_insert\` หรือ \`illustrated_broll\` เสมอ!
+   - ต้องเปลี่ยนสถานที่ (\`setting\`) อย่างน้อย **2 สถานที่** ในหนึ่งตอนเพื่อให้เรื่องมีมิติพื้นที่จริง!
+2. **ทุกบีตต้องมี \`physicalAction\` และ \`environmentDetail\`**:
+   - ห้ามเขียนแค่ "ยืนคุยกัน" ให้ระบุชัดว่ามือ/เท้า/ลำตัวทำอะไรในฉากนั้น (เช่น "เดินฝ่าสายฝนเข้าประตูร้านสะดวกซื้อ สะบัดร่มน้ำกระเด็น", "ยืนเต็มตัวขวางหน้าประตูลิฟต์ ยื่นแฟ้มเอกสารขวางทาง") และในฉากมีรายละเอียดสิ่งแวดล้อมอะไรเคลื่อนไหวอยู่!
+3. **Show, Don't Tell แท้จริง**:
+   - ต้องมีอย่างน้อย 1 ถึง 2 บีตที่เป็น \`prop_insert\` หรือช็อตเงียบไร้บทพูด (\`dialogueTh\` ว่าง) ให้ภาพเต็มฉาก + เสียง Foley เล่าเรื่องเอง!
+4. **บทพูดภาษาไทยธรรมชาติ (ห้ามเหมือนแปลจากอังกฤษ!)**:
+   - กระชับ ช็อตละ 1 ถึง 2 ประโยค (8 ถึง 22 คำ, ห้ามเกิน 140 ตัวอักษรต่อช็อต!)
+   - แยกสำเนียงและจังหวะพูดตาม \`speechPattern\` ใน Psychology ชัดเจน
+   - บรรจุ \`quotableAudioHookTh\` และ \`seamlessLoopBridgeTh\` (ถ้ามี) อย่างเป็นธรรมชาติ
+5. **ค่า Enum ที่ใช้ได้เท่านั้น**:
+   - \`setting\`: "office_night" | "meeting_room" | "cafe_rain" | "condo_bedroom" | "bangkok_street" | "corridor_door" | "thai_night_market" | "daylight_studio" | "skytrain_interior" | "convenience_store" | "school_rooftop" | "high_tech_lab" | "cyber_alley" | "war_room" | "rooftop_rain" | "server_vault" | "sunset_bridge" | "void_interrogation"
    - \`archetype\`: "office_worker" | "boss_exec" | "cafe_girl" | "street_youth" | "cyber_agent" | "tech_founder" | "rogue_ai" | "detective"
    - \`voiceProfile\`: "young_male_tech" | "pro_female_expert" | "playful_ai" | "mature_narrator" | "energetic_teen" | "doc_narrator"
    - \`voiceEmotionTag\`: "whisper" | "calm" | "tense" | "shouting" | "sarcastic" | "panicked" | "deadpan"
    - \`colorGradePreset\`: "pop_satire" | "office_fluorescent" | "warm_cafe" | "sunset_nostalgia" | "cyber_teal_orange" | "cold_thriller" | "warm_hope" | "crimson_alert"
    - \`bgmTrack\`: "upbeat" | "chill" | "doc_piano" | "cinema_thriller" | "suspense" | "cyber_beat" | "tense"
-   - \`sceneMode\`: "establishing" | "dialogue_staging" | "two_shot" | "over_the_shoulder" | "reaction_closeup" | "eye_strip_cutin" | "action_walk" | "prop_insert" | "split_comedy" | "climax_sakuga" (ห้ามแต่งชื่ออื่นเด็ดขาด!)
-5. **โครงสร้างทุกบีตใน \`beats[]\` ต้องมีครบ**: \`beatId\`, \`actNumber\` (1|2|3), \`connectorFromPrev\`, \`targetTension\` (ตัวเลข 0–10 ห้ามเว้น!), \`sceneMode\`, \`speakerActorId\`, \`secondaryActorId\` (ถ้ามี), \`setting\`, \`actionSummary\`, \`subtextIntent\`, \`dialogueTh\` (หรือเว้นว่างถ้าเป็นช็อตเงียบ), \`voiceEmotionTag\`, \`locationSlate\` (เฉพาะฉากเปิดหรือเปลี่ยนสถานที่), \`foleyHint\`
+   - \`sceneMode\`: "establishing" | "wide_full_body" | "full_body_duel" | "dialogue_staging" | "two_shot" | "over_the_shoulder" | "reaction_closeup" | "eye_strip_cutin" | "action_walk" | "prop_insert" | "split_comedy" | "climax_sakuga"
+   - \`shotScale\`: "extreme_wide" | "wide_full_body" | "medium_full" | "medium_waist" | "closeup" | "extreme_closeup" | "insert_cutaway"
+6. **โครงสร้างทุกบีตใน \`beats[]\` ต้องมีครบ**: \`beatId\`, \`actNumber\` (1|2|3), \`connectorFromPrev\`, \`targetTension\` (0 ถึง 10), \`sceneMode\`, \`shotScale\`, \`speakerActorId\`, \`secondaryActorId\` (ถ้ามี), \`setting\`, \`actionSummary\`, \`physicalAction\`, \`environmentDetail\`, \`subtextIntent\`, \`useActionPlates\` (true ในช็อตแอ็กชันเต็มตัวสำคัญ), \`actionPlatePrompt\` (เมื่อ useActionPlates=true), \`dialogueTh\`, \`voiceEmotionTag\`, \`locationSlate\`, \`foleyHint\`
 
-ส่งออกเป็น JSON object ล้วนเท่านั้น (ต้องมีครบ: title, subtitle, genre, bgmMode, bgmTrack, episodeSummary, cliffhanger, openPlotThreads, resolvedPlotThreads, thumbnail, actors [แนบ psychology ครบ!], beats, storyArchitecture, viralFandomKit)`;
+ส่งออกเป็น JSON object ล้วนเท่านั้น (ต้องมีครบ: title, subtitle, genre, bgmMode, bgmTrack, episodeSummary, cliffhanger, openPlotThreads, resolvedPlotThreads, thumbnail, actors [แนบ psychology ครบ!], beats, storyArchitecture, viralFandomKit, audienceStrategy)`;
 
-const STAGE3_CRITIC_PROMPT = `คุณคือ "Script Doctor & Festival/Viral Jury Critic" ที่โหดและแม่นยำที่สุด (มาตรฐานร่วมของ Sundance/Cannes + Pixar Braintrust + Top Viral TikTok Showrunners)
-จงวิจารณ์บทหนังสั้นอย่างตรงไปตรงมา **ห้ามให้คะแนนเฟ้อ** (บทธรรมดาได้ 68–76, บทดีมากได้ 82–88, บทระดับมาสเตอร์พีซเท่านั้นที่ได้ 90+)
+const STAGE3_CRITIC_PROMPT = `คุณคือ "Script Doctor, Visual Director & Audience Retention Jury Critic" ที่โหดและแม่นยำที่สุดของ SakugaForge v11.0
+จงวิจารณ์บทอย่างตรงไปตรงมา **ห้ามให้คะแนนเฟ้อ** (บทธรรมดาได้ 68 ถึง 76, บทดีมากได้ 82 ถึง 88, บทระดับมาสเตอร์พีซเท่านั้นที่ได้ 90+)
+หากบทมีแต่ตัวละครยืนคุยครึ่งตัว ไม่มีฉากหลากหลาย ไม่เห็นตัวละครเต็มตัวเคลื่อนไหว ให้หักคะแนน \`visualSceneImmersion\` ต่ำกว่า 70 ทันที!
 
-เกณฑ์ให้คะแนน 8 เสาหลัก (0–100 ต่อเสา):
-1. \`hookPower\`: 0–2.5 วินาทีแรกหยุดนิ้วคนดูได้จริงไหม? เปิดด้วย Conflict/Prop/Mystery ทันทีหรือยังเกริ่นช้า?
-2. \`causalityTightness\`: ทุกบีตเชื่อมด้วย But / Therefore แน่นไหม หรือแอบเล่าแบบ "แล้วก็... แล้วก็..."?
-3. \`characterDepth\`: ตัวละครมี Want vs Need, ปม (Ghost/Lie), และเสียงพูดต่างกันชัดเจนหรือแบนเป็นกระดาษ?
+เกณฑ์ให้คะแนน 10 เสาหลัก (0 ถึง 100 ต่อเสา):
+1. \`hookPower\`: 0 ถึง 1.8 วินาทีแรกหยุดนิ้วคนดูได้จริงไหม?
+2. \`causalityTightness\`: ทุกบีตเชื่อมด้วย But / Therefore แน่นไหม?
+3. \`characterDepth\`: ตัวละครมี Want vs Need, Ghost/Lie, และน้ำเสียงต่างกันชัดไหม?
 4. \`subtextShowDontTell\`: ใช้ภาพ/Prop/ความเงียบและนัยยะซ่อนเร้นแทนการพูดอธิบายตรงๆ ได้เก่งแค่ไหน?
-5. \`emotionalPacingAndWhiplash\`: จังหวะไต่ระดับอารมณ์ จุดพลิกกลางเรื่อง และจุดพีคองก์ 3 สะเทือนใจ/สะใจแค่ไหน?
-6. \`dialogueCraftThai\`: ภาษาไทยธรรมชาติเหมือนคนไทยพูดจริง คม มีจังหวะตบมุก/เชือดนิ่ม ไร้กลิ่นแปลภาษา AI หรือไม่?
-7. \`cliffhangerZeigarnik\`: ตอนจบสร้างความค้างคา (Mental Itch) อยากกดติดตามดูตอนต่อไปแรงแค่ไหน?
-8. \`viralShareAndFandom\`: มีประโยคทองน่าแคป, ประเด็นถกเถียงในคอมเมนต์, และ Easter Egg ให้คนดูซ้ำไหม?
+5. \`emotionalPacingAndWhiplash\`: จังหวะไต่ระดับอารมณ์, Mid-Episode Re-Hook และจุดพีคองก์ 3 แรงแค่ไหน?
+6. \`dialogueCraftThai\`: ภาษาไทยธรรมชาติเหมือนคนไทยพูดจริง คม ไร้กลิ่นแปลภาษา AI หรือไม่?
+7. \`cliffhangerZeigarnik\`: ตอนจบสร้างความค้างคาหรือลูปวนซ้ำจนอยากกดติดตามแรงแค่ไหน?
+8. \`viralShareAndFandom\`: มีประโยคทองน่าแคป, ประเด็นถกเถียงในคอมเมนต์, และเหตุผลให้คนกด Share/Save ไหม?
+9. \`visualSceneImmersion\`: มีฉากจริงหลากหลาย (>= 2 สถานที่), เห็นตัวละครเต็มตัวเคลื่อนไหวลงมือทำจริง (wide_full_body / full_body_duel / action_walk / Action Plates >= 30%), และไม่ปล่อยให้ยืนพูดครึ่งตัวติดกันเกิน 2 ช็อตหรือไม่?
+10. \`audienceTrendRetentionFit\`: ตรงจริตผู้ชมยุคปัจจุบัน (Scale-In Funnel, ตัดสลับทุก 2.5 ถึง 4 วิ, Mid-Episode Re-Hook, Seamless Loop, และไม่ซ้ำซากจำเจ) แค่ไหน?
 
 ส่งออกเป็น JSON object ล้วนเท่านั้น:
 {
@@ -735,20 +905,22 @@ const STAGE3_CRITIC_PROMPT = `คุณคือ "Script Doctor & Festival/Viral
     "emotionalPacingAndWhiplash": { "score": 88, "note": "..." },
     "dialogueCraftThai": { "score": 87, "note": "..." },
     "cliffhangerZeigarnik": { "score": 90, "note": "..." },
-    "viralShareAndFandom": { "score": 86, "note": "..." }
+    "viralShareAndFandom": { "score": 86, "note": "..." },
+    "visualSceneImmersion": { "score": 88, "note": "..." },
+    "audienceTrendRetentionFit": { "score": 87, "note": "..." }
   },
   "strengths": ["จุดแข็ง 1", "จุดแข็ง 2"],
   "weaknesses": ["จุดอ่อนที่ต้องแก้แบบระบุ beatId ชัดเจน"],
   "rewriteDirectives": ["คำสั่งแก้บทแบบเฉพาะเจาะจง 1", "คำสั่งแก้บท 2"],
-  "verdictTh": "สรุปคำตัดสินของ Script Doctor 1–2 ประโยค"
+  "verdictTh": "สรุปคำตัดสินของ Script Doctor 1 ถึง 2 ประโยค"
 }`;
 
-const STAGE4_REWRITE_PROMPT = `คุณคือ "Hollywood Script Doctor & Punch-Up Master"
-คุณได้รับบท \`WritersRoomScreenplay\` พร้อมคำวิจารณ์และ \`rewriteDirectives\` จากคณะกรรมการ Critic
+const STAGE4_REWRITE_PROMPT = `คุณคือ "Script Doctor, Visual Staging Upgrade & Punch-Up Master" ของ SakugaForge v11.0
+คุณได้รับบท \`WritersRoomScreenplay\` พร้อมคำวิจารณ์และ \`rewriteDirectives\` จากคณะกรรมการ Critic 10 ด้าน
 หน้าที่ของคุณคือ **ผ่าตัดแก้ไขเฉพาะจุดที่อ่อนให้พุ่งระดับ 90+ (Grade S)** โดย:
-- รักษาความแข็งแรงของจุดที่ Critic ชมไว้ทั้งหมด (ห้ามทำส่วนที่ดีอยู่แล้วพัง!)
-- เกลาบทพูดไทยที่แบนหรืออธิบายตรงเกินไปให้คม แสบ มี Subtext และเป็นภาษาพูดธรรมชาติ
-- ยกระดับ 0–2.5s Hook, Chekhov's Gun Setup-Payoff, และ Zeigarnik Cliffhanger ให้แรงขึ้นชัดเจน
+- รักษาจุดแข็งที่ Critic ชมไว้ทั้งหมด
+- แก้ปัญหา "ยืนพูดครึ่งตัวติดกัน" ด้วยการเปลี่ยนบีตที่นิ่งให้เป็นช็อตเห็นตัวละครเต็มตัวลงมือทำจริง (\`wide_full_body\` / \`full_body_duel\` / \`action_walk\` / \`useActionPlates: true\`) เพิ่มความหลากหลายของสถานที่ (\`setting\`) และเติม \`physicalAction\` + \`environmentDetail\` ชัดเจน!
+- เกลาบทพูดไทยให้คม แสบ มี Subtext เป็นธรรมชาติ และเสริม 0 ถึง 1.8s Hook + Mid-Episode Re-Hook + Seamless Loop / Zeigarnik Cliffhanger!
 - รักษา actorId, โครงสร้าง JSON, และค่า enum ทั้งหมดให้ผ่าน Zod Schema 100%
 
 ส่งออกเป็น JSON object ล้วนของ \`WritersRoomScreenplay\` ฉบับปรับปรุงแล้วเท่านั้น`;
@@ -813,7 +985,8 @@ export async function evaluateScreenplayWithScriptDoctor(
     criticRaw.pillars.hookPower.score,
     criticRaw.pillars.causalityTightness.score,
     criticRaw.pillars.dialogueCraftThai.score,
-    criticRaw.pillars.cliffhangerZeigarnik.score
+    criticRaw.pillars.cliffhangerZeigarnik.score,
+    criticRaw.pillars.visualSceneImmersion?.score ?? 80
   );
   const passedGreenlight = overallScore >= minPassScore && criticalMin >= 76;
 
@@ -861,10 +1034,28 @@ export async function runAuteurWritersRoom(
     ? `\n\n${buildSeriesContextPrompt(seriesBible, resolvedEpisodeNum)}`
     : '';
 
+  // Optional auto-refresh of stale Audience Pulse before Stage 1
+  if (options.refreshTrendsIfStale) {
+    const pulseStatus = loadAudiencePulse();
+    if (pulseStatus.isStale) {
+      try {
+        await refreshAudiencePulse({ llm: options.llm });
+      } catch {
+        // Non-fatal: fall back cleanly to existing curated/cached pulse
+      }
+    }
+  }
+  const audiencePromptBlock = buildAudienceIntelligencePromptBlock({
+    genre: playbook.recommendedGenre,
+    targetPlatform: options.targetPlatform || 'dual',
+    isKnowledge: playbook.category === 'knowledge',
+  });
+  const activePulse = loadAudiencePulse().pulse;
+
   // ==================== STAGE 1: SHOWRUNNER & STORY ARCHITECT ====================
   options.onProgress?.(
     'architect',
-    `Stage 1 (Showrunner Architect — ${playbook.nameEn}): กำลังวิเคราะห์ 3 มุมเรื่อง วางผัง But/Therefore, จิตวิทยาตัวละคร และ Viral Fandom Kit...`
+    `Stage 1 (Showrunner Architect v11.0 : ${playbook.nameEn}): กำลังเชื่อม Audience Intelligence ล่าสุด, วางผังฉากเต็มตัว, But/Therefore และจิตวิทยาตัวละคร...`
   );
 
   const stage1 = await runZodLLM(
@@ -874,6 +1065,7 @@ export async function runAuteurWritersRoom(
       {
         role: 'user',
         content:
+          `${audiencePromptBlock}\n\n` +
           `${directorPromptBlock}\n\n` +
           `พล็อตเรื่อง / โจทย์ตอน: "${options.concept}"\n` +
           `ความยาวเป้าหมาย: ประมาณ ${targetSeconds} วินาที (~${targetShots} บีต แบ่ง Act 1 / 2 / 3 ชัดเจน)\n` +
@@ -889,7 +1081,7 @@ export async function runAuteurWritersRoom(
   // ==================== STAGE 2: DIALOGUE & BEAT SCREENWRITER ====================
   options.onProgress?.(
     'screenwriter',
-    `Stage 2 (Head Screenwriter): กำลังเขียนบทพูดภาษาไทยธรรมชาติ + Show, Don't Tell + Subtext (${stage1.beatOutline.length} บีต)...`
+    `Stage 2 (Head Screenwriter v11.0): กำลังเขียนบทพูดภาษาไทยธรรมชาติ + ฉากจริงเต็มตัว + Subtext (${stage1.beatOutline.length} บีต)...`
   );
 
   let screenplay = await runZodLLM(
@@ -899,10 +1091,11 @@ export async function runAuteurWritersRoom(
       {
         role: 'user',
         content:
+          `${audiencePromptBlock}\n\n` +
           `${directorPromptBlock}\n\n` +
-          `นี่คือ Story Architecture, จิตวิทยาตัวละคร และโครงบีตที่ Showrunner ล็อกไว้แล้วจาก Stage 1:\n` +
+          `นี่คือ Story Architecture, Audience Strategy, จิตวิทยาตัวละคร และโครงบีตที่ Showrunner ล็อกไว้แล้วจาก Stage 1:\n` +
           `${JSON.stringify(stage1, null, 2)}\n\n` +
-          `จงเขียนบทพูดภาษาไทยที่เฉียบ คม มีชีวิตชีวา และฉากเล่าเรื่องด้วยภาพให้ครบทุกบีต โดยใช้สีและข้อมูลตัวละครที่สอดคล้องกับ Series Bible (ถ้ามี)` +
+          `จงเขียนบทพูดภาษาไทยที่เฉียบ คม มีชีวิตชีวา พร้อมกำหนด sceneMode / shotScale / physicalAction / environmentDetail ให้เห็นฉากจริงและตัวละครเต็มตัวไม่ต่ำกว่า 30% ของตอน!` +
           seriesPromptBlock,
       },
     ],
@@ -912,16 +1105,22 @@ export async function runAuteurWritersRoom(
     (raw) => sanitizeWritersRoomScreenplayRaw(raw, stage1)
   );
 
-  // Ensure chosen directorStyle tags are preserved accurately
+  // Ensure chosen directorStyle & audience pulse timestamp tags are preserved accurately
   screenplay.storyArchitecture.directorStyle = primaryStyle;
   if (secondaryStyle) {
     screenplay.storyArchitecture.secondaryStyle = secondaryStyle;
   }
+  const baseAudienceStrategy = screenplay.audienceStrategy || stage1.audienceStrategy;
+  screenplay.audienceStrategy = {
+    ...(baseAudienceStrategy || {}),
+    targetPlatform: baseAudienceStrategy?.targetPlatform || options.targetPlatform || 'dual',
+    pulseUpdatedAt: activePulse.updatedAt,
+  };
 
   // ==================== STAGE 3: SCRIPT DOCTOR CRITIC ====================
   options.onProgress?.(
     'critic',
-    `Stage 3 (Script Doctor Critic): กำลังให้คะแนน 8 เสาหลัก (Hook / But-Therefore / Subtext / Thai Craft / Viral Fandom)...`
+    `Stage 3 (Script Doctor Critic v11.0): กำลังให้คะแนน 10 เสาหลัก (รวม Visual Scene Immersion และ Audience Retention Fit)...`
   );
 
   const initialScorecard = await evaluateScreenplayWithScriptDoctor(
@@ -948,10 +1147,11 @@ export async function runAuteurWritersRoom(
         {
           role: 'user',
           content:
+            `${audiencePromptBlock}\n\n` +
             `${directorPromptBlock}\n\n` +
             `บทต้นฉบับ (คะแนน ${initialScorecard.overallScore}/100):\n${JSON.stringify(screenplay, null, 2)}\n\n` +
-            `ผลประเมินจาก Script Doctor Critic:\n${JSON.stringify(initialScorecard, null, 2)}\n\n` +
-            `จงแก้จุดอ่อนทั้งหมดให้คมระดับ S-Tier โดยยังคงรูปแบบ JSON ของ WritersRoomScreenplay ครบทุกฟิลด์!`,
+            `ผลประเมินจาก Script Doctor Critic 10 ด้าน:\n${JSON.stringify(initialScorecard, null, 2)}\n\n` +
+            `จงแก้จุดอ่อนทั้งหมด (รวมถึงเพิ่มช็อตเต็มตัวและฉากจริงหากคะแนน Visual Scene Immersion ต่ำ) ให้คมระดับ S-Tier โดยยังคงรูปแบบ JSON ของ WritersRoomScreenplay ครบทุกฟิลด์!`,
         },
       ],
       WritersRoomScreenplaySchema,
@@ -962,6 +1162,12 @@ export async function runAuteurWritersRoom(
 
     rewritten.storyArchitecture.directorStyle = primaryStyle;
     if (secondaryStyle) rewritten.storyArchitecture.secondaryStyle = secondaryStyle;
+    const nextAudienceStrategy = rewritten.audienceStrategy || screenplay.audienceStrategy;
+    rewritten.audienceStrategy = {
+      ...(nextAudienceStrategy || {}),
+      targetPlatform: nextAudienceStrategy?.targetPlatform || options.targetPlatform || 'dual',
+      pulseUpdatedAt: activePulse.updatedAt,
+    };
 
     const rescored = await evaluateScreenplayWithScriptDoctor(
       adapter,
@@ -1001,16 +1207,19 @@ function projectToSyntheticScreenplay(
     connectorFromPrev: idx === 0 ? 'HOOK' : 'THEREFORE',
     targetTension: s.emotionalTension,
     sceneMode: s.dramaStage?.sceneMode || 'dialogue_staging',
+    shotScale: s.dramaStage?.shotScale,
     speakerActorId: s.performance.actorId,
     secondaryActorId: s.performance.secondaryActorId,
     setting: s.setting,
     actionSummary:
-      s.dramaStage?.actorsOnStage
+      s.storyBeat?.action || s.dramaStage?.actorsOnStage
         ?.map((a) => `${a.actorId}:${a.action}(${a.expression})`)
         .join(', ') ||
       s.shotType ||
       'medium',
+    useActionPlates: s.dramaStage?.useActionPlates,
     dialogueTh: s.audio.dialogueTh,
+    visualStorytellingCue: s.storyBeat && `${s.storyBeat.cutOn} ส่งต่อ: ${s.storyBeat.carryForward}`,
     voiceEmotionTag: s.audio.voiceEmotionTag,
     locationSlate: s.dramaStage?.locationSlate,
   }));

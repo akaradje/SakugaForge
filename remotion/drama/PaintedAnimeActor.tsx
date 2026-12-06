@@ -26,6 +26,8 @@ export interface PaintedAnimeActorProps {
   scale?: number;
   blurPx?: number;
   dimFactor?: number;
+  /** v11.0 When true and fullBodySprite (or spriteCrop='full_body') is present, render head-to-toe with floor shadow */
+  preferFullBody?: boolean;
 }
 
 const INK = '#161822';
@@ -80,6 +82,48 @@ const ENV_LIGHT_PROFILES: Partial<Record<CinemaSetting, EnvLightProfile>> = {
     rimTint: 'rgba(186, 230, 253, 0.32)',
     rimDirX: 1,
   },
+  thai_night_market: {
+    ambientMultiply: 'rgba(146, 64, 14, 0.18)',
+    keyGradient:
+      'linear-gradient(128deg, rgba(254, 215, 170, 0.28) 0%, rgba(251, 146, 60, 0.12) 48%, rgba(28, 16, 12, 0.34) 100%)',
+    rimTint: 'rgba(253, 186, 116, 0.42)',
+    rimDirX: -1,
+  },
+  daylight_studio: {
+    ambientMultiply: 'rgba(120, 113, 108, 0.08)',
+    keyGradient:
+      'linear-gradient(112deg, rgba(255, 251, 235, 0.26) 0%, rgba(254, 243, 199, 0.08) 54%, rgba(30, 41, 59, 0.16) 100%)',
+    rimTint: 'rgba(254, 240, 138, 0.36)',
+    rimDirX: -1,
+  },
+  skytrain_interior: {
+    ambientMultiply: 'rgba(51, 65, 85, 0.14)',
+    keyGradient:
+      'linear-gradient(100deg, rgba(253, 186, 116, 0.24) 0%, rgba(186, 230, 253, 0.12) 52%, rgba(15, 23, 42, 0.28) 100%)',
+    rimTint: 'rgba(253, 224, 71, 0.34)',
+    rimDirX: 1,
+  },
+  convenience_store: {
+    ambientMultiply: 'rgba(30, 58, 138, 0.10)',
+    keyGradient:
+      'linear-gradient(180deg, rgba(240, 249, 255, 0.22) 0%, rgba(186, 230, 253, 0.08) 56%, rgba(15, 23, 42, 0.24) 100%)',
+    rimTint: 'rgba(186, 230, 253, 0.36)',
+    rimDirX: 1,
+  },
+  school_rooftop: {
+    ambientMultiply: 'rgba(56, 189, 248, 0.08)',
+    keyGradient:
+      'linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(186, 230, 253, 0.10) 50%, rgba(30, 58, 138, 0.22) 100%)',
+    rimTint: 'rgba(254, 249, 195, 0.44)',
+    rimDirX: -1,
+  },
+  high_tech_lab: {
+    ambientMultiply: 'rgba(14, 116, 144, 0.14)',
+    keyGradient:
+      'linear-gradient(125deg, rgba(207, 250, 254, 0.24) 0%, rgba(56, 189, 248, 0.10) 52%, rgba(8, 47, 73, 0.28) 100%)',
+    rimTint: 'rgba(103, 232, 249, 0.42)',
+    rimDirX: 1,
+  },
 };
 
 const DEFAULT_ENV_LIGHT: EnvLightProfile = {
@@ -92,12 +136,18 @@ const DEFAULT_ENV_LIGHT: EnvLightProfile = {
 
 function resolveSpriteForExpression(
   actor: CinemaActor,
-  expression: DramaActorExpression
+  expression: DramaActorExpression,
+  preferFullBody = false
 ): string {
   const rig = actor.spriteRig!;
+  const fbMap = rig.fullBodyExpressions || {};
   const map = rig.expressions || {};
 
-  if (map[expression]) return map[expression];
+  if (preferFullBody && (rig.fullBodySprite || Object.keys(fbMap).length > 0)) {
+    if (fbMap[expression]) return fbMap[expression];
+  } else if (map[expression]) {
+    return map[expression];
+  }
 
   const fallbackGroups: Record<DramaActorExpression, DramaActorExpression[]> = {
     neutral: ['deadpan', 'exhausted', 'smug'],
@@ -112,9 +162,11 @@ function resolveSpriteForExpression(
     heartbreak: ['exhausted', 'deadpan', 'shock_wide'],
   };
 
+  const targetMap = preferFullBody && Object.keys(fbMap).length > 0 ? fbMap : map;
   for (const fb of fallbackGroups[expression] || []) {
-    if (map[fb]) return map[fb];
+    if (targetMap[fb]) return targetMap[fb];
   }
+  if (preferFullBody && rig.fullBodySprite) return rig.fullBodySprite;
   return rig.defaultSprite;
 }
 
@@ -881,6 +933,7 @@ export const PaintedAnimeActor: React.FC<PaintedAnimeActorProps> = ({
   scale = 1,
   blurPx = 0,
   dimFactor = 1,
+  preferFullBody = false,
 }) => {
   const rig = actor.spriteRig!;
   const isBackSilhouette = angle === 'back_silhouette';
@@ -891,7 +944,9 @@ export const PaintedAnimeActor: React.FC<PaintedAnimeActorProps> = ({
     (rig.naturalFacing === 'right' && wantsLeft) ||
     (rig.naturalFacing === 'left' && wantsRight);
 
-  const spriteRel = resolveSpriteForExpression(actor, expression);
+  const spriteRel = resolveSpriteForExpression(actor, expression, preferFullBody);
+  const isFullBodyRender =
+    preferFullBody || rig.spriteCrop === 'full_body' || spriteRel === rig.fullBodySprite;
   const v7Rig = lookupV7Rig(spriteRel);
   const spriteUrl = staticFile(spriteRel.replace(/^\/+/, ''));
   const envLight = (setting && ENV_LIGHT_PROFILES[setting]) || DEFAULT_ENV_LIGHT;
@@ -1067,6 +1122,23 @@ export const PaintedAnimeActor: React.FC<PaintedAnimeActorProps> = ({
         transform: `translate3d(${bodyTx.toFixed(1)}px, ${bodyTy.toFixed(1)}px, 0) scale(${(bodyScaleX * acting.recoilScale).toFixed(4)}, ${(bodyScaleY * acting.recoilScale).toFixed(4)}) rotate(${bodyRotDeg.toFixed(2)}deg)`,
       }}
     >
+      {/* v11.0 Grounded Contact Floor Shadow for Full-Body Painted Actors */}
+      {isFullBodyRender && (
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            bottom: -6,
+            width: Math.round(imgW * 0.64),
+            height: Math.max(14, Math.round(24 * scale)),
+            transform: 'translateX(-50%)',
+            borderRadius: '50%',
+            background: 'radial-gradient(ellipse at 50% 50%, rgba(2, 6, 18, 0.56) 0%, rgba(2, 6, 18, 0) 72%)',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
       {/* Calibrated 1:1 Sprite Coordinate Stage Box */}
       <div
         style={{

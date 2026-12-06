@@ -349,14 +349,16 @@ function formatSigned(val: number, unit: string): string {
  */
 function offsetCaptions(chunks: CaptionChunk[], offsetSec: number): CaptionChunk[] {
   if (!chunks.length || Math.abs(offsetSec) < 0.001) return chunks;
+  // A J-cut can begin in the preceding shot. Caption times are local to this shot.
+  const localTime = (seconds: number) => Math.max(0, Number((seconds + offsetSec).toFixed(3)));
   return chunks.map((chunk) => ({
     ...chunk,
-    startSec: Number((chunk.startSec + offsetSec).toFixed(3)),
-    endSec: Number((chunk.endSec + offsetSec).toFixed(3)),
+    startSec: localTime(chunk.startSec),
+    endSec: localTime(chunk.endSec),
     words: chunk.words?.map((w) => ({
       ...w,
-      startSec: Number((w.startSec + offsetSec).toFixed(3)),
-      endSec: Number((w.endSec + offsetSec).toFixed(3)),
+      startSec: localTime(w.startSec),
+      endSec: localTime(w.endSec),
     })),
   }));
 }

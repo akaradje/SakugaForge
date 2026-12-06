@@ -9,6 +9,7 @@ export interface V7SpriteRigEntry {
   aspect: number;
   facing: "left" | "right";
   mouthStyle: "deadpan" | "smug" | "shock";
+  spriteCrop?: "waist_up" | "three_quarter" | "full_body";
   parts: {
     body: string;
     head: string | null;
@@ -535,6 +536,106 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "mouthShadow": "#B57F5D",
       "eyeSkin": "#D29B75",
       "eyeShadow": "#B5805E"
+    }
+  },
+  "cinema/knowledge-quantum-btc-2026/sprites/sun_crypto.png": {
+    "name": "sun_crypto",
+    "width": 896,
+    "height": 1193,
+    "aspect": 0.751,
+    "facing": "right",
+    "mouthStyle": "deadpan",
+    "spriteCrop": "waist_up",
+    "parts": {
+      "eyeStrip": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/eye_strip.png",
+      "mouthClean": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/mouth_clean.png",
+      "head": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/head.png",
+      "body": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/sun_crypto/body.png"
+    },
+    "neckPivot": {
+      "x": 0.465,
+      "y": 0.44
+    },
+    "maxHeadRotDeg": 4.5,
+    "ponytailPivot": null,
+    "gestureArmPivot": null,
+    "leftEye": {
+      "cx": 0.478,
+      "cy": 0.264,
+      "w": 0.075,
+      "h": 0.03
+    },
+    "rightEye": {
+      "cx": 0.602,
+      "cy": 0.265,
+      "w": 0.056,
+      "h": 0.03
+    },
+    "hasGlasses": false,
+    "hasPaintedSweat": false,
+    "mouth": {
+      "cx": 0.549,
+      "cy": 0.367,
+      "w": 0.068,
+      "h": 0.024,
+      "baseOpen": true,
+      "tiltDeg": -1.5
+    },
+    "colors": {
+      "mouthSkin": "#E7BA96",
+      "mouthShadow": "#C89A79",
+      "eyeSkin": "#E6B993",
+      "eyeShadow": "#BA886B"
+    }
+  },
+  "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png": {
+    "name": "mint_quantum",
+    "width": 803,
+    "height": 1193,
+    "aspect": 0.6731,
+    "facing": "left",
+    "mouthStyle": "smug",
+    "spriteCrop": "waist_up",
+    "parts": {
+      "eyeStrip": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/mint_quantum/eye_strip.png",
+      "mouthClean": "cinema/knowledge-quantum-btc-2026/sprites/v7_rig/mint_quantum/mouth_clean.png",
+      "head": null,
+      "body": "cinema/knowledge-quantum-btc-2026/sprites/mint_quantum.png"
+    },
+    "neckPivot": {
+      "x": 0.45,
+      "y": 0.43
+    },
+    "maxHeadRotDeg": 0.0,
+    "ponytailPivot": null,
+    "gestureArmPivot": null,
+    "leftEye": {
+      "cx": 0.256,
+      "cy": 0.278,
+      "w": 0.056,
+      "h": 0.028
+    },
+    "rightEye": {
+      "cx": 0.399,
+      "cy": 0.274,
+      "w": 0.088,
+      "h": 0.028
+    },
+    "hasGlasses": true,
+    "hasPaintedSweat": false,
+    "mouth": {
+      "cx": 0.338,
+      "cy": 0.372,
+      "w": 0.1,
+      "h": 0.022,
+      "baseOpen": false,
+      "tiltDeg": -3.5
+    },
+    "colors": {
+      "mouthSkin": "#E9BF9F",
+      "mouthShadow": "#C99E80",
+      "eyeSkin": "#E8BFA1",
+      "eyeShadow": "#C89E82"
     }
   }
 };

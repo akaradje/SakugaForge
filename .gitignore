@@ -10,6 +10,9 @@ public/cinema/*
 public/cinema/knowledge-pqc/raw/
 !public/cinema/knowledge-spacex/
 !public/cinema/knowledge-money-2036/
+!public/cinema/knowledge-quantum-btc-2026/
+public/cinema/knowledge-quantum-btc-2026/audio/
+public/cinema/knowledge-quantum-btc-2026/sprites/*_raw.jpg
 public/assets/earshot_cache/
 episodes/raw-to-reality-*.json
 episodes/*-voice/
@@ -20,3 +23,4 @@ __pycache__/
 *.pyc
 .venv/
 series/_studio_settings.json
+series/_audience_memory.json

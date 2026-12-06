@@ -8,7 +8,9 @@ import {
   type KnowledgeHookAngle,
   type NewsResearchDossier,
 } from '../shared/writers-room-schema';
+import type { TargetPlatform } from '../shared/audience-intelligence-schema';
 import type { CinemaProject } from '../shared/cinema-schema';
+import { buildAudienceIntelligencePromptBlock } from './audience-intelligence';
 import { generateCinemaProjectWithAgents } from './cinema-agents';
 import { getDirectorStylePlaybook } from './director-styles';
 import {
@@ -46,6 +48,8 @@ export interface KnowledgeEpisodeOptions {
   seriesId?: string;
   episodeNumber?: number;
   targetSeconds?: number;
+  targetPlatform?: TargetPlatform;
+  refreshTrendsIfStale?: boolean;
   minScriptScore?: number;
   enableRewritePass?: boolean;
   voice?: string;
@@ -164,11 +168,18 @@ export async function generateKnowledgeStoryEpisode(
     `Stage 0 (Knowledge Alchemist): กำลังแปรธาตุเรื่อง "${effectiveTopic.slice(0, 48)}" เป็นอุปมาอนิเมะ + โครง Myth vs Reality...`
   );
 
+  const audienceBrief = buildAudienceIntelligencePromptBlock({
+    genre: 'knowledge_explainer',
+    targetPlatform: options.targetPlatform || 'dual',
+    isKnowledge: true,
+  });
+
   const stage0Messages: ChatMessage[] = [
     { role: 'system', content: STAGE0_ALCHEMIST_PROMPT },
     {
       role: 'user',
       content:
+        `${audienceBrief}\n\n` +
         `หัวข้อความรู้/ข่าว: "${effectiveTopic}"\n` +
         (researchDossier ? `ข้อความข่าวต้นทางจากผู้ใช้: "${options.topic.trim().slice(0, 900)}"\n` : '') +
         `รูปแบบการเล่าเรื่อง: ${format} (${playbook.nameTh})\n` +
@@ -229,10 +240,11 @@ export async function generateKnowledgeStoryEpisode(
     `ความเชื่อผิด (MYTH): ${blueprint.coreMythTh}`,
     `ความจริงพลิกมุม (REALITY): ${blueprint.coreRealityTh}`,
     `อุปมาอนิเมะหลัก (VISUAL METAPHOR): ${blueprint.visualMetaphorTh}`,
+    'ให้ตัวละครเข้าไปอยู่ในสถานการณ์ที่แสดงกลไกของเรื่อง: เปิดให้เห็นพื้นที่และเป้าหมาย เห็นมือหรือตัวละครลงมือ แล้วเห็นผลก่อนพูดสรุป ระบุว่าเป็นภาพจำลองเมื่อเล่าเหตุการณ์สมมติประกอบข่าว',
     `สูตรจำ 1 ประโยค (AHA! FORMULA): ${blueprint.ahaFormulaTh}`,
     `ข้อเท็จจริง/ตัวเลขสำคัญที่ต้องถักทอเข้าเรื่อง:\n${blueprint.keyFactsTh.map((f, i) => `  ${i + 1}. ${f}`).join('\n')}`,
     `อาวุธเอาไปใช้ได้จริง (SAVE-WORTHY TAKEAWAY): ${blueprint.actionableTakeawayTh}`,
-    `คำสั่งบังคับด้านภาพและความหลากหลาย v10.0 (CRITICAL — ห้ามซ้ำจำเจ!): ใช้ genre="knowledge_explainer" และออกแบบช็อตภาพให้หลากหลายตลอดทั้งคลิปโดยผสมผสาน: (1) ภาพจริงจากข่าว ("news_evidence" อย่างน้อย 1-2 ช็อตเมื่อเป็นข่าวจริง), (2) ภาพประกอบเฉพาะเนื้อหา ("illustrated_broll" อย่างน้อย 2-3 ช็อตพร้อม Ken Burns & calloutTags), (3) กราฟิกอินโฟกราฟิก (${(playbook.signatureVisuals || ['myth_vs_fact', 'stat_explosion', 'metaphor_diagram', 'timeline_zoom', 'aha_takeaway']).join(', ')}), และ (4) ตัวละครสดใหม่ที่มีชีวิตชีวา สลับโทนสีและวิธีเปิดเรื่องไม่ซ้ำตอนก่อนหน้า!`,
+    `คำสั่งบังคับด้านภาพ ฉากจริงเต็มตัว และความหลากหลาย v11.0 (CRITICAL : ห้ามมีแค่ตัวละครยืนพูด!): ใช้ genre="knowledge_explainer" และวางตัวละครให้อยู่ในฉากจริงอย่างน้อย 2 สถานที่ (เลือกจาก 18 ฉาก เช่น daylight_studio, high_tech_lab, thai_night_market, skytrain_interior, school_rooftop, convenience_store, cafe_rain, bangkok_street) พร้อมช็อตเห็นเต็มตัว (wide_full_body / full_body_duel / action_walk / useActionPlates) อย่างน้อย 30% ผสานกับ (1) ภาพจริงจากข่าว ("news_evidence" เมื่อเป็นข่าวจริง), (2) ภาพประกอบเฉพาะเนื้อหา ("illustrated_broll" อย่างน้อย 2 ถึง 3 ช็อต โดยต้องใส่ propInsert.imagePrompt ภาษาอังกฤษไว้เสมอเพื่อให้ระบบวาดภาพอัตโนมัติ!), และ (3) กราฟิกความรู้ (${(playbook.signatureVisuals || ['myth_vs_fact', 'stat_explosion', 'metaphor_diagram', 'timeline_zoom', 'aha_takeaway']).join(', ')}) พร้อม Mid-Episode Re-Hook และ Seamless Loop!`,
   ]
     .filter(Boolean)
     .join('\n');
@@ -244,6 +256,8 @@ export async function generateKnowledgeStoryEpisode(
     directorStyle: format,
     secondaryStyle: options.secondaryStyle,
     targetSeconds: options.targetSeconds ?? 65,
+    targetPlatform: options.targetPlatform ?? 'dual',
+    refreshTrendsIfStale: options.refreshTrendsIfStale,
     minScriptScore: options.minScriptScore ?? 85,
     enableRewritePass: options.enableRewritePass ?? true,
     voice: options.voice,

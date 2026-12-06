@@ -526,6 +526,7 @@
           "title": "FROM PAPER MONEY TO MACHINE SCALE",
           "headline": "จากเหรียญทองคำและธนบัตร สู่ระบบจัดสรรระดับ AI",
           "imagePath": "cinema/knowledge-money-2036/broll/broll_gold_to_ai_16x9.jpg",
+          "artReveal": "paper_unfold",
           "imageFit": "cover",
           "kenBurns": "zoom_in",
           "calloutTags": ["ทองคำยังมีค่า แต่ไม่ใช้จ่ายรายวัน", "เงินกระดาษช้าเกินสปีดเครื่องจักร", "ระบบจัดสรรอัตโนมัติ"],
@@ -545,6 +546,14 @@
     },
     {
       "shotId": "m06",
+      "visualBeats": [
+        { "beatId": "offer_note", "atRatio": 0, "kind": "illustrated", "cameraMove": "static_hold", "holdFullFrame": true,
+          "still16x9": "cinema/knowledge-money-2036/action/city-off.webp", "still9x16": "cinema/knowledge-money-2036/action/city-off-portrait.webp" },
+        { "beatId": "turn_handle", "atRatio": 0.38, "kind": "illustrated", "cameraMove": "static_hold", "holdFullFrame": true,
+          "still16x9": "cinema/knowledge-money-2036/action/turn-crank.webp", "still9x16": "cinema/knowledge-money-2036/action/turn-crank-portrait.webp" },
+        { "beatId": "city_lights", "atRatio": 0.69, "kind": "illustrated", "cameraMove": "static_hold", "holdFullFrame": true,
+          "still16x9": "cinema/knowledge-money-2036/action/city-on.webp", "still9x16": "cinema/knowledge-money-2036/action/city-on-portrait.webp" }
+      ],
       "actNumber": 2,
       "emotionalTension": 8.9,
       "setting": "cafe_rain",
@@ -569,7 +578,7 @@
         "postHoldSec": 0.18
       },
       "audio": {
-        "dialogueTh": "ฟังดูล้ำมากนะ... แต่ในฐานะนักวิจัย AI ผมขอเบรกนิดนึง สิบปีมันเร็วเกินไปหรือเปล่า แล้วอะไรจะมาแทนเงินล่ะครับ?",
+        "dialogueTh": "ลองดูเมืองจำลองนี้ครับ วางเงินไว้ ไฟก็ยังดับ... พอผมหมุน ไฟถึงติด เงินซื้อพลังงานได้ แต่ถ้าพลังงานขาด ต่อให้มีเงิน เราจะเอาอะไรมาเปิดเมือง?",
         "voiceEmotionTag": "sarcastic",
         "sfxStinger": "heartbeat",
         "transition": { "type": "j_cut", "overlapSec": 0.18 },
@@ -582,8 +591,9 @@
         "timeOfDay": "day",
         "weather": "clear",
         "backgroundPlate16x9": "cinema/knowledge-money-2036/sets/bright_museum_hall_16x9.jpg",
-        "locationSlate": "หอเศรษฐศาสตร์อนาคต | ข้อโต้แย้งสำคัญ",
-        "impactText": "10 ปี เร็วไปไหม?!",
+        "useActionPlates": true,
+        "locationSlate": "ภาพจำลอง • เมืองที่ใช้แรงมือเปิดไฟ",
+        "impactText": "ไฟมาจากไหน?",
         "impactAtRatio": 0.45,
         "transitionIn": "whip_pan",
         "sakugaFx": "none",
