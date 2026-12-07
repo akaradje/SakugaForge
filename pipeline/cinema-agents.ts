@@ -372,6 +372,9 @@ const CINEMATOGRAPHER_SYSTEM_PROMPT = `คุณคือ "Agent 2 — ผู้
    - **สำคัญสำหรับ \`illustrated_broll\`**: ใส่ \`imagePrompt\` ภาษาอังกฤษบรรยายภาพวาดอนิเมะอธิบายแนวคิด/อุปมาเต็มเฟรมไว้ด้วยเสมอ เพื่อให้ระบบสร้างภาพ B-Roll ให้อัตโนมัติแม้ยังไม่มีไฟล์ \`imagePath\`!
    - สำหรับ \`phone_chat\` ให้ใส่ \`sender\`, \`messages: [{ from: "other"|"me", text: "...", time: "22:00", atRatio: 0.15 }]\` เป็นภาษาไทย!
 6. **จังหวะตัดต่อไวแบบอนิเมะ/TikTok (\`dramaStage.subBeats[]\`)**: สำหรับช็อตบทพูดที่ยาวกว่า 3 วินาที ให้แทรก \`subBeats\` 1 ถึง 2 คัตกลางประโยค (\`reaction_cutaway\`, \`camera_punch\`, \`prop_flash\`, \`split_clash\`) เพื่อคงจังหวะเปลี่ยนภาพทุก 2.5 ถึง 4 วินาที!
+6.5 **SakugaScoop™ สกูปข่าวจริงซิงก์ตามชื่อที่พูด (\`dramaStage.scoopCues[]\`)**:
+   - เมื่อบทพูดเอ่ยชื่อบุคคลจริง สโมสร สนาม สถานที่ องค์กร หรือเหตุการณ์จริง ให้ใส่ \`scoopCues: [{ cueId, layout: "anchor_monitor" | "full_bleed_scoop" | "split_board" | "document_zoom", triggerWord: "<คำไทยในบทพูด>", entityQuery: "<ชื่ออังกฤษสำหรับดึงภาพจริงจาก Wikipedia/Wikimedia>", eyebrow, headline, subtext, highlightQuote, verdictStamp, verdictTone: "crimson"|"gold"|"emerald"|"cyan" }]\`!
+   - ใช้ \`"anchor_monitor"\` เพื่อให้การ์ดภาพจริงเด้งขึ้นเหนือหัวผู้ประกาศข่าวขณะคุยสด, \`"full_bleed_scoop"\` เพื่อตัดเต็มจอภาพจริงพร้อมแถบไฮไลต์สีเหลือง, และ \`"split_board"\` พร้อม \`secondaryEntityQuery\` เพื่อเปรียบเทียบบุคคลจริง 2 คนข้างกัน!
 7. **กฎ Earshot Sound Design (\`soundDesign\`) ทุกช็อต**:
    - \`ambiencePrompt\` + \`ambienceSoundId\`: \`"rain/window"\`, \`"room_tone/quiet"\`, \`"city/street"\`, \`"cafe/busy"\`, \`"night/crickets"\`
    - \`bgmSoundId\`: \`"bed/playful"\`, \`"bed/warm"\`, \`"pad/strings"\`, \`"drone/dark"\`

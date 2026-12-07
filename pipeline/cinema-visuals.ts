@@ -377,6 +377,64 @@ export async function hydrateCinemaVisuals(
     }
   }
 
+  // Stage 1.5b (v17.0 SakugaAlive™): Auto-hydrate sub-pixel face rigs (`alive_rig.json`) for every depth-packed plate
+  const aliveJobs: Array<{ input: string; outDir: string }> = [];
+  const seenAliveOut = new Set<string>();
+  for (const shot of cloned.shots) {
+    for (const beat of (shot.visualBeats || []) as CinemaVisualBeat[]) {
+      if (!beat.depthCamera || beat.depthCamera.enabled === false) continue;
+      const checkAspect = (plateRel: string | undefined, depthRel: string | undefined) => {
+        if (!plateRel || !depthRel) return;
+        const absPlate = resolvePublicFile(plateRel);
+        if (!absPlate) return;
+        const absOutDir = path.resolve(process.cwd(), 'public', depthRel.replace(/^\/+/, ''));
+        if (seenAliveOut.has(absOutDir)) return;
+        seenAliveOut.add(absOutDir);
+        const rigAbs = path.join(absOutDir, 'alive_rig.json');
+        if (!fs.existsSync(rigAbs)) {
+          aliveJobs.push({ input: absPlate, outDir: absOutDir });
+        }
+      };
+      if (options.formats.includes('16:9') || beat.still16x9) {
+        checkAspect(beat.still16x9, beat.depthCamera.depthPackDir16x9 || beat.depthCamera.depthPackDir);
+      }
+      if (options.formats.includes('9:16') || beat.still9x16) {
+        checkAspect(beat.still9x16, beat.depthCamera.depthPackDir9x16 || beat.depthCamera.depthPackDir);
+      }
+    }
+  }
+
+  if (aliveJobs.length > 0) {
+    const aliveScript = path.resolve(process.cwd(), 'scripts', 'alive_face_builder.py');
+    if (fs.existsSync(aliveScript)) {
+      options.onProgress?.(
+        `SakugaAlive v17.0: กำลังสกัดตำแหน่งปาก-ตา-ศีรษะอัตโนมัติสำหรับตัวละคร (${aliveJobs.length} ภาพ)...`
+      );
+      const aliveBatchFile = path.join(os.tmpdir(), `sakuga_alive_batch_${Date.now()}.json`);
+      try {
+        fs.writeFileSync(aliveBatchFile, JSON.stringify(aliveJobs), 'utf-8');
+        const pyExe = resolvePythonExecutable();
+        await execFileAsync(pyExe, [aliveScript, '--batch', aliveBatchFile], {
+          cwd: process.cwd(),
+          timeout: 180_000,
+          maxBuffer: 10 * 1024 * 1024,
+        });
+      } catch (err) {
+        warnings.push(
+          `SakugaAlive auto-rig warning (non-blocking): ${
+            err instanceof Error ? err.message : String(err)
+          }`
+        );
+      } finally {
+        try {
+          fs.unlinkSync(aliveBatchFile);
+        } catch {
+          // ignore cleanup failure
+        }
+      }
+    }
+  }
+
   // Stage 1.6 (v15.0 SakugaHybrid™): Auto-hydrate 2s locked-frame AI / Depth Sakuga Climax Bursts
   for (const shot of cloned.shots) {
     const beats = (shot.visualBeats || []) as CinemaVisualBeat[];
@@ -453,6 +511,218 @@ export async function hydrateCinemaVisuals(
     cachedPlates,
     generatedPlates,
     missingPlates,
+    warnings,
+  };
+}
+
+export interface HydrateLivePortraitOptions {
+  slug: string;
+  formats: VideoFormat[];
+  force?: boolean;
+  onProgress?: (message: string) => void;
+}
+
+export interface HydrateLivePortraitResult {
+  project: CinemaProject;
+  totalClips: number;
+  cachedClips: number;
+  generatedClips: number;
+  warnings: string[];
+}
+
+/**
+ * Stage 2.6 (v18.0 SakugaAlive™ Neural 3D LivePortrait Engine)
+ * Runs AFTER Audio-First timeline hydration (so exact shot durations, audio WAVs & voiceOffsetSec
+ * are locked) and generates cached 12fps-on-twos -> 24fps Neural 3D LivePortrait character clips
+ * on local GPU (DirectML/ONNX) with real rigid 3D head/neck physics, neural eyelids & phoneme lip-sync!
+ */
+export async function hydrateLivePortraitClips(
+  project: CinemaProject,
+  options: HydrateLivePortraitOptions
+): Promise<HydrateLivePortraitResult> {
+  const cloned: CinemaProject = structuredClone(project);
+  const warnings: string[] = [];
+  const fps = cloned.fps || 24;
+  const animatorScript = path.resolve(process.cwd(), 'scripts', 'live_portrait_animator.py');
+
+  if (!fs.existsSync(animatorScript)) {
+    return { project: cloned, totalClips: 0, cachedClips: 0, generatedClips: 0, warnings };
+  }
+
+  interface LiveJob {
+    shotIndex: number;
+    beatIndex: number;
+    aspect: '9x16' | '16x9';
+    relMp4Path: string;
+    payload: Record<string, unknown>;
+  }
+
+  const jobs: LiveJob[] = [];
+
+  for (let sIdx = 0; sIdx < cloned.shots.length; sIdx++) {
+    const shot = cloned.shots[sIdx];
+    const rawBeats = shot.visualBeats || [];
+    if (rawBeats.length === 0) continue;
+
+    // Match CinemaIllustratedStage exact sort & frame start math!
+    const sortedWithOrig = rawBeats
+      .map((beat, origIdx) => ({ beat, origIdx }))
+      .sort((a, b) => a.beat.atRatio - b.beat.atRatio);
+
+    const dur = Math.max(
+      12,
+      shot.durationInFrames ||
+        Math.ceil((shot.audioDurationSec || shot.silentDurationSec || 4) * fps)
+    );
+    const starts = sortedWithOrig.map((item, i) =>
+      i === 0 ? 0 : Math.floor(item.beat.atRatio * dur)
+    );
+    const audioAbs = shot.audioPath ? resolvePublicFile(shot.audioPath) : null;
+    const hasDialogue = Boolean(shot.audio.dialogueTh && shot.audio.dialogueTh.trim().length > 0);
+    const voiceOffsetSec = shot.voiceOffsetSec ?? shot.performance.prePauseSec ?? 0.35;
+
+    for (let i = 0; i < sortedWithOrig.length; i++) {
+      const { beat, origIdx } = sortedWithOrig[i];
+      if (beat.kind === 'vector_stage') continue;
+      if ((beat.aliveActingIntensity ?? 1.0) <= 0.01) continue;
+
+      const bStart = starts[i];
+      const bEnd = i < sortedWithOrig.length - 1 ? starts[i + 1] : dur;
+      const bSpan = Math.max(12, bEnd - bStart);
+
+      const enqueueAspect = (aspect: '9x16' | '16x9', plateRel: string | undefined) => {
+        if (!plateRel) return;
+        const plateAbs = resolvePublicFile(plateRel);
+        if (!plateAbs) return;
+
+        const stem = path.basename(plateRel, path.extname(plateRel));
+        const depthRel =
+          (aspect === '9x16'
+            ? beat.depthCamera?.depthPackDir9x16 || beat.depthCamera?.depthPackDir
+            : beat.depthCamera?.depthPackDir16x9 || beat.depthCamera?.depthPackDir) ||
+          `cinema/${options.slug}/depth_packs/${stem}`;
+        const rigAbs = path.resolve(
+          process.cwd(),
+          'public',
+          depthRel.replace(/^\/+/, ''),
+          'alive_rig.json'
+        );
+        if (!fs.existsSync(rigAbs)) return;
+
+        try {
+          const rig = JSON.parse(fs.readFileSync(rigAbs, 'utf-8'));
+          if (!Array.isArray(rig.faces) || rig.faces.length === 0) return;
+        } catch {
+          return;
+        }
+
+        const safeShot = shot.shotId.replace(/[^a-zA-Z0-9_-]/g, '');
+        const safeBeat = beat.beatId.replace(/[^a-zA-Z0-9_-]/g, '');
+        const relMp4 = `cinema/${options.slug}/live_clips/${safeShot}_${safeBeat}_${aspect}.mp4`;
+        const outMp4Abs = path.resolve(process.cwd(), 'public', relMp4);
+
+        jobs.push({
+          shotIndex: sIdx,
+          beatIndex: origIdx,
+          aspect,
+          relMp4Path: relMp4,
+          payload: {
+            shotId: shot.shotId,
+            beatId: beat.beatId,
+            aspect,
+            platePath: plateAbs,
+            rigPath: rigAbs,
+            audioPath: audioAbs || '',
+            outMp4Path: outMp4Abs,
+            relMp4Path: relMp4,
+            fps,
+            shotTotalFrames: dur,
+            beatStartFrame: bStart,
+            beatSpanFrames: bSpan,
+            voiceOffsetSec,
+            aliveSpeakerFaceIndex: beat.aliveSpeakerFaceIndex ?? 0,
+            aliveActingIntensity: beat.aliveActingIntensity ?? 1.0,
+            voiceEmotionTag: shot.audio.voiceEmotionTag || 'calm',
+            eyeDartTarget: shot.performance.eyeDartTarget || 'camera',
+            rigState: shot.performance.rigState || 'idle_tense',
+            emotionalTension: shot.emotionalTension,
+            hasDialogue,
+          },
+        });
+      };
+
+      if (options.formats.includes('9:16')) enqueueAspect('9x16', beat.still9x16);
+      if (options.formats.includes('16:9')) enqueueAspect('16x9', beat.still16x9);
+    }
+  }
+
+  if (jobs.length === 0) {
+    return { project: cloned, totalClips: 0, cachedClips: 0, generatedClips: 0, warnings };
+  }
+
+  options.onProgress?.(
+    `SakugaAlive v18.0 (Neural 3D LivePortrait): กำลังประมวลผลการพูด กะพริบตา และขยับศีรษะ-ลำคอ 3 มิติ (${jobs.length} ช็อตตัวละคร)...`
+  );
+
+  const batchFile = path.join(os.tmpdir(), `sakuga_liveportrait_batch_${Date.now()}.json`);
+  let cachedClips = 0;
+  let generatedClips = 0;
+
+  try {
+    fs.writeFileSync(
+      batchFile,
+      JSON.stringify(jobs.map((j) => j.payload)),
+      'utf-8'
+    );
+    const pyExe = resolvePythonExecutable();
+    const args = [animatorScript, '--batch', batchFile];
+    if (options.force) args.push('--force');
+
+    const { stdout } = await execFileAsync(pyExe, args, {
+      cwd: process.cwd(),
+      timeout: 1_200_000,
+      maxBuffer: 20 * 1024 * 1024,
+    });
+
+    try {
+      const parsed = JSON.parse(stdout.trim().split('\n').pop() || '{}');
+      for (const r of parsed.results || []) {
+        if (r.cached) cachedClips++;
+        else if (r.generated) generatedClips++;
+      }
+    } catch {
+      // ignore non-JSON stdout tail
+    }
+
+    // Bind every valid generated/cached neural clip onto its visualBeat!
+    for (const job of jobs) {
+      if (resolvePublicFile(job.relMp4Path)) {
+        const beat = cloned.shots[job.shotIndex].visualBeats?.[job.beatIndex];
+        if (beat) {
+          if (job.aspect === '9x16') beat.liveClip9x16 = job.relMp4Path;
+          else beat.liveClip16x9 = job.relMp4Path;
+        }
+      }
+    }
+  } catch (err) {
+    warnings.push(
+      `SakugaAlive v18.0 LivePortrait warning: ${
+        err instanceof Error ? err.message : String(err)
+      }`
+    );
+  } finally {
+    try {
+      fs.unlinkSync(batchFile);
+    } catch {
+      // ignore cleanup failure
+    }
+  }
+
+  return {
+    project: cloned,
+    totalClips: jobs.length,
+    cachedClips,
+    generatedClips,
     warnings,
   };
 }

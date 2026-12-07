@@ -6,6 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+import type { PresentationMode, VoiceEmotionTag } from '../../shared/cinema-schema';
 import type { CaptionChunk } from '../../shared/schema';
 import { FONT_BODY, FONT_HEADING } from '../fonts';
 
@@ -16,6 +17,8 @@ interface CinemaCaptionsProps {
   speakerName?: string;
   accentColor: string;
   prePauseSec?: number;
+  presentationMode?: PresentationMode;
+  emotionTag?: VoiceEmotionTag;
 }
 
 /**
@@ -53,6 +56,8 @@ export const CinemaCaptions: React.FC<CinemaCaptionsProps> = ({
   speakerName,
   accentColor,
   prePauseSec = 0.4,
+  presentationMode = 'standard',
+  emotionTag,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -162,6 +167,149 @@ export const CinemaCaptions: React.FC<CinemaCaptionsProps> = ({
       );
     });
   };
+
+  if (isVertical && presentationMode === 'blockbuster_vertical') {
+    const isWhisper = emotionTag === 'whisper';
+    const renderTheatricalWords = () => {
+      if (!words) {
+        return (
+          <span
+            style={{
+              color: isWhisper ? '#E2E8F0' : '#F8FAFC',
+              textShadow: '0 4px 16px rgba(0,0,0,0.98), 0 1px 4px rgba(0,0,0,0.98)',
+            }}
+          >
+            {active.text}
+          </span>
+        );
+      }
+      return words.map((w, idx) => {
+        const start = w.startSec;
+        const end = Math.max(w.endSec, start + 0.08);
+        const activeProg = interpolate(
+          visualSec,
+          [start - 0.03, start + 0.04, end, end + 0.18],
+          [0, 1, 1, 0.12],
+          { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+        );
+        const spokenYet = interpolate(visualSec, [start - 0.03, start + 0.05], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+        const baseColor = interpolateColors(
+          spokenYet,
+          [0, 1],
+          [isWhisper ? '#CBD5E1' : '#E2E8F0', '#FFFFFF']
+        );
+        const finalColor = interpolateColors(
+          activeProg,
+          [0, 1],
+          [baseColor, isWhisper ? '#FEF3C7' : '#FDE68A']
+        );
+        return (
+          <span
+            key={idx}
+            style={{
+              color: finalColor,
+              textShadow:
+                activeProg > 0.45
+                  ? '0 0 14px rgba(253, 230, 138, 0.35), 0 4px 16px rgba(0,0,0,0.98), 0 1px 3px rgba(0,0,0,1)'
+                  : '0 4px 16px rgba(0,0,0,0.98), 0 1px 3px rgba(0,0,0,1)',
+            }}
+          >
+            {w.text}
+            {w.spaceAfter ? ' ' : ''}
+          </span>
+        );
+      });
+    };
+
+    return (
+      <>
+        {/* Ultra-smooth feathered lower theatrical scrim (keeps vertical IMAX art crisp!) */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 520,
+            background:
+              'linear-gradient(180deg, transparent 0%, rgba(2, 5, 11, 0.42) 48%, rgba(2, 5, 11, 0.86) 100%)',
+            opacity: opacity * 0.92,
+            pointerEvents: 'none',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            left: 48,
+            right: 104, // Safe clearance from TikTok/Reels right-hand icon rail
+            bottom: 244, // Clean theatrical lower-third above bottom TikTok UI
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 8,
+            opacity,
+            transform: `translateY(${translateY.toFixed(2)}px)`,
+            pointerEvents: 'none',
+          }}
+        >
+          {speakerName && (
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 10,
+                fontFamily: FONT_HEADING,
+                fontSize: 19,
+                fontWeight: 600,
+                letterSpacing: '0.18em',
+                color: readableAccent,
+                textShadow: '0 2px 12px rgba(0,0,0,1)',
+              }}
+            >
+              <span
+                style={{
+                  width: 18,
+                  height: 1.5,
+                  backgroundColor: readableAccent,
+                  opacity: 0.72,
+                }}
+              />
+              {speakerName}
+              <span
+                style={{
+                  width: 18,
+                  height: 1.5,
+                  backgroundColor: readableAccent,
+                  opacity: 0.72,
+                }}
+              />
+            </div>
+          )}
+          <div
+            style={{
+              fontFamily: FONT_BODY,
+              fontSize: active.text.length > 36 ? 33 : isWhisper ? 35 : 37,
+              fontWeight: 700,
+              fontStyle: isWhisper ? 'italic' : 'normal',
+              lineHeight: 1.38,
+              letterSpacing: '0.015em',
+              textAlign: 'center',
+              textWrap: 'balance',
+              wordBreak: 'keep-all',
+              overflowWrap: 'break-word',
+              maxWidth: 916,
+              padding: '2px 10px',
+            }}
+          >
+            {renderTheatricalWords()}
+          </div>
+        </div>
+      </>
+    );
+  }
 
   if (isVertical) {
     return (

@@ -679,6 +679,112 @@ export const V7_SPRITE_RIGS: Record<string, V7SpriteRigEntry> = {
       "eyeSkin": "#E8BFA1",
       "eyeShadow": "#C89E82"
     }
+  },
+  "cinema/knowledge-mancity-958-pages/sprites/top_football.png": {
+    "name": "top_football",
+    "width": 715,
+    "height": 1172,
+    "aspect": 0.6101,
+    "facing": "right",
+    "mouthStyle": "shock",
+    "spriteCrop": "waist_up",
+    "parts": {
+      "eyeStrip": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/top_football/eye_strip.png",
+      "mouthClean": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/top_football/mouth_clean.png",
+      "normalMap": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/top_football/normal.png",
+      "aoMask": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/top_football/ao_mask.png",
+      "meshRig": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/top_football/mesh_rig.json",
+      "head": null,
+      "body": "cinema/knowledge-mancity-958-pages/sprites/top_football.png"
+    },
+    "neckPivot": {
+      "x": 0.545,
+      "y": 0.365
+    },
+    "maxHeadRotDeg": 0.0,
+    "ponytailPivot": null,
+    "gestureArmPivot": null,
+    "leftEye": {
+      "cx": 0.58,
+      "cy": 0.232,
+      "w": 0.088,
+      "h": 0.036
+    },
+    "rightEye": {
+      "cx": 0.696,
+      "cy": 0.234,
+      "w": 0.056,
+      "h": 0.035
+    },
+    "hasGlasses": false,
+    "hasPaintedSweat": false,
+    "mouth": {
+      "cx": 0.633,
+      "cy": 0.317,
+      "w": 0.084,
+      "h": 0.024,
+      "baseOpen": true,
+      "tiltDeg": -2
+    },
+    "colors": {
+      "mouthSkin": "#E2A775",
+      "mouthShadow": "#C38A5E",
+      "eyeSkin": "#DCA372",
+      "eyeShadow": "#AD7551"
+    }
+  },
+  "cinema/knowledge-mancity-958-pages/sprites/prae_legal.png": {
+    "name": "prae_legal",
+    "width": 637,
+    "height": 1089,
+    "aspect": 0.5849,
+    "facing": "left",
+    "mouthStyle": "smug",
+    "spriteCrop": "waist_up",
+    "parts": {
+      "eyeStrip": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/prae_legal/eye_strip.png",
+      "mouthClean": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/prae_legal/mouth_clean.png",
+      "normalMap": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/prae_legal/normal.png",
+      "aoMask": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/prae_legal/ao_mask.png",
+      "meshRig": "cinema/knowledge-mancity-958-pages/sprites/v7_rig/prae_legal/mesh_rig.json",
+      "head": null,
+      "body": "cinema/knowledge-mancity-958-pages/sprites/prae_legal.png"
+    },
+    "neckPivot": {
+      "x": 0.48,
+      "y": 0.365
+    },
+    "maxHeadRotDeg": 0.0,
+    "ponytailPivot": null,
+    "gestureArmPivot": null,
+    "leftEye": {
+      "cx": 0.32,
+      "cy": 0.222,
+      "w": 0.052,
+      "h": 0.032
+    },
+    "rightEye": {
+      "cx": 0.44,
+      "cy": 0.214,
+      "w": 0.084,
+      "h": 0.034
+    },
+    "hasGlasses": true,
+    "hasPaintedSweat": false,
+    "mouth": {
+      "cx": 0.388,
+      "cy": 0.304,
+      "w": 0.082,
+      "h": 0.022,
+      "baseOpen": false,
+      "tiltDeg": 2
+    },
+    "colors": {
+      "mouthSkin": "#F8D3B9",
+      "mouthShadow": "#D6AF95",
+      "eyeSkin": "#F3D1B5",
+      "eyeShadow": "#C89B81"
+    }
   }
 };
 

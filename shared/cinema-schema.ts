@@ -47,6 +47,17 @@ export const CinemaOverlayEffectSchema = z.enum([
   'red_alarm_strobe',
   'golden_flare',
   'dust_motes',
+  // v16.0 Blockbuster Vertical Cinema Optical FX
+  'lightning_storm',
+  'flashlight_beam',
+  'deduction_web',
+  'anamorphic_flare',
+  'viper_strike_fx',
+]);
+
+export const PresentationModeSchema = z.enum([
+  'standard',
+  'blockbuster_vertical',
 ]);
 
 export const DepthCameraMotionPresetSchema = z.enum([
@@ -192,6 +203,10 @@ export const CinemaVisualBeatSchema = z.object({
   still16x9: z.string().optional(),
   /** Relative path under public/ for 9:16 vertical cinema still */
   still9x16: z.string().optional(),
+  /** v18.0 SakugaAlive™ Neural 3D LivePortrait animated character clip (16:9, cached MP4 under public/) */
+  liveClip16x9: z.string().optional(),
+  /** v18.0 SakugaAlive™ Neural 3D LivePortrait animated character clip (9:16, cached MP4 under public/) */
+  liveClip9x16: z.string().optional(),
   /** Camera choreography specific to this visual cut */
   cameraMove: CameraMoveSchema.default('slow_push_in'),
   /** Normalized focal point [x, y] in [0..1] for push-in/zoom locking */
@@ -203,9 +218,36 @@ export const CinemaVisualBeatSchema = z.object({
   /** Optional backlit mystery silhouette emerging inside a golden doorway reveal */
   silhouetteReveal: z.boolean().optional(),
   /** Cut transition style entering this beat */
-  cutStyle: z.enum(['hard_cut', 'flash_cut', 'dissolve', 'whip_cut']).default('hard_cut'),
+  cutStyle: z
+    .enum([
+      'hard_cut',
+      'flash_cut',
+      'dissolve',
+      'whip_cut',
+      'luma_fade',
+      'shutter_slam',
+      'match_cut_zoom',
+    ])
+    .default('hard_cut'),
+  /** v17.0 SakugaAlive™: Which detected face speaks on this beat (0=foreground primary, 1=secondary actor, -1=silent listener blink/breathe only) */
+  aliveSpeakerFaceIndex: z.number().int().min(-1).max(1).optional(),
+  /** v17.0 SakugaAlive™: Acting intensity multiplier [0..1.5] (default 1.0; set 0 to disable facial motion on a beat) */
+  aliveActingIntensity: z.number().min(0).max(1.5).optional(),
   /** Atmospheric living overlay composited over the painted still */
   fxOverlay: CinemaOverlayEffectSchema.default('none'),
+  /** v16.0 Damped camera impact shake strength [0..1] triggered on thunder, strikes, or shock cuts */
+  impactShake: z.number().min(0).max(1).optional(),
+  /** v16.0 ufotable-style forensic deduction clue pins & glowing threads anchored directly onto the plate */
+  deductionNodes: z
+    .array(
+      z.object({
+        x: z.number().min(0.05).max(0.95),
+        y: z.number().min(0.08).max(0.88),
+        label: z.string().min(1),
+        atRatio: z.number().min(0).max(0.9).default(0.1),
+      })
+    )
+    .optional(),
   /** v12.0 SakugaDepth™ 2.5D Neural Depth-Parallax Camera & Optical Bokeh Rack Focus */
   depthCamera: DepthCameraSpecSchema.optional(),
   /** v15.0 SakugaHybrid™ Surgical 2s Locked-Frame AI / Depth Sakuga Climax Burst */
@@ -295,6 +337,7 @@ export const ColorGradePresetSchema = z.enum([
   'office_fluorescent',
   'pop_satire',
   'sunset_nostalgia',
+  'noir_mansion_gold',
 ]);
 
 export const RigStateSchema = z.enum([
@@ -371,6 +414,8 @@ export const CinemaSettingSchema = z.enum([
   'convenience_store',
   'school_rooftop',
   'high_tech_lab',
+  // v16.0 Blockbuster Literary Detective Environments
+  'heritage_mansion',
 ]);
 
 export const CinemaActorArchetypeSchema = z.enum([
@@ -654,6 +699,55 @@ export const PaintedSpriteRigSchema = z.object({
   mouthLineY: z.number().min(0.15).max(0.7).default(0.36),
 });
 
+export const ScoopLayoutSchema = z.enum([
+  'anchor_monitor',
+  'full_bleed_scoop',
+  'split_board',
+  'document_zoom',
+]);
+
+export const ScoopToneSchema = z.enum(['crimson', 'gold', 'emerald', 'cyan']);
+
+/**
+ * SakugaScoop™ v16.0 — Live Entity-Synced Broadcast Scoop & Real-Photo Overlay Cue
+ * Automatically fetches verified real-world photographs via Wikimedia/Wikipedia and synchronizes
+ * entrance timing directly to the exact spoken Thai word in `shot.captions`!
+ */
+export const ScoopCueSchema = z.object({
+  cueId: z.string().min(1),
+  layout: ScoopLayoutSchema.default('anchor_monitor'),
+  /** Thai/EN keyword inside dialogue; SakugaScoop resolves exact millisecond atRatio from captions! */
+  triggerWord: z.string().optional(),
+  /** Fallback/resolved normalized start time [0..0.96] inside the shot */
+  atRatio: z.number().min(0).max(0.96).default(0.1),
+  /** Normalized end time [0.08..1.0] inside the shot */
+  endRatio: z.number().min(0.08).max(1.0).default(0.96),
+  /** Entity search query (e.g. "Roberto Mancini", "Mansour bin Zayed Al Nahyan", "Etihad Stadium") */
+  entityQuery: z.string().optional(),
+  /** Optional second entity query for `split_board` comparison (e.g. Chairman vs CEO) */
+  secondaryEntityQuery: z.string().optional(),
+  /** Cached local relative path under public/ (auto-hydrated by SakugaScoop when omitted) */
+  imagePath: z.string().optional(),
+  secondaryImagePath: z.string().optional(),
+  /** Auto-detected OpenCV face focal point [fx, fy] so portraits never slice off heads */
+  faceFocalPoint: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).optional(),
+  secondaryFaceFocalPoint: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).optional(),
+  /** Broadcast news identity labels */
+  eyebrow: z.string().optional(),
+  headline: z.string().min(1),
+  secondaryEyebrow: z.string().optional(),
+  secondaryHeadline: z.string().optional(),
+  subtext: z.string().optional(),
+  /** Key quote highlighted live with an animated yellow marker stroke */
+  highlightQuote: z.string().optional(),
+  /** Archival rubber verdict stamp (e.g. "CLEARED", "NAMED IN REPORT", "£8.87M SECRET DEAL") */
+  verdictStamp: z.string().optional(),
+  verdictTone: ScoopToneSchema.default('crimson'),
+  /** Verified photo attribution printed cleanly in broadcast micro-credit */
+  sourceCredit: z.string().optional(),
+  kenBurns: z.enum(['zoom_in', 'zoom_out', 'pan_left', 'pan_right']).default('zoom_in'),
+});
+
 export const DramaStageSchema = z.object({
   sceneMode: DramaSceneModeSchema.default('dialogue_staging'),
   /** v11.0 Explicit cinematic shot scale controlling full-body grounding, room depth & lens blur */
@@ -689,6 +783,8 @@ export const DramaStageSchema = z.object({
   propInsert: DramaPropInsertSchema.optional(),
   /** v6 Dynamic Mid-Shot Camera Cut-ins & Listener Reaction Beats (cuts visually mid-sentence while dialogue flows!) */
   subBeats: z.array(DramaSubBeatSchema).optional(),
+  /** v16.0 SakugaScoop™ Live Entity-Synced Real-Photo Broadcast Overlays (auto-fetched + word-synced!) */
+  scoopCues: z.array(ScoopCueSchema).optional(),
 });
 
 export const AcousticSpaceSchema = z.enum([
@@ -699,6 +795,7 @@ export const AcousticSpaceSchema = z.enum([
   'tunnel_echo',
   'phone_speaker',
   'inner_monologue',
+  'mansion_hall',
 ]);
 
 export const EarshotFoleyEventSchema = z.object({
@@ -807,6 +904,12 @@ export const CinemaShotSchema = z.object({
       eyebrow: z.string().optional(),
       headline: z.string().min(1),
       subline: z.string().optional(),
+      /** v16.0 Theatrical blockbuster title card choreography mode */
+      style: z.enum(['standard', 'blockbuster_opening', 'blockbuster_cliffhanger']).optional(),
+      /** Literary adaptation / studio credit line shown cleanly below subline */
+      creditLine: z.string().optional(),
+      /** Next episode cliffhanger teaser badge */
+      nextEpisodeTeaser: z.string().optional(),
     })
     .optional(),
   /** Cinema Engine v3: Multi-Cut AI-Illustrated visual beats (renders painted cinema plates + living FX instead of talking-head SVGs) */
@@ -867,6 +970,8 @@ export const ContinuityReportSchema = z.object({
 
 export const CinemaProjectSchema = z.object({
   engine: z.enum(['2d-cinema-v2', '2d-cinema-v3', '2d-drama-v4']).default('2d-drama-v4'),
+  /** v16.0 Presentation mode: blockbuster_vertical activates theatrical film captions, anamorphic lens post-FX & clean slates */
+  presentationMode: PresentationModeSchema.optional(),
   title: z.string().min(1),
   subtitle: z.string().default(''),
   slug: z.string().optional(),
@@ -913,6 +1018,10 @@ export const CinemaProjectSchema = z.object({
       kickerText: z.string().optional(),
       highlightPhrase: z.string().optional(),
       newsQuoteCaption: z.string().optional(),
+      // v16.0 Blockbuster Vertical IMAX Movie Poster Fields
+      posterStyle: z.enum(['standard', 'blockbuster_imax']).optional(),
+      tagline: z.string().optional(),
+      billingLine: z.string().optional(),
     })
     .optional(),
   actors: z.array(CinemaActorSchema).min(1),
@@ -953,6 +1062,7 @@ export type Layout9x16 = z.infer<typeof Layout9x16Schema>;
 export type Layout16x9 = z.infer<typeof Layout16x9Schema>;
 export type CameraMove = z.infer<typeof CameraMoveSchema>;
 export type CinemaOverlayEffect = z.infer<typeof CinemaOverlayEffectSchema>;
+export type PresentationMode = z.infer<typeof PresentationModeSchema>;
 export type DepthCameraMotionPreset = z.infer<typeof DepthCameraMotionPresetSchema>;
 export type DepthCameraSpec = z.infer<typeof DepthCameraSpecSchema>;
 export type SakugaBurstProvider = z.infer<typeof SakugaBurstProviderSchema>;
@@ -1000,6 +1110,9 @@ export type DramaTransitionIn = z.infer<typeof DramaTransitionInSchema>;
 export type DramaSakugaFx = z.infer<typeof DramaSakugaFxSchema>;
 export type DramaSubBeat = z.infer<typeof DramaSubBeatSchema>;
 export type PaintedSpriteRig = z.infer<typeof PaintedSpriteRigSchema>;
+export type ScoopLayout = z.infer<typeof ScoopLayoutSchema>;
+export type ScoopTone = z.infer<typeof ScoopToneSchema>;
+export type ScoopCue = z.infer<typeof ScoopCueSchema>;
 export type DramaStage = z.infer<typeof DramaStageSchema>;
 export type AcousticSpace = z.infer<typeof AcousticSpaceSchema>;
 export type EarshotFoleyEvent = z.infer<typeof EarshotFoleyEventSchema>;

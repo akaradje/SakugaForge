@@ -36,6 +36,7 @@ import {
   LivingSetMidgroundFX,
 } from './DramaLivingEnvironmentFX';
 import { DramaPropInsertView } from './DramaPropInserts';
+import { ScoopBroadcastLayer } from './ScoopBroadcastLayer';
 
 export interface DramaLivingStageProps {
   project: CinemaProject;
@@ -286,9 +287,9 @@ const DramaViewportContent: React.FC<{
       break;
     }
     case 'handheld_stalk': {
-      camScale = interpolate(subProgress, [0, 1], [1.04, 1.11]);
-      camX = Math.sin(frame * 0.19) * 10 + Math.cos(frame * 0.41) * 4;
-      camY = Math.cos(frame * 0.21) * 7 + Math.sin(frame * 0.45) * 3;
+      camScale = interpolate(subProgress, [0, 1], [1.03, 1.09]);
+      camX = Math.sin(frame * 0.06) * 5;
+      camY = Math.cos(frame * 0.05) * 4;
       break;
     }
     case 'static_hold':
@@ -299,34 +300,39 @@ const DramaViewportContent: React.FC<{
   }
   camScale *= subZoomBoost;
 
-  // Sakuga Damped Harmonic Recoil Impulse on Mid-Shot SubBeat Impacts & Cut-ins!
+  // Crisp damped impact recoil ONLY on explicit camera_punch / impact_flash_bw (ZERO continuous 8Hz jitter!)
+  const hasHardImpact =
+    activeSubBeat?.cutType === 'camera_punch' ||
+    activeSubBeat?.transition === 'flash_impact' ||
+    stage.sakugaFx === 'impact_flash_bw';
   const subBeatImpact =
-    activeSubBeat && subLocalFrame < 14
-      ? Math.exp(-subLocalFrame * 0.28) * Math.sin(subLocalFrame * 1.65)
+    hasHardImpact && activeSubBeat && subLocalFrame < 8
+      ? Math.exp(-subLocalFrame * 0.42) * Math.sin(subLocalFrame * 1.45)
       : 0;
   const impactStrength =
-    activeSubBeat && subLocalFrame < 8
-      ? Math.max(0, 1 - subLocalFrame / 8)
-      : stage.sakugaFx === 'impact_flash_bw' && frame < 8
-        ? Math.max(0, 1 - frame / 8)
+    activeSubBeat && subLocalFrame < 6
+      ? Math.max(0, 1 - subLocalFrame / 6)
+      : stage.sakugaFx === 'impact_flash_bw' && frame < 6
+        ? Math.max(0, 1 - frame / 6)
         : 0;
 
-  // Subtle shoulder micro-shake on high tension / comedy shock + damped impact recoil!
+  // Silky-smooth documentary/cinema camera: shake ONLY during acute 6-frame impact_flash_bw, NEVER constant buzzing!
   const shakeAmp =
-    stage.sakugaFx === 'impact_flash_bw' && frame < 10
-      ? 14 * (1 - frame / 10)
-      : tension >= 6
-        ? ((tension - 5) / 5) * 4.2
-        : 0.6;
+    stage.sakugaFx === 'impact_flash_bw' && frame < 6
+      ? 9 * (1 - frame / 6)
+      : 0;
   const shakeX =
-    (Math.sin(frame * 0.87) * 0.65 + Math.cos(frame * 2.13) * 0.35) * shakeAmp + subBeatImpact * 18;
+    shakeAmp > 0
+      ? Math.sin(frame * 1.4) * shakeAmp + subBeatImpact * 10
+      : subBeatImpact * 10;
   const shakeY =
-    (Math.cos(frame * 0.74) * 0.65 + Math.sin(frame * 1.79) * 0.35) * shakeAmp + subBeatImpact * 12;
+    shakeAmp > 0
+      ? Math.cos(frame * 1.2) * shakeAmp + subBeatImpact * 6
+      : subBeatImpact * 6;
   const rotDeg =
     shot.framing.dutchAngleDeg *
       interpolate(frame, [0, 10], [0.5, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) +
-    Math.sin(frame * 0.7) * (shakeAmp * 0.06) +
-    subBeatImpact * 1.6;
+    subBeatImpact * 0.65;
 
   const planeTransform = (depthFactor: number) => {
     const tx = (camX + shakeX) * depthFactor;
@@ -453,16 +459,19 @@ const DramaViewportContent: React.FC<{
     const groundFullFigure =
       (wideBlocking || mediumFullBlocking) && !hasPaintedSprite && !actorDef.riveSrc;
 
-    // Scene-mode & depth-based cinematic scale
+    // Scene-mode & depth-based cinematic scale (protects 9:16 multi-actor framing from giant overlap!)
+    const isMultiActorVertical = isVertical && hasPaintedSprite && sortedActors.length >= 2 && !isOtsSilhouette;
     const modeScaleBoost =
-      effectiveSceneMode === 'reaction_closeup'
-        ? hasPaintedSprite
-          ? 1.24
-          : 1.38
-        : (effectiveSceneMode === 'two_shot' || isFullBodyDuel) && isVertical && hasPaintedSprite
-          ? isFullBodyDuel
-            ? 0.66
-            : 0.72
+      isMultiActorVertical
+        ? isFullBodyDuel
+          ? 0.66
+          : 0.88
+        : effectiveSceneMode === 'reaction_closeup'
+          ? hasPaintedSprite
+            ? isVertical
+              ? 1.14
+              : 1.24
+            : 1.38
           : effectiveSceneMode === 'establishing' || effectiveSceneMode === 'wide_full_body'
             ? hasPaintedSprite
               ? isVertical
@@ -568,9 +577,11 @@ const DramaViewportContent: React.FC<{
                 ? -110
                 : -30
               : isVertical
-                ? effectiveSceneMode === 'reaction_closeup'
-                  ? -80
-                  : -24
+                ? isMultiActorVertical
+                  ? 230
+                  : effectiveSceneMode === 'reaction_closeup'
+                    ? 80
+                    : 150
                 : effectiveSceneMode === 'reaction_closeup'
                   ? -64
                   : 52) - (staged.yOffset || 0),
@@ -656,11 +667,23 @@ const DramaViewportContent: React.FC<{
         })
       : 130;
 
+  const activeScoopCue = stage.scoopCues?.find(
+    (c) => progress >= (c.atRatio ?? 0.1) && progress <= (c.endRatio ?? 0.96)
+  );
+  const hasActiveScoopCue = Boolean(activeScoopCue);
+  const hasFullScreenScoopCue = Boolean(
+    activeScoopCue && activeScoopCue.layout !== 'anchor_monitor'
+  );
   const activeImpactText = activeSubBeat?.impactText || stage.impactText;
   const impactFrame = activeSubBeat?.impactText
     ? subBeatStartFrame
     : Math.round((stage.impactAtRatio ?? 0.15) * dur);
-  const showImpactStamp = Boolean(activeImpactText && frame >= impactFrame && frame <= impactFrame + 32);
+  const showImpactStamp = Boolean(
+    !hasActiveScoopCue &&
+      activeImpactText &&
+      frame >= impactFrame &&
+      frame <= impactFrame + 32
+  );
   const impactPop = showImpactStamp
     ? spring({ frame: frame - impactFrame, fps, config: { damping: 9, stiffness: 280 } })
     : 0;
@@ -758,6 +781,22 @@ const DramaViewportContent: React.FC<{
       {!actingCel && !effectivePropInsert && !isSplitComedy && (
         <AbsoluteFill style={{ transform: planeTransform(1.0) }}>
           {sortedActors.map((staged, idx) => renderStagedActor(staged, idx))}
+          {/* Smooth 9:16 lower-third cinema fade so waist-up painted actors blend seamlessly above TikTok subtitles */}
+          {isVertical && !wideBlocking && sortedActors.some((a) => actorMap.get(a.actorId)?.spriteRig?.defaultSprite) && (
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 460,
+                background:
+                  'linear-gradient(180deg, transparent 0%, rgba(4, 7, 14, 0.72) 42%, rgba(4, 7, 14, 0.96) 72%, rgba(4, 7, 14, 1) 100%)',
+                pointerEvents: 'none',
+                zIndex: 35,
+              }}
+            />
+          )}
           {/* Live Foreground Office Desk Occluder when a character is sitting & typing — grounds them INSIDE the room! */}
           {sortedActors.some((a) => a.action === 'sit_typing') && !activeSubBeat && (
             <svg
@@ -917,14 +956,23 @@ const DramaViewportContent: React.FC<{
         />
       </AbsoluteFill>
 
-      {/* ANIMATED 2D PROP CUTAWAY INSERT (Full Shot OR Mid-Shot Prop Flash!) */}
-      {effectivePropInsert && (
+      {/* ANIMATED 2D PROP CUTAWAY INSERT (Hidden cleanly while a full-screen Scoop cut owns the viewport!) */}
+      {effectivePropInsert && !hasFullScreenScoopCue && (
         <DramaPropInsertView
           insert={effectivePropInsert}
           primaryActor={primaryActor}
           accentFallback={palette.rimLight}
           localFrame={activeSubBeat?.cutType === 'prop_flash' ? subLocalFrame : undefined}
           localDuration={activeSubBeat?.cutType === 'prop_flash' ? subSpanFrames : undefined}
+        />
+      )}
+
+      {/* v16.0 SAKUGASCOOP™ LIVE ENTITY-SYNCED REAL-PHOTO BROADCAST LAYER */}
+      {stage.scoopCues && stage.scoopCues.length > 0 && (
+        <ScoopBroadcastLayer
+          scoopCues={stage.scoopCues}
+          primaryActor={primaryActor}
+          accentFallback={palette.rimLight}
         />
       )}
 
@@ -959,8 +1007,8 @@ const DramaViewportContent: React.FC<{
         </div>
       )}
 
-      {/* CLEAN FILMIC LOCATION & TIME SLATE (Natural Thai Drama style, NOT sci-fi HUD!) */}
-      {stage.locationSlate && !shot.titleCard && (
+      {/* CLEAN FILMIC LOCATION & TIME SLATE (Suppressed during propInserts or live Scoop overlays so headers never collide!) */}
+      {stage.locationSlate && !shot.titleCard && !effectivePropInsert && !hasActiveScoopCue && (
         <div
           style={{
             position: 'absolute',

@@ -172,18 +172,19 @@ export function solveProsodySkeletonPose(params: {
   peakImpulse = Math.max(-0.35, Math.min(1.25, peakImpulse));
   delayedFollowThrough = Math.max(-0.35, Math.min(1.25, delayedFollowThrough));
 
-  // Style-calibrated amplitude multipliers
+  // Smooth, cinematic studio-weighted amplitude multipliers (zero jittery cutout vibration!)
   const styleMult =
     style === 'dramatic_reveal'
-      ? 1.28
+      ? 0.92
       : style === 'energetic_debate'
-        ? 1.08
+        ? 0.78
         : style === 'calm_explainer'
-          ? 0.72
-          : 0.42; // deadpan
+          ? 0.55
+          : 0.32; // deadpan
 
-  const breath = Math.sin(actFrame * 0.13);
-  const microSway = Math.cos(actFrame * 0.085);
+  // Slow organic human breathing (~3.6s cycle at 24fps) — calm & grounded, never rapid wobble!
+  const breath = Math.sin(actFrame * 0.072);
+  const microSway = Math.cos(actFrame * 0.048);
 
   const deltas: LocalBoneDelta[] = Array.from({ length: 8 }, () => ({ rotRad: 0, dx: 0, dy: 0 }));
   const DEG = Math.PI / 180;
@@ -192,60 +193,61 @@ export function solveProsodySkeletonPose(params: {
   const isPoint = action === 'point_accuse' || action === 'lean_in';
 
   if (isSpeaker) {
-    // --- SPEAKER: Forward emphatic torso lean + dynamic gesturing arm + crisp head accent! ---
+    // --- SPEAKER: Calm grounded breathing + deliberate weighted emphasis lean & subtle head accent ---
+    const smoothImpulse = Math.max(-0.2, Math.min(0.95, peakImpulse));
     const spineLeanDeg =
-      (breath * 0.65 + (energy * 2.4 + peakImpulse * 3.6) * styleMult * leanGain) * dir;
+      (breath * 0.35 + (energy * 1.05 + smoothImpulse * 1.65) * styleMult * leanGain) * dir;
     const chestLeanDeg =
-      (microSway * 0.5 + (excitement * 2.0 + peakImpulse * 3.2) * styleMult * leanGain) * dir;
-    const chestLiftY = -Math.abs(breath) * 0.004 - Math.max(0, peakImpulse) * 0.009 * styleMult;
+      (microSway * 0.28 + (excitement * 0.85 + smoothImpulse * 1.4) * styleMult * leanGain) * dir;
+    const chestLiftY = -Math.abs(breath) * 0.0028 - Math.max(0, smoothImpulse) * 0.0042 * styleMult;
 
-    // Head leads slightly with sharp Thai syllable nods (follows 1-2 frames behind torso!)
+    // Deliberate, smooth anime head nod without high-frequency jitter!
     const headNodDeg =
-      (delayedFollowThrough * 4.8 * styleMult + Math.sin(actFrame * 0.28) * energy * 1.8) * dir +
-      (isShock ? -3.2 * dir : 0);
+      (delayedFollowThrough * 2.2 * styleMult + breath * 0.55) * dir +
+      (isShock ? -1.4 * dir : 0);
 
-    // Alternating arm gesture choreography so consecutive emphasis peaks don't look robotic!
+    // Subtle shoulder/sleeve lift (never tearing sleeve edges on waist-up portraits!)
     const useRightArm = (activePeakIdx % 2 === 0 && facing === 'right') || isPoint;
-    const primaryArmLiftDeg = (6.0 + Math.max(0, peakImpulse) * 14.5 + energy * 4.5) * styleMult * armGain;
-    const secondaryArmDeg = (2.5 + Math.max(0, delayedFollowThrough) * 6.5) * styleMult * armGain;
+    const primaryArmLiftDeg = (1.8 + Math.max(0, smoothImpulse) * 4.5 + energy * 1.6) * styleMult * armGain;
+    const secondaryArmDeg = (0.9 + Math.max(0, delayedFollowThrough) * 2.2) * styleMult * armGain;
 
     deltas[0] = { rotRad: 0, dx: 0, dy: 0 }; // Root stays pinned firmly!
-    deltas[1] = { rotRad: spineLeanDeg * DEG, dx: dir * Math.max(0, peakImpulse) * 0.006 * leanGain, dy: 0 };
+    deltas[1] = { rotRad: spineLeanDeg * DEG, dx: dir * Math.max(0, smoothImpulse) * 0.0028 * leanGain, dy: 0 };
     deltas[2] = { rotRad: chestLeanDeg * DEG, dx: 0, dy: chestLiftY };
     deltas[3] = {
       rotRad: headNodDeg * DEG,
-      dx: dir * delayedFollowThrough * 0.004,
-      dy: Math.max(0, peakImpulse) * 0.005,
+      dx: dir * delayedFollowThrough * 0.0015,
+      dy: Math.max(0, smoothImpulse) * 0.0022,
     };
 
-    // Left arm (bone 4 + forearm 5): negative rot lifts arm outward-left
+    // Left arm (bone 4 + forearm 5)
     const lArmRot = useRightArm ? -secondaryArmDeg : -primaryArmLiftDeg;
-    const lForearmRot = useRightArm ? -secondaryArmDeg * 0.55 : -primaryArmLiftDeg * 0.68;
-    // Right arm (bone 6 + forearm 7): positive rot lifts arm outward-right
+    const lForearmRot = useRightArm ? -secondaryArmDeg * 0.45 : -primaryArmLiftDeg * 0.55;
+    // Right arm (bone 6 + forearm 7)
     const rArmRot = useRightArm ? primaryArmLiftDeg : secondaryArmDeg;
-    const rForearmRot = useRightArm ? primaryArmLiftDeg * 0.68 : secondaryArmDeg * 0.55;
+    const rForearmRot = useRightArm ? primaryArmLiftDeg * 0.55 : secondaryArmDeg * 0.45;
 
-    deltas[4] = { rotRad: lArmRot * DEG, dx: 0, dy: -Math.max(0, peakImpulse) * 0.004 };
+    deltas[4] = { rotRad: lArmRot * DEG, dx: 0, dy: -Math.max(0, smoothImpulse) * 0.002 };
     deltas[5] = { rotRad: lForearmRot * DEG, dx: 0, dy: 0 };
-    deltas[6] = { rotRad: rArmRot * DEG, dx: 0, dy: -Math.max(0, peakImpulse) * 0.004 };
+    deltas[6] = { rotRad: rArmRot * DEG, dx: 0, dy: -Math.max(0, smoothImpulse) * 0.002 };
     deltas[7] = { rotRad: rForearmRot * DEG, dx: 0, dy: 0 };
   } else {
-    // --- LISTENER: Alive breathing + subtle recoil flinch whenever speaker hits an emphasis peak! ---
-    const recoil = Math.max(0, peakImpulse) * 0.65 * styleMult;
-    const flinchDir = -dir; // leans slightly BACK away from speaker's vocal punch!
+    // --- LISTENER: Calm breathing + subtle attentive nod/lean ---
+    const recoil = Math.max(0, peakImpulse) * 0.35 * styleMult;
+    const flinchDir = -dir;
 
     deltas[0] = { rotRad: 0, dx: 0, dy: 0 };
-    deltas[1] = { rotRad: (breath * 0.55 + recoil * 2.2 * flinchDir) * DEG, dx: flinchDir * recoil * 0.005, dy: 0 };
-    deltas[2] = { rotRad: (microSway * 0.45 + recoil * 1.8 * flinchDir) * DEG, dx: 0, dy: -breath * 0.003 };
+    deltas[1] = { rotRad: (breath * 0.32 + recoil * 1.1 * flinchDir) * DEG, dx: flinchDir * recoil * 0.002, dy: 0 };
+    deltas[2] = { rotRad: (microSway * 0.25 + recoil * 0.85 * flinchDir) * DEG, dx: 0, dy: -breath * 0.002 };
     deltas[3] = {
-      rotRad: (delayedFollowThrough * 2.8 * flinchDir + Math.sin(actFrame * 0.11) * 1.1) * DEG,
+      rotRad: (delayedFollowThrough * 1.3 * flinchDir + Math.sin(actFrame * 0.06) * 0.65) * DEG,
       dx: 0,
       dy: 0,
     };
-    deltas[4] = { rotRad: (-1.8 - recoil * 3.5) * DEG, dx: 0, dy: 0 };
-    deltas[5] = { rotRad: (-1.2 - recoil * 2.5) * DEG, dx: 0, dy: 0 };
-    deltas[6] = { rotRad: (1.8 + recoil * 3.5) * DEG, dx: 0, dy: 0 };
-    deltas[7] = { rotRad: (1.2 + recoil * 2.5) * DEG, dx: 0, dy: 0 };
+    deltas[4] = { rotRad: (-0.8 - recoil * 1.4) * DEG, dx: 0, dy: 0 };
+    deltas[5] = { rotRad: (-0.5 - recoil * 1.0) * DEG, dx: 0, dy: 0 };
+    deltas[6] = { rotRad: (0.8 + recoil * 1.4) * DEG, dx: 0, dy: 0 };
+    deltas[7] = { rotRad: (0.5 + recoil * 1.0) * DEG, dx: 0, dy: 0 };
   }
 
   // Compute Hierarchical Forward Kinematics in isotropic metric coordinates (x * aspect, y)

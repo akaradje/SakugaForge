@@ -22,6 +22,7 @@ episodes/*-voice/
 .cache/
 public/cinema/*/depth_packs/
 public/cinema/*/sakuga_bursts/
+public/cinema/*/live_clips/
 __pycache__/
 *.pyc
 .venv/

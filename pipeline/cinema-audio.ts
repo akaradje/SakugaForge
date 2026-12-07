@@ -153,6 +153,7 @@ const ACOUSTIC_SPACE_FILTERS: Record<AcousticSpace, string> = {
   tunnel_echo: ',highpass=f=120,aecho=0.8:0.86:72|136:0.30|0.16',
   phone_speaker: ',highpass=f=320,lowpass=f=3400,acompressor=threshold=-20dB:ratio=4',
   inner_monologue: ',highpass=f=90,lowpass=f=6800,aecho=0.82:0.88:52|104:0.22|0.12',
+  mansion_hall: ',equalizer=f=180:t=q:w=1.1:g=1.4,aecho=0.84:0.80:34|74:0.16|0.08',
 };
 
 const ACTOR_VOICE_MAP: Record<
@@ -293,8 +294,14 @@ function buildActorVoiceDirectory(
     let edgePitchBase = preset.edgePitchBase;
     let edgeRateBase = preset.edgeRateBase;
 
-    if (actor.customVoiceId && (isThai || providerName === 'gemini-tts')) {
+    if (
+      actor.customVoiceId &&
+      (providerName === 'gemini-tts' ||
+        (providerName === 'edge-tts' && /Neural$/i.test(actor.customVoiceId)) ||
+        (providerName === 'openai-tts' && !/Neural$/i.test(actor.customVoiceId)))
+    ) {
       voice = actor.customVoiceId;
+      if (providerName === 'gemini-tts') usedGemini.add(voice);
     } else if (providerName === 'gemini-tts') {
       const preferred =
         gender === 'female'
@@ -933,7 +940,7 @@ export async function buildCinemaAudioMaster(
     .createHash('sha256')
     .update(
       JSON.stringify({
-        v: '5.0-earshot-adaptive-bgm',
+        v: '5.1-blockbuster-cinematic-mix',
         bgmMode: cloned.bgmMode || 'dynamic_3act',
         bgmTrack: cloned.bgmTrack,
         totalDurationSec,
@@ -1504,10 +1511,13 @@ export async function buildCinemaAudioMaster(
 
   const masteringFilterComplex = [
     `[0:a]highpass=f=85,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,asplit=3[vo_clean][vo_key_bgm][vo_key_amb]`,
-    `[1:a][vo_key_bgm]sidechaincompress=threshold=0.03:ratio=6:attack=25:release=600[bgm_ducked]`,
+    `[1:a]lowpass=f=8500[bgm_warm]`,
+    `[bgm_warm][vo_key_bgm]sidechaincompress=threshold=0.03:ratio=6:attack=25:release=600[bgm_ducked]`,
     `[2:a][vo_key_amb]sidechaincompress=threshold=0.04:ratio=2.5:attack=35:release=500[amb_ducked]`,
-    `[vo_clean][bgm_ducked][amb_ducked][3:a][4:a]amix=inputs=5:weights='1.0 0.38 0.55 0.90 0.78':normalize=0[raw_mix]`,
-    `[raw_mix]loudnorm=I=-14:TP=-1.5:LRA=11[final_cinema_audio]`,
+    `[3:a]lowpass=f=10500[foley_warm]`,
+    `[4:a]lowpass=f=9500[sfx_warm]`,
+    `[vo_clean][bgm_ducked][amb_ducked][foley_warm][sfx_warm]amix=inputs=5:weights='1.0 0.36 0.52 0.74 0.72':normalize=0[raw_mix]`,
+    `[raw_mix]loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.88:attack=3:release=50[final_cinema_audio]`,
   ].join(';');
 
   await execFileAsync(

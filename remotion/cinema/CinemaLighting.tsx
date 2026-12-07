@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import type { ColorGradePreset } from '../../shared/cinema-schema';
+import type { ColorGradePreset, PresentationMode } from '../../shared/cinema-schema';
 
 export interface ColorGradePalette {
   name: ColorGradePreset;
@@ -147,6 +147,22 @@ export const COLOR_GRADE_PALETTES: Record<ColorGradePreset, ColorGradePalette> =
     subtitleAccent: '#FDBA74',
     lensFlareColor: 'rgba(251, 146, 60, 0.56)',
   },
+  noir_mansion_gold: {
+    name: 'noir_mansion_gold',
+    skyTop: '#030B16',
+    skyMid: '#0A1E32',
+    skyBottom: '#162F44',
+    midgroundFill: '#071422',
+    midgroundEdge: '#F59E0B',
+    keyLight: '#FEF3C7',
+    rimLight: '#7DD3FC',
+    accentGlow: '#F59E0B',
+    washOverlay:
+      'linear-gradient(155deg, rgba(14, 116, 144, 0.14) 0%, rgba(6, 14, 28, 0.04) 48%, rgba(245, 158, 11, 0.18) 100%)',
+    vignetteColor: 'rgba(2, 6, 14, 0.94)',
+    subtitleAccent: '#FDE68A',
+    lensFlareColor: 'rgba(251, 191, 36, 0.52)',
+  },
 };
 
 interface CinemaLightingProps {
@@ -157,6 +173,8 @@ interface CinemaLightingProps {
   isVertical: boolean;
   /** When true, uses theatrical subtlety so rich AI-painted plates preserve deep contrast and color */
   isIllustrated?: boolean;
+  /** v16.0 Blockbuster Vertical mode adds subtle anamorphic edge bloom & theatrical film rolloff */
+  presentationMode?: PresentationMode;
 }
 
 /**
@@ -169,6 +187,7 @@ export const CinemaLighting: React.FC<CinemaLightingProps> = ({
   emotionalTension,
   isVertical,
   isIllustrated = false,
+  presentationMode = 'standard',
 }) => {
   const frame = useCurrentFrame();
   const palette = COLOR_GRADE_PALETTES[colorGradePreset];
@@ -223,6 +242,16 @@ export const CinemaLighting: React.FC<CinemaLightingProps> = ({
           opacity: vignetteAlpha,
         }}
       />
+
+      {/* 4.5 Blockbuster Vertical Pro-Mist Optical Halation & Edge Split-Tone */}
+      {presentationMode === 'blockbuster_vertical' && (
+        <AbsoluteFill
+          style={{
+            background: `linear-gradient(180deg, rgba(2, 6, 14, 0.42) 0%, transparent 18%, transparent 80%, rgba(2, 5, 12, 0.52) 100%)`,
+            pointerEvents: 'none',
+          }}
+        />
+      )}
 
       {/* 5. Anti-Banding Micro Film Grain Dither (single lightweight numOctaves=1 tiled pattern -> 3x faster!) */}
       <svg

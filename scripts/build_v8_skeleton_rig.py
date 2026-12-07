@@ -125,8 +125,8 @@ def detect_anime_skeleton(
     sh_lx = max(0.06, cx_chest - torso_w * 0.33)
     sh_rx = min(0.94, cx_chest + torso_w * 0.33)
 
-    # Scan upper-mid torso band for extreme left/right protruding hands (e.g. pointing/raised hands!)
-    arm_band_y0 = int(max(0, round((neck_y - 0.03) * h)))
+    # Scan strictly at/below shoulder band for protruding hands (NEVER above shoulder line where bob/long hair sits!)
+    arm_band_y0 = int(max(0, round((sh_y - 0.01) * h)))
     arm_band_y1 = int(min(h, round((spine_y + body_h * (0.18 if full_body else 0.30)) * h)))
     band_ys, band_xs = np.where(mask[arm_band_y0:arm_band_y1, :] > 0)
 
@@ -260,6 +260,7 @@ def build_triangulated_mesh_and_weights(
 
     neck_y = bones[3]["y"]
     spine_y = bones[1]["y"]
+    sh_y = bones[4]["y"]
     sh_lx = bones[4]["x"]
     sh_rx = bones[6]["x"]
 
@@ -267,23 +268,28 @@ def build_triangulated_mesh_and_weights(
         d = point_to_segment_dist(vx, vy, b["x"], b["y"], b["tx"], b["ty"])
         w_b = 1.0 / np.power(d + 0.042, 3.4)
 
-        # Region affinity prevents cross-bleeding (e.g. head stays cohesive, left arm doesn't pull chest!)
+        # Region affinity prevents cross-bleeding (head stays 100% rigid with facialOverlay; arms NEVER pull bob hair!)
         if b["name"] == "head":
-            # Strong affinity above neck line, fades smoothly below chin
-            w_b *= np.where(vy <= neck_y + 0.015, 2.8, np.exp(-((vy - neck_y) / 0.055) ** 2))
+            w_b *= np.where(vy <= neck_y + 0.01, 4.5, np.exp(-((vy - neck_y) / 0.04) ** 2))
         elif b["name"] in ("arm_l", "forearm_l"):
-            w_b *= np.where(vx < sh_lx + 0.04, 1.5, 0.04)
-            w_b *= np.where(vy > neck_y - 0.04, 1.0, 0.05)
+            w_b *= np.where(vx < sh_lx + 0.04, 1.5, 0.02)
+            w_b *= np.clip((vy - (sh_y - 0.005)) / 0.06, 0.0, 1.0)
         elif b["name"] in ("arm_r", "forearm_r"):
-            w_b *= np.where(vx > sh_rx - 0.04, 1.5, 0.04)
-            w_b *= np.where(vy > neck_y - 0.04, 1.0, 0.05)
+            w_b *= np.where(vx > sh_rx - 0.04, 1.5, 0.02)
+            w_b *= np.clip((vy - (sh_y - 0.005)) / 0.06, 0.0, 1.0)
         elif b["name"] == "root":
             if full_body:
                 # Pin legs & shoes firmly to bone 0 (root) below hip line so feet NEVER slide!
                 w_b *= np.where(vy >= spine_y + 0.05, 6.5, 0.8)
             else:
-                w_b *= np.where(vy >= spine_y + 0.06, 2.2, 0.65)
+                w_b *= np.where(vy >= spine_y + 0.06, 2.6, 0.65)
         raw_w[:, bi] = w_b
+
+    # HARD-LOCK all head/face/jaw vertices (above neck pivot) 100% to bone 3 (head)
+    # so V8FacialAnimationLayer (mouth_clean + mouth + eyelids) tracks jawline 1:1 with ZERO cheek drift!
+    rigid_head_mask = vy <= (neck_y - 0.008)
+    raw_w[rigid_head_mask, :] = 0.0
+    raw_w[rigid_head_mask, 3] = 1.0
 
     # Normalize & pick top-4 bones per vertex
     bone_indices_flat: list[int] = []

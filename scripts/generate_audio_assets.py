@@ -247,9 +247,9 @@ def gen_bgm_loop(mode: str, duration_sec: float = 16.0) -> list[float]:
             sub_drone = 0.28 * breath * sine(bass_f, t)
             pad_env = 0.25 + 0.55 * (math.sin(math.pi * min(1.0, local_bar / bar_dur)) ** 0.7)
             pad = sum(sine(f, t) for f in pad_notes) / len(pad_notes)
-            # Sparse distant eerie bell ping at start of every 4s bar
-            ping = 0.14 * math.exp(-local_bar * 2.8) * sine(pad_notes[-1] * 2.0, t)
-            samples[i] = soft_clip((sub_drone + 0.22 * pad_env * pad + ping) * 0.68)
+            # Warm subtle sub-octave bowed swell (ZERO electronic sine bell pings!)
+            sub_swell = 0.08 * math.sin(math.pi * min(1.0, local_bar / bar_dur)) * sine(bass_f * 0.5, t)
+            samples[i] = soft_clip((sub_drone + 0.24 * pad_env * pad + sub_swell) * 0.68)
 
     elif mode == "cinema_act2_pulse":
         # 16s Act 2 Stem (D-minor 120 BPM): Adds driving dark 8th-note synth pulse + metallic suspense ticks
@@ -278,9 +278,13 @@ def gen_bgm_loop(mode: str, duration_sec: float = 16.0) -> list[float]:
             )
             pad_env = 0.38 + 0.62 * (math.sin(math.pi * min(1.0, local_bar / bar_dur)) ** 0.5)
             pad = sum(sine(f, t) + 0.15 * sine(f * 1.004, t) for f in pad_notes) / (len(pad_notes) * 1.15)
-            # Tight rhythmic metallic clock tick on 16th/8th off-beats
-            tick = 0.16 * math.exp(-local_pulse * 48.0) * sine(1760.0 if step_idx % 2 == 0 else 1320.0, t)
-            samples[i] = soft_clip((bass_pulse + 0.30 * pad_env * pad + tick) * 0.78)
+            # Deep muted orchestral timpani / contrabass thump on bar downbeats (ZERO 1760Hz electronic dings!)
+            low_thump = (
+                0.24 * math.exp(-local_pulse * 14.0) * sine(46.0 + 24.0 * math.exp(-local_pulse * 22.0), local_pulse)
+                if step_idx % 4 == 0
+                else 0.0
+            )
+            samples[i] = soft_clip((bass_pulse + 0.30 * pad_env * pad + low_thump) * 0.78)
 
     elif mode == "cinema_act3_climax":
         # 16s Act 3 Climax Stem (D-minor 120 BPM): Full theatrical brassy ostinato + soaring strings + cinema war drums

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { hydrateAndSyncScoopCues } from '../connectors/scoop-media';
 import type { LLMConfig } from '../connectors/llm';
 import type { TTSProviderName } from '../connectors/tts';
 import type { TargetPlatform } from '../shared/audience-intelligence-schema';
@@ -21,7 +22,7 @@ import {
   renderCinemaProject,
   type RenderCinemaResult,
 } from './cinema-renderer';
-import { hydrateCinemaVisuals } from './cinema-visuals';
+import { hydrateCinemaVisuals, hydrateLivePortraitClips } from './cinema-visuals';
 import { recordEpisodeIntoSeriesBible } from './series-manager';
 
 export interface CinemaPipelineEvent {
@@ -195,6 +196,32 @@ export async function runCinemaPipeline(
     60,
     `มาสเตอร์เสียงภาพยนตร์สำเร็จ (${audioMaster.totalDurationSec.toFixed(1)}s | Sidechain Ducking + -14 LUFS)`
   );
+
+  // ==================== STEP 2.5: v16.0 SAKUGASCOOP™ LIVE REAL-PHOTO & WORD-SYNC ====================
+  const scoopHydration = await hydrateAndSyncScoopCues(project, {
+    slug,
+    onProgress: (msg) => emit('audio', 2, 62, msg),
+  });
+  project = scoopHydration.project;
+
+  // ==================== STEP 2.6: v18.0 SAKUGAALIVE™ NEURAL 3D LIVEPORTRAIT ====================
+  const liveHydration = await hydrateLivePortraitClips(project, {
+    slug,
+    formats,
+    onProgress: (msg) => emit('audio', 2, 63, msg),
+  });
+  project = liveHydration.project;
+  for (const w of liveHydration.warnings) {
+    console.warn(`   ⚠️  ${w}`);
+  }
+  if (liveHydration.totalClips > 0) {
+    emit(
+      'audio',
+      2,
+      63,
+      `SakugaAlive v18.0 พร้อมแล้ว (${liveHydration.cachedClips} แคช | ${liveHydration.generatedClips} สร้างใหม่จาก LivePortrait 3D GPU)`
+    );
+  }
 
   // ==================== STEP 3 & 4: ENGINES 2, 3 & 5 (HYBRID STAGE + CACHE + DUAL EXPORT) ====================
 

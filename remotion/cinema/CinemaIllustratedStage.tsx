@@ -20,7 +20,16 @@ import type {
   SakugaBurstSpec,
 } from '../../shared/cinema-schema';
 import { FONT_BODY, FONT_HEADING } from '../fonts';
+import { ScoopBroadcastLayer } from '../drama/ScoopBroadcastLayer';
 import { SakugaDepthCanvas } from '../webgl/SakugaDepthCanvas';
+import {
+  AnamorphicFlareOverlay,
+  BlockbusterTitleSequence,
+  DeductionClueWeb,
+  MonsoonLightningStorm,
+  ViperStrikeSakugaFX,
+  VolumetricFlashlightBeam,
+} from './BlockbusterCinemaFX';
 import { COLOR_GRADE_PALETTES } from './CinemaLighting';
 
 interface CinemaIllustratedStageProps {
@@ -41,6 +50,14 @@ function resolvePlateSrc(beat: CinemaVisualBeat, isVertical: boolean): string | 
   const chosen = isVertical
     ? beat.still9x16 || beat.still16x9
     : beat.still16x9 || beat.still9x16;
+  if (!chosen || !chosen.trim()) return null;
+  return staticFile(chosen.replace(/^\/+/, ''));
+}
+
+function resolveLiveClipSrc(beat: CinemaVisualBeat, isVertical: boolean): string | null {
+  const chosen = isVertical
+    ? beat.liveClip9x16 || beat.liveClip16x9
+    : beat.liveClip16x9 || beat.liveClip9x16;
   if (!chosen || !chosen.trim()) return null;
   return staticFile(chosen.replace(/^\/+/, ''));
 }
@@ -178,25 +195,23 @@ function computeCameraTransform(
     }
     case 'handheld_stalk': {
       const e = Easing.inOut(Easing.quad)(p);
-      scale = interpolate(e, [0, 1], [1.07, 1.15]);
-      tx = Math.sin(beatLocalFrame * 0.16) * 9 + Math.cos(beatLocalFrame * 0.37) * 3.5;
-      ty = Math.cos(beatLocalFrame * 0.19) * 7 + Math.sin(beatLocalFrame * 0.43) * 3;
+      scale = interpolate(e, [0, 1], [1.05, 1.12]);
+      tx = Math.sin(beatLocalFrame * 0.06) * 5;
+      ty = Math.cos(beatLocalFrame * 0.05) * 4;
       break;
     }
     case 'static_hold':
     default: {
-      scale = interpolate(p, [0, 1], [1.04, 1.075]);
+      scale = interpolate(p, [0, 1], [1.03, 1.065]);
       break;
     }
   }
 
-  // Subtle organic shoulder-cam breathing scaled by tension (never seasick)
-  const microAmp = cameraMove === 'handheld_stalk' ? 1.4 : tension >= 7 ? 2.6 : 1.0;
-  const microX = Math.sin(beatLocalFrame * 0.27) * microAmp;
-  const microY = Math.cos(beatLocalFrame * 0.23) * (microAmp * 0.8);
-  const dutch =
-    Math.max(-5, Math.min(5, dutchAngleDeg * 0.45)) +
-    Math.sin(beatLocalFrame * 0.14) * (tension >= 8 ? 0.28 : 0.08);
+  // Silky-smooth cinema dolly/steadicam motion: ZERO continuous micro-shake buzzing on still plates!
+  const microAmp = cameraMove === 'handheld_stalk' ? 0.8 : 0;
+  const microX = microAmp > 0 ? Math.sin(beatLocalFrame * 0.12) * microAmp : 0;
+  const microY = microAmp > 0 ? Math.cos(beatLocalFrame * 0.10) * microAmp : 0;
+  const dutch = Math.max(-5, Math.min(5, dutchAngleDeg * 0.45));
 
   const finalScale = scale * Math.max(1, baseScale);
 
@@ -569,6 +584,8 @@ const CasefileInsertOverlay: React.FC<{
 const FxOverlayLayer: React.FC<{
   fx: CinemaOverlayEffect;
   frame: number;
+  localFrame: number;
+  beatProgress: number;
   fps: number;
   width: number;
   height: number;
@@ -576,8 +593,72 @@ const FxOverlayLayer: React.FC<{
   shot: CinemaShot;
   beat: CinemaVisualBeat;
   rimColor: string;
-}> = ({ fx, frame, fps, width, height, isVertical, shot, beat, rimColor }) => {
+  accentColor: string;
+}> = ({
+  fx,
+  frame,
+  localFrame,
+  beatProgress,
+  fps,
+  width,
+  height,
+  isVertical,
+  shot,
+  beat,
+  rimColor,
+  accentColor,
+}) => {
   switch (fx) {
+    case 'lightning_storm':
+      return (
+        <MonsoonLightningStorm
+          frame={frame}
+          width={width}
+          height={height}
+          tension={shot.emotionalTension}
+          accentColor={accentColor}
+        />
+      );
+    case 'flashlight_beam':
+      return (
+        <VolumetricFlashlightBeam
+          frame={frame}
+          beatProgress={beatProgress}
+          width={width}
+          height={height}
+          focalPoint={beat.focalPoint || [0.5, 0.45]}
+        />
+      );
+    case 'deduction_web':
+      return (
+        <DeductionClueWeb
+          nodes={beat.deductionNodes || []}
+          beatProgress={beatProgress}
+          frame={frame}
+          width={width}
+          height={height}
+          accentColor={accentColor}
+        />
+      );
+    case 'anamorphic_flare':
+      return (
+        <AnamorphicFlareOverlay
+          frame={frame}
+          width={width}
+          height={height}
+          rimColor={rimColor}
+          accentColor={accentColor}
+        />
+      );
+    case 'viper_strike_fx':
+      return (
+        <ViperStrikeSakugaFX
+          localFrame={localFrame}
+          width={width}
+          height={height}
+          accentColor={accentColor}
+        />
+      );
     case 'rain_heavy':
       return <RainAtmosphere heavy frame={frame} width={width} height={height} tint={rimColor} />;
     case 'rain_mist':
@@ -664,7 +745,7 @@ const IllustratedPlateViewport: React.FC<{
   isVertical: boolean;
 }> = ({ shot, beats, activeIdx, activeStartFrame, activeEndFrame, prevIdx, isVertical }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
   const palette = COLOR_GRADE_PALETTES[shot.lighting.colorGradePreset];
 
   const activeBeat = beats[activeIdx];
@@ -674,6 +755,7 @@ const IllustratedPlateViewport: React.FC<{
   const beatProgress = Math.min(1, localFrame / beatSpanFrames);
 
   const activeSrc = resolvePlateSrc(activeBeat, isVertical);
+  const activeLiveClipSrc = resolveLiveClipSrc(activeBeat, isVertical);
   const activeDepthDir = resolveDepthPackDir(activeBeat, isVertical);
   const activeBurst = resolveSakugaBurst(activeBeat, shot, isVertical);
   const prevSrc = prevBeat ? resolvePlateSrc(prevBeat, isVertical) : null;
@@ -739,8 +821,99 @@ const IllustratedPlateViewport: React.FC<{
         })
       : 0;
 
+  // v17.0 Luma Fade: luminous highlight-bloom exposure bridge (Villeneuve / Nolan memory & revelation cut)
+  const lumaBloomOpacity =
+    activeBeat.cutStyle === 'luma_fade'
+      ? interpolate(localFrame, [0, 3, 11], [0.85, 0.52, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+          easing: Easing.out(Easing.cubic),
+        })
+      : 0;
+
+  // v17.0 Shutter Slam: 2-frame 35mm cinema mechanical shutter blackout + punchy lens settle
+  const shutterBlackOpacity =
+    activeBeat.cutStyle === 'shutter_slam'
+      ? localFrame <= 1
+        ? 1
+        : interpolate(localFrame, [1, 4], [0.55, 0], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          })
+      : 0;
+
+  // v17.0 Real Directional Whip-Cut Slide, Shutter Recoil & Match-Cut Momentum Zoom
+  let cutTransform = '';
+  if (activeBeat.cutStyle === 'whip_cut' && localFrame <= 8) {
+    const whipProg = interpolate(localFrame, [0, 7], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.exp),
+    });
+    const dir = activeIdx % 2 === 0 ? 1 : -1;
+    const slidePx = interpolate(whipProg, [0, 1], [dir * (isVertical ? 190 : 280), 0]);
+    const stretchX = interpolate(whipProg, [0, 0.4, 1], [1.12, 1.04, 1.0]);
+    cutTransform = `translate3d(${slidePx.toFixed(1)}px, 0, 0) scaleX(${stretchX.toFixed(4)}) scale(1.06)`;
+  } else if (activeBeat.cutStyle === 'match_cut_zoom' && localFrame <= 10) {
+    const zoomScale = interpolate(localFrame, [0, 9], [1.16, 1.0], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.exp),
+    });
+    cutTransform = `scale(${zoomScale.toFixed(4)})`;
+  } else if (activeBeat.cutStyle === 'shutter_slam' && localFrame >= 2 && localFrame <= 7) {
+    const punchScale = interpolate(localFrame, [2, 7], [1.055, 1.0], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    });
+    cutTransform = `scale(${punchScale.toFixed(4)})`;
+  }
+
+  // v16.0/v17.0 Damped impact camera tremor on lightning cracks, strikes & shock beats
+  const shakeGain = activeBeat.impactShake ?? 0;
+  const shakeDecay = shakeGain > 0 ? Math.exp(-localFrame * 0.16) : 0;
+  const shakeX =
+    shakeDecay > 0.02
+      ? Math.sin(localFrame * 2.45) * 18 * shakeGain * shakeDecay
+      : 0;
+  const shakeY =
+    shakeDecay > 0.02
+      ? Math.cos(localFrame * 1.95) * 14 * shakeGain * shakeDecay
+      : 0;
+  const shakePart =
+    Math.abs(shakeX) > 0.1 || Math.abs(shakeY) > 0.1
+      ? `translate3d(${shakeX.toFixed(2)}px, ${shakeY.toFixed(2)}px, 0) scale(1.03)`
+      : '';
+  const combinedViewportTransform = [cutTransform, shakePart].filter(Boolean).join(' ') || undefined;
+
+  // v17.0 Subtle optical chromatic impact fringe on peak strikes/thunder shocks
+  const impactChromaAlpha =
+    shakeGain >= 0.45 && localFrame <= 9
+      ? interpolate(localFrame, [0, 2, 9], [0.42 * shakeGain, 0.28 * shakeGain, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 0;
+
+  // Frame-exact aligned speech energy (respecting prePauseSec, J-Cut & Hard Silence Drop!)
+  const voiceOffsetSec = shot.voiceOffsetSec ?? shot.performance.prePauseSec ?? 0.35;
+  const alignedVoiceIdx = Math.round(frame - voiceOffsetSec * fps);
+  const alignedSpeechEnergy =
+    shot.voiceEnvelope && shot.voiceEnvelope.length > 0
+      ? alignedVoiceIdx >= 0 && alignedVoiceIdx < shot.voiceEnvelope.length
+        ? shot.voiceEnvelope[alignedVoiceIdx] ?? 0
+        : 0
+      : 0;
+
   return (
-    <AbsoluteFill style={{ backgroundColor: '#030509', overflow: 'hidden' }}>
+    <AbsoluteFill
+      style={{
+        backgroundColor: '#030509',
+        overflow: 'hidden',
+        transform: combinedViewportTransform,
+      }}
+    >
       {/* Previous beat underneath during dissolve crossfade */}
       {prevBeat && prevSrc && dissolveOpacity < 0.99 && (
         <AbsoluteFill style={{ overflow: 'hidden' }}>
@@ -758,8 +931,33 @@ const IllustratedPlateViewport: React.FC<{
         </AbsoluteFill>
       )}
 
-      {/* Active painted cinema plate: SakugaDepth v12 + SakugaLight v13 WebGL2 OR 2D focal-point choreography */}
-      {activeSrc && activeDepthDir && activeBeat.depthCamera ? (
+      {/* Active painted cinema plate:
+          1) v18.0 SakugaAlive™ Neural 3D LivePortrait Clip (real rigid 3D head/neck physics, neural eyelids & phoneme lip-sync!)
+          2) v12/v13 SakugaDepth™ 2.5D Neural Depth-Parallax + SakugaLight (environments, clues, props & deduction webs)
+          3) Pure 2D focal-point choreography fallback */}
+      {activeLiveClipSrc ? (
+        <AbsoluteFill
+          style={{
+            opacity: dissolveOpacity,
+            transform: activeBeat.holdFullFrame ? fullFrameMotion : cam.transform,
+            transformOrigin: `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`,
+          }}
+        >
+          <Sequence from={activeStartFrame} durationInFrames={beatSpanFrames} layout="none">
+            <OffthreadVideo
+              src={activeLiveClipSrc}
+              muted
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`,
+                ...(activeBeat.holdFullFrame ? fullFrameStyle : {}),
+              }}
+            />
+          </Sequence>
+        </AbsoluteFill>
+      ) : activeSrc && activeDepthDir && activeBeat.depthCamera ? (
         <AbsoluteFill style={{ opacity: dissolveOpacity }}>
           <SakugaDepthCanvas
             plateSrc={activeSrc}
@@ -775,11 +973,9 @@ const IllustratedPlateViewport: React.FC<{
             sakugaLightEnabled={shot.lighting.sakugaLightEnabled !== false}
             celShadowTint={shot.lighting.celShadowTint}
             rimLightIntensity={shot.lighting.rimLightIntensity}
-            speechEnergy={
-              shot.voiceEnvelope && shot.voiceEnvelope.length > 0
-                ? shot.voiceEnvelope[Math.min(shot.voiceEnvelope.length - 1, Math.max(0, frame))] ?? 0
-                : 0.45 + 0.35 * Math.abs(Math.sin(frame * 0.22))
-            }
+            speechEnergy={alignedSpeechEnergy}
+            shot={shot}
+            beat={activeBeat}
           />
         </AbsoluteFill>
       ) : activeSrc ? (
@@ -896,6 +1092,8 @@ const IllustratedPlateViewport: React.FC<{
       <FxOverlayLayer
         fx={activeBeat.fxOverlay}
         frame={frame}
+        localFrame={localFrame}
+        beatProgress={beatProgress}
         fps={fps}
         width={width}
         height={height}
@@ -903,7 +1101,22 @@ const IllustratedPlateViewport: React.FC<{
         shot={shot}
         beat={activeBeat}
         rimColor={palette.rimLight}
+        accentColor={palette.accentGlow}
       />
+
+      {/* Optional Deduction Clue Web can also layer alongside flashlight/lightning when deductionNodes exist */}
+      {activeBeat.fxOverlay !== 'deduction_web' &&
+        activeBeat.deductionNodes &&
+        activeBeat.deductionNodes.length > 0 && (
+          <DeductionClueWeb
+            nodes={activeBeat.deductionNodes}
+            beatProgress={beatProgress}
+            frame={frame}
+            width={width}
+            height={height}
+            accentColor={palette.accentGlow}
+          />
+        )}
 
       {/* Optional Diegetic Evidence / Casefile Stamp Overlay */}
       {(activeBeat.kind === 'casefile_insert' || activeBeat.insertMeta?.stamp) && (
@@ -927,8 +1140,54 @@ const IllustratedPlateViewport: React.FC<{
         />
       )}
 
+      {/* v17.0 Luma Fade luminous cinema exposure bridge */}
+      {lumaBloomOpacity > 0.01 && (
+        <AbsoluteFill
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 42%, rgba(254, 243, 199, 0.96) 0%, rgba(251, 191, 36, 0.42) 55%, rgba(15, 23, 42, 0.15) 100%)',
+            opacity: lumaBloomOpacity,
+            mixBlendMode: 'screen',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
+      {/* v17.0 35mm Cinema Shutter Slam blackout frame */}
+      {shutterBlackOpacity > 0.01 && (
+        <AbsoluteFill
+          style={{
+            backgroundColor: '#020408',
+            opacity: shutterBlackOpacity,
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
+      {/* v17.0 Anamorphic Optical Impact Chromatic Edge Dispersion */}
+      {impactChromaAlpha > 0.01 && (
+        <AbsoluteFill
+          style={{
+            boxShadow: `inset 10px 0 36px rgba(56, 189, 248, ${impactChromaAlpha.toFixed(3)}), inset -10px 0 36px rgba(244, 63, 94, ${impactChromaAlpha.toFixed(3)})`,
+            mixBlendMode: 'screen',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
       {/* Optional Sleek Cinema Title / Cliffhanger End Card */}
-      {shot.titleCard && (
+      {shot.titleCard &&
+      (shot.titleCard.style === 'blockbuster_opening' ||
+        shot.titleCard.style === 'blockbuster_cliffhanger') ? (
+        <BlockbusterTitleSequence
+          titleCard={shot.titleCard}
+          frame={frame}
+          durationInFrames={durationInFrames}
+          isVertical={isVertical}
+          rimColor={palette.rimLight}
+          accentColor={palette.accentGlow}
+        />
+      ) : shot.titleCard ? (
         <AbsoluteFill
           style={{
             justifyContent: 'center',
@@ -995,7 +1254,7 @@ const IllustratedPlateViewport: React.FC<{
             )}
           </div>
         </AbsoluteFill>
-      )}
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -1005,7 +1264,10 @@ const IllustratedPlateViewport: React.FC<{
  * Cuts seamlessly across shot.visualBeats with focal-point-locked camera choreography,
  * living rain/dust/ECG/hologram FX, diegetic casefile inserts, and conditional Motion Blur.
  */
-export const CinemaIllustratedStage: React.FC<CinemaIllustratedStageProps> = ({ shot }) => {
+export const CinemaIllustratedStage: React.FC<CinemaIllustratedStageProps> = ({
+  shot,
+  primaryActor,
+}) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
   const isVertical = height > width;
@@ -1041,13 +1303,21 @@ export const CinemaIllustratedStage: React.FC<CinemaIllustratedStageProps> = ({ 
     />
   );
 
-  if (enableBlur) {
-    return (
-      <CameraMotionBlur shutterAngle={160} samples={6}>
-        {viewport}
-      </CameraMotionBlur>
-    );
-  }
+  const scoopCues = shot.dramaStage?.scoopCues;
+  const stageWithScoop = (
+    <AbsoluteFill>
+      {enableBlur ? (
+        <CameraMotionBlur shutterAngle={160} samples={6}>
+          {viewport}
+        </CameraMotionBlur>
+      ) : (
+        viewport
+      )}
+      {scoopCues && scoopCues.length > 0 && (
+        <ScoopBroadcastLayer scoopCues={scoopCues} primaryActor={primaryActor} />
+      )}
+    </AbsoluteFill>
+  );
 
-  return viewport;
+  return stageWithScoop;
 };

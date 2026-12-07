@@ -234,19 +234,19 @@ def stamp_video(
         # Layer 1: Sleek Visible Glass-Etched Bug (Smart Safe-Zone Corner Orbit) + Inner Micro-Etch
         if enable_visible and watermark_png and os.path.exists(watermark_png):
             bug_png = os.path.join(tmp, "visible_bug.png")
-            bug_w_target = 235 if is_vertical else 250
+            bug_w_target = 210 if is_vertical else 246
             bw, bh = build_subtle_visible_bug_png(watermark_png, bug_png, target_w=bug_w_target)
             inputs.extend(["-loop", "1", "-i", bug_png])
             b_idx = next_idx
             next_idx += 1
 
-            # Safe-zone coordinates (NEVER collide with locationSlate, TikTok UI buttons, or captions!)
+            # Safe-zone coordinates (NEVER collide with locationSlate top-left y=148..205, TikTok UI buttons, or captions!)
             if is_vertical:
-                # Hop cleanly every `orbit_seconds` between Top-Right (y=148) and Top-Left BELOW slate (y=236)
+                # Hop cleanly every `orbit_seconds` between Top-Right (y=148) and Top-Left WELL BELOW slate (y=252)
                 x_left = 44
                 x_right = w - bw - 44
                 y_right = 148
-                y_left = 236
+                y_left = 252
                 x_expr = f"if(lt(mod(t,{orbit_seconds*2:.1f}),{orbit_seconds:.1f}),{x_right},{x_left})"
                 y_expr = f"if(lt(mod(t,{orbit_seconds*2:.1f}),{orbit_seconds:.1f}),{y_right},{y_left})"
             else:

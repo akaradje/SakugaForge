@@ -541,6 +541,8 @@ export const DEFAULT_SETTING_PLATE_PROMPTS: Record<CinemaSetting, string> = {
     'Open university or school rooftop under vast billowing Makoto Shinkai summer clouds and bright cerulean sky, weathered concrete floor, chain-link perimeter fence overlooking urban rooftops, sunlit anime movie background, ZERO people',
   high_tech_lab:
     'Sleek bright near-future robotics and AI research laboratory, clean white and brushed aluminum architecture, glass containment bays, floating light panels, sunlit atrium skylights, theatrical sci-fi anime background, ZERO people',
+  heritage_mansion:
+    'Towering colonial Sino-Portuguese heritage mansion interior along the Chao Phraya River in Bangkok during a midnight monsoon thunderstorm, tall arched French windows streaked with rain, dark teak wainscoting, warm glowing antique brass lamps clashing against sapphire-blue lightning reflections, ufotable x Makoto Shinkai x Arcane theatrical painted anime cinema background, ZERO people',
 };
 
 export function inferShotScale(shot: CinemaShot): DramaShotScale {

@@ -1,0 +1,1454 @@
+{
+  "engine": "2d-cinema-v3",
+  "presentationMode": "blockbuster_vertical",
+  "title": "แฟ้มคดีห้องปิดตาย EP.1 · เสียงผิวปากตีสาม",
+  "subtitle": "THE 3 AM WHISTLE — คดีห้องปิดตายริมเจ้าพระยา",
+  "slug": "locked-room-whistle-3am-ep1",
+  "seriesId": "locked-room-bangkok",
+  "episodeNumber": 1,
+  "genre": "thriller",
+  "directorStyle": "blockbuster_noir_detective",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cinema_thriller",
+  "voice": "Orus",
+  "visualStyle": {
+    "artDirection": "Vertical 9:16 IMAX Theatrical Painted Anime Blockbuster (ufotable x Makoto Shinkai x Arcane). Lush painterly oil-anime cinema frames, deep monsoon sapphire-teal storm shadows (#040F1C) colliding with warm antique brass amber light (#F59E0B), rain-streaked colonial Sino-Portuguese Bangkok riverside mansion architecture, razor-sharp chiaroscuro lighting, volumetric flashlight shafts, wet bokeh reflections, high-detail expressive anime faces, ZERO comic speech bubbles, ZERO embedded text or watermarks, ZERO borders.",
+    "negativePrompt": "text, typography, watermarks, subtitles, comic panels, split frames, borders, flat cartoon vector, chibi, low contrast, blurry face, extra fingers",
+    "referenceImagePath": "cinema/locked-room-whistle-3am-ep1/refs/cast_master_sheet.png",
+    "imageModel": "gemini-nano-banana-2.1",
+    "imageSize": "2K"
+  },
+  "episodeSummary": "กลางคืนพายุมรสุมในคฤหาสน์เก่าริมเจ้าพระยา พี่สาวฝาแฝดของมีนสิ้นใจปริศนาในห้องนอนที่ลงกลอนเหล็กจากด้านในและติดลูกกรงเหล็กตันทุกบาน สารวัตรภาคินและหมวดรินแกะรอยเบาะแส 4 ชิ้น—ช่องลมเจาะทะลุห้องพ่อเลี้ยง เชือกกระดิ่งหลอก เตียงไม้สักขันนอตยึดพื้น และจานนมข้างตู้เซฟ—ก่อนวางแผนซ้อนกลเฝ้ารอตีสามและตลบความตายกลับคืนสู่เจ้าสัวอัศวิน พร้อมค้นพบสมุดบัญชีห้องปิดตายอีก 6 คดีที่เชื่อมโยงถึงตอนต่อไป",
+  "cliffhanger": "ในตู้เซฟของเจ้าสัวอัศวิน หมวดรินพบสมุดบัญชีประทับตราขี้ผึ้งแดงรูปงูที่ระบุแผนฆาตกรรมห้องปิดตายอีก 6 แห่งทั่วกรุงเทพฯ และคดีต่อไปคือ 'ห้องสีเหลืองชั้น 33' คืนพรุ่งนี้เวลา 23:00 น.",
+  "openPlotThreads": [
+    "ใครคือผู้อยู่เบื้องหลังสมุดบัญชีห้องปิดตายตราขี้ผึ้งแดงที่ขายแผนฆาตกรรมให้เจ้าสัวอัศวิน?",
+    "สารวัตรภาคินและหมวดรินจะหยุดคดีห้องสีเหลืองชั้น 33 ในคืนพรุ่งนี้ได้ทันหรือไม่?"
+  ],
+  "resolvedPlotThreads": [
+    "ไขปริศนากลไกฆาตกรรมห้องปิดตายคืนพายุริมเจ้าพระยา (ช่องลม + เชือกหลอก + เตียงยึดนอต + งูพิษลายจุดและเสียงผิวปากเรียกกลับ)",
+    "เจ้าสัวอัศวินรับกรรมจากอาวุธที่ตัวเองปล่อยออกมา และมีนรอดชีวิตอย่างปลอดภัย"
+  ],
+  "storyArchitecture": {
+    "directorStyle": "blockbuster_noir_detective",
+    "secondaryStyle": "satoshi_kon_mindbender",
+    "logline": "กลางคืนพายุมรสุมในคฤหาสน์ริมเจ้าพระยา สารวัตรภาคินต้องไขคดีห้องปิดตายที่ลงกลอนเหล็กจากด้านในก่อนเสียงผิวปากตีสามจะคร่าชีวิตทายาทสาวรายต่อไป",
+    "themeQuestion": "เมื่อคนมีอำนาจสร้างห้องปิดตายที่ไร้ช่องโหว่ ความหยิ่งผยองจะย้อนกลับมาขังตัวเองหรือไม่?",
+    "openingHook": {
+      "type": "in_media_res",
+      "first2SecVisual": "ฟ้าผ่าเหนือคฤหาสน์ชิโน-โปรตุกีสริมเจ้าพระยากลางมรสุม ตัดเข้าใบหน้าหวาดผวาของมีนที่เงยหน้ามองเชือกกระดิ่งบนเพดานห้องปิดตาย",
+      "hookLineTh": "เสียงผิวปาก... มันดังมาจากเพดานอีกแล้ว... เหมือนคืนที่พี่สาวหนูตายในห้องปิดตาย!"
+    },
+    "dramaticIrony": "คนดูเห็นกลไกฆาตกรรมครบทั้ง 4 จุด (ช่องลม-เชือกหลอก-เตียงยึดนอต-จานนม) ก่อนเข้าฉากเฝ้ารอตีสาม ทำให้ 0.9s Hard Silence Drop บีบหัวใจสูงสุดตามกฎ Hitchcock",
+    "moralDilemma": "ภาคินต้องยอมเสี่ยงเอาชีวิตตัวเองนั่งเป็นเหยื่อล่อในห้องมืดตอนตีสามเพื่อจับอาวุธมีชีวิตให้ได้คาหนังคาเขา เพราะไม่มีหลักฐานทางกฎหมายพอจะจับเจ้าสัวได้",
+    "spatialOrVisualMetaphor": "ภูมิศาสตร์อำนาจแนวตั้ง 9:16 (Bong Joon-ho x Villeneuve): องก์ 1 เจ้าสัวและช่องลมมรณะอยู่ด้านบนข่มเหยื่อด้านล่าง ก่อนพลิกกลับในองก์ 3 เมื่อภาคินฟาดสวนขึ้นด้านบนและยืนเหนือร่างเจ้าสัวตรงกรอบประตู",
+    "setupPayoffs": [
+      {
+        "id": "chekhov_rope_vent",
+        "setupBeatId": "b07_rope_vent",
+        "setupCue": "เชือกกระดิ่งสีแดงทองไร้สายไฟใต้ช่องลมที่เจาะทะลุห้องเจ้าสัว + เตียงไม้สักขันนอตยึดพื้น",
+        "payoffBeatId": "b14_phakin_cane_strike",
+        "payoffTwist": "งูพิษลายทองเลื้อยลงตามเชือกหลอกตอนตีสาม แต่ถูกภาคินฟาดตีกลับผ่านช่องลมไปฉกเจ้าสัวในห้องปิดตายของตัวเอง"
+      },
+      {
+        "id": "chekhov_milk_whistle",
+        "setupBeatId": "b09_safe_milk_whip",
+        "setupCue": "จานนมข้างตู้เซฟทั้งที่บ้านไม่เลี้ยงแมว + เสียงผิวปากปริศนาตีสาม",
+        "payoffBeatId": "b15_aswin_fallen_study",
+        "payoffTwist": "จานนมแตกเกลื่อนข้างร่างเจ้าสัวเมื่ออาวุธที่ถูกฝึกด้วยเสียงผิวปากย้อนกลับมาหาเจ้าของเดิม"
+      }
+    ]
+  },
+  "viralFandomKit": {
+    "socialCaptionTh": "ประตูลงกลอนเหล็กจากข้างใน หน้าต่างติดลูกกรงตันทุกบาน... แล้วฆาตกรเข้ามาฆ่าเธอได้ยังไง?! 🌧️🔍 แฟ้มคดีห้องปิดตาย EP.1: เสียงผิวปากตีสาม (ดัดแปลงจากวรรณกรรมสืบสวนคลาสสิก The Speckled Band 1892)",
+    "hashtags": [
+      "#รู้บ้างอินบ้าง",
+      "#แฟ้มคดีห้องปิดตาย",
+      "#อนิเมะสืบสวน",
+      "#ละครสั้นแนวตั้ง",
+      "#หนังสั้นอนิเมะ",
+      "#คดีห้องปิดตาย"
+    ],
+    "pinnedCommentBaitTh": "คุณจับไต๋ 'จานนมกับเชือกกระดิ่ง' ได้ตั้งแต่ช็อตไหนครับ? 🔍👇 ส่วน EP.2 'ห้องสีเหลืองชั้น 33' คิดว่าฆาตกรหนีออกไปยังไง มาเดากัน!",
+    "quotableAudioHookTh": "ห้องปิดตายที่สมบูรณ์แบบที่สุด... มักจะขังคนออกแบบมันไว้ข้างในเสมอ",
+    "hiddenLoreEasterEgg": "ตราขี้ผึ้งแดงรูปงูในสมุดบัญชีท้ายตอนตรงกับสัญลักษณ์บนแหวนที่เจ้าสัวอัศวินซ่อนไว้ตอนต้นเรื่อง และเชื่อมต่อไปยัง EP.2 ดัดแปลงจาก The Mystery of the Yellow Room (1907)",
+    "thumbnailPsychology": "โปสเตอร์แนวตั้ง IMAX เต็มจอ สารวัตรภาคินถือไฟฉายท่ามกลางพายุและเงางูบนเชือกกระดิ่งสีแดง จุดชนวนความอยากรู้ปริศนาห้องปิดตายใน 1 วินาที"
+  },
+  "thumbnail": {
+    "posterStyle": "blockbuster_imax",
+    "headline": "เสียงผิวปากตีสาม",
+    "badge": "แฟ้มคดีห้องปิดตาย • EP.01",
+    "kickerText": "ดัดแปลงอิสระจากวรรณกรรมคลาสสิก THE SPECKLED BAND (1892)",
+    "tagline": "ประตูลงกลอนจากข้างใน... แต่ความตายลงมาจากเพดาน",
+    "billingLine": "SAKUGAFORGE VERTICAL IMAX ORIGINAL  •  รู้บ้าง อินบ้าง (@roobanginbang)",
+    "colorGradePreset": "noir_mansion_gold",
+    "heroActorId": "phakin",
+    "setting": "heritage_mansion",
+    "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/poster_imax_9x16.png"
+  },
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 18,
+    "forensicStrength": 3.0
+  },
+  "actors": [
+    {
+      "id": "phakin",
+      "name": "สารวัตรภาคิน",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "detective",
+      "voiceProfile": "doc_narrator",
+      "customVoiceId": "Orus",
+      "voiceEmotionDefault": "calm",
+      "signatureVisual": "ชายไทยวัยต้น 30 ผมดำเปียกฝน เสื้อโค้ตเทรนช์สีดำคอตั้ง ไฟฉายยุทธวิธีแสงสีอำพัน",
+      "primaryColor": "#0B1628",
+      "accentColor": "#F59E0B",
+      "hairColor": "#0B1120",
+      "skinTone": "#E8B996"
+    },
+    {
+      "id": "rin",
+      "name": "หมวดริน",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cyber_agent",
+      "voiceProfile": "pro_female_expert",
+      "customVoiceId": "Kore",
+      "voiceEmotionDefault": "tense",
+      "signatureVisual": "หญิงไทยวัยกลาง 20 ผมบ๊อบดำ เบลเซอร์สีเทาสเลต ไฟฉายและแท็บเล็ตนิติวิทยาแสงไซอัน",
+      "primaryColor": "#162438",
+      "accentColor": "#38BDF8",
+      "hairColor": "#111827",
+      "skinTone": "#F0C7A8"
+    },
+    {
+      "id": "aswin",
+      "name": "เจ้าสัวอัศวิน",
+      "gender": "male",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "mature_narrator",
+      "customVoiceId": "Charon",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "ชายวัยปลาย 50 ผมแซมเงินเสยเรียบ แว่นกรอบทอง เสื้อไหมคอจีนสีแดงเบอร์กันดีเข้ม",
+      "primaryColor": "#280B12",
+      "accentColor": "#F87171",
+      "hairColor": "#334155",
+      "skinTone": "#DFB08C"
+    },
+    {
+      "id": "meen",
+      "name": "มีน",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cafe_girl",
+      "voiceProfile": "playful_ai",
+      "customVoiceId": "Aoede",
+      "voiceEmotionDefault": "whisper",
+      "signatureVisual": "หญิงสาววัยต้น 20 ผมยาวสีดำ ชุดนอนผ้าไหมสีงาช้าง ดวงตาหวาดผวา",
+      "primaryColor": "#1E293B",
+      "accentColor": "#FDE68A",
+      "hairColor": "#0F172A",
+      "skinTone": "#F5D0B5"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01_cold_open_storm",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 7.6,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "meen",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 1.3,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "เสียงผิวปาก... มันดังมาจากเพดานอีกแล้ว... เหมือนคืนที่พี่สาวหนูตายในห้องปิดตาย!",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "02:58 น. — คฤหาสน์ริมเจ้าพระยา",
+      "visualBeats": [
+        {
+          "beatId": "b01_mansion_storm",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b01_mansion_storm_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.42],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "lightning_storm",
+          "impactShake": 0.45,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b02_meen_terror",
+          "atRatio": 0.34,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b02_meen_terror_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.05,
+          "fxOverlay": "lightning_storm",
+          "impactShake": 0.35,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.1,
+            "apertureBlurPx": 7.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "heavy tropical monsoon rain pouring on tall heritage glass windows",
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.36,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "pro_sub_drop/low",
+        "stingerVolume": 0.78,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "thunder_open",
+            "prompt": "deep rolling storm thunder crack",
+            "soundId": "thunder/crack",
+            "atRatio": 0.1,
+            "volume": 0.78,
+            "maxDurationSec": 2.4
+          },
+          {
+            "id": "whistle_cold",
+            "prompt": "low quiet eerie human whistle echoing from ceiling",
+            "soundId": "whistle/person",
+            "atRatio": 0.34,
+            "volume": 0.42,
+            "maxDurationSec": 1.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "พายุฟ้าผ่าเหนือคฤหาสน์ริมเจ้าพระยา ตัดเข้าใบหน้าหวาดผวาของมีนที่เงยหน้ามองเชือกกระดิ่งบนเพดาน",
+        "cutOn": "จบคำว่าห้องปิดตายแล้วฟาดเข้าไตเติ้ลหนังโรงทันที",
+        "carryForward": "เสียงผิวปากตีสามคือสัญญาณมรณะที่กำลังจะเกิดขึ้นซ้ำ"
+      }
+    },
+    {
+      "shotId": "s02_title_drop",
+      "actNumber": 1,
+      "shotType": "action_silent",
+      "emotionalTension": 8.0,
+      "silentDurationSec": 3.4,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.85,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "titleCard": {
+        "style": "blockbuster_opening",
+        "eyebrow": "SAKUGAFORGE ORIGINAL  •  แฟ้มคดีห้องปิดตาย",
+        "headline": "เสียงผิวปากตีสาม",
+        "subline": "THE 3 AM WHISTLE  ·  EP.01",
+        "creditLine": "ดัดแปลงอิสระจากวรรณกรรมสืบสวนคลาสสิก THE SPECKLED BAND (1892)"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b03_locked_bolt",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b03_locked_bolt_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "anamorphic_flare",
+          "impactShake": 0.3,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.3,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.85,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "iron_bolt_slam",
+            "prompt": "heavy antique iron door latch locking firmly",
+            "soundId": "lock/latch",
+            "atRatio": 0.06,
+            "volume": 0.82,
+            "maxDurationSec": 0.9
+          },
+          {
+            "id": "title_thunder_roll",
+            "prompt": "deep rolling storm thunder under title card",
+            "soundId": "thunder/roll",
+            "atRatio": 0.22,
+            "volume": 0.68,
+            "maxDurationSec": 2.8
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "กลอนเหล็กโบราณล็อกแน่นบนบานประตูไม้สักพร้อมไตเติ้ลภาพยนตร์บล็อกบัสเตอร์",
+        "cutOn": "ไตเติ้ลเฟดออกเข้าสู่โถงคฤหาสน์ที่เจ้าสัวอัศวินยืนข่มอยู่ด้านบน",
+        "carryForward": "ห้องเกิดเหตุถูกล็อกกลอนเหล็กจากด้านในอย่างสมบูรณ์"
+      }
+    },
+    {
+      "shotId": "s03_mansion_interrogation",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 6.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.86,
+        "vignetteStrength": 0.74,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "aswin",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.3,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "ประตูลงกลอนเหล็กจากข้างใน หน้าต่างติดลูกกรงเหล็กตันทุกบาน... สารวัตรจะตั้งข้อหากับผีในคฤหาสน์ผมหรือไง?",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "โถงบันไดใหญ่ — คืนตรวจที่เกิดเหตุ",
+      "visualBeats": [
+        {
+          "beatId": "b04_aswin_stairs",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b04_aswin_stairs_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "hard_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.05,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "truck_right",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b05_phakin_entry",
+          "atRatio": 0.54,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b05_phakin_entry_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "whip_cut",
+          "aliveSpeakerFaceIndex": -1,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "rain_mist",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "clock_tick_hall",
+            "prompt": "slow antique wooden pendulum grandfather clock ticktock",
+            "soundId": "clock/ticktock",
+            "atRatio": 0.16,
+            "volume": 0.32,
+            "maxDurationSec": 3.4
+          },
+          {
+            "id": "phakin_floor_step",
+            "prompt": "heavy wooden floorboard creak under detective footsteps",
+            "soundId": "floor/creak",
+            "atRatio": 0.56,
+            "volume": 0.52,
+            "maxDurationSec": 0.9
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "เจ้าสัวอัศวินยืนข่มจากบันไดสูงเยาะเย้ยตำรวจ ตัดรับสารวัตรภาคินก้าวผ่านประตูโค้งเปียกฝนเข้ามาอย่างเยือกเย็น",
+        "cutOn": "J-Cut เสียงตอบกลับคมกริบของภาคิน",
+        "carryForward": "อำนาจในบ้านอยู่ที่เจ้าสัวในสายตาภายนอก แต่ภาคินไม่หวั่นไหว"
+      }
+    },
+    {
+      "shotId": "s04_phakin_counter",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 7.2,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.72,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "aswin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "ผีไม่ต้องใช้กลอนเหล็กครับเจ้าสัว... แต่คนที่มีเหตุผลต้องฮุบมรดกก่อนลูกเลี้ยงแต่งงาน มักจะทิ้งรอยไว้เสมอ",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.25 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "visualBeats": [
+        {
+          "beatId": "b06_phakin_flashlight",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b06_phakin_flashlight_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.05,
+          "fxOverlay": "flashlight_beam",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_fg_to_bg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 7.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "reverse_swell/dark",
+        "stingerVolume": 0.55,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "flashlight_click",
+            "prompt": "mechanical brass flashlight switch click",
+            "soundId": "switch/lamp",
+            "atRatio": 0.08,
+            "volume": 0.65,
+            "maxDurationSec": 0.45
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินเปิดไฟฉายยุทธวิธีกราดแสงขึ้นสู่เพดานห้องเกิดเหตุพร้อมโต้กลับเจ้าสัวด้วยแรงจูงใจเรื่องมรดก",
+        "cutOn": "ลำแสงไฟฉายนำสายตาตัดเข้าเชือกกระดิ่งบนเพดาน",
+        "carryForward": "แรงจูงใจเรื่องมรดกถูกวางลงบนโต๊ะ เริ่มการตรวจนิติวิทยา"
+      }
+    },
+    {
+      "shotId": "s05_clue_rope_vent",
+      "actNumber": 2,
+      "shotType": "insert_evidence",
+      "emotionalTension": 7.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "tilt_up",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.85,
+        "vignetteStrength": 0.75,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "สารวัตรคะ! เชือกกระดิ่งนี่ไม่ได้ต่อสายไฟสักเส้น... แถมเตียงไม้สักยังถูกขันนอตยึดตายติดพื้น ตรงใต้ช่องลมเป๊ะ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "เบาะแส 01 & 02 — เชือกหลอกและเตียงยึดนอต",
+      "visualBeats": [
+        {
+          "beatId": "b07_rope_vent",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b07_rope_vent_9x16.png",
+          "cameraMove": "tilt_up",
+          "focalPoint": [0.5, 0.34],
+          "cutStyle": "whip_cut",
+          "fxOverlay": "flashlight_beam",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.3,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b08_rin_bolted_bed",
+          "atRatio": 0.52,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b08_rin_bolted_bed_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.54],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.08,
+          "fxOverlay": "dust_motes",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 7.2,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "boom/deep",
+        "stingerVolume": 0.68,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "rope_creak",
+            "prompt": "antique wooden bed and taut rope tension creak",
+            "soundId": "bed/creak",
+            "atRatio": 0.14,
+            "volume": 0.56,
+            "maxDurationSec": 0.9
+          },
+          {
+            "id": "steel_bolt_knock",
+            "prompt": "dull heavy iron steel floor bolt knock",
+            "soundId": "hit/metal",
+            "atRatio": 0.6,
+            "volume": 0.42,
+            "maxDurationSec": 0.45
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "มือสวมถุงมือของภาคินดึงเชือกกระดิ่งแดงทองจนเห็นช่องลมบนเพดาน ตัดสลับหมวดรินส่องไฟไซอันเห็นนอตเหล็กยึดขาเตียงติดพื้น",
+        "cutOn": "ตัดข้ามผนังเข้าสู่ห้องทำงานของเจ้าสัวอัศวิน",
+        "carryForward": "เชือกหลอก + เตียงขยับไม่ได้ + ช่องลมคือส่วนหนึ่งของกลไกเดียวกัน"
+      }
+    },
+    {
+      "shotId": "s06_clue_milk_whip",
+      "actNumber": 2,
+      "shotType": "insert_evidence",
+      "emotionalTension": 8.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "aswin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "right",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "ช่องลมที่ไม่ได้ระบายออกไปนอกบ้าน แต่เจาะทะลุห้องนอนเจ้าสัว... กับจานนมข้างตู้เซฟ ทั้งที่บ้านหลังนี้ไม่เคยเลี้ยงแมว",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.22 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "เบาะแส 03 & 04 — ห้องเจ้าสัวที่อยู่ติดกัน",
+      "visualBeats": [
+        {
+          "beatId": "b09_safe_milk_whip",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b09_safe_milk_whip_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.52],
+          "cutStyle": "whip_cut",
+          "fxOverlay": "dust_motes",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 7.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b10_aswin_glasses_glint",
+          "atRatio": 0.58,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b10_aswin_glasses_glint_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.42],
+          "cutStyle": "shutter_slam",
+          "aliveSpeakerFaceIndex": -1,
+          "aliveActingIntensity": 0.85,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.1,
+            "apertureBlurPx": 5.0,
+            "dollyZoomStrength": 1.2
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.2,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "riser/dark",
+        "stingerVolume": 0.65,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "study_creak",
+            "prompt": "heavy dark wooden study door creak",
+            "soundId": "door/creak",
+            "atRatio": 0.18,
+            "volume": 0.45,
+            "maxDurationSec": 0.9
+          },
+          {
+            "id": "aswin_glint_timpani",
+            "prompt": "ominous deep orchestral timpani thud on suspect eye reveal",
+            "soundId": "timpani/hit",
+            "atRatio": 0.58,
+            "volume": 0.72,
+            "maxDurationSec": 1.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ตู้เซฟเหล็ก จานนมกระเบื้อง และแส้หนังถักในห้องเจ้าสัว ตัดเข้าแววตาเย็นเยียบหลังแว่นกรอบทองของเจ้าสัวอัศวิน",
+        "cutOn": "เข้าสู่ฉากเชื่อมต่อโครงข่ายเบาะแสทั้งหมดในมุมสูง",
+        "carryForward": "เบาะแสทั้ง 4 ชิ้นครบถ้วนสมบูรณ์สำหรับ Fair-Play Deduction"
+      }
+    },
+    {
+      "shotId": "s07_deduction_web",
+      "actNumber": 2,
+      "shotType": "reveal_climax",
+      "emotionalTension": 8.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.95,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "คืนนั้นเธอไม่ได้เจอผี... เชือกปลอมคือสะพาน เตียงยึดนอตคือลานประหาร และเสียงผิวปากตีสาม... คือสัญญาณเรียกฆาตกรตัวจริงกลับเข้าตู้เซฟ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "จำลองกลไกห้องปิดตาย",
+      "visualBeats": [
+        {
+          "beatId": "b11_vertical_kill_axis",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b11_vertical_kill_axis_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.48],
+          "cutStyle": "match_cut_zoom",
+          "fxOverlay": "deduction_web",
+          "deductionNodes": [
+            { "x": 0.5, "y": 0.18, "label": "01 ช่องลมทะลุห้องเจ้าสัว", "atRatio": 0.08 },
+            { "x": 0.6, "y": 0.42, "label": "02 เชือกกระดิ่งหลอก", "atRatio": 0.28 },
+            { "x": 0.46, "y": 0.66, "label": "03 เตียงขันนอตยึดตาย", "atRatio": 0.5 },
+            { "x": 0.54, "y": 0.28, "label": "04 ผิวปากเรียกกลับตู้เซฟ", "atRatio": 0.72 }
+          ],
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.35,
+            "apertureBlurPx": 5.0,
+            "dollyZoomStrength": 1.3
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/swell",
+        "stingerVolume": 0.76,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "deduce_shepard_riser",
+            "prompt": "christopher nolan shepard tone rising tension",
+            "soundId": "riser/shepard",
+            "atRatio": 0.1,
+            "volume": 0.54,
+            "maxDurationSec": 4.2
+          },
+          {
+            "id": "deduce_truth_impact",
+            "prompt": "deep cinematic bass impact when deduction locks in",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.72,
+            "volume": 0.78,
+            "maxDurationSec": 1.6
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "มุมตั้งแสดงแกนสังหารจากช่องลม-เชือก-เตียงพร้อมเส้นสายเชื่อมเบาะแสสไตล์ ufotable และ Vertigo Dolly-Zoom",
+        "cutOn": "ตัดมืดเข้าสู่คืนเฝ้ารอตีสาม",
+        "carryForward": "คนดูรู้กลไกฆาตกรรมครบ 100% พร้อมระเบิดใต้โต๊ะสำหรับองก์ 3"
+      }
+    },
+    {
+      "shotId": "s08_midnight_ambush",
+      "actNumber": 3,
+      "shotType": "dialogue",
+      "emotionalTension": 9.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "handheld_stalk",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.86,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 1.1,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "ตีสามตรงแล้วค่ะสารวัตร... อย่าขยับ... มันกำลังลงมาตามเชือก!",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "silence_drop",
+        "hardSilenceDropSec": 0.9
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "03:00 น. — ห้องปิดตาย (ซ้อนแผนล่อ)",
+      "visualBeats": [
+        {
+          "beatId": "b12_ambush_dark_room",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b12_ambush_dark_room_9x16.png",
+          "cameraMove": "handheld_stalk",
+          "focalPoint": [0.5, 0.46],
+          "cutStyle": "shutter_slam",
+          "aliveSpeakerFaceIndex": 1,
+          "aliveActingIntensity": 0.85,
+          "fxOverlay": "lightning_storm",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "orbit_subtle",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.28,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "clock_three_am",
+            "prompt": "hollow antique grandfather clock ticking at 3 am",
+            "soundId": "clock/ticktock",
+            "atRatio": 0.05,
+            "volume": 0.36,
+            "maxDurationSec": 1.6
+          },
+          {
+            "id": "whistle_three_am",
+            "prompt": "eerie low human whistle coming from ceiling air vent",
+            "soundId": "whistle/person",
+            "atRatio": 0.54,
+            "volume": 0.48,
+            "maxDurationSec": 1.2
+          },
+          {
+            "id": "bed_tension_creak",
+            "prompt": "subtle dark wooden bed creak under tense movement",
+            "soundId": "bed/creak",
+            "atRatio": 0.78,
+            "volume": 0.42,
+            "maxDurationSec": 0.7
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินนั่งถือไม้เท้าหัวทองเหลืองรอในความมืดบนเตียงยึดนอต รินซุ่มข้างประตู เสียงเงียบสนิท 0.9 วิ ก่อนเสียงผิวปากดังขึ้น",
+        "cutOn": "เงยหน้ามองเชือกกระดิ่งด้านบนทันที",
+        "carryForward": "อาวุธสังหารกำลังเลื้อยลงมาในความมืด"
+      }
+    },
+    {
+      "shotId": "s09_serpent_descent",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 3,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.98,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 0.85,
+        "postHoldSec": 0.25
+      },
+      "audio": {
+        "dialogueTh": "แสงไฟ... เดี๋ยวนี้!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "visualBeats": [
+        {
+          "beatId": "b13_viper_rope",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b13_viper_rope_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.44],
+          "cutStyle": "flash_cut",
+          "fxOverlay": "lightning_storm",
+          "impactShake": 0.55,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.4,
+            "apertureBlurPx": 7.5,
+            "dollyZoomStrength": 1.5
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.28,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "riser/tension",
+        "stingerVolume": 0.72,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "viper_scales_rattle",
+            "prompt": "venomous serpent scales rattling ominously on rope",
+            "soundId": "snake/rattle",
+            "atRatio": 0.16,
+            "volume": 0.7,
+            "maxDurationSec": 1.2
+          },
+          {
+            "id": "viper_predator_hiss",
+            "prompt": "sharp organic predatory hiss in dark room",
+            "soundId": "cat/hiss",
+            "atRatio": 0.36,
+            "volume": 0.65,
+            "maxDurationSec": 1.0
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "มุมเงยสุดขีดเห็นงูพิษลายปล้องทองเลื้อยลงมาจากช่องลมตามเชือกกระดิ่งแดงกลางแสงฟ้าผ่า ภาคินสั่งเปิดไฟ!",
+        "cutOn": "L-Cut เข้าช็อตฟาดไคลแมกซ์ SakugaHybrid Burst ทันที",
+        "carryForward": "ฆาตกรตัวจริงคือ 'เชือกลายจุด' — งูพิษลายทอง!"
+      }
+    },
+    {
+      "shotId": "s10_climax_sakuga_strike",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 10,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -4,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 1.0,
+        "vignetteStrength": 0.8,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 0.35,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "ส่งความตายกลับไปหาเจ้าของเดิมซะ!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "visualBeats": [
+        {
+          "beatId": "b14_phakin_cane_strike",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b14_phakin_cane_strike_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.15,
+          "fxOverlay": "viper_strike_fx",
+          "impactShake": 0.9,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.45,
+            "apertureBlurPx": 4.5,
+            "dollyZoomStrength": 1.2
+          },
+          "sakugaBurst": {
+            "enabled": true,
+            "provider": "local_sakuga",
+            "burstStyle": "impact_flash",
+            "durationSec": 2.2,
+            "startRatio": 0.1,
+            "crossfadeFrames": 4,
+            "motionPrompt": "ufotable anime climax strike: detective swings brass-headed cane upward in blinding amber flashlight beam driving golden-banded serpent violently back into ceiling vent amid storm lightning and glowing sparks",
+            "colorMatch": true
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.3,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/hit",
+        "stingerVolume": 0.84,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "cane_air_swish",
+            "prompt": "fast wooden cane slicing upward through air",
+            "soundId": "whip/swish",
+            "atRatio": 0.06,
+            "volume": 0.72,
+            "maxDurationSec": 0.5
+          },
+          {
+            "id": "cane_whip_crack",
+            "prompt": "explosive brass cane whip strike cracking",
+            "soundId": "whip/crack",
+            "atRatio": 0.14,
+            "volume": 0.85,
+            "maxDurationSec": 0.7
+          },
+          {
+            "id": "strike_deep_impact",
+            "prompt": "deep theatrical climax strike impact",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.16,
+            "volume": 0.82,
+            "maxDurationSec": 1.3
+          },
+          {
+            "id": "thunder_climax",
+            "prompt": "massive thunderbolt clap rattling mansion windows",
+            "soundId": "thunder/clap",
+            "atRatio": 0.32,
+            "volume": 0.85,
+            "maxDurationSec": 2.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินพุ่งตัวฟาดไม้เท้าหัวทองเหลืองสวนขึ้นด้านบนกลางแสงไฟฉายสว่างจ้า ตีงูพิษพุ่งย้อนกลับทะลุช่องลมเข้าไปห้องข้างๆ",
+        "cutOn": "เสียงกรีดร้องดังทะลุผนังเข้าสู่ห้องของเจ้าสัวอัศวิน",
+        "carryForward": "อาวุธสังหารย้อนกลับไปหาผู้ปล่อยมันออกมา"
+      }
+    },
+    {
+      "shotId": "s11_aswin_poetic_justice",
+      "actNumber": 3,
+      "shotType": "dialogue",
+      "emotionalTension": 8.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.8,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "aswin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.6,
+        "postHoldSec": 0.55
+      },
+      "audio": {
+        "dialogueTh": "ห้องปิดตายที่สมบูรณ์แบบที่สุด... มักจะขังคนออกแบบมันไว้ข้างในเสมอ",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "visualBeats": [
+        {
+          "beatId": "b15_aswin_fallen_study",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b15_aswin_fallen_study_9x16.png",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.5, 0.52],
+          "cutStyle": "luma_fade",
+          "fxOverlay": "anamorphic_flare",
+          "impactShake": 0.35,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.3,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b16_phakin_doorway_judge",
+          "atRatio": 0.54,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b16_phakin_doorway_judge_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "luma_fade",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.05,
+          "fxOverlay": "rain_mist",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "truck_left",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.3,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "downlifter/sub_sink",
+        "stingerVolume": 0.66,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "door_burst_open",
+            "prompt": "heavy wooden door pushed open creaking into dark study",
+            "soundId": "door/opening",
+            "atRatio": 0.05,
+            "volume": 0.65,
+            "maxDurationSec": 1.1
+          },
+          {
+            "id": "shattered_spectacles",
+            "prompt": "subtle cracked glass lenses and ceramic breaking on wooden floor",
+            "soundId": "glass/break",
+            "atRatio": 0.26,
+            "volume": 0.38,
+            "maxDurationSec": 0.8
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "เจ้าสัวอัศวินทรุดหมดสติข้างตู้เซฟและจานนมแตก แว่นกรอบทองร้าวบนพื้น ภาคินยืนมองลงมาจากกรอบประตูย้อนแสง (Bong Spatial Reversal)",
+        "cutOn": "หมวดรินร้องเรียกจากหน้าตู้เซฟที่เปิดอ้า",
+        "carryForward": "คดีจบลงอย่างยุติธรรม แต่มือของรินกำลังหยิบความลับที่ใหญ่กว่าขึ้นมาจากตู้เซฟ"
+      }
+    },
+    {
+      "shotId": "s12_cliffhanger_ledger",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.4,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.82,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.55
+      },
+      "audio": {
+        "dialogueTh": "สารวัตรคะ! เจ้าสัวไม่ได้ลงมือคนเดียว... ในสมุดบัญชีตราแดงนี้มีแผนห้องปิดตายอีกหกแห่ง และเหยื่อรายต่อไป... คือคืนพรุ่งนี้!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.2 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "หลักฐานลับ — สมุดบัญชีตราขี้ผึ้งแดง",
+      "visualBeats": [
+        {
+          "beatId": "b17_crimson_ledger",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b17_crimson_ledger_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "flash_cut",
+          "fxOverlay": "flashlight_beam",
+          "impactShake": 0.4,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b18_phakin_eyes_cliffhanger",
+          "atRatio": 0.58,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b18_phakin_eyes_cliffhanger_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.4],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": -1,
+          "aliveActingIntensity": 0.92,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.35
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.78,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "ledger_pages_turn",
+            "prompt": "crisp heavy parchment ledger pages flipping rapidly",
+            "soundId": "page/turn",
+            "atRatio": 0.14,
+            "volume": 0.68,
+            "maxDurationSec": 0.9
+          },
+          {
+            "id": "cliffhanger_swell",
+            "prompt": "dark dramatic reverse tension swell into detective stare",
+            "soundId": "reverse_swell/dark",
+            "atRatio": 0.56,
+            "volume": 0.74,
+            "maxDurationSec": 2.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "หมวดรินเปิดสมุดบัญชีหนังสีดำประทับตราขี้ผึ้งแดงรูปงูเผยรายชื่อคดีห้องปิดตายอีก 6 แห่ง ตัดเข้าดวงตาคมกริบของภาคินกลางสายฝน",
+        "cutOn": "ฟาดเข้า End Title Card ชวนรอ EP.02 ทันที",
+        "carryForward": "เปิดจักรวาลซีซั่น 1 สู่ EP.02 ห้องสีเหลืองชั้น 33"
+      }
+    },
+    {
+      "shotId": "s13_end_title_card",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 9.0,
+      "silentDurationSec": 4.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.88,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "titleCard": {
+        "style": "blockbuster_cliffhanger",
+        "eyebrow": "แฟ้มคดีห้องปิดตาย  •  จบตอนที่ 1",
+        "headline": "คดีนี้เพิ่งเริ่มต้น",
+        "subline": "ใครคือสถาปนิกผู้ออกแบบห้องปิดตายทั้ง 6 แห่ง?",
+        "creditLine": "ติดตามตอนต่อไปได้ที่ @roobanginbang",
+        "nextEpisodeTeaser": "ตอนต่อไป EP.02 : ห้องสีเหลืองชั้น 33"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b19_mansion_outro",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-whistle-3am-ep1/frames/b01_mansion_storm_9x16.png",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.5, 0.45],
+          "cutStyle": "luma_fade",
+          "fxOverlay": "lightning_storm",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.1,
+            "apertureBlurPx": 8.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.36,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "boom/heavy",
+        "stingerVolume": 0.86,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "outro_sub_decay",
+            "prompt": "deep sub-bass fade out",
+            "soundId": "pro_sub_drop/low",
+            "atRatio": 0.12,
+            "volume": 0.75,
+            "maxDurationSec": 2.6
+          },
+          {
+            "id": "outro_thunder_boom",
+            "prompt": "deep cinematic thunder rolling into steady night rain",
+            "soundId": "thunder/roll",
+            "atRatio": 0.26,
+            "volume": 0.74,
+            "maxDurationSec": 3.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "กล้องถอยออกจากคฤหาสน์ริมเจ้าพระยากลางสายฝนพร้อมขึ้น End Card บล็อกบัสเตอร์ทีเซอร์ EP.02",
+        "cutOn": "จบตอนที่ 1",
+        "carryForward": "คนดูรอติดตาม EP.02 ห้องสีเหลืองชั้น 33"
+      }
+    }
+  ]
+}

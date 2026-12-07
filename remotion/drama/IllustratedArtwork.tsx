@@ -11,19 +11,41 @@ interface ArtworkProps {
 }
 
 export const IllustratedArtwork: React.FC<ArtworkProps> = ({ src, insert, frame, fps, duration }) => {
-  const progress = Math.min(1, frame / duration);
+  const progress = Math.min(1, frame / Math.max(1, duration));
+  // Smooth ease-in-out pan-and-scan across wide editorial illustrations in 9:16 & 16:9!
+  const eased = progress * progress * (3 - 2 * progress);
   const move = insert.kenBurns ?? 'zoom_in';
-  const travel = 2.4 * (2 * progress - 1);
-  const x = move === 'pan_right' ? travel : move === 'pan_left' ? -travel : 0;
-  const y = move === 'focus_bottom' ? -2.2 + 4 * progress : move === 'focus_top' ? 2.2 - 4 * progress : 0;
-  const scale = move === 'zoom_in' ? 1.01 + 0.10 * progress : move === 'zoom_out' ? 1.12 - 0.11 * progress : 1.06;
+  const objPosX =
+    move === 'pan_right'
+      ? 24 + eased * 52
+      : move === 'pan_left'
+        ? 76 - eased * 52
+        : 50;
+  const objPosY =
+    move === 'focus_bottom'
+      ? 35 + eased * 30
+      : move === 'focus_top'
+        ? 65 - eased * 30
+        : 48;
+  const scale =
+    move === 'zoom_in'
+      ? 1.02 + 0.10 * eased
+      : move === 'zoom_out'
+        ? 1.12 - 0.10 * eased
+        : 1.04 + 0.04 * eased;
   const image = (
-    <Img src={src} style={{
-      display: 'block', width: '100%', height: '100%', objectFit: insert.imageFit ?? 'cover',
-      transform: insert.imageFit === 'contain' ? undefined
-        : `scale(${scale.toFixed(3)}) translate(${x.toFixed(2)}%, ${y.toFixed(2)}%)`,
-      filter: 'contrast(1.06) saturate(1.08)',
-    }} />
+    <Img
+      src={src}
+      style={{
+        display: 'block',
+        width: '100%',
+        height: '100%',
+        objectFit: insert.imageFit ?? 'cover',
+        objectPosition: `${objPosX.toFixed(1)}% ${objPosY.toFixed(1)}%`,
+        transform: insert.imageFit === 'contain' ? undefined : `scale(${scale.toFixed(4)})`,
+        filter: 'contrast(1.06) saturate(1.08)',
+      }}
+    />
   );
 
   const unfoldFrames = Math.min(Math.round(fps * 1.2), Math.floor(duration * 0.45));

@@ -506,7 +506,11 @@ def synthesize_sakuga_burst(
 
             cv2.imwrite(str(tmp_path / f"f_{f:04d}.jpg"), frame, [cv2.IMWRITE_JPEG_QUALITY, 94])
 
-        # Encode crisp 24fps H.264 MP4 compatible with Remotion OffthreadVideo
+        # Write 4 extra locked-plate tail frames so Remotion OffthreadVideo seeking near end NEVER hits EOF!
+        for extra in range(4):
+            cv2.imwrite(str(tmp_path / f"f_{total_frames + extra:04d}.jpg"), plate, [cv2.IMWRITE_JPEG_QUALITY, 94])
+
+        # Encode All-Intra zero-B-frame CFR 24fps H.264 MP4 for 100% deterministic OffthreadVideo seeking!
         cmd = [
             ffmpeg_bin,
             "-y",
@@ -518,6 +522,14 @@ def synthesize_sakuga_burst(
             "libx264",
             "-pix_fmt",
             "yuv420p",
+            "-g",
+            "1",
+            "-bf",
+            "0",
+            "-keyint_min",
+            "1",
+            "-r",
+            str(fps),
             "-crf",
             "16",
             "-preset",

@@ -2,11 +2,11 @@
 
 # ⚡ SakugaForge — Studio-Grade 2D Anime Short Drama Engine
 
-**Neural-Deterministic Cinema Engine (NDCE v15.0) • SakugaDepth 2.5D Parallax & Bokeh • AI Director's Eye • SakugaLight Normal-Map Cel Relighting • SakugaMotion Audio-Driven 2D Skeletal Mesh • SakugaHybrid 2s Bursts • Polyglot Empire 10-Language Auto-Dubbing**
+**Blockbuster Vertical IMAX & Neural-Deterministic Cinema Engine (v18.0) • SakugaAlive™ Neural 3D LivePortrait (24fps Lip-Sync, Realistic Blinks & 3D Neck Physics) • SakugaDepth 2.5D Parallax & Bokeh • SakugaLight Normal-Map Cel Relighting • Hollywood 5-Stem Audio • Continuous Series Producer**
 
-สร้างภาพยนตร์สั้นและคลิปข่าวอนิเมะ 2.5D ระดับสตูดิโอด้วยเอนจินลูกผสม **Neural-Deterministic Cinema Engine** ที่คำนวณความลึก แสง และโครงกระดูก 2D ล่วงหน้าครั้งเดียว แล้วขับเคลื่อนกล้อง 3 มิติ แสงเงา Normal Map การแสดงตามน้ำเสียง ช็อต Climax Burst 2 วินาที และการพากย์ 10 ภาษาจาก **1 Audio-First Timeline** ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
+สร้างละครสั้นแนวตั้งระดับภาพยนตร์บล็อกบัสเตอร์ (`9:16 Vertical IMAX`) และคลิปข่าวอนิเมะ 2.5D ระดับสตูดิโอด้วยเอนจินลูกผสม **SakugaAlive™ Neural 3D LivePortrait + Neural-Deterministic Cinema Engine** ขับเคลื่อนการพูดตามสระ กะพริบตาและขยับศีรษะ-ลำคอ 3 มิติจริงบน GPU ในเครื่อง (ฟรี 0 บาท/ตอน) พร้อมกล้อง 3 มิติ แสงเงา Normal Map เอฟเฟกต์พายุ-ไฟฉาย-ใยเบาะแส และมาสเตอร์เสียง 5-Stem `-14 LUFS` ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
 
-[![Version](https://img.shields.io/badge/Release-v15.0.0_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v15.0.0)
+[![Version](https://img.shields.io/badge/Release-v18.0.0_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v18.0.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Remotion](https://img.shields.io/badge/Remotion-4.0_24fps-0B84F3?style=for-the-badge)](https://www.remotion.dev/)
 [![Earshot](https://img.shields.io/badge/Audio-Leonxlnx%2Fearshot_5--Stem-10B981?style=for-the-badge)](https://github.com/Leonxlnx/earshot)
@@ -46,6 +46,19 @@
 | **4. Dynamic Mid-Shot Cut-Ins (`subBeats[]`) & Real Painted Eye Cut-In** | `remotion/drama/DramaLivingStage.tsx` + `DramaPropInserts.tsx` + `shared/cinema-schema.ts` | ตัดสลับมุมกล้อง/รีแอคชัน **กลางประโยคพูดภายในช็อตเดียว** (`camera_punch`, `reaction_cutaway`, `prop_flash`, `split_clash`) โดยเสียงพากย์ไหลต่อเนื่อง + คัตอิน **แถบตาภาพวาดจริงสไตล์ Persona 5 / JJK** + อินเสิร์ตแชทไทย/จอ Offer พิมพ์สด (`localFrame`) |
 | **5. Leonxlnx/earshot 5-Stem Audio + Studio Acoustic Auto-Critique** | `connectors/earshot.ts` + `scripts/earshot_worker.py` + `pipeline/cinema-audio.ts` + `.mcp.earshot.example.json` | สังเคราะห์เสียงกายภาพบน CPU ล้วนไม่ต้องใช้ GPU ครบ 5 แทร็ก: **Dialogue + Room Acoustics**, **Earshot Adaptive BGM** (`earshot_adaptive`), **Continuous Ambience Bed**, **Frame-Synced Foley**, **Stingers** พร้อม J-Cut/L-Cut, Hard Silence Drop `0.8s`, Dual Sidechain Ducking `-14 LUFS` และตรวจคุณภาพเสียงอัตโนมัติลง `earshot_audit.json` + รองรับ **Earshot MCP** |
 | **6. Multi-Agent Director, Series Bible & SHA-256 Shot Cache** | `pipeline/cinema-agents.ts` + `series-manager.ts` + `cinema-renderer.ts` | กองถ่าย 3 เอเจนต์ล็อกสเปกด้วย Zod + ระบบ **Series Bible JSON** ล็อกตัวละคร/สไปรต์/เสียง/ปมเรื่องข้ามตอน (`EP.1 → EP.2 → EP.3`) + แคชระดับช็อตและเสียงด้วย SHA-256 (**แก้เฉพาะจุดเรนเดอร์ซ้ำไวขึ้น 4x–10x**) |
+
+---
+
+## 🎬 ใหม่ใน SakugaForge v18.0.0 : Blockbuster Vertical IMAX & `SakugaAlive™` Neural 3D LivePortrait Engine
+
+อัปเกรดสถาปัตยกรรมครบวงจรเพื่อผลิต **ละครสั้นแนวตั้งระดับภาพยนตร์บล็อกบัสเตอร์ (`9:16 Vertical IMAX`)** ต่อเนื่องเป็นซีรีส์ (`EP.1 → EP.2 → EP.N`) ด้วยตัวละครที่พูด กะพริบตา เหลือบตา และหันศีรษะ-ลำคอได้สมจริงตามหลักฟิสิกส์ 3 มิติ รันฟรีบนการ์ดจอโน้ตบุ๊ก 4 GB VRAM (`onnxruntime-directml`):
+
+| โมดูลใหม่ใน v16 → v18 | ไฟล์สถาปัตยกรรม | ความสามารถระดับภาพยนตร์ที่เพิ่มเข้ามา |
+| :--- | :--- | :--- |
+| **`SakugaAlive™ v18.1` Neural 3D LivePortrait (Silky 24fps)** | `scripts/live_portrait_animator.py`, `scripts/alive_face_builder.py`, `pipeline/cinema-visuals.ts`, `CinemaIllustratedStage.tsx` | ตรวจจับใบหน้าอนิเมะอัตโนมัติสูงสุด 2 ตัวละครต่อเฟรมด้วย **MediaPipe 478-Point Multi-Scale CLAHE** แล้วเรนเดอร์การแสดงจริง 24fps เต็มเฟรมด้วย **LivePortrait FP16 ONNX** บน DirectML GPU: ขยับปาก+ฟัน+สระ (`F1/F2 STFT`) ซิงก์เสียงพูดระดับเฟรม, กะพริบตาตามชีววิทยามนุษย์จริง (1 ครั้ง/5–6 วิ แบบโค้งอสมมาตร 10 เฟรม ไร้จังหวะกระตุก), หมุนศีรษะ-ลำคอ 3 มิติจริงผ่าน `live_portrait_stitcher.onnx` พร้อมกรองความนุ่มนวลใน 3D Keypoint Space (`sigma=0.88`) และแคชคลิป MP4 ถาวร |
+| **Blockbuster Vertical IMAX Engine & Auteur Playbook** | `remotion/cinema/BlockbusterCinemaFX.tsx`, `CinemaCaptions.tsx`, `CinemaThumbnail.tsx`, `pipeline/director-styles.ts`, `docs/blockbuster-vertical-craft-bible.md` | สังเคราะห์ศาสตร์ 7 ผู้กำกับระดับโลก (`blockbuster_noir_detective`) + เอฟเฟกต์ภาพยนตร์เต็มรูปแบบ (`lightning_storm` ฝน Parallax 2 ชั้น+ฟ้าผ่า, `flashlight_beam`, `deduction_web` ใยเบาะแส ufotable, `anamorphic_flare`, `viper_strike_fx`), คัตหนังโรงครบชุด (`whip_cut`, `shutter_slam`, `luma_fade`, `match_cut_zoom`), ซับหนังโรง `text-wrap: balance` และปกโปสเตอร์ `blockbuster_imax` |
+| **Hollywood 5-Stem Audio Hygiene & Edge-TTS Failover** | `pipeline/cinema-audio.ts`, `scripts/generate_audio_assets.py`, `scripts/tts_worker.py` | ล้างเสียงซินธ์ "ดิ่งๆ" ออกจาก BGM/SFX ถาวร บังคับใช้ Earshot Foley/Stinger หนังโรง (`drone/dark`, `pad/strings`, `braam/brass`, `riser/shepard`, `pro_sub_drop/low`), Brickwall Limiter (`0 clipped samples`, `-14.6 LUFS`) + Auto-Failover สำหรับ Edge-TTS และระบบ `SakugaScoop` ข่าวสด (`connectors/scoop-media.ts`) |
+| **Permanent Director Skill & 1-Command Series Producer** | `.agents/skills/blockbuster-drama-director/SKILL.md`, `scripts/produce-episode.ts`, `series/locked-room-bangkok.bible.json`, `episodes/locked-room-whistle-3am-ep1.json` | คลังความรู้ผู้กำกับถาวร + คำสั่งเดียวผลิตทั้งตอน (`npm.cmd run produce -- --script episodes/<ep>.json --formats 9:16 --update-bible`) ครอบคลุม Pre-Flight Audio Hygiene Audit → Depth → Alive 3D → Burst → Audio → Render → Watermark → Motion QA → `tiktok_upload_pack.txt` → ซิงก์ Series Bible ต่อตอนอัตโนมัติ (ประเดิมด้วยซีรีส์นำร่อง *"แฟ้มคดีห้องปิดตาย EP.1 : เสียงผิวปากตีสาม"*) |
 
 ---
 

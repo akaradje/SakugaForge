@@ -104,6 +104,7 @@ const ShotFrame: React.FC<{
         emotionalTension={shot.emotionalTension}
         isVertical={isVertical}
         isIllustrated={hasIllustratedPlates || hasDramaStage}
+        presentationMode={project.presentationMode}
       />
 
       {/* Minimal Diegetic Cinema Slate / Location Note (Suppressed when v4 locationSlate owns top-left!) */}
@@ -118,39 +119,48 @@ const ShotFrame: React.FC<{
             gap: 10,
             opacity: hudOpacity,
             pointerEvents: 'none',
-            padding: '6px 14px 6px 10px',
-            borderRadius: 8,
-            backgroundColor: hasIllustratedPlates ? 'rgba(3, 8, 16, 0.52)' : 'transparent',
-            backdropFilter: hasIllustratedPlates ? 'blur(5px)' : undefined,
+            padding:
+              project.presentationMode === 'blockbuster_vertical'
+                ? '7px 16px 7px 12px'
+                : '6px 14px 6px 10px',
+            borderRadius: project.presentationMode === 'blockbuster_vertical' ? 4 : 8,
+            backgroundColor: hasIllustratedPlates ? 'rgba(3, 8, 16, 0.56)' : 'transparent',
+            backdropFilter: hasIllustratedPlates ? 'blur(6px)' : undefined,
           }}
         >
           <div
             style={{
               width: 3.5,
-              height: 28,
+              height: project.presentationMode === 'blockbuster_vertical' ? 22 : 28,
               borderRadius: 2,
-              backgroundColor: palette.rimLight,
-              boxShadow: `0 0 10px ${palette.rimLight}`,
+              backgroundColor:
+                project.presentationMode === 'blockbuster_vertical'
+                  ? palette.accentGlow
+                  : palette.rimLight,
+              boxShadow: `0 0 10px ${project.presentationMode === 'blockbuster_vertical' ? palette.accentGlow : palette.rimLight}`,
             }}
           />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-            {!hasActionSequence && <span
-              style={{
-                fontFamily: FONT_HEADING,
-                fontSize: isVertical ? 15 : 14,
-                fontWeight: 700,
-                letterSpacing: '0.16em',
-                color: palette.rimLight,
-              }}
-            >
-              {ACT_ROMAN[shot.actNumber]} • {shot.shotId.toUpperCase()}
-            </span>}
+            {!hasActionSequence && project.presentationMode !== 'blockbuster_vertical' && (
+              <span
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: isVertical ? 15 : 14,
+                  fontWeight: 700,
+                  letterSpacing: '0.16em',
+                  color: palette.rimLight,
+                }}
+              >
+                {ACT_ROMAN[shot.actNumber]} • {shot.shotId.toUpperCase()}
+              </span>
+            )}
             <span
               style={{
                 fontFamily: FONT_HEADING,
                 fontSize: isVertical ? 20 : 18,
                 fontWeight: 600,
-                letterSpacing: '0.08em',
+                letterSpacing:
+                  project.presentationMode === 'blockbuster_vertical' ? '0.12em' : '0.08em',
                 color: '#F8FAFC',
                 textShadow: '0 2px 10px rgba(0,0,0,0.95)',
               }}
@@ -161,15 +171,19 @@ const ShotFrame: React.FC<{
         </div>
       )}
 
-      {/* Frame-Driven Silky Thai Cinema Captions (dual-shaped for 16:9 & 9:16!) */}
-      <CinemaCaptions
-        dialogue={shot.audio.dialogueTh}
-        captions={shot.captions}
-        captions9x16={shot.captions9x16}
-        speakerName={primaryActor.name}
-        accentColor={speakerAccent}
-        prePauseSec={shot.performance.prePauseSec}
-      />
+      {/* Frame-Driven Silky Thai Cinema Captions (always isolated ABOVE all stages & Scoop layers!) */}
+      <AbsoluteFill style={{ zIndex: 80, pointerEvents: 'none' }}>
+        <CinemaCaptions
+          dialogue={shot.audio.dialogueTh}
+          captions={shot.captions}
+          captions9x16={shot.captions9x16}
+          speakerName={primaryActor.name}
+          accentColor={speakerAccent}
+          prePauseSec={shot.performance.prePauseSec}
+          presentationMode={project.presentationMode}
+          emotionTag={shot.audio.voiceEmotionTag}
+        />
+      </AbsoluteFill>
 
       {/* Optional Studio Preview Audio (disabled during Engine 5 silent shot cache rendering, since FFmpeg muxes mastered -14 LUFS audio) */}
       {enablePreviewAudio && shot.audioPath && (

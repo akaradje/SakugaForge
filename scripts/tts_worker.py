@@ -116,22 +116,30 @@ async def synthesize_single_segment(
     rate: str,
     pitch: str,
     volume: str,
-    retries: int = 3,
+    retries: int = 6,
 ) -> tuple[float, list[dict]]:
+    # Edge-TTS th-TH-PremwadeeNeural drops WebSocket (1006) on literal "..." / "…" or tiny bare fragments
+    spoken_seg = re.sub(r"\.{2,}|…+", ", ", text).strip()
+    spoken_seg = re.sub(r"\s*,\s*$", "", spoken_seg).strip()
+    if not spoken_seg:
+        spoken_seg = text.strip()
     last_err = None
     for attempt in range(1, retries + 1):
         try:
             use_voice = voice
-            use_rate = rate if attempt == 1 else "+0%"
-            use_pitch = pitch if attempt == 1 else "+0Hz"
+            if voice == "th-TH-PremwadeeNeural" and attempt >= 3:
+                use_voice = "en-US-AvaMultilingualNeural" if attempt <= 4 else "en-US-EmmaMultilingualNeural"
+            use_rate = rate if attempt in (1, 3) else "+0%"
+            use_pitch = pitch if attempt in (1, 3) else "+0Hz"
             use_boundary = (
                 "WordBoundary"
                 if attempt == 1 and use_voice != "th-TH-PremwadeeNeural"
                 else "SentenceBoundary"
             )
+            send_text = spoken_seg if attempt <= 3 else (spoken_seg.rstrip("!?., ") + ".")
 
             communicate = edge_tts.Communicate(
-                text=text,
+                text=send_text,
                 voice=use_voice,
                 rate=use_rate,
                 pitch=use_pitch,
@@ -253,7 +261,7 @@ async def synthesize_one(
     volume: str = "+0%",
     humanize_pauses: bool = False,
     ffmpeg_path: str = "",
-    retries: int = 3,
+    retries: int = 6,
 ) -> dict:
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     clean_text = strip_inline_tags(text)
@@ -261,46 +269,50 @@ async def synthesize_one(
         clean_text = "..."
 
     # Documentary mode: synthesize clause-by-clause with real human breathing pauses
-    if humanize_pauses and ffmpeg_path and len(clean_text) > 55:
+    # (Skip clause splitting for PremwadeeNeural which rejects short clauses; gracefully fall back to full text on any error)
+    if humanize_pauses and ffmpeg_path and len(clean_text) > 55 and voice != "th-TH-PremwadeeNeural":
         clauses = split_into_breath_clauses(clean_text)
         if len(clauses) >= 2:
-            with tempfile.TemporaryDirectory(prefix="tts_clauses_") as tmp:
-                seg_specs: list[tuple[str, float]] = []
-                seg_timings: list[list[dict]] = []
-                for idx, (clause_text, pause_sec) in enumerate(clauses):
-                    seg_file = str(Path(tmp) / f"seg_{idx:02d}.mp3")
-                    _, timings = await synthesize_single_segment(
-                        text=clause_text,
-                        output_path=seg_file,
-                        voice=voice,
-                        rate=rate,
-                        pitch=pitch,
-                        volume=volume,
-                        retries=retries,
-                    )
-                    seg_specs.append((seg_file, pause_sec))
-                    seg_timings.append(timings)
-
-                offsets = concat_segments_with_pauses(ffmpeg_path, seg_specs, output_path)
-                merged_timings: list[dict] = []
-                for base_offset, timings in zip(offsets, seg_timings):
-                    for t in timings:
-                        merged_timings.append(
-                            {
-                                "text": t["text"],
-                                "startSec": round(base_offset + t["startSec"], 3),
-                                "endSec": round(base_offset + t["endSec"], 3),
-                            }
+            try:
+                with tempfile.TemporaryDirectory(prefix="tts_clauses_") as tmp:
+                    seg_specs: list[tuple[str, float]] = []
+                    seg_timings: list[list[dict]] = []
+                    for idx, (clause_text, pause_sec) in enumerate(clauses):
+                        seg_file = str(Path(tmp) / f"seg_{idx:02d}.mp3")
+                        _, timings = await synthesize_single_segment(
+                            text=clause_text,
+                            output_path=seg_file,
+                            voice=voice,
+                            rate=rate,
+                            pitch=pitch,
+                            volume=volume,
+                            retries=retries,
                         )
+                        seg_specs.append((seg_file, pause_sec))
+                        seg_timings.append(timings)
 
-                duration = measure_duration_seconds(output_path)
-                return {
-                    "output": output_path,
-                    "duration": round(duration, 3),
-                    "voice": voice,
-                    "timings": merged_timings,
-                    "ok": True,
-                }
+                    offsets = concat_segments_with_pauses(ffmpeg_path, seg_specs, output_path)
+                    merged_timings: list[dict] = []
+                    for base_offset, timings in zip(offsets, seg_timings):
+                        for t in timings:
+                            merged_timings.append(
+                                {
+                                    "text": t["text"],
+                                    "startSec": round(base_offset + t["startSec"], 3),
+                                    "endSec": round(base_offset + t["endSec"], 3),
+                                }
+                            )
+
+                    duration = measure_duration_seconds(output_path)
+                    return {
+                        "output": output_path,
+                        "duration": round(duration, 3),
+                        "voice": voice,
+                        "timings": merged_timings,
+                        "ok": True,
+                    }
+            except Exception:
+                pass
 
     duration, word_timings = await synthesize_single_segment(
         text=clean_text,
@@ -338,6 +350,7 @@ async def run_batch(manifest_path: str) -> list:
                 humanize_pauses=bool(item.get("humanizePauses", False)),
                 ffmpeg_path=item.get("ffmpegPath", ""),
             )
+            await asyncio.sleep(0.25)
             return {
                 "sceneId": item.get("sceneId", ""),
                 **res,

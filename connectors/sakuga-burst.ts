@@ -51,7 +51,7 @@ function hashBurstKey(req: SakugaBurstRequest): string {
     .createHash('sha256')
     .update(
       JSON.stringify({
-        v: 'sakugaburst-v15.0',
+        v: 'sakugaburst-v15.1-allintra',
         plateSha,
         aspect: req.aspect,
         provider: req.spec.provider,
@@ -95,6 +95,14 @@ async function normalizeAndColorMatchClip(
       '-an',
       '-c:v',
       'libx264',
+      '-g',
+      '1',
+      '-bf',
+      '0',
+      '-keyint_min',
+      '1',
+      '-r',
+      String(fps),
       '-crf',
       '16',
       '-preset',

@@ -1,0 +1,1208 @@
+{
+  "engine": "2d-drama-v4",
+  "title": "พรีเมียร์ลีกแฉ 958 หน้า! เรือใบผิดจริง 114 ข้อหา โดนปรับตกชั้นหรือยัง?!",
+  "subtitle": "ผ่าคำตัดสินฉบับเต็ม 958 หน้า คดีการเงินแมนฯ ซิตี้: เงินอัดฉีดอำพราง £900M+, จุดหักมุม ชีค มานซูร์ และคิวอุทธรณ์ชี้ชะตาต้นปี 2027",
+  "slug": "knowledge-mancity-958-pages",
+  "language": "th",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cyber_beat",
+  "voice": "Fenrir",
+  "genre": "knowledge_explainer",
+  "episodeSummary": "พรีเมียร์ลีกเผยแพร่รายงานคำตัดสินฉบับเต็มความหนา 958 หน้า พร้อม 37 ภาคผนวก ในคดีละเมิดกฎการเงิน 115 ข้อหาของแมนเชสเตอร์ ซิตี้ โดยพบความผิดถึง 114 ข้อหา พี่ท็อป (นักวิเคราะห์บอล) และ ทนายแพร (กฎหมายกีฬา) พาเจาะลึกตัวเลขเงินอัดฉีดอำพรางกว่า 900 ล้านปอนด์ จุดหักมุมที่ยกประโยชน์ให้ ชีค มานซูร์ แต่ชี้เป้าผู้บริหารระดับสูง และไขข้อสงสัยว่าทำไมเรือใบยังไม่โดนตัดแต้มหรือปรับตกชั้นก่อนผลอุทธรณ์ต้นปี 2027",
+  "cliffhanger": "พี่ท็อปถามคนดูปิดท้าย: ถ้าแมนฯ ซิตี้แพ้อุทธรณ์ต้นปี 2027 จริง บทลงโทษที่ยุติธรรมที่สุดคือ ปรับเงิน ตัดแต้ม หรือปรับตกชั้น?",
+  "thumbnail": {
+    "headline": "958 หน้า! เรือใบผิด 114 ข้อหา?!",
+    "badge": "GUILTY 114/115",
+    "colorGradePreset": "warm_hope",
+    "heroActorId": "prae_legal",
+    "setting": "daylight_studio",
+    "newsImagePath": "cinema/knowledge-mancity-958-pages/news/etihad_stadium_real.jpg",
+    "brollBackdropPath": "cinema/knowledge-mancity-958-pages/broll/broll_958_monolith.jpg",
+    "newsSourceBadge": "PREMIER LEAGUE • 958-PAGE VERDICT",
+    "kickerText": "",
+    "highlightPhrase": "เรือใบผิด 114 ข้อหา?!",
+    "newsQuoteCaption": "แฉเงินอำพราง £900M+ • อุทธรณ์ชี้ชะตาปี 2027"
+  },
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "logoPath": "branding/roobanginbang/watermark_alpha.png",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 15,
+    "forensicStrength": 3.2
+  },
+  "actors": [
+    {
+      "id": "top_football",
+      "name": "พี่ท็อป (นักวิเคราะห์บอล)",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "street_youth",
+      "voiceProfile": "energetic_teen",
+      "primaryColor": "#1E3A5F",
+      "accentColor": "#F59E0B",
+      "hairColor": "#14161A",
+      "skinTone": "#E2A775",
+      "customVoiceId": "Fenrir",
+      "voiceEmotionDefault": "tense",
+      "spriteRig": {
+        "defaultSprite": "cinema/knowledge-mancity-958-pages/sprites/top_football.png",
+        "expressions": {
+          "neutral": "cinema/knowledge-mancity-958-pages/sprites/top_football.png",
+          "shock_wide": "cinema/knowledge-mancity-958-pages/sprites/top_football.png",
+          "sweat_panic": "cinema/knowledge-mancity-958-pages/sprites/top_football.png",
+          "deadpan": "cinema/knowledge-mancity-958-pages/sprites/top_football.png"
+        },
+        "spriteCrop": "waist_up",
+        "naturalFacing": "right",
+        "eyeLineY": 0.232,
+        "mouthLineY": 0.317
+      }
+    },
+    {
+      "id": "prae_legal",
+      "name": "ทนายแพร (กฎหมายกีฬา)",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "tech_founder",
+      "voiceProfile": "pro_female_expert",
+      "primaryColor": "#6B1D2F",
+      "accentColor": "#38BDF8",
+      "hairColor": "#6B4226",
+      "skinTone": "#F8D3B9",
+      "customVoiceId": "Aoede",
+      "voiceEmotionDefault": "calm",
+      "spriteRig": {
+        "defaultSprite": "cinema/knowledge-mancity-958-pages/sprites/prae_legal.png",
+        "expressions": {
+          "neutral": "cinema/knowledge-mancity-958-pages/sprites/prae_legal.png",
+          "smug": "cinema/knowledge-mancity-958-pages/sprites/prae_legal.png",
+          "scheming_glasses": "cinema/knowledge-mancity-958-pages/sprites/prae_legal.png",
+          "shock_wide": "cinema/knowledge-mancity-958-pages/sprites/prae_legal.png"
+        },
+        "spriteCrop": "waist_up",
+        "naturalFacing": "left",
+        "eyeLineY": 0.218,
+        "mouthLineY": 0.304
+      }
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "c01",
+      "actNumber": 1,
+      "emotionalTension": 9.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.20,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "top_football",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.14
+      },
+      "audio": {
+        "dialogueTh": "ช็อกวงการบอลโลก! พรีเมียร์ลีกเพิ่งปล่อยคำตัดสินฉบับเต็มหนา 958 หน้า คดีแมนเชสเตอร์ ซิตี้ ผิดจริงถึง 114 จาก 115 ข้อหา!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "alert",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_16x9.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_9x16.jpg",
+        "impactAtRatio": 0.12,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "news_evidence",
+          "title": "OFFICIAL COMMISSION REPORT • 958 PAGES + 37 APPENDICES",
+          "subtext": "คณะกรรมการอิสระชี้ความผิด แมนฯ ซิตี้ ตลอด 9 ฤดูกาล (2009-2018)",
+          "badge": "GUILTY 114/115",
+          "accentColor": "#DC2626",
+          "imagePath": "cinema/knowledge-mancity-958-pages/news/etihad_stadium_real.jpg",
+          "imageFit": "cover",
+          "kenBurns": "zoom_in",
+          "quoteText": "คำตัดสินฉบับเต็ม 958 หน้า: ผิดจริง 114 จาก 115 ข้อหา!",
+          "newsDate": "2026 RULING",
+          "newsSource": "PREMIER LEAGUE INDEPENDENT COMMISSION",
+          "showSpeakerPip": true
+        },
+        "scoopCues": [
+          {
+            "cueId": "c01_etihad_aerial_scoop",
+            "layout": "full_bleed_scoop",
+            "triggerWord": "แมนเชสเตอร์",
+            "atRatio": 0.46,
+            "endRatio": 0.99,
+            "entityQuery": "City of Manchester Stadium",
+            "imagePath": "cinema/knowledge-mancity-958-pages/scoop/etihad_exterior.jpg",
+            "faceFocalPoint": [0.50, 0.48],
+            "eyebrow": "ETIHAD STADIUM • MANCHESTER CITY F.C.",
+            "headline": "สโมสรแมนเชสเตอร์ ซิตี้",
+            "highlightQuote": "คณะกรรมการอิสระชี้ผิดจริงถึง 114 จาก 115 ข้อหา!",
+            "subtext": "เอกสารคำตัดสินฉบับเต็มความหนา 958 หน้า พร้อม 37 ภาคผนวก",
+            "verdictStamp": "GUILTY 114/115",
+            "verdictTone": "crimson",
+            "sourceCredit": "PHOTO: WIKIMEDIA COMMONS",
+            "kenBurns": "zoom_in"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fc01",
+            "prompt": "dramatic breaking news broadcast chime impact",
+            "soundId": "notify/pair",
+            "atRatio": 0.06,
+            "volume": 0.88,
+            "fallbackSfx": "alert"
+          },
+          {
+            "id": "fc01b",
+            "prompt": "crisp data slam hit",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.48,
+            "volume": 0.84,
+            "fallbackSfx": "pop"
+          }
+        ],
+        "stingerVolume": 0.88
+      }
+    },
+    {
+      "shotId": "c02",
+      "actNumber": 1,
+      "emotionalTension": 7.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.90,
+        "vignetteStrength": 0.20,
+        "sakugaLightEnabled": false
+      },
+      "performance": {
+        "actorId": "prae_legal",
+        "secondaryActorId": "top_football",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "left",
+        "prePauseSec": 0.06,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "เดี๋ยวก่อนพี่ท็อป! ก่อนแฟนบอลจะรีบเฮว่าเรือใบโดนปรับตกชั้นแล้ว ในเอกสาร 958 หน้ากับ 37 ภาคผนวก มีสามความจริงสุดช็อกที่หลายคนอ่านพาดหัวไม่ทันเห็น!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "whoosh_hit",
+        "transition": { "type": "j_cut", "overlapSec": 0.14 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "visualBeats": [
+        {
+          "beatId": "c02_tunnel_wide",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/knowledge-mancity-958-pages/action/c02_tunnel_16x9.jpg",
+          "still9x16": "cinema/knowledge-mancity-958-pages/action/c02_tunnel_9x16.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.50, 0.45],
+          "holdFullFrame": true,
+          "cutStyle": "hard_cut",
+          "fxOverlay": "dust_motes"
+        },
+        {
+          "beatId": "c02_tunnel_medium_cut",
+          "atRatio": 0.50,
+          "kind": "illustrated",
+          "still16x9": "cinema/knowledge-mancity-958-pages/action/c02_tunnel_16x9.jpg",
+          "still9x16": "cinema/knowledge-mancity-958-pages/action/c02_tunnel_9x16.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.54, 0.30],
+          "baseScale": 1.38,
+          "holdFullFrame": false,
+          "cutStyle": "hard_cut",
+          "fxOverlay": "dust_motes"
+        }
+      ],
+      "dramaStage": {
+        "sceneMode": "wide_full_body",
+        "shotScale": "wide_full_body",
+        "useActionPlates": true,
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "dust_shafts",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_16x9.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_9x16.jpg",
+        "locationSlate": "อุโมงค์สนามพรีเมียร์ลีก | พี่ท็อป × ทนายแพร",
+        "impactAtRatio": 0.15,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "scoopCues": [
+          {
+            "cueId": "c02_pl_era_monitor",
+            "layout": "anchor_monitor",
+            "triggerWord": "958",
+            "atRatio": 0.46,
+            "endRatio": 0.96,
+            "entityQuery": "Premier League trophy Manchester City",
+            "imagePath": "cinema/knowledge-mancity-958-pages/scoop/premier_league_trophy.jpg",
+            "faceFocalPoint": [0.46, 0.44],
+            "eyebrow": "958-PAGE FULL RULING • 37 APPENDICES",
+            "headline": "3 ความจริงสุดช็อกในเอกสารเต็ม",
+            "subtext": "อย่าเพิ่งด่วนสรุปแค่พาดหัวข่าว มาผ่าทีละข้อ!",
+            "verdictStamp": "FACT CHECK",
+            "verdictTone": "gold",
+            "sourceCredit": "PHOTO: STUART GROUT / CC BY 2.0",
+            "kenBurns": "zoom_in"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "city/street",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "tunnel_echo",
+        "foleyEvents": [
+          {
+            "id": "fc02",
+            "prompt": "footsteps walking on wet concrete stadium tunnel",
+            "soundId": "step/concrete",
+            "atRatio": 0.16,
+            "volume": 0.72,
+            "fallbackSfx": "whoosh_hit"
+          }
+        ],
+        "stingerVolume": 0.80
+      }
+    },
+    {
+      "shotId": "c03",
+      "actNumber": 1,
+      "emotionalTension": 8.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.90,
+        "vignetteStrength": 0.22,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "prae_legal",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "เรื่องแรก คณะกรรมการอิสระชี้ชัดว่าตลอดเก้าฤดูกาลตั้งแต่ปี 2009 ถึง 2018 สโมสรมีขบวนการเงินอัดฉีดอำพราง ปรับแต่งตัวเลขรายได้และรายจ่ายคลาดเคลื่อนรวมกว่าเก้าร้อยล้านปอนด์!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "night",
+        "weather": "dust_shafts",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/broll/broll_958_monolith.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/broll/broll_958_monolith.jpg",
+        "impactAtRatio": 0.14,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "illustrated_broll",
+          "badge": "ความจริงที่ 1",
+          "title": "2009–2018 FINANCIAL AUDIT",
+          "headline": "ขบวนการเงินอัดฉีดอำพรางต่อเนื่อง 9 ฤดูกาล!",
+          "accentColor": "#F59E0B",
+          "imagePath": "cinema/knowledge-mancity-958-pages/broll/broll_958_monolith.jpg",
+          "imageFit": "cover",
+          "kenBurns": "zoom_in",
+          "calloutTags": [
+            "ครอบคลุม 9 ฤดูกาล (2009/10 – 2017/18)",
+            "ปรับแต่งงบรายได้และรายจ่ายไม่ตรงความจริง"
+          ],
+          "showSpeakerPip": true
+        },
+        "subBeats": [
+          {
+            "beatId": "c03_stat_900m",
+            "atRatio": 0.56,
+            "cutType": "prop_flash",
+            "transition": "flash_impact",
+            "propInsert": {
+              "type": "stat_explosion",
+              "title": "MISREPRESENTED REVENUES & COSTS",
+              "statValue": "£900M+",
+              "statUnit": "กว่า 40,000 ล้านบาท!",
+              "headline": "มูลค่าตัวเลขงบการเงินที่ถูกตกแต่งตลอด 9 ปี",
+              "statComparison": "คณะกรรมการอิสระบุว่าเกิดจากระบบที่วางแผนร่วมกัน",
+              "accentColor": "#F59E0B"
+            }
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fc03",
+            "prompt": "massive cinematic judicial shockwave slam",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.56,
+            "volume": 0.90,
+            "fallbackSfx": "sub_drop"
+          }
+        ],
+        "stingerVolume": 0.88
+      }
+    },
+    {
+      "shotId": "c04",
+      "actNumber": 1,
+      "emotionalTension": 8.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.90,
+        "vignetteStrength": 0.22,
+        "sakugaLightEnabled": true,
+        "celShadowTint": "#241914",
+        "sceneLights": [
+          {
+            "id": "brass_banker_lamp_left",
+            "color": "#FBBF24",
+            "pos": [0.18, 0.36, 0.30],
+            "intensity": 1.18,
+            "rimBoost": 1.22,
+            "radius": 1.6,
+            "pulseMode": "steady"
+          },
+          {
+            "id": "stadium_dusk_window_right",
+            "color": "#60A5FA",
+            "pos": [0.92, 0.24, 0.28],
+            "intensity": 0.92,
+            "rimBoost": 1.26,
+            "radius": 1.6,
+            "pulseMode": "steady"
+          }
+        ]
+      },
+      "performance": {
+        "actorId": "top_football",
+        "secondaryActorId": "prae_legal",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "right",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.14,
+        "prosodyActing": {
+          "enabled": true,
+          "gestureStyle": "energetic_debate",
+          "emphasisThreshold": 0.64,
+          "secondaryPhysicsDamping": 0.55,
+          "armGestureGain": 0.95,
+          "leanGain": 0.90
+        }
+      },
+      "audio": {
+        "dialogueTh": "หา?! เก้าร้อยล้านปอนด์เลยเหรอทนายแพร! ระดับสี่หมื่นล้านบาทเลยนะ เขาซ่อนตัวเลขกันยังไงให้รอดสายตามาตั้งเก้าปี?!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "pop",
+        "transition": { "type": "j_cut", "overlapSec": 0.14 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "shotScale": "medium_waist",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_16x9.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_9x16.jpg",
+        "locationSlate": "ห้องแฟ้มคดีกีฬา | กว่า £900M (~4 หมื่นล้านบาท)",
+        "impactText": "£900 ล้านปอนด์?!",
+        "impactAtRatio": 0.20,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "top_football",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.30,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "lean_in",
+            "expression": "shock_wide",
+            "expressionShiftRatio": 0.52,
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1.02
+          },
+          {
+            "actorId": "prae_legal",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "expressionShiftRatio": 0.55,
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 0.98
+          }
+        ],
+        "scoopCues": [
+          {
+            "cueId": "c04_etihad_900m_monitor",
+            "layout": "anchor_monitor",
+            "triggerWord": "สี่หมื่นล้าน",
+            "atRatio": 0.34,
+            "endRatio": 0.94,
+            "entityQuery": "City of Manchester Stadium",
+            "imagePath": "cinema/knowledge-mancity-958-pages/scoop/etihad_exterior.jpg",
+            "faceFocalPoint": [0.50, 0.48],
+            "eyebrow": "FINANCIAL AUDIT • 2009–2018",
+            "headline": "ตัวเลขคลาดเคลื่อนรวม £900M+",
+            "highlightQuote": "เทียบเท่ากว่า 40,000 ล้านบาท ตลอด 9 ฤดูกาล!",
+            "verdictStamp": "9 SEASONS",
+            "verdictTone": "gold",
+            "sourceCredit": "PHOTO: WIKIMEDIA COMMONS",
+            "kenBurns": "zoom_in"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.15,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "office_room",
+        "foleyEvents": [],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "c05",
+      "actNumber": 2,
+      "emotionalTension": 8.6,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pan_right",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.22,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "prae_legal",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "เอกสารแฉว่ามีการทำสัญญาบังหน้า เปลี่ยนเงินทุนจากฝั่งเจ้าของสโมสรให้ดูเหมือนรายได้สปอนเซอร์เกินจริงถึงแปดร้อยสามสิบล้านปอนด์ แถมยังมีเงินจ่ายลับเกือบเก้าล้านปอนด์ให้กุนซือยุคนั้นอย่างโรแบร์โต มันชินีด้วย!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "glitch_hit",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_16x9.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_9x16.jpg",
+        "impactAtRatio": 0.15,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "illustrated_broll",
+          "badge": "DISGUISED FUNDING",
+          "title": "หลักฐานใน 958 หน้า",
+          "headline": "เปลี่ยนเงินทุนเจ้าของเป็นรายได้สปอนเซอร์เกินจริง £830.69M!",
+          "accentColor": "#F59E0B",
+          "imagePath": "cinema/knowledge-mancity-958-pages/broll/broll_disguised_funding.jpg",
+          "imageFit": "cover",
+          "kenBurns": "pan_right",
+          "calloutTags": [
+            "สปอนเซอร์อำพรางเกินจริง £830.69 ล้านปอนด์",
+            "ผิดฐานไม่ร่วมมือการสอบสวน (2018-2023)"
+          ],
+          "showSpeakerPip": true
+        },
+        "scoopCues": [
+          {
+            "cueId": "c05_mancini_real_scoop",
+            "layout": "full_bleed_scoop",
+            "triggerWord": "เงินจ่ายลับ",
+            "atRatio": 0.64,
+            "endRatio": 0.99,
+            "entityQuery": "Roberto Mancini",
+            "imagePath": "cinema/knowledge-mancity-958-pages/scoop/roberto_mancini.jpg",
+            "faceFocalPoint": [0.48, 0.14],
+            "eyebrow": "FORMER MAN CITY MANAGER (2009–2013)",
+            "headline": "โรแบร์โต มันชินี (Roberto Mancini)",
+            "highlightQuote": "สัญญาที่ปรึกษาลับมูลค่า £8.87 ล้านปอนด์ ไม่แจ้งพรีเมียร์ลีก!",
+            "subtext": "หนึ่งในหลักฐานสำคัญที่ชี้การปกปิดค่าตอบแทนจริงในเอกสาร 958 หน้า",
+            "verdictStamp": "£8.87M SECRET DEAL",
+            "verdictTone": "crimson",
+            "sourceCredit": "PHOTO: WIKIMEDIA COMMONS / WIKIPEDIA",
+            "kenBurns": "zoom_in"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fc05",
+            "prompt": "crisp paper dossier pages unfolding rapidly",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.08,
+            "volume": 0.80,
+            "fallbackSfx": "whoosh_hit"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "c06",
+      "actNumber": 2,
+      "emotionalTension": 8.6,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.24,
+        "sakugaLightEnabled": true,
+        "celShadowTint": "#181E34",
+        "sceneLights": [
+          {
+            "id": "warm_lamp_left",
+            "color": "#F59E0B",
+            "pos": [0.16, 0.34, 0.28],
+            "intensity": 1.05,
+            "rimBoost": 1.18,
+            "radius": 1.5,
+            "pulseMode": "steady"
+          },
+          {
+            "id": "crimson_alert_right",
+            "color": "#EF4444",
+            "pos": [0.88, 0.28, 0.24],
+            "intensity": 1.10,
+            "rimBoost": 1.38,
+            "radius": 1.4,
+            "pulseMode": "steady"
+          }
+        ]
+      },
+      "performance": {
+        "actorId": "prae_legal",
+        "secondaryActorId": "top_football",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16,
+        "prosodyActing": {
+          "enabled": true,
+          "gestureStyle": "dramatic_reveal",
+          "emphasisThreshold": 0.64,
+          "secondaryPhysicsDamping": 0.55,
+          "armGestureGain": 0.95,
+          "leanGain": 0.90
+        }
+      },
+      "audio": {
+        "dialogueTh": "แต่จุดหักมุมที่พีคสุดใน 958 หน้าก็คือ คณะกรรมการยกประโยชน์ให้เจ้าของทีมอย่าง ชีค มานซูร์ ว่าไม่มีหลักฐานว่าทรงรู้เห็น แต่ชี้เป้าตรงไปที่ผู้บริหารระดับสูงในสโมสรแทน!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "riser_whoosh",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0.35
+      },
+      "setting": "daylight_studio",
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "shotScale": "medium_waist",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_16x9.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_9x16.jpg",
+        "locationSlate": "ความจริงที่ 2 | จุดหักมุม ชีค มานซูร์ vs บอร์ดบริหาร",
+        "impactAtRatio": 0.72,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "top_football",
+            "roleInShot": "listener",
+            "angle": "three_quarter_right",
+            "xStart": 0.28,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "shock_wide",
+            "expressionShiftRatio": 0.55,
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 0.96
+          },
+          {
+            "actorId": "prae_legal",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "lean_in",
+            "expression": "scheming_glasses",
+            "expressionShiftRatio": 0.50,
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 1.03
+          }
+        ],
+        "scoopCues": [
+          {
+            "cueId": "c06_mansour_cleared",
+            "layout": "anchor_monitor",
+            "triggerWord": "ชีค",
+            "atRatio": 0.44,
+            "endRatio": 0.72,
+            "entityQuery": "Mansour bin Zayed Al Nahyan",
+            "imagePath": "cinema/knowledge-mancity-958-pages/scoop/sheikh_mansour.jpg",
+            "faceFocalPoint": [0.56, 0.24],
+            "eyebrow": "CLUB OWNER • ABU DHABI",
+            "headline": "ชีค มานซูร์ (Sheikh Mansour)",
+            "subtext": "คณะกรรมการไม่พบหลักฐานว่าทรงรู้เห็นโดยตรง",
+            "verdictStamp": "CLEARED • ยกประโยชน์ให้",
+            "verdictTone": "emerald",
+            "sourceCredit": "PHOTO: WIKIMEDIA COMMONS",
+            "kenBurns": "zoom_in"
+          },
+          {
+            "cueId": "c06_executives_split_board",
+            "layout": "split_board",
+            "triggerWord": "ผู้บริหาร",
+            "atRatio": 0.73,
+            "endRatio": 0.99,
+            "entityQuery": "Khaldoon Al Mubarak",
+            "secondaryEntityQuery": "Ferran Soriano",
+            "imagePath": "cinema/knowledge-mancity-958-pages/scoop/khaldoon_al_mubarak.jpg",
+            "secondaryImagePath": "cinema/knowledge-mancity-958-pages/scoop/ferran_soriano.jpg",
+            "faceFocalPoint": [0.52, 0.34],
+            "secondaryFaceFocalPoint": [0.48, 0.62],
+            "eyebrow": "CHAIRMAN (ประธานสโมสร)",
+            "headline": "Khaldoon Al Mubarak",
+            "secondaryEyebrow": "CHIEF EXECUTIVE (CEO)",
+            "secondaryHeadline": "Ferran Soriano",
+            "subtext": "รายงานชี้เป้าผู้บริหารระดับสูงในสโมสรโดยตรง!",
+            "highlightQuote": "คณะกรรมการระบุว่าผู้บริหารและบอร์ดรู้เห็นและให้ข้อมูลบัญชีคลาดเคลื่อน",
+            "verdictStamp": "NAMED IN 958-PAGE REPORT",
+            "verdictTone": "crimson",
+            "sourceCredit": "PHOTOS: WHITE HOUSE / WIKIMEDIA COMMONS",
+            "kenBurns": "zoom_in"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "fc06",
+            "prompt": "sharp anime courtroom objection flash hit",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.72,
+            "volume": 0.88,
+            "fallbackSfx": "riser_whoosh"
+          }
+        ],
+        "stingerVolume": 0.88
+      }
+    },
+    {
+      "shotId": "c07",
+      "actNumber": 2,
+      "emotionalTension": 8.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.90,
+        "vignetteStrength": 0.22,
+        "sakugaLightEnabled": true,
+        "celShadowTint": "#241914",
+        "sceneLights": [
+          {
+            "id": "brass_lamp_left",
+            "color": "#FBBF24",
+            "pos": [0.16, 0.32, 0.30],
+            "intensity": 1.20,
+            "rimBoost": 1.25,
+            "radius": 1.6,
+            "pulseMode": "steady"
+          },
+          {
+            "id": "sky_window_right",
+            "color": "#38BDF8",
+            "pos": [0.90, 0.22, 0.28],
+            "intensity": 0.90,
+            "rimBoost": 1.22,
+            "radius": 1.6,
+            "pulseMode": "steady"
+          }
+        ]
+      },
+      "performance": {
+        "actorId": "top_football",
+        "secondaryActorId": "prae_legal",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "right",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.14,
+        "prosodyActing": {
+          "enabled": true,
+          "gestureStyle": "energetic_debate",
+          "emphasisThreshold": 0.62,
+          "secondaryPhysicsDamping": 0.55,
+          "armGestureGain": 0.95,
+          "leanGain": 0.90
+        }
+      },
+      "audio": {
+        "dialogueTh": "เดี๋ยวสิ! ผิดตั้ง 114 ข้อหาขนาดนี้ ทำไมในตารางพรีเมียร์ลีกยังไม่เห็นแมนฯ ซิตี้โดนตัดแต้ม หรือโดนปรับตกชั้นเลยล่ะ?!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "pop",
+        "transition": { "type": "j_cut", "overlapSec": 0.14 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "dramaStage": {
+        "sceneMode": "two_shot",
+        "shotScale": "medium_waist",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_16x9.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_9x16.jpg",
+        "locationSlate": "คำถามที่แฟนบอลสงสัยทั้งโลก!",
+        "impactAtRatio": 0.36,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [
+          {
+            "actorId": "top_football",
+            "roleInShot": "speaker",
+            "angle": "three_quarter_right",
+            "xStart": 0.30,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "lean_in",
+            "expression": "shock_wide",
+            "expressionShiftRatio": 0.50,
+            "heldProp": "none",
+            "animeFx": "sweat_drop",
+            "scaleMultiplier": 1.03
+          },
+          {
+            "actorId": "prae_legal",
+            "roleInShot": "listener",
+            "angle": "three_quarter_left",
+            "xStart": 0.72,
+            "yOffset": 0,
+            "depthZ": "midground",
+            "action": "idle",
+            "expression": "smug",
+            "expressionShiftRatio": 0.55,
+            "heldProp": "none",
+            "animeFx": "glasses_glint",
+            "scaleMultiplier": 0.96
+          }
+        ],
+        "scoopCues": [
+          {
+            "cueId": "c07_pl_table_status",
+            "layout": "anchor_monitor",
+            "triggerWord": "ตาราง",
+            "atRatio": 0.36,
+            "endRatio": 0.95,
+            "entityQuery": "Premier League trophy Manchester City",
+            "imagePath": "cinema/knowledge-mancity-958-pages/scoop/premier_league_trophy.jpg",
+            "faceFocalPoint": [0.46, 0.44],
+            "eyebrow": "PREMIER LEAGUE TABLE STATUS",
+            "headline": "ทำไมยังไม่โดนตัดแต้ม?",
+            "highlightQuote": "ผิด 114 ข้อหาแล้ว แต่ยังไม่มีคำสั่งลงโทษใดๆ ในฤดูกาลนี้!",
+            "verdictStamp": "NO SANCTIONS YET",
+            "verdictTone": "gold",
+            "sourceCredit": "PHOTO: STUART GROUT / CC BY 2.0",
+            "kenBurns": "zoom_in"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "office_room",
+        "foleyEvents": [],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "c08",
+      "actNumber": 3,
+      "emotionalTension": 8.6,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.22,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "prae_legal",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.16
+      },
+      "audio": {
+        "dialogueTh": "เพราะขั้นลงโทษถูกแยกไปอีกนัดค่ะ! แมนฯ ซิตี้ยื่นอุทธรณ์ทันที ซัดกลับว่าคำตัดสินนี้ไม่ปลอดภัยและมองข้ามหลักฐานสำคัญ คณะกรรมการอุทธรณ์ชุดใหม่จะชี้ชะตาต้นปี 2027 ก่อน ถ้าแพ้ถึงจะเปิดนัดตัดสินโทษ!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "whoosh_hit",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "clear",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_16x9.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_9x16.jpg",
+        "impactAtRatio": 0.15,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "myth_vs_fact",
+          "title": "ประกาศ 958 หน้า = ตกชั้นทันที?",
+          "badge": "ความจริงที่ 3 • MYTH VS REALITY",
+          "accentColor": "#38BDF8",
+          "mythText": "ผิด 114 ข้อหาแล้ว โดนตัดแต้มหรือปรับตกชั้นทันทีในฤดูกาลนี้!",
+          "factText": "ยังไม่มีบทลงโทษ! แมนฯ ซิตี้ยื่นอุทธรณ์แล้ว ต้องรอผลอุทธรณ์ต้นปี 2027 ก่อนเปิดนัดลงโทษแยกต่างหาก",
+          "sourceNote": "คณะกรรมการอุทธรณ์อิสระ นำโดย Sir Gary Hickinbottom • ชี้ขาดต้นปี 2027"
+        },
+        "scoopCues": [
+          {
+            "cueId": "c08_appeal_court_doc",
+            "layout": "document_zoom",
+            "triggerWord": "อุทธรณ์ชุดใหม่",
+            "atRatio": 0.58,
+            "endRatio": 0.99,
+            "entityQuery": "Royal Courts of Justice",
+            "imagePath": "cinema/knowledge-mancity-958-pages/scoop/royal_courts_appeal.jpg",
+            "faceFocalPoint": [0.50, 0.44],
+            "eyebrow": "INDEPENDENT APPEAL BOARD • LONDON",
+            "headline": "คิวอุทธรณ์ชี้ชะตาต้นปี 2027",
+            "highlightQuote": "คณะอุทธรณ์ 3 คน นำโดย Sir Gary Hickinbottom ตัดสินก่อนเปิดนัดลงโทษ!",
+            "subtext": "แมนฯ ซิตี้ยื่นอุทธรณ์ทันที โดยอ้างว่าคำตัดสินไม่ปลอดภัยและมองข้ามหลักฐานสำคัญ",
+            "verdictStamp": "APPEAL 2027",
+            "verdictTone": "cyan",
+            "sourceCredit": "PHOTO: ROYAL COURTS OF JUSTICE / WIKIMEDIA COMMONS",
+            "kenBurns": "zoom_in"
+          }
+        ]
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fc08",
+            "prompt": "clean broadcast graphic reveal click",
+            "soundId": "notify/pair",
+            "atRatio": 0.12,
+            "volume": 0.78,
+            "fallbackSfx": "pop"
+          }
+        ],
+        "stingerVolume": 0.85
+      }
+    },
+    {
+      "shotId": "c09",
+      "actNumber": 3,
+      "emotionalTension": 9.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pan_right",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.24,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "prae_legal",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.18
+      },
+      "audio": {
+        "dialogueTh": "และถ้าเรือใบแพ้อุทธรณ์จริง โทษที่รออยู่บนโต๊ะมีครบตั้งแต่ปรับเงินมหาศาล ตัดแต้มสะเทือนลีก ริบแชมป์ย้อนหลัง ไปจนถึงโทษสูงสุดอย่างการปรับตกชั้น!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "sub_drop",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "dramaStage": {
+        "sceneMode": "prop_insert",
+        "shotScale": "insert_cutaway",
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "dust_shafts",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/broll/broll_four_sanctions.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/broll/broll_four_sanctions.jpg",
+        "impactAtRatio": 0.22,
+        "transitionIn": "hard_cut",
+        "sakugaFx": "none",
+        "actorsOnStage": [],
+        "propInsert": {
+          "type": "illustrated_broll",
+          "badge": "4 บทลงโทษบนโต๊ะ",
+          "title": "POSSIBLE SANCTIONS",
+          "headline": "ถ้าแพ้อุทธรณ์ปี 2027 แมนฯ ซิตี้เสี่ยงเจออะไรบ้าง?!",
+          "accentColor": "#EF4444",
+          "imagePath": "cinema/knowledge-mancity-958-pages/broll/broll_four_sanctions.jpg",
+          "imageFit": "cover",
+          "kenBurns": "pan_right",
+          "calloutTags": [
+            "1. ปรับเงินมหาศาลไม่จำกัดเพดาน",
+            "2. ตัดแต้มสะเทือนตารางพรีเมียร์ลีก",
+            "3. ริบแชมป์ย้อนหลัง",
+            "4. โทษสูงสุด: ปรับตกชั้นทันที!"
+          ],
+          "showSpeakerPip": true
+        }
+      },
+      "soundDesign": {
+        "ambienceSoundId": "room_tone/quiet",
+        "ambienceVolume": 0.14,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "studio_clean",
+        "foleyEvents": [
+          {
+            "id": "fc09",
+            "prompt": "heavy judge gavel strike echoing in marble hall",
+            "soundId": "whoosh/fast",
+            "atRatio": 0.30,
+            "volume": 0.90,
+            "fallbackSfx": "sub_drop"
+          }
+        ],
+        "stingerVolume": 0.90
+      }
+    },
+    {
+      "shotId": "c10",
+      "actNumber": 3,
+      "emotionalTension": 7.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.90,
+        "vignetteStrength": 0.18,
+        "sakugaLightEnabled": false
+      },
+      "performance": {
+        "actorId": "top_football",
+        "secondaryActorId": "prae_legal",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.05,
+        "postHoldSec": 0.40
+      },
+      "audio": {
+        "dialogueTh": "งานนี้เดือดยาวไปถึงต้นปี 2027 แน่นอน! ถ้าเรือใบแพ้อุทธรณ์จริง คุณว่าโทษที่ยุติธรรมที่สุดควรเป็นอะไร? ปรับเงิน ตัดแต้ม หรือปรับตกชั้น คอมเมนต์มาถกกันเลย!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "visualBeats": [
+        {
+          "beatId": "c10_tunnel_wide_closer",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still16x9": "cinema/knowledge-mancity-958-pages/action/c02_tunnel_16x9.jpg",
+          "still9x16": "cinema/knowledge-mancity-958-pages/action/c02_tunnel_9x16.jpg",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.50, 0.45],
+          "holdFullFrame": true,
+          "cutStyle": "dissolve",
+          "fxOverlay": "dust_motes"
+        },
+        {
+          "beatId": "c10_tunnel_debate_closeup",
+          "atRatio": 0.48,
+          "kind": "illustrated",
+          "still16x9": "cinema/knowledge-mancity-958-pages/action/c02_tunnel_16x9.jpg",
+          "still9x16": "cinema/knowledge-mancity-958-pages/action/c02_tunnel_9x16.jpg",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.46, 0.30],
+          "baseScale": 1.36,
+          "holdFullFrame": false,
+          "cutStyle": "dissolve",
+          "fxOverlay": "golden_flare",
+          "insertMeta": {
+            "tag": "DEBATE • COMMENT NOW",
+            "stamp": "ปรับเงิน • ตัดแต้ม • ตกชั้น?",
+            "subtext": "คุณว่าโทษไหนยุติธรรมที่สุด?"
+          }
+        }
+      ],
+      "dramaStage": {
+        "sceneMode": "wide_full_body",
+        "shotScale": "wide_full_body",
+        "useActionPlates": true,
+        "animateOnTwos": true,
+        "timeOfDay": "sunset",
+        "weather": "dust_shafts",
+        "backgroundPlate16x9": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_16x9.jpg",
+        "backgroundPlate9x16": "cinema/knowledge-mancity-958-pages/sets/courtroom_archive_9x16.jpg",
+        "locationSlate": "คอมเมนต์มาถกกัน | ปรับเงิน • ตัดแต้ม • ตกชั้น?",
+        "impactAtRatio": 0.15,
+        "transitionIn": "dissolve",
+        "sakugaFx": "none",
+        "actorsOnStage": []
+      },
+      "soundDesign": {
+        "ambienceSoundId": "city/street",
+        "ambienceVolume": 0.16,
+        "bgmSoundId": "bed/cyber",
+        "acousticSpace": "street_outdoor",
+        "foleyEvents": [],
+        "stingerVolume": 0.80
+      }
+    }
+  ]
+}

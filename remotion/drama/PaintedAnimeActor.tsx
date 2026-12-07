@@ -1074,18 +1074,16 @@ export const PaintedAnimeActor: React.FC<PaintedAnimeActorProps> = ({
     expression === 'shock_wide' ||
     expression === 'sweat_panic'
   ) {
-    const shockSnap = interpolate(actFrame, [0, 2, 5, 16], [0, -0.45, 1.12, 0.18], {
+    // Brief crisp 10-frame anime shock recoil ONLY at shot entry — NEVER endless jittering!
+    const shockSnap = interpolate(actFrame, [0, 2, 5, 14], [0, -0.35, 0.85, 0.0], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
-    const tremorDecay =
-      expression === 'shock_wide' || expression === 'sweat_panic'
-        ? 0.9
-        : Math.max(0.2, 1 - actFrame / 28);
-    bodyTx += (actFrame % 4 < 2 ? 1 : -1) * 2.8 * tremorDecay;
-    bodyTy -= shockSnap * 10;
-    bodyScaleY *= 1 + shockSnap * 0.038;
-    bodyScaleX *= 1 - shockSnap * 0.022;
+    const tremorDecay = actFrame < 10 ? Math.max(0, 1 - actFrame / 10) : 0;
+    bodyTx += (actFrame % 4 < 2 ? 1 : -1) * 1.8 * tremorDecay;
+    bodyTy -= shockSnap * 8;
+    bodyScaleY *= 1 + shockSnap * 0.026;
+    bodyScaleX *= 1 - shockSnap * 0.015;
   } else if (action === 'slam_desk') {
     const slam = interpolate(actFrame, [0, 4, 8, 16], [0, -1.1, 1.15, 0.45], {
       extrapolateLeft: 'clamp',
@@ -1185,6 +1183,11 @@ export const PaintedAnimeActor: React.FC<PaintedAnimeActorProps> = ({
     />
   ) : null;
 
+  // When SakugaMeshActor drives smooth skeletal bone acting, NEVER double-stack outer CSS bounce/jitter!
+  const outerTransform = useSkeletalMesh
+    ? `translate3d(${(bodyTx * 0.35).toFixed(1)}px, 0px, 0) scale(${acting.recoilScale.toFixed(4)})`
+    : `translate3d(${bodyTx.toFixed(1)}px, ${bodyTy.toFixed(1)}px, 0) scale(${(bodyScaleX * acting.recoilScale).toFixed(4)}, ${(bodyScaleY * acting.recoilScale).toFixed(4)}) rotate(${bodyRotDeg.toFixed(2)}deg)`;
+
   return (
     <div
       style={{
@@ -1192,7 +1195,7 @@ export const PaintedAnimeActor: React.FC<PaintedAnimeActorProps> = ({
         height: boxH,
         position: 'relative',
         transformOrigin: '50% 94%',
-        transform: `translate3d(${bodyTx.toFixed(1)}px, ${bodyTy.toFixed(1)}px, 0) scale(${(bodyScaleX * acting.recoilScale).toFixed(4)}, ${(bodyScaleY * acting.recoilScale).toFixed(4)}) rotate(${bodyRotDeg.toFixed(2)}deg)`,
+        transform: outerTransform,
       }}
     >
       {/* v11.0 Grounded Contact Floor Shadow for Full-Body Painted Actors */}

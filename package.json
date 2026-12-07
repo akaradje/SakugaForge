@@ -1,12 +1,14 @@
 {
   "name": "sakugaforge",
-  "version": "15.0.0",
-  "description": "SakugaForge v15.0 : Neural-Deterministic Cinema Engine (NDCE) — SakugaDepth 2.5D Neural Parallax & Optical Bokeh, AI Director's Eye Closed-Loop Vision QA, SakugaLight Real-Time 2D Normal-Map Cel Relighting, SakugaMotion Audio-Driven 2D Skeletal Mesh Acting, SakugaHybrid 2s Climax Bursts & Polyglot Empire 10-Language Auto-Dubbing",
+  "version": "18.0.0",
+  "description": "SakugaForge v18.0 : Blockbuster Vertical IMAX & Neural-Deterministic Cinema Engine — SakugaAlive Neural 3D LivePortrait (Silky 24fps Lip-Sync, Realistic Blinks & Rigid 3D Head/Neck Physics), SakugaDepth 2.5D Parallax & Bokeh, SakugaLight Normal-Map Relighting, Blockbuster Vertical FX & Continuous Series Producer",
   "private": true,
   "scripts": {
     "studio": "tsx dashboard/server.ts",
     "pipeline": "tsx scripts/run-pipeline.ts",
     "cinema": "tsx scripts/run-cinema.ts",
+    "produce": "tsx scripts/produce-episode.ts",
+    "alive-rig": "python scripts/alive_face_builder.py",
     "scene-brief": "tsx scripts/scene-brief.ts",
     "writers-room": "tsx scripts/writers-room.ts",
     "audience-pulse": "tsx scripts/audience-pulse.ts",

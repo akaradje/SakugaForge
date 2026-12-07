@@ -32,7 +32,8 @@ export interface DirectorStylePlaybook {
     | 'cyber_teal_orange'
     | 'cold_thriller'
     | 'warm_hope'
-    | 'crimson_alert';
+    | 'crimson_alert'
+    | 'noir_mansion_gold';
   recommendedBgmSoundId: string;
 }
 
@@ -229,6 +230,47 @@ export const DIRECTOR_STYLE_PLAYBOOKS: Record<DirectorStyleId, DirectorStylePlay
     recommendedGenre: 'satire_comedy',
     recommendedColorPreset: 'pop_satire',
     recommendedBgmSoundId: 'bed/playful',
+  },
+
+  blockbuster_noir_detective: {
+    id: 'blockbuster_noir_detective',
+    category: 'drama',
+    nameTh: '🎬 ภาพยนตร์สืบสวนบล็อกบัสเตอร์แนวตั้ง (Fincher × Hitchcock × Villeneuve × Nolan × ufotable)',
+    nameEn: 'Blockbuster Vertical Noir Detective (Fincher × Hitchcock × Villeneuve × Nolan × Rian Johnson × ufotable)',
+    inspirations: [
+      'David Fincher (Se7en, Zodiac, Gone Girl)',
+      'Alfred Hitchcock (Vertigo, Rear Window)',
+      'Denis Villeneuve (Blade Runner 2049, Prisoners, Sicario)',
+      'Christopher Nolan (The Prestige, Memento)',
+      'Rian Johnson (Knives Out) × Arthur Conan Doyle',
+      'Bong Joon-ho (Memories of Murder, Parasite)',
+      'ufotable × Makoto Shinkai × Arcane',
+    ],
+    bestForTh:
+      'ละครสั้นสืบสวนสอบสวนแนวตั้ง 9:16 ระดับภาพยนตร์โรง IMAX Vertical — ดัดแปลงวรรณกรรมคลาสสิกหรือคดีห้องปิดตายสุดระทึก เต็มไปด้วยเบาะแสยุติธรรม การหักมุม และไคลแมกซ์สะใจ',
+    writingDirectivesTh: [
+      '- โครงสร้าง 3 องก์แห่งมายากลแบบ Nolan (The Prestige): องก์ 1 The Pledge (วางปริศนาห้องปิดตายที่เป็นไปไม่ได้ทางกายภาพใน 8 วินาทีแรก + Cold Open ก่อนขึ้นไตเติ้ลหนังโรง!) -> องก์ 2 The Turn (การสืบสวนเก็บเบาะแสจริง 3–4 ชิ้นที่ดูธรรมดาแต่ประกอบกันเป็นเครื่องจักรสังหาร) -> องก์ 3 The Prestige (ซ้อนแผนล่อฆาตกร + ตลบกลับด้วยอาวุธของมันเอง + เปิดปมซีซั่นใหม่ใน 5 วินาทีสุดท้าย!)',
+      '- กฎ Suspense > Surprise แบบ Hitchcock: ให้คนดูเห็น "ระเบิดใต้โต๊ะ" (เบาะแสและกับดัก) ก่อนตัวละครจะเข้าสู่ฉากเฝ้ารอตีสาม เพื่อให้ทุกวินาทีเงียบสงัดบีบหัวใจแทบขาด!',
+      '- กฎ Fair-Play Deduction (Conan Doyle × Rian Johnson × Fincher): ทุกเบาะแสที่ใช้อธิบายคดีต้องปรากฏบนจอในองก์ 1–2 อย่างยุติธรรม ห้ามเสกหลักฐานตอนจบ!',
+      '- กฎภูมิศาสตร์อำนาจแนวตั้ง (Bong Joon-ho × Villeneuve Vertical Scale): ใช้ความสูงของเฟรม 9:16 เล่าลำดับอำนาจ — สิ่งที่คุกคามอยู่ "ด้านบน" (เพดานสูง ช่องลม เงาคนมีอำนาจ) และพลิกกลับเมื่อนักสืบฟาดสวนขึ้นไปด้านบน!',
+      '- กฎ But / Therefore + Chekhov’s Gun 100%: ทุกวัตถุในฉาก (เชือกกระดิ่ง เตียงยึดนอต จานนม นกหวีด ตราสีแดง) ต้องมีผลลัพธ์จริงในไคลแมกซ์',
+    ].join('\n'),
+    dialogueRulesTh: [
+      '- ประหยัดคำแต่คมกริบสไตล์ Fincher & Nolan: ห้ามตัวละครอธิบายสิ่งที่คนดูมองเห็นอยู่แล้ว! ให้บทพูดใช้เชือดเฉือนอำนาจ ซ่อนคำโกหก (Subtext) และจุดชนวนความสงสัย',
+      '- สร้างคอนทราสต์น้ำเสียงชัดเจน: นักสืบสุขุมเฉียบคม (Orus), คู่หูนิติวิทยาฉับไว (Kore), ผู้ต้องสงสัยผู้ทรงอิทธิพลเยือกเย็นกดดัน (Charon), พยาน/เหยื่อเปราะบางแต่กุมกุญแจ (Aoede)',
+      '- มี "ประโยคทองหนังโรง" ที่ทั้งลุ่มลึกและจดจำได้แม่นยำ 1 ประโยคก่อนหมัดไคลแมกซ์',
+    ].join('\n'),
+    directingGrammarTh: [
+      '- ออกแบบเฟรมแนวตั้ง 9:16 แบบ Vertical IMAX (Villeneuve): ใช้สถาปัตยกรรมสูงตระหง่าน ฝนตกดิ่งลงแนวตั้ง และ Negative Space เหนือศีรษะเพื่อสร้างทั้งความยิ่งใหญ่และความอึดอัด',
+      '- กล้องมีแรงจูงใจแบบ Fincher + Hitchcock: ใช้ SakugaDepth 2.5D Dolly Push-In, Optical Rack Focus (เบาะแสหน้าชัดหลังเบลอ -> สลับโฟกัสไปที่สายตาผู้ต้องสงสัย) และ Hitchcock Vertigo Dolly-Zoom ในจังหวะตระหนักรู้ความจริง!',
+      '- แสงเงาสไตล์ Shinkai × Arcane × ufotable: จับคู่สีเย็นมรสุม (#071828) ปะทะแสงทองตะเกียง/ไฟฉาย (#F59E0B) + SakugaLight Normal-Map Lightning Flash + Deduction Clue Web + SakugaHybrid 2s Climax Burst ตอนไคลแมกซ์!',
+      '- ระบบเสียง 5-Stem โรงหนัง: J-Cut / L-Cut เชื่อมเสียงข้ามฉาก, ฝนตกหนักกระทบกระจก + นาฬิกาโบราณ + Hard Silence Drop 0.9s ก่อนเสียงผิวปากตีสามและเสียงฟาดไคลแมกซ์!',
+    ].join('\n'),
+    antiClicheRulesTh:
+      'ห้ามเขียนบทแบบครูยืนอธิบายหรือตัวร้ายสารภาพแผนยาวๆ เอง, ห้ามใช้การ์ดข้อความติ๊กต๊อกฉูดฉาดหรือกรอบป้ายรกหน้า, ห้ามหักมุมโดยไม่วางเบาะแสในภาพมาก่อน',
+    recommendedGenre: 'thriller',
+    recommendedColorPreset: 'noir_mansion_gold',
+    recommendedBgmSoundId: 'drone/dark',
   },
 
   // ==================== NEXT-GEN KNOWLEDGE STORYTELLING LENSES (EDUTAINMENT AUTEUR) ====================

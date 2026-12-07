@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile, useVideoConfig } from 'remotion';
 import type { CinemaProject } from '../../shared/cinema-schema';
-import { FONT_HEADING } from '../fonts';
+import { FONT_BODY, FONT_HEADING } from '../fonts';
 import { DramaActor2D } from '../drama/DramaActor2D';
 import {
   DramaPlane0Backdrop,
@@ -108,10 +108,8 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
             )}
             <div
               style={{
-                background: 'linear-gradient(180deg, #FFFBEB 0%, #FDE047 48%, #F59E0B 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                filter: 'drop-shadow(0 6px 24px rgba(251, 191, 36, 0.62))',
+                color: '#FACC15',
+                textShadow: '0 8px 26px rgba(0, 0, 0, 0.96), 0 4px 0 rgba(0, 0, 0, 0.92)',
               }}
             >
               {renderThaiSafeHeadline(hl)}
@@ -128,10 +126,18 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
     };
 
     if (isVertical) {
-      // 9:16 TikTok / Reels Real-News Magazine Cover (1080 × 1920)
+      // 9:16 High-CTR Viral Documentary Poster Cover (1080 x 1920)
+      // Built for the 1-second scroll-stop rule & 120px TikTok grid readability:
+      // 1) Sharp full-bleed dramatic hero artwork (NO muddy blur-soup, NO AI background grid)
+      // 2) Single crisp crimson masthead tape + MASSIVE 2-line center-safe headline (NO tiny subtitle paragraph)
+      // 3) Tilted archival photo clipping with diagonal crimson rubber verdict stamp
+      // 4) Dominant foreground character framing creating genuine magazine depth overlap
+      const headlineLen = (thumb.headline || '').length;
+      const heroFontSize = headlineLen > 34 ? 76 : headlineLen > 24 ? 88 : 102;
+
       return (
-        <AbsoluteFill style={{ backgroundColor: '#050914', overflow: 'hidden' }}>
-          {/* Layer 1: Atmospheric B-Roll / Painted Backdrop */}
+        <AbsoluteFill style={{ backgroundColor: '#070B14', overflow: 'hidden' }}>
+          {/* Layer 1: Crisp Full-Bleed Dramatic Hero Backdrop */}
           {backdropSrc && (
             <Img
               src={backdropSrc}
@@ -141,234 +147,181 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                transform: 'scale(1.1)',
-                filter: 'blur(4px) brightness(0.56) saturate(1.24)',
+                objectPosition: '50% 42%',
+                transform: 'scale(1.04)',
+                filter: 'brightness(0.84) contrast(1.08) saturate(1.10)',
               }}
             />
           )}
+          {/* Directional Top & Bottom Readability Scrims (leaves dramatic center artwork vibrant!) */}
           <AbsoluteFill
             style={{
               background:
-                'radial-gradient(circle at 50% 42%, rgba(245,158,11,0.14) 0%, rgba(6,11,24,0.62) 54%, rgba(3,6,14,0.92) 100%)',
-            }}
-          />
-          {/* Subtle Editorial Grid Accent */}
-          <AbsoluteFill
-            style={{
-              backgroundImage:
-                'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
-              backgroundSize: '64px 64px',
-              opacity: 0.5,
+                'linear-gradient(180deg, rgba(5, 8, 16, 0.92) 0%, rgba(5, 8, 16, 0.70) 24%, rgba(5, 8, 16, 0.14) 48%, rgba(5, 8, 16, 0.30) 68%, rgba(4, 7, 14, 0.96) 100%)',
             }}
           />
 
-          {/* Layer 2: Top Masthead & High-CTR Typography (y = 74..485) */}
+          {/* Layer 2: Top Safe-Zone Editorial Masthead & Giant 120px-Readable Headline */}
           <div
             style={{
               position: 'absolute',
-              top: 74,
-              left: 48,
-              right: 48,
+              top: 108,
+              left: 44,
+              right: 44,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: 12,
-              zIndex: 30,
+              gap: 18,
+              zIndex: 32,
             }}
           >
-            {/* Top Status Row */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-              <div
+            {/* Single High-Contrast News Tape Strip (Zero AI pill-glow clutter) */}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                backgroundColor: '#DC2626',
+                padding: '9px 26px',
+                borderRadius: 4,
+                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.65)',
+              }}
+            >
+              <span
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  padding: '8px 20px',
-                  borderRadius: 999,
-                  backgroundColor: '#DC2626',
-                  color: '#FFFFFF',
                   fontFamily: FONT_HEADING,
-                  fontSize: 23,
+                  fontSize: 24,
                   fontWeight: 900,
-                  letterSpacing: '0.1em',
-                  boxShadow: '0 0 26px rgba(220, 38, 38, 0.72)',
+                  letterSpacing: '0.12em',
+                  color: '#FFFFFF',
+                  textTransform: 'uppercase',
                 }}
               >
-                <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#FEF08A', display: 'inline-block' }} />
-                {thumb.badge || 'REAL NEWS'}
-              </div>
-              {thumb.newsSourceBadge && (
-                <div
-                  style={{
-                    padding: '8px 18px',
-                    borderRadius: 999,
-                    backgroundColor: 'rgba(15, 23, 42, 0.88)',
-                    border: '1.5px solid rgba(251, 191, 36, 0.55)',
-                    color: '#FDE68A',
-                    fontFamily: FONT_HEADING,
-                    fontSize: 22,
-                    fontWeight: 800,
-                  }}
-                >
-                  {thumb.newsSourceBadge}
-                </div>
-              )}
+                {thumb.newsSourceBadge || thumb.badge || 'BREAKING NEWS'}
+              </span>
             </div>
 
-            {thumb.kickerText && (
-              <div
-                style={{
-                  fontFamily: FONT_HEADING,
-                  fontSize: 31,
-                  fontWeight: 800,
-                  color: '#7DD3FC',
-                  letterSpacing: '0.05em',
-                  textShadow: '0 4px 16px rgba(0,0,0,0.95)',
-                }}
-              >
-                {thumb.kickerText}
-              </div>
-            )}
-
+            {/* Massive 2-Line Center-Safe Poster Headline */}
             <div
               style={{
                 fontFamily: FONT_HEADING,
-                fontSize: (() => {
-                  const h = thumb.headline || '';
-                  // Count CJK full-width characters as 1.85x width so Japanese/Chinese/Korean never wrap awkwardly!
-                  const visualW = Array.from(h).reduce(
-                    (sum, ch) => sum + (/[\u3000-\u9FFF\uAC00-\uD7AF\uFF01-\uFF60]/.test(ch) ? 1.85 : 1),
-                    0
-                  );
-                  return visualW > 32 ? 64 : visualW > 24 ? 72 : 84;
-                })(),
+                fontSize: heroFontSize,
                 fontWeight: 900,
-                lineHeight: 1.06,
+                lineHeight: 1.04,
                 textAlign: 'center',
-                textShadow: '0 10px 34px rgba(0,0,0,0.98)',
+                letterSpacing: '-0.015em',
+                textShadow:
+                  '0 10px 28px rgba(0, 0, 0, 0.98), 0 4px 0 rgba(0, 0, 0, 0.94), 0 0 2px rgba(0, 0, 0, 0.95)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: 2,
+                gap: 4,
               }}
             >
               {renderHeadlineWithHighlight()}
             </div>
-
-            {project.subtitle && (
-              <div
-                style={{
-                  maxWidth: 920,
-                  maxHeight: 68,
-                  fontFamily: FONT_HEADING,
-                  fontSize: 24,
-                  fontWeight: 600,
-                  color: '#E2E8F0',
-                  textAlign: 'center',
-                  lineHeight: 1.25,
-                  display: '-webkit-box',
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: 'vertical',
-                  overflow: 'hidden',
-                  textShadow: '0 4px 16px rgba(0,0,0,0.98)',
-                }}
-              >
-                {project.subtitle}
-              </div>
-            )}
           </div>
 
-          {/* Layer 3: Centerpiece REAL NEWS Broadcast Photo + Tilted X-Post Card (y = 515..1030) */}
+          {/* Layer 3: Asymmetric Tilted Editorial News Polaroid + Slamming Crimson Rubber Stamp (Clears Hosts' Hair!) */}
           <div
             style={{
               position: 'absolute',
-              top: 512,
-              left: 52,
-              right: 52,
-              height: 515,
-              zIndex: 25,
+              top: 468,
+              left: 42,
+              width: 650,
+              zIndex: 24,
+              transform: 'rotate(-2.8deg)',
             }}
           >
             <div
               style={{
-                width: '100%',
-                height: 492,
-                borderRadius: 30,
-                overflow: 'hidden',
+                backgroundColor: '#F8F5EE',
+                padding: '12px 12px 18px 12px',
+                borderRadius: 6,
+                boxShadow: '0 28px 64px rgba(0, 0, 0, 0.85), 0 6px 18px rgba(0, 0, 0, 0.6)',
                 position: 'relative',
-                border: '3px solid rgba(251, 191, 36, 0.92)',
-                backgroundColor: '#050814',
-                boxShadow:
-                  '0 28px 70px rgba(0,0,0,0.88), 0 0 46px rgba(245, 158, 11, 0.36)',
               }}
             >
-              <Img
-                src={newsImgSrc}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: '50% 22%',
-                  filter: 'contrast(1.06) saturate(1.06)',
-                }}
-              />
-              {/* Bottom Readability Strip Inside News Frame */}
               <div
                 style={{
-                  position: 'absolute',
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  padding: '36px 26px 18px',
-                  background:
-                    'linear-gradient(180deg, transparent 0%, rgba(4,8,18,0.88) 55%, rgba(4,8,18,0.96) 100%)',
+                  width: '100%',
+                  height: 365,
+                  overflow: 'hidden',
+                  borderRadius: 3,
+                  backgroundColor: '#0B1120',
+                }}
+              >
+                <Img
+                  src={newsImgSrc}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: '50% 28%',
+                    filter: 'contrast(1.06) saturate(1.04)',
+                  }}
+                />
+              </div>
+              {/* Authentic Newsprint Caption Footer directly on Paper Border */}
+              <div
+                style={{
+                  marginTop: 12,
                   display: 'flex',
-                  flexDirection: 'column',
-                  gap: 4,
-                  paddingRight: newsPostSrc ? 265 : 26,
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '0 6px',
+                  gap: 12,
                 }}
               >
                 <span
                   style={{
                     fontFamily: FONT_HEADING,
-                    fontSize: 18,
+                    fontSize: 23,
                     fontWeight: 900,
-                    color: '#FBBF24',
-                    letterSpacing: '0.12em',
+                    color: '#0F172A',
+                    lineHeight: 1.15,
                   }}
                 >
-                  VERIFIED LIVE FOOTAGE
+                  {thumb.newsQuoteCaption || 'VERIFIED DOCUMENTARY EVIDENCE'}
                 </span>
-                <span
-                  style={{
-                    fontFamily: FONT_HEADING,
-                    fontSize: 24,
-                    fontWeight: 800,
-                    color: '#FFFFFF',
-                    lineHeight: 1.24,
-                  }}
-                >
-                  {thumb.newsQuoteCaption || '“Conventional money may no longer be relevant in 10 years.”'}
-                </span>
+              </div>
+
+              {/* Bold Diagonal Rubber Verdict Stamp Overlapping Top-Right of Photo */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: -24,
+                  right: -28,
+                  padding: '8px 22px',
+                  border: '5px solid #DC2626',
+                  borderRadius: 6,
+                  backgroundColor: 'rgba(255, 245, 245, 0.92)',
+                  color: '#B91C1C',
+                  fontFamily: FONT_HEADING,
+                  fontSize: 30,
+                  fontWeight: 900,
+                  letterSpacing: '0.1em',
+                  transform: 'rotate(10deg)',
+                  boxShadow: '0 10px 24px rgba(0, 0, 0, 0.5)',
+                }}
+              >
+                {thumb.badge || 'BREAKING'}
               </div>
             </div>
 
-            {/* Tilted Real Social Post Card Floating on Bottom-Right Corner of News Frame */}
             {newsPostSrc && (
               <div
                 style={{
                   position: 'absolute',
-                  right: -8,
-                  bottom: -14,
-                  width: 248,
-                  height: 326,
-                  borderRadius: 18,
+                  left: 16,
+                  bottom: -140,
+                  width: 224,
+                  height: 290,
+                  borderRadius: 8,
                   overflow: 'hidden',
                   backgroundColor: '#FFFFFF',
-                  border: '3px solid #FFFFFF',
-                  boxShadow:
-                    '0 24px 52px rgba(0,0,0,0.9), 0 0 28px rgba(56, 189, 248, 0.45)',
-                  transform: 'rotate(4deg)',
+                  border: '5px solid #F8F5EE',
+                  boxShadow: '0 22px 48px rgba(0, 0, 0, 0.88)',
+                  transform: 'rotate(-5deg)',
                 }}
               >
                 <Img
@@ -384,75 +337,76 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
             )}
           </div>
 
-          {/* Layer 4: Fresh Anime Hosts Rising Cleanly Below Real News Frame */}
-          <AbsoluteFill style={{ zIndex: 20 }}>
+          {/* Layer 4: Magazine-Depth Character Framing (Dominant Hero Right Foreground + Supporting Co-Host Left) */}
+          <AbsoluteFill style={{ zIndex: 28, pointerEvents: 'none' }}>
             {rival && (
               <div
                 style={{
                   position: 'absolute',
-                  right: -24,
-                  bottom: -95,
+                  left: -76,
+                  bottom: -112,
                 }}
               >
                 <DramaActor2D
                   actor={rival}
                   acting={rivalPose}
-                  angle="three_quarter_left"
-                  action="lean_in"
-                  expression="smug"
+                  angle="three_quarter_right"
+                  action="idle"
+                  expression="shock_wide"
                   heldProp="none"
                   animeFx="none"
-                  rimLightColor="#38BDF8"
+                  rimLightColor="#F59E0B"
                   rimLightIntensity={0.95}
                   setting={thumb.setting}
-                  actFrame={12}
+                  actFrame={10}
                   shotProgress={0.5}
-                  scale={1.4}
-                  dimFactor={0.96}
+                  scale={1.58}
+                  dimFactor={0.92}
                 />
               </div>
             )}
             <div
               style={{
                 position: 'absolute',
-                left: rival ? -16 : '50%',
-                bottom: -95,
+                right: rival ? -72 : undefined,
+                left: rival ? undefined : '50%',
+                bottom: -65,
                 transform: rival ? 'none' : 'translateX(-50%)',
               }}
             >
               <DramaActor2D
                 actor={hero}
                 acting={heroPose}
-                angle="three_quarter_right"
+                angle="three_quarter_left"
                 action="idle"
-                expression="neutral"
+                expression="smug"
                 heldProp="none"
                 animeFx="none"
-                rimLightColor="#F59E0B"
+                rimLightColor="#38BDF8"
                 rimLightIntensity={1.0}
                 setting={thumb.setting}
-                actFrame={10}
+                actFrame={12}
                 shotProgress={0.5}
-                scale={1.46}
+                scale={1.78}
               />
             </div>
           </AbsoluteFill>
 
-          {/* Bottom Anchor Scrim & Channel Brand Signature */}
+          {/* Layer 5: Clean Bottom Anchor Scrim & Understated Channel Signature */}
           <div
             style={{
               position: 'absolute',
               left: 0,
               right: 0,
               bottom: 0,
-              height: 195,
+              height: 220,
               background:
-                'linear-gradient(180deg, transparent 0%, rgba(3,6,14,0.88) 70%, rgba(3,6,14,0.98) 100%)',
-              zIndex: 28,
+                'linear-gradient(180deg, transparent 0%, rgba(4, 7, 14, 0.86) 56%, rgba(4, 7, 14, 0.98) 100%)',
+              zIndex: 34,
               display: 'flex',
               alignItems: 'flex-end',
               justifyContent: 'center',
-              paddingBottom: 38,
+              paddingBottom: 42,
             }}
           >
             <div
@@ -460,29 +414,28 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
                 display: 'flex',
                 alignItems: 'center',
                 gap: 14,
-                padding: '9px 26px 9px 14px',
-                borderRadius: 999,
-                backgroundColor: 'rgba(10, 16, 30, 0.92)',
-                border: '1.5px solid rgba(251, 191, 36, 0.6)',
-                boxShadow: '0 10px 28px rgba(0,0,0,0.75)',
+                padding: '10px 24px 10px 14px',
+                borderRadius: 10,
+                backgroundColor: 'rgba(10, 15, 28, 0.90)',
+                border: '1px solid rgba(248, 250, 252, 0.22)',
+                boxShadow: '0 12px 28px rgba(0, 0, 0, 0.72)',
               }}
             >
               <Img
                 src={logoSrc}
                 style={{
-                  width: 44,
-                  height: 44,
+                  width: 42,
+                  height: 42,
                   borderRadius: '50%',
                   objectFit: 'cover',
-                  border: '1.5px solid rgba(251, 191, 36, 0.7)',
                 }}
               />
               <span
                 style={{
                   fontFamily: FONT_HEADING,
-                  fontSize: 28,
+                  fontSize: 27,
                   fontWeight: 900,
-                  color: '#FDE68A',
+                  color: '#F8FAFC',
                 }}
               >
                 {channelName}
@@ -492,7 +445,7 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
                   fontFamily: FONT_HEADING,
                   fontSize: 22,
                   fontWeight: 700,
-                  color: '#94A3B8',
+                  color: '#FACC15',
                 }}
               >
                 {channelHandle}
@@ -789,6 +742,177 @@ export const CinemaThumbnail: React.FC<CinemaThumbnailProps> = ({ project }) => 
             />
           </div>
         </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+
+  // ==================== v16.0 BLOCKBUSTER VERTICAL IMAX MOVIE POSTER ====================
+  if (posterPlate && posterPlate.trim().length > 0 && thumb.posterStyle === 'blockbuster_imax') {
+    const channelHandle = project.channelWatermark?.handle || '@roobanginbang';
+    const channelName = project.channelWatermark?.channelName || 'รู้บ้าง อินบ้าง';
+    const tagline = thumb.tagline || project.subtitle || '';
+    const billingLine =
+      thumb.billingLine || `A SAKUGAFORGE ORIGINAL FILM  •  ${channelName} (${channelHandle})`;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#02050B', overflow: 'hidden' }}>
+        <Img
+          src={staticFile(posterPlate.replace(/^\/+/, ''))}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: isVertical ? '50% 34%' : '62% 36%',
+            filter: 'contrast(1.06) saturate(1.06)',
+          }}
+        />
+        {/* Feathered Theatrical Poster Scrims (leaves hero faces & monsoon mood vivid!) */}
+        <AbsoluteFill
+          style={{
+            background: isVertical
+              ? 'linear-gradient(180deg, rgba(2,6,14,0.86) 0%, rgba(2,6,14,0.22) 22%, rgba(2,6,14,0.06) 46%, rgba(2,6,14,0.48) 70%, rgba(2,5,11,0.97) 100%)'
+              : 'linear-gradient(90deg, rgba(2,6,14,0.94) 0%, rgba(2,6,14,0.62) 44%, rgba(2,6,14,0.08) 78%, rgba(2,6,14,0.26) 100%)',
+          }}
+        />
+        {/* Subtle Horizontal Anamorphic Optical Streak across upper-mid focal plane */}
+        <div
+          style={{
+            position: 'absolute',
+            left: -80,
+            right: -80,
+            top: isVertical ? '31%' : '36%',
+            height: 5,
+            background: `linear-gradient(90deg, transparent 0%, ${palette.rimLight}55 28%, #FFFFFF88 50%, ${palette.accentGlow}55 72%, transparent 100%)`,
+            filter: 'blur(5px)',
+            opacity: 0.55,
+            mixBlendMode: 'screen',
+          }}
+        />
+        <CinemaLighting
+          colorGradePreset={thumb.colorGradePreset}
+          rimLightIntensity={0.85}
+          vignetteStrength={0.8}
+          emotionalTension={9}
+          isVertical={isVertical}
+          isIllustrated
+          presentationMode="blockbuster_vertical"
+        />
+
+        {/* Top Series Crest (clean IMAX vertical movie header) */}
+        <div
+          style={{
+            position: 'absolute',
+            top: isVertical ? 102 : 56,
+            left: isVertical ? 56 : 84,
+            right: isVertical ? 56 : '45%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: isVertical ? 'center' : 'flex-start',
+            gap: 10,
+          }}
+        >
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 14,
+              fontFamily: FONT_HEADING,
+              fontSize: isVertical ? 22 : 20,
+              fontWeight: 700,
+              letterSpacing: '0.28em',
+              color: '#FDE68A',
+              textTransform: 'uppercase',
+              textShadow: '0 3px 16px rgba(0,0,0,0.98)',
+            }}
+          >
+            <span style={{ width: 28, height: 1.5, backgroundColor: '#F59E0B', opacity: 0.85 }} />
+            {thumb.badge}
+            <span style={{ width: 28, height: 1.5, backgroundColor: '#F59E0B', opacity: 0.85 }} />
+          </div>
+          {thumb.kickerText && (
+            <div
+              style={{
+                fontFamily: FONT_BODY,
+                fontSize: isVertical ? 23 : 20,
+                fontWeight: 600,
+                letterSpacing: '0.1em',
+                color: '#CBD5E1',
+                textShadow: '0 2px 12px rgba(0,0,0,0.98)',
+              }}
+            >
+              {thumb.kickerText}
+            </div>
+          )}
+        </div>
+
+        {/* Lower-Third Monumental Metallic Title Block (120px TikTok grid readable!) */}
+        <div
+          style={{
+            position: 'absolute',
+            left: isVertical ? 56 : 84,
+            right: isVertical ? 56 : '44%',
+            bottom: isVertical ? 148 : 88,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: isVertical ? 'center' : 'flex-start',
+            gap: isVertical ? 16 : 14,
+            textAlign: isVertical ? 'center' : 'left',
+          }}
+        >
+          {tagline && (
+            <div
+              style={{
+                fontFamily: FONT_BODY,
+                fontSize: isVertical ? 28 : 24,
+                fontWeight: 600,
+                letterSpacing: '0.08em',
+                color: '#E2E8F0',
+                textShadow: '0 4px 18px rgba(0,0,0,0.98)',
+              }}
+            >
+              “{tagline}”
+            </div>
+          )}
+
+          <div
+            style={{
+              fontFamily: FONT_HEADING,
+              fontSize: isVertical ? 96 : 92,
+              fontWeight: 900,
+              lineHeight: 1.04,
+              letterSpacing: '0.03em',
+              background: 'linear-gradient(180deg, #FFFFFF 0%, #FEF3C7 55%, #F59E0B 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              filter: `drop-shadow(0 10px 30px rgba(0,0,0,0.98)) drop-shadow(0 0 28px ${palette.rimLight}55)`,
+            }}
+          >
+            {renderThaiSafeHeadline(thumb.headline)}
+          </div>
+
+          <div
+            style={{
+              width: isVertical ? 320 : 280,
+              height: 2,
+              background: `linear-gradient(90deg, ${isVertical ? 'transparent' : '#F59E0B'} 0%, #F59E0B 50%, transparent 100%)`,
+              opacity: 0.9,
+            }}
+          />
+
+          <div
+            style={{
+              fontFamily: FONT_BODY,
+              fontSize: isVertical ? 19 : 17,
+              fontWeight: 600,
+              letterSpacing: '0.16em',
+              color: '#94A3B8',
+              textTransform: 'uppercase',
+              textShadow: '0 2px 12px rgba(0,0,0,0.98)',
+            }}
+          >
+            {billingLine}
+          </div>
+        </div>
       </AbsoluteFill>
     );
   }

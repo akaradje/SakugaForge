@@ -13,6 +13,7 @@ export const DirectorStyleIdSchema = z.enum([
   'sorkin_verbal_duel',
   'satoshi_kon_mindbender',
   'microdrama_retention_max',
+  'blockbuster_noir_detective',
   // Next-Gen Knowledge Storytelling Lenses (Edutainment Auteur)
   'anime_edu_mythbuster',
   'kurzgesagt_metaphor_fable',

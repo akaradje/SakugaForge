@@ -105,15 +105,27 @@ export function computeCinemaShotHash(
           ? b.sakugaBurst?.cachedClip9x16 || b.sakugaBurst?.cachedClip16x9
           : b.sakugaBurst?.cachedClip16x9 || b.sakugaBurst?.cachedClip9x16
         : undefined;
+    const liveClip =
+      format === '9:16'
+        ? b.liveClip9x16 || b.liveClip16x9
+        : b.liveClip16x9 || b.liveClip9x16;
     return {
       beatId: b.beatId,
       plateHash: primaryPlate
         ? hashFileQuick(path.resolve(process.cwd(), 'public', primaryPlate.replace(/^\/+/, '')))
         : 'none',
+      liveClipHash: liveClip
+        ? hashFileQuick(path.resolve(process.cwd(), 'public', liveClip.replace(/^\/+/, '')))
+        : 'none',
       depthPackHash: depthDir
         ? hashFileQuick(path.resolve(process.cwd(), 'public', depthDir.replace(/^\/+/, ''), 'meta.json'))
         : 'none',
+      aliveRigHash: depthDir
+        ? hashFileQuick(path.resolve(process.cwd(), 'public', depthDir.replace(/^\/+/, ''), 'alive_rig.json'))
+        : 'none',
       depthCamera: b.depthCamera || null,
+      aliveSpeakerFaceIndex: b.aliveSpeakerFaceIndex ?? null,
+      aliveActingIntensity: b.aliveActingIntensity ?? null,
       sakugaBurstHash: burstClip
         ? hashFileQuick(path.resolve(process.cwd(), 'public', burstClip.replace(/^\/+/, '')))
         : 'none',
@@ -167,7 +179,11 @@ export function computeCinemaShotHash(
     .createHash('sha256')
     .update(
       JSON.stringify({
-        engineVersion: '2d-drama-v15.0-ndce-complete',
+        engineVersion:
+          project.presentationMode === 'blockbuster_vertical'
+            ? '2d-drama-v18.1-liveportrait-24fps'
+            : '2d-drama-v18.1-ndce-liveportrait',
+        presentationMode: project.presentationMode,
         blockingRevision:
           shot.dramaStage?.useActionPlates ||
           ['action_walk', 'establishing', 'wide_full_body', 'full_body_duel'].includes(
@@ -306,7 +322,10 @@ export async function renderCinemaProject(
       .createHash('sha256')
       .update(
         JSON.stringify({
-          v: '10.0.1-news-magazine-poster',
+          v:
+            project.thumbnail?.posterStyle === 'blockbuster_imax'
+              ? '16.0-blockbuster-imax-poster'
+              : '10.0.1-news-magazine-poster',
           format,
           title: project.title,
           subtitle: project.subtitle,

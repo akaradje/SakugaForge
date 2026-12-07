@@ -720,34 +720,36 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
     );
   }
 
-  // ==================== 5. KNOWLEDGE INSERT: MYTH vs FACT (Animated Slash-Through Duel!) ====================
+  // ==================== 5. KNOWLEDGE INSERT: MYTH vs FACT (Editorial Slash-Through Duel!) ====================
   if (insert.type === 'myth_vs_fact') {
-    const mythEnter = spring({ frame, fps, config: { damping: 14, stiffness: 170 } });
-    const slashStart = Math.round(dur * 0.26);
-    const slashProgress = interpolate(frame, [slashStart, slashStart + 10], [0, 1], {
+    const rawIns = insert as unknown as Record<string, string | undefined>;
+    const mythCopy = insert.mythText || rawIns.myth || insert.headline || 'ความเชื่อเดิมที่หลายคนเข้าใจผิด';
+    const factCopy = insert.factText || rawIns.fact || insert.subtext || 'ข้อเท็จจริงจากเอกสารหลักฐาน';
+    const sourceCopy = insert.sourceNote || rawIns.footerNote;
+
+    const mythEnter = spring({ frame, fps, config: { damping: 15, stiffness: 170 } });
+    const slashStart = Math.round(dur * 0.24);
+    const slashProgress = interpolate(frame, [slashStart, slashStart + 9], [0, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
       easing: Easing.out(Easing.cubic),
     });
-    const factStart = Math.round(dur * 0.34);
+    const factStart = Math.round(dur * 0.30);
     const factEnter =
       frame >= factStart
-        ? spring({ frame: frame - factStart, fps, config: { damping: 12, stiffness: 185 } })
+        ? spring({ frame: frame - factStart, fps, config: { damping: 14, stiffness: 185 } })
         : 0;
-    const sheenX = interpolate(frame, [factStart + 4, factStart + 28], [-120, 160], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
 
-    const cardW = isVertical ? 900 : 1480;
+    const cardW = isVertical ? 948 : 1480;
     return (
       <AbsoluteFill
         style={{
           justifyContent: 'center',
           alignItems: 'center',
           background:
-            'radial-gradient(ellipse at 50% 42%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 10, 20, 0.94) 72%)',
-          paddingBottom: isVertical ? 140 : 40,
+            'linear-gradient(180deg, rgba(6, 10, 18, 0.94) 0%, rgba(11, 17, 30, 0.96) 52%, rgba(5, 8, 16, 0.98) 100%)',
+          paddingTop: isVertical ? 140 : 20,
+          paddingBottom: isVertical ? 340 : 40,
         }}
       >
         <div
@@ -755,29 +757,37 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
             width: cardW,
             display: 'flex',
             flexDirection: 'column',
-            gap: isVertical ? 26 : 24,
+            gap: isVertical ? 24 : 24,
           }}
         >
-          {/* Eyebrow Title */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          {/* Clean Editorial Header Tape */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <span
               style={{
                 fontFamily: FONT_HEADING,
-                fontSize: isVertical ? 26 : 24,
-                fontWeight: 800,
-                letterSpacing: '0.14em',
-                color: '#FBBF24',
-                padding: '8px 20px',
-                borderRadius: 999,
-                backgroundColor: 'rgba(245, 158, 11, 0.16)',
-                border: '2px solid rgba(245, 158, 11, 0.5)',
+                fontSize: isVertical ? 24 : 22,
+                fontWeight: 900,
+                letterSpacing: '0.1em',
+                color: '#070B14',
+                padding: '7px 18px',
+                borderRadius: 4,
+                backgroundColor: '#FACC15',
+                textTransform: 'uppercase',
               }}
             >
-              ⚡ {insert.title || 'MYTH vs REALITY'}
+              {insert.badge || 'MYTH vs REALITY'}
             </span>
-            {insert.badge && (
-              <span style={{ fontFamily: FONT_HEADING, fontSize: 22, color: '#94A3B8', fontWeight: 700 }}>
-                {insert.badge}
+            {insert.title && (
+              <span
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: isVertical ? 26 : 24,
+                  color: '#F8FAFC',
+                  fontWeight: 800,
+                  textAlign: 'right',
+                }}
+              >
+                {insert.title}
               </span>
             )}
           </div>
@@ -786,35 +796,48 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
             style={{
               display: 'flex',
               flexDirection: isVertical ? 'column' : 'row',
-              gap: isVertical ? 28 : 30,
+              gap: isVertical ? 24 : 28,
               alignItems: 'stretch',
             }}
           >
-            {/* MYTH CARD (Slashed through!) */}
+            {/* MYTH CARD (Slashed through cleanly) */}
             <div
               style={{
                 flex: 1,
                 position: 'relative',
-                borderRadius: 30,
-                padding: isVertical ? '36px 34px' : '42px 38px',
-                background: 'linear-gradient(155deg, rgba(127, 29, 29, 0.55) 0%, rgba(15, 23, 42, 0.96) 100%)',
-                border: '3px solid rgba(239, 68, 68, 0.65)',
-                boxShadow: '0 22px 60px rgba(0, 0, 0, 0.55)',
+                borderRadius: 14,
+                padding: isVertical ? '34px 34px' : '40px 36px',
+                backgroundColor: '#1C1116',
+                border: '2px solid rgba(239, 68, 68, 0.65)',
+                boxShadow: '0 18px 44px rgba(0, 0, 0, 0.55)',
                 overflow: 'hidden',
-                opacity: interpolate(slashProgress, [0, 1], [1, 0.58]),
-                transform: `translateY(${interpolate(mythEnter, [0, 1], [44, 0]).toFixed(1)}px) scale(${interpolate(slashProgress, [0, 1], [1, 0.97]).toFixed(3)})`,
+                opacity: interpolate(slashProgress, [0, 1], [1, 0.52]),
+                transform: `translateY(${interpolate(mythEnter, [0, 1], [34, 0]).toFixed(1)}px) scale(${interpolate(slashProgress, [0, 1], [1, 0.97]).toFixed(3)})`,
               }}
             >
               <div
                 style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
                   fontFamily: FONT_HEADING,
-                  fontSize: isVertical ? 28 : 26,
-                  fontWeight: 800,
+                  fontSize: isVertical ? 25 : 23,
+                  fontWeight: 900,
                   color: '#FCA5A5',
+                  letterSpacing: '0.06em',
                   marginBottom: 14,
                 }}
               >
-                ❌ สิ่งที่คนส่วนใหญ่เชื่อ (MYTH)
+                <span
+                  style={{
+                    display: 'inline-block',
+                    width: 12,
+                    height: 12,
+                    borderRadius: 2,
+                    backgroundColor: '#EF4444',
+                  }}
+                />
+                สิ่งที่คนส่วนใหญ่เข้าใจผิด (MYTH)
               </div>
               <div
                 style={{
@@ -822,12 +845,11 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
                   fontSize: isVertical ? 38 : 34,
                   fontWeight: 700,
                   color: '#F8FAFC',
-                  lineHeight: 1.38,
+                  lineHeight: 1.36,
                 }}
               >
-                {insert.mythText || insert.headline || 'ความเชื่อเดิมที่ฟังดูสมเหตุสมผล'}
+                {mythCopy}
               </div>
-              {/* Animated Crimson Slash SVG */}
               {slashProgress > 0 && (
                 <svg
                   style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
@@ -836,9 +858,9 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
                 >
                   <line
                     x1="4"
-                    y1="92"
+                    y1="90"
                     x2={4 + 92 * slashProgress}
-                    y2={92 - 84 * slashProgress}
+                    y2={90 - 80 * slashProgress}
                     stroke="#EF4444"
                     strokeWidth="4.5"
                     strokeLinecap="round"
@@ -847,67 +869,71 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
               )}
             </div>
 
-            {/* FACT / REALITY CARD (Explodes in with emerald glow!) */}
+            {/* FACT / REALITY CARD (High-contrast ivory archival dossier card!) */}
             <div
               style={{
                 flex: 1,
                 position: 'relative',
-                borderRadius: 30,
-                padding: isVertical ? '38px 34px' : '42px 38px',
-                background: 'linear-gradient(155deg, rgba(6, 95, 70, 0.72) 0%, rgba(9, 14, 28, 0.96) 100%)',
-                border: '3.5px solid #10B981',
-                boxShadow: '0 24px 70px rgba(16, 185, 129, 0.32)',
+                borderRadius: 14,
+                padding: isVertical ? '36px 34px' : '40px 36px',
+                backgroundColor: '#FAF7F0',
+                border: '3px solid #10B981',
+                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.68)',
                 overflow: 'hidden',
                 opacity: factEnter,
-                transform: `scale(${(0.86 + factEnter * 0.14).toFixed(3)}) translateY(${interpolate(factEnter, [0, 1], [50, 0]).toFixed(1)}px)`,
+                transform: `scale(${(0.90 + factEnter * 0.10).toFixed(3)}) translateY(${interpolate(factEnter, [0, 1], [38, 0]).toFixed(1)}px)`,
               }}
             >
               <div
                 style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
                   fontFamily: FONT_HEADING,
-                  fontSize: isVertical ? 28 : 26,
-                  fontWeight: 800,
-                  color: '#6EE7B7',
+                  fontSize: isVertical ? 25 : 23,
+                  fontWeight: 900,
+                  color: '#047857',
+                  letterSpacing: '0.06em',
                   marginBottom: 14,
                 }}
               >
-                ✅ ความจริงเบื้องหลัง (REALITY)
+                <span
+                  style={{
+                    display: 'inline-block',
+                    width: 12,
+                    height: 12,
+                    borderRadius: 2,
+                    backgroundColor: '#10B981',
+                  }}
+                />
+                ข้อเท็จจริงตามเอกสาร (REALITY)
               </div>
               <div
                 style={{
                   fontFamily: FONT_BODY,
                   fontSize: isVertical ? 40 : 36,
                   fontWeight: 800,
-                  color: '#FFFFFF',
-                  lineHeight: 1.38,
+                  color: '#0F172A',
+                  lineHeight: 1.35,
                 }}
               >
-                {insert.factText || insert.subtext || 'กลไกที่แท้จริงที่เปลี่ยนมุมมองทันที'}
+                {factCopy}
               </div>
-              {insert.sourceNote && (
+              {sourceCopy && (
                 <div
                   style={{
                     marginTop: 18,
+                    paddingTop: 14,
+                    borderTop: '1.5px solid rgba(15, 23, 42, 0.14)',
                     fontFamily: FONT_BODY,
-                    fontSize: 21,
-                    color: '#A7F3D0',
-                    opacity: 0.9,
+                    fontSize: 22,
+                    fontWeight: 700,
+                    color: '#334155',
                   }}
                 >
-                  🔬 {insert.sourceNote}
+                  {sourceCopy}
                 </div>
               )}
-              <div
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background:
-                    'linear-gradient(108deg, transparent 38%, rgba(255,255,255,0.28) 50%, transparent 62%)',
-                  transform: `translateX(${sheenX.toFixed(1)}%)`,
-                  mixBlendMode: 'screen',
-                  pointerEvents: 'none',
-                }}
-              />
             </div>
           </div>
         </div>
@@ -929,12 +955,15 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
       const decimals = numericStr.includes('.') ? numericStr.split('.')[1].length : 0;
       const hasComma = numericStr.includes(',');
       if (Number.isFinite(targetNum)) {
-        const t = interpolate(frame, [2, 26], [0, 1], {
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-          easing: Easing.out(Easing.exp),
-        });
-        const cur = targetNum * t;
+        const t =
+          frame >= 24
+            ? 1
+            : interpolate(frame, [2, 24], [0, 1], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+                easing: Easing.out(Easing.cubic),
+              });
+        const cur = t >= 1 ? targetNum : targetNum * t;
         const formatted = decimals > 0
           ? cur.toFixed(decimals)
           : hasComma
@@ -977,17 +1006,17 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
           <span
             style={{
               fontFamily: FONT_HEADING,
-              fontSize: 25,
-              fontWeight: 800,
-              letterSpacing: '0.16em',
-              color: '#FDE68A',
-              padding: '8px 22px',
-              borderRadius: 999,
-              backgroundColor: 'rgba(255, 93, 42, 0.2)',
-              border: `2px solid ${accent}`,
+              fontSize: 24,
+              fontWeight: 900,
+              letterSpacing: '0.14em',
+              color: '#070B14',
+              padding: '7px 22px',
+              borderRadius: 4,
+              backgroundColor: accent,
+              textTransform: 'uppercase',
             }}
           >
-            📊 {insert.title || 'DATA SHOCK'}
+            {insert.title || 'DATA FACT'}
           </span>
 
           {/* Glowing Radial Ring + Giant Kinetic Stat */}
@@ -1078,14 +1107,14 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
                 fontFamily: FONT_BODY,
                 fontSize: isVertical ? 28 : 26,
                 fontWeight: 700,
-                color: '#7DD3FC',
-                backgroundColor: 'rgba(56, 189, 248, 0.14)',
-                border: '2px solid rgba(56, 189, 248, 0.45)',
-                borderRadius: 18,
+                color: '#F8FAFC',
+                backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                borderLeft: `6px solid ${accent}`,
+                borderRadius: 10,
                 padding: '14px 28px',
               }}
             >
-              💡 {insert.statComparison}
+              {insert.statComparison}
             </div>
           )}
         </div>
@@ -1307,17 +1336,17 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
             <span
               style={{
                 fontFamily: FONT_HEADING,
-                fontSize: 24,
-                fontWeight: 800,
-                letterSpacing: '0.14em',
-                color: '#C4B5FD',
-                padding: '7px 20px',
-                borderRadius: 999,
-                backgroundColor: 'rgba(139, 92, 246, 0.2)',
-                border: '2px solid rgba(167, 139, 250, 0.5)',
+                fontSize: 22,
+                fontWeight: 900,
+                letterSpacing: '0.12em',
+                color: '#070B14',
+                padding: '6px 18px',
+                borderRadius: 4,
+                backgroundColor: accent,
+                textTransform: 'uppercase',
               }}
             >
-              ⏳ {insert.title || 'TIMELINE DECODE'}
+              {insert.title || 'TIMELINE'}
             </span>
             {insert.headline && (
               <span style={{ fontFamily: FONT_HEADING, fontSize: 32, fontWeight: 800, color: '#F8FAFC' }}>
@@ -1614,6 +1643,288 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
         ? staticFile(primaryActor.spriteRig.defaultSprite.replace(/^\/+/, ''))
         : '';
 
+    // 9:16 Viral Full-Bleed Vox / Johnny Harris Documentary Evidence Layout!
+    // Eliminates dead black margins: top 56% full-bleed real photo + slamming crimson verdict stamp
+    // overlapping an ivory archival dossier sheet with animated yellow highlighter sweep!
+    if (isVertical) {
+      const stampSpring =
+        frame >= 5
+          ? spring({ frame: frame - 5, fps, config: { damping: 11, stiffness: 220 } })
+          : 0;
+      const dossierEnter =
+        frame >= 4
+          ? spring({ frame: frame - 4, fps, config: { damping: 15, stiffness: 165 } })
+          : 0;
+      const markerWidth = interpolate(progress, [0.16, 0.56], [0, 100], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.out(Easing.cubic),
+      });
+
+      return (
+        <AbsoluteFill style={{ backgroundColor: '#0A0F1A', overflow: 'hidden' }}>
+          {/* TOP 64%: FULL-BLEED EDGE-TO-EDGE REAL NEWS PHOTOGRAPH */}
+          {mainSrc && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                height: 1240,
+                overflow: 'hidden',
+              }}
+            >
+              <Img
+                src={mainSrc}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: '50% 35%',
+                  transform: `scale(${imgScale.toFixed(4)}) translate(${imgX.toFixed(2)}%, ${imgY.toFixed(2)}%)`,
+                  filter: 'contrast(1.06) saturate(1.04)',
+                }}
+              />
+              {/* Directional Top & Bottom Photo Scrims */}
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(180deg, rgba(6,10,18,0.82) 0%, rgba(6,10,18,0.12) 26%, rgba(6,10,18,0.10) 64%, rgba(10,15,26,0.98) 100%)',
+                }}
+              />
+            </div>
+          )}
+
+          {/* Top Safe-Zone Editorial News Source Strip (below TikTok top chrome) */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 196,
+              left: 44,
+              right: 44,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              zIndex: 20,
+              opacity: enter,
+            }}
+          >
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                backgroundColor: 'rgba(10, 15, 26, 0.88)',
+                borderLeft: '6px solid #DC2626',
+                padding: '10px 18px',
+                borderRadius: 4,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: 22,
+                  fontWeight: 800,
+                  color: '#F8FAFC',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                {insert.newsSource || 'VERIFIED DOCUMENTARY SOURCE'}
+              </span>
+            </div>
+            {insert.newsDate && (
+              <div
+                style={{
+                  padding: '9px 16px',
+                  borderRadius: 4,
+                  backgroundColor: 'rgba(10, 15, 26, 0.86)',
+                  fontFamily: FONT_HEADING,
+                  fontSize: 20,
+                  fontWeight: 800,
+                  color: '#FACC15',
+                }}
+              >
+                {insert.newsDate}
+              </div>
+            )}
+          </div>
+
+          {/* Slamming Crimson Verdict Rubber Stamp */}
+          {insert.badge && stampSpring > 0.01 && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 300,
+                right: 46,
+                zIndex: 24,
+                padding: '10px 24px',
+                border: '5px solid #DC2626',
+                borderRadius: 6,
+                backgroundColor: 'rgba(255, 244, 244, 0.94)',
+                color: '#B91C1C',
+                fontFamily: FONT_HEADING,
+                fontSize: 32,
+                fontWeight: 900,
+                letterSpacing: '0.1em',
+                opacity: Math.min(1, stampSpring * 1.4),
+                transform: `rotate(-6deg) scale(${interpolate(stampSpring, [0, 1], [1.65, 1.0]).toFixed(3)})`,
+                boxShadow: '0 14px 32px rgba(0, 0, 0, 0.55)',
+              }}
+            >
+              {insert.badge}
+            </div>
+          )}
+
+          {/* Optional Secondary Social Post Clipping */}
+          {secSrc && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 520,
+                right: 42,
+                width: 310,
+                height: 360,
+                borderRadius: 10,
+                overflow: 'hidden',
+                backgroundColor: '#FFFFFF',
+                border: '6px solid #FAF6EE',
+                boxShadow: '0 22px 48px rgba(0, 0, 0, 0.72)',
+                zIndex: 25,
+                opacity: secondaryPop,
+                transform: `rotate(3deg) translateY(${interpolate(secondaryPop, [0, 1], [30, 0]).toFixed(1)}px)`,
+              }}
+            >
+              <Img
+                src={secSrc}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', backgroundColor: '#FFFFFF' }}
+              />
+            </div>
+          )}
+
+          {/* ARCHIVAL NEWSPRINT DOSSIER CARD WITH LIVE YELLOW HIGHLIGHTER SWEEP! */}
+          <div
+            style={{
+              position: 'absolute',
+              left: 40,
+              right: 40,
+              top: 980,
+              zIndex: 30,
+              backgroundColor: '#FAF6EE',
+              borderRadius: 12,
+              padding: '34px 36px 36px',
+              borderTop: `8px solid ${accent}`,
+              boxShadow: '0 28px 68px rgba(0, 0, 0, 0.82), 0 4px 14px rgba(0, 0, 0, 0.45)',
+              opacity: dossierEnter,
+              transform: `translateY(${interpolate(dossierEnter, [0, 1], [54, 0]).toFixed(1)}px)`,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 14,
+            }}
+          >
+            {insert.title && (
+              <div
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: 22,
+                  fontWeight: 900,
+                  color: '#B91C1C',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                {insert.title}
+              </div>
+            )}
+
+            {/* Key Evidence Quote with Animated Yellow Highlighter Marker Sweep */}
+            {(insert.quoteText || insert.headline) && (
+              <div
+                style={{
+                  position: 'relative',
+                  padding: '10px 14px',
+                  borderRadius: 6,
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: `${markerWidth.toFixed(1)}%`,
+                    backgroundColor: '#FDE047',
+                    borderRadius: 4,
+                    pointerEvents: 'none',
+                  }}
+                />
+                <div
+                  style={{
+                    position: 'relative',
+                    zIndex: 2,
+                    fontFamily: FONT_HEADING,
+                    fontSize: 36,
+                    fontWeight: 900,
+                    color: '#0F172A',
+                    lineHeight: 1.24,
+                  }}
+                >
+                  {insert.quoteText || insert.headline}
+                </div>
+              </div>
+            )}
+
+            {insert.subtext && (
+              <div
+                style={{
+                  fontFamily: FONT_BODY,
+                  fontSize: 26,
+                  fontWeight: 700,
+                  color: '#334155',
+                  lineHeight: 1.38,
+                  paddingRight: pipSprite ? 118 : 0,
+                }}
+              >
+                {insert.subtext}
+              </div>
+            )}
+
+            {/* Clean Circular Speaker PIP Inside Archival Card Corner */}
+            {pipSprite && (
+              <div
+                style={{
+                  position: 'absolute',
+                  right: 22,
+                  bottom: 22,
+                  width: 98,
+                  height: 98,
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                  border: `3.5px solid #0F172A`,
+                  backgroundColor: '#1E293B',
+                  boxShadow: '0 8px 20px rgba(0,0,0,0.35)',
+                }}
+              >
+                <Img
+                  src={pipSprite}
+                  style={{
+                    width: '148%',
+                    height: '148%',
+                    objectFit: 'cover',
+                    objectPosition: '50% 10%',
+                    transform: 'translate(-15%, 4%)',
+                  }}
+                />
+              </div>
+            )}
+          </div>
+        </AbsoluteFill>
+      );
+    }
+
     return (
       <AbsoluteFill
         style={{
@@ -1889,217 +2200,203 @@ export const DramaPropInsertView: React.FC<DramaPropInsertViewProps> = ({
     const steps = insert.steps || [];
 
     if (isVertical) {
-      // 9:16 TikTok/Reels Editorial Showcase: Atmospheric Blurred Backing + Uncropped Cinema-Framed 16:9 Illustration!
+      // 9:16 FULL-BLEED PAN-AND-SCAN DOCUMENTARY B-ROLL (Edge-to-edge crisp painting, ZERO muddy blurred void!)
       return (
-        <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#050814' }}>
-          {artSrc && (
-            <Img
-              src={artSrc}
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                transform: 'scale(1.18)',
-                filter: 'blur(26px) brightness(0.42) saturate(1.2)',
-              }}
-            />
-          )}
+        <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#060A14' }}>
+          {/* Layer 1: Full-Bleed 100% Edge-to-Edge Animated Pan-and-Scan Painting */}
+          <AbsoluteFill>{artwork}</AbsoluteFill>
+
+          {/* Layer 2: Directional Cinema Readability Scrims (center 48% stays 100% bright & crisp!) */}
           <AbsoluteFill
             style={{
               background:
-                'linear-gradient(180deg, rgba(4,8,18,0.78) 0%, rgba(4,8,18,0.28) 28%, rgba(4,8,18,0.34) 68%, rgba(4,8,18,0.94) 100%)',
+                'linear-gradient(180deg, rgba(5, 8, 16, 0.88) 0%, rgba(5, 8, 16, 0.45) 22%, rgba(5, 8, 16, 0.04) 40%, rgba(5, 8, 16, 0.08) 60%, rgba(5, 8, 16, 0.84) 80%, rgba(4, 7, 14, 0.96) 100%)',
+              pointerEvents: 'none',
             }}
           />
 
-          {/* Centered Editorial Stack — strictly inside Safe Zones (below top watermark & above captions!) */}
+          {/* Layer 3: Top Safe-Zone Editorial Masthead & Crisp Headline (below channel watermark) */}
           <div
             style={{
               position: 'absolute',
               left: 44,
               right: 44,
-              top: 315,
-              bottom: 345,
+              top: 204,
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'center',
-              gap: 20,
+              gap: 12,
               opacity: enter,
-              transform: `translateY(${interpolate(enter, [0, 1], [32, 0]).toFixed(1)}px)`,
+              transform: `translateY(${interpolate(enter, [0, 1], [24, 0]).toFixed(1)}px)`,
+              zIndex: 20,
             }}
           >
-            {/* Header Badges + Bold Headline */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {(insert.badge || insert.title) && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                  {insert.badge && (
-                    <span
-                      style={{
-                        padding: '6px 16px',
-                        borderRadius: 999,
-                        backgroundColor: accent,
-                        color: '#060A14',
-                        fontFamily: FONT_HEADING,
-                        fontSize: 20,
-                        fontWeight: 900,
-                        letterSpacing: '0.08em',
-                        boxShadow: `0 0 22px ${accent}66`,
-                      }}
-                    >
-                      {insert.badge}
-                    </span>
-                  )}
-                  {insert.title && (
-                    <span
-                      style={{
-                        padding: '6px 14px',
-                        borderRadius: 999,
-                        backgroundColor: 'rgba(10, 16, 30, 0.84)',
-                        border: `1.5px solid ${accent}88`,
-                        fontFamily: FONT_HEADING,
-                        fontSize: 19,
-                        fontWeight: 800,
-                        color: '#F8FAFC',
-                      }}
-                    >
-                      {insert.title}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              {insert.headline && (
-                <div
-                  style={{
-                    fontFamily: FONT_HEADING,
-                    fontSize: 40,
-                    fontWeight: 900,
-                    color: '#FFFFFF',
-                    lineHeight: 1.18,
-                    textShadow: `0 6px 24px rgba(0,0,0,0.95), 0 0 18px ${accent}44`,
-                  }}
-                >
-                  {insert.headline}
-                </div>
-              )}
-            </div>
-
-            {/* Full-Width Uncropped 16:9 Cinema Art Frame (Shows 100% of Left-to-Right Illustration!) */}
-            {artSrc && (
-              <div
-                style={{
-                  width: '100%',
-                  height: 558,
-                  borderRadius: 26,
-                  overflow: 'hidden',
-                  position: 'relative',
-                  border: `2.5px solid ${accent}CC`,
-                  backgroundColor: '#050914',
-                  boxShadow: `0 24px 64px rgba(0,0,0,0.78), 0 0 38px ${accent}33`,
-                  flexShrink: 0,
-                }}
-              >
-                {artwork}
-                {pipSprite && (
-                  <div
+            {(insert.badge || insert.title) && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                {insert.badge && (
+                  <span
                     style={{
-                      position: 'absolute',
-                      right: 16,
-                      bottom: 16,
-                      width: 112,
-                      height: 112,
-                      borderRadius: '50%',
-                      overflow: 'hidden',
-                      border: `3.5px solid ${accent}`,
-                      backgroundColor: '#0F172A',
-                      boxShadow: `0 10px 26px rgba(0,0,0,0.8), 0 0 20px ${accent}66`,
+                      padding: '6px 16px',
+                      borderRadius: 4,
+                      backgroundColor: accent,
+                      color: '#070B14',
+                      fontFamily: FONT_HEADING,
+                      fontSize: 21,
+                      fontWeight: 900,
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
                     }}
                   >
-                    <Img
-                      src={pipSprite}
-                      style={{
-                        width: '148%',
-                        height: '148%',
-                        objectFit: 'cover',
-                        objectPosition: '50% 10%',
-                        transform: 'translate(-15%, 4%)',
-                      }}
-                    />
-                  </div>
+                    {insert.badge}
+                  </span>
+                )}
+                {insert.title && (
+                  <span
+                    style={{
+                      padding: '6px 14px',
+                      borderRadius: 4,
+                      backgroundColor: 'rgba(10, 15, 26, 0.84)',
+                      borderLeft: `4px solid ${accent}`,
+                      fontFamily: FONT_HEADING,
+                      fontSize: 20,
+                      fontWeight: 800,
+                      color: '#F8FAFC',
+                    }}
+                  >
+                    {insert.title}
+                  </span>
                 )}
               </div>
             )}
 
-            {/* Staggered Floating Concept Callout Chips */}
-            {tags.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                {tags.slice(0, 3).map((tag, idx) => {
-                  const startF = Math.round((0.12 + idx * 0.16) * dur);
-                  const pop =
-                    frame >= startF
-                      ? spring({ frame: frame - startF, fps, config: { damping: 13, stiffness: 190 } })
-                      : 0;
-                  return (
-                    <div
-                      key={idx}
-                      style={{
-                        padding: '10px 18px',
-                        borderRadius: 14,
-                        backgroundColor: 'rgba(8, 14, 28, 0.9)',
-                        border: `1.5px solid ${accent}99`,
-                        color: '#F8FAFC',
-                        fontFamily: FONT_HEADING,
-                        fontSize: 23,
-                        fontWeight: 800,
-                        boxShadow: '0 10px 24px rgba(0,0,0,0.55)',
-                        opacity: pop,
-                        transform: `translateY(${interpolate(pop, [0, 1], [16, 0]).toFixed(1)}px) scale(${interpolate(pop, [0, 1], [0.92, 1]).toFixed(3)})`,
-                      }}
-                    >
-                      {tag}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Compact Two-Card Insight Breakdown */}
-            {steps.length > 0 && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {steps.slice(0, 2).map((st, idx) => {
-                  const startF = Math.round((st.atRatio ?? 0.2 + idx * 0.24) * dur);
-                  const pop =
-                    frame >= startF
-                      ? spring({ frame: frame - startF, fps, config: { damping: 14, stiffness: 180 } })
-                      : 0;
-                  return (
-                    <div
-                      key={idx}
-                      style={{
-                        padding: '12px 18px',
-                        borderRadius: 16,
-                        backgroundColor: 'rgba(8, 13, 26, 0.9)',
-                        borderLeft: `5px solid ${accent}`,
-                        boxShadow: '0 12px 28px rgba(0,0,0,0.55)',
-                        opacity: pop,
-                        transform: `translateX(${interpolate(pop, [0, 1], [-22, 0]).toFixed(1)}px)`,
-                      }}
-                    >
-                      <div style={{ fontFamily: FONT_HEADING, fontSize: 24, fontWeight: 800, color: '#FDE68A' }}>
-                        {st.label}
-                      </div>
-                      {st.detail && (
-                        <div style={{ fontFamily: FONT_BODY, fontSize: 21, fontWeight: 600, color: '#E2E8F0', marginTop: 2 }}>
-                          {st.detail}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+            {insert.headline && (
+              <div
+                style={{
+                  fontFamily: FONT_HEADING,
+                  fontSize: 44,
+                  fontWeight: 900,
+                  color: '#FFFFFF',
+                  lineHeight: 1.16,
+                  textShadow: '0 6px 24px rgba(0, 0, 0, 0.96), 0 2px 0 rgba(0, 0, 0, 0.9)',
+                }}
+              >
+                {insert.headline}
               </div>
             )}
           </div>
+
+          {/* Layer 4: Kinetic Staggered Evidence Callouts Safely ABOVE TikTok Captions (bottom: 430px) */}
+          {(tags.length > 0 || steps.length > 0) && (
+            <div
+              style={{
+                position: 'absolute',
+                left: 44,
+                right: pipSprite ? 168 : 44,
+                bottom: 435,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 12,
+                zIndex: 24,
+              }}
+            >
+              {tags.length > 0 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
+                  {tags.slice(0, 4).map((tag, idx) => {
+                    const startF = Math.round((0.10 + idx * 0.16) * dur);
+                    const pop =
+                      frame >= startF
+                        ? spring({ frame: frame - startF, fps, config: { damping: 14, stiffness: 185 } })
+                        : 0;
+                    return (
+                      <div
+                        key={idx}
+                        style={{
+                          padding: '11px 20px',
+                          borderRadius: 8,
+                          backgroundColor: 'rgba(10, 15, 26, 0.90)',
+                          borderLeft: `6px solid ${accent}`,
+                          color: '#F8FAFC',
+                          fontFamily: FONT_HEADING,
+                          fontSize: 26,
+                          fontWeight: 800,
+                          boxShadow: '0 10px 26px rgba(0, 0, 0, 0.65)',
+                          opacity: pop,
+                          transform: `translateX(${interpolate(pop, [0, 1], [-28, 0]).toFixed(1)}px)`,
+                        }}
+                      >
+                        {tag}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {steps.length > 0 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {steps.slice(0, 2).map((st, idx) => {
+                    const startF = Math.round((st.atRatio ?? 0.2 + idx * 0.24) * dur);
+                    const pop =
+                      frame >= startF
+                        ? spring({ frame: frame - startF, fps, config: { damping: 14, stiffness: 180 } })
+                        : 0;
+                    return (
+                      <div
+                        key={idx}
+                        style={{
+                          padding: '12px 18px',
+                          borderRadius: 8,
+                          backgroundColor: 'rgba(10, 15, 26, 0.90)',
+                          borderLeft: `6px solid ${accent}`,
+                          boxShadow: '0 12px 28px rgba(0, 0, 0, 0.65)',
+                          opacity: pop,
+                          transform: `translateX(${interpolate(pop, [0, 1], [-24, 0]).toFixed(1)}px)`,
+                        }}
+                      >
+                        <div style={{ fontFamily: FONT_HEADING, fontSize: 25, fontWeight: 800, color: '#FACC15' }}>
+                          {st.label}
+                        </div>
+                        {st.detail && (
+                          <div style={{ fontFamily: FONT_BODY, fontSize: 22, fontWeight: 600, color: '#E2E8F0', marginTop: 2 }}>
+                            {st.detail}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Optional Compact Narrator PIP Safely Above Captions */}
+          {pipSprite && (
+            <div
+              style={{
+                position: 'absolute',
+                right: 40,
+                bottom: 435,
+                width: 108,
+                height: 108,
+                borderRadius: '50%',
+                overflow: 'hidden',
+                border: `3.5px solid ${accent}`,
+                backgroundColor: '#0F172A',
+                boxShadow: '0 12px 28px rgba(0, 0, 0, 0.72)',
+                zIndex: 25,
+                opacity: enter,
+              }}
+            >
+              <Img
+                src={pipSprite}
+                style={{
+                  width: '148%',
+                  height: '148%',
+                  objectFit: 'cover',
+                  objectPosition: '50% 10%',
+                  transform: 'translate(-15%, 4%)',
+                }}
+              />
+            </div>
+          )}
         </AbsoluteFill>
       );
     }

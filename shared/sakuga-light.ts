@@ -220,6 +220,14 @@ export const DEFAULT_SETTING_LIGHT_RIGS: Record<CinemaSetting, SettingLightRig> 
       { id: 'studio_rim', color: '#FDE047', pos: [0.92, 0.28, 0.25], intensity: 0.68, rimBoost: 0.95, radius: 2.0, pulseMode: 'steady' },
     ],
   },
+  heritage_mansion: {
+    celShadowTint: '#091526',
+    shadowStrength: 0.46,
+    lights: [
+      { id: 'mansion_brass_lamp', color: '#F59E0B', pos: [0.84, 0.34, 0.26], intensity: 1.15, rimBoost: 1.32, radius: 1.55, pulseMode: 'steady' },
+      { id: 'mansion_monsoon_lightning', color: '#7DD3FC', pos: [0.12, 0.18, 0.24], intensity: 1.12, rimBoost: 1.4, radius: 2.0, pulseMode: 'lightning' },
+    ],
+  },
   school_rooftop: {
     celShadowTint: '#1D3A6D',
     shadowStrength: 0.22,
