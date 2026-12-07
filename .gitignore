@@ -14,6 +14,7 @@ public/cinema/knowledge-pqc/raw/
 public/cinema/knowledge-quantum-btc-2026/audio/
 public/cinema/knowledge-quantum-btc-2026/sprites/*_raw.jpg
 public/assets/earshot_cache/
+public/assets/elevenlabs_sfx_cache/
 episodes/raw-to-reality-*.json
 episodes/*-voice/
 /*.wav

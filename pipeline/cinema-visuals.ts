@@ -675,7 +675,14 @@ export async function hydrateLivePortraitClips(
       'utf-8'
     );
     const pyExe = resolvePythonExecutable();
-    const args = [animatorScript, '--batch', batchFile];
+    const qaGridOut = path.resolve(
+      process.cwd(),
+      'output',
+      options.slug,
+      'qa',
+      'mouth_qa_grid.jpg'
+    );
+    const args = [animatorScript, '--batch', batchFile, '--qa-grid', qaGridOut];
     if (options.force) args.push('--force');
 
     const { stdout } = await execFileAsync(pyExe, args, {

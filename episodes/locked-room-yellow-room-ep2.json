@@ -1,0 +1,1330 @@
+{
+  "engine": "2d-cinema-v3",
+  "presentationMode": "blockbuster_vertical",
+  "title": "แฟ้มคดีห้องปิดตาย EP.2 · ห้องสีเหลืองชั้น 33",
+  "subtitle": "THE YELLOW ROOM 33F — คดีห้องปิดตายกลางฟ้าสาทร",
+  "slug": "locked-room-yellow-room-ep2",
+  "seriesId": "locked-room-bangkok",
+  "episodeNumber": 2,
+  "genre": "thriller",
+  "directorStyle": "blockbuster_noir_detective",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cinema_thriller",
+  "voice": "onwK4e9ZLuTAKqWW03F9",
+  "visualStyle": {
+    "artDirection": "Vertical 9:16 IMAX Theatrical Painted Anime Blockbuster (ufotable x Makoto Shinkai x Arcane). Luxury 33rd-floor Bangkok Sathorn glass skyscraper penthouse laboratory bathed in rich golden-amber yellow walls (#F59E0B) colliding with cold midnight sapphire-cobalt Bangkok skyline shadows (#0B132B) and cyan forensic scanners (#38BDF8). Razor-sharp chiaroscuro lighting, rain-kissed floor-to-ceiling skyscraper glass, expressive detailed anime faces, ZERO speech bubbles, ZERO embedded text or watermarks, ZERO borders.",
+    "negativePrompt": "text, typography, watermarks, subtitles, comic panels, split frames, borders, flat cartoon vector, chibi, open shouting mouth, wide gasping mouth, side profile face, blurry face, extra fingers",
+    "referenceImagePath": "cinema/locked-room-whistle-3am-ep1/refs/cast_master_sheet.png",
+    "imageModel": "gemini-nano-banana-2.1",
+    "imageSize": "2K"
+  },
+  "episodeSummary": "เวลา 23:00 น. บนชั้น 33 ตึกหรูย่านสาทร เสียงปืนและโคมแก้วแตกดังขึ้นจากห้องแล็บสีเหลืองที่ล็อกแม่เหล็กและปิดบานเกล็ดเหล็กจากด้านใน เมื่อหัวหน้า รปภ. ปกรณ์พังประตูเข้าไปพร้อมพยาน กลับพบ ดร.ลลินหมดสติจมกองเลือดโดยไม่มีคนร้ายอยู่ในห้อง สารวัตรภาคินและหมวดรินพบเบาะแส 4 ชิ้น—กลอนเหล็กปิดจริง อุณหภูมิเลือดเย็นตัวไปแล้ว 2 ชั่วโมง แคปซูลตั้งเวลาเสียงปืนในโคมไฟเพดาน และเศษแก้วสีเหลืองกับนาฬิกาตราขี้ผึ้งแดงบนข้อมือปกรณ์—เปิดโปงกลลวงไทม์ไลน์สองช่วงเวลาและจับกุมปกรณ์ได้คาห้อง พร้อมรหัสนัดหมายคดีที่ 3 ที่หอศิลป์กระจกสีขาว",
+  "cliffhanger": "บนสมาร์ตวอตช์เข้ารหัสของปกรณ์ หมวดรินถอดใบเสร็จโอนเงินประทับตราขี้ผึ้งแดงรูปหน้าปัดนาฬิกาที่ชี้พิกัดคดีต่อไปในคืนพรุ่งนี้: 'หอศิลป์กระจกสีขาว สยาม — หุ่นเงาในหอศิลป์ปิดตาย'",
+  "openPlotThreads": [
+    "ใครคือ 'สถาปนิกห้องปิดตาย' เจ้าของตราขี้ผึ้งแดงรูปหน้าปัดนาฬิกาที่จ้างและขายแผนให้ทั้งเจ้าสัวอัศวินและปกรณ์?",
+    "สารวัตรภาคินและหมวดรินจะหยุดคดีฆาตกรรมในหอศิลป์กระจกสีขาวสยามในคืนพรุ่งนี้ได้ทันหรือไม่?"
+  ],
+  "resolvedPlotThreads": [
+    "ไขปริศนาห้องสีเหลืองชั้น 33 (กลลวงไทม์ไลน์สองช่วงเวลา: ลงมือก่อน 2 ชั่วโมง + ตั้งเวลาเสียงปืนในโคมไฟ 23:00 น. + หัวหน้า รปภ. ปกรณ์แฝงตัวเข้ามากับทีมพังประตู)"
+  ],
+  "storyArchitecture": {
+    "directorStyle": "blockbuster_noir_detective",
+    "secondaryStyle": "satoshi_kon_mindbender",
+    "logline": "เสียงปืนดังลั่นห้องแล็บสีเหลืองชั้น 33 ที่ล็อกตายจากด้านใน แต่เมื่อพังประตูเข้าไปกลับไร้เงาฆาตกร — สารวัตรภาคินต้องจับผิด 'เวลา' ที่ถูกบิดเบือนก่อนคนร้ายเดินหนีไปพร้อมหลักฐาน",
+    "themeQuestion": "ถ้าฆาตกรไม่ได้หายตัวผ่านกำแพง... แล้วสิ่งที่หายไปจากห้องปิดตายคือคน หรือคือ 'เวลา' กันแน่?",
+    "openingHook": {
+      "type": "in_media_res",
+      "first2SecVisual": "ฟ้าสกายไลน์สาทรชั้น 33 ยามค่ำคืน แสงไฟสีเหลืองอำพันวาบระเบิดหลังบานกระจกห้องนิรภัย พร้อมเสียงปืนและโคมแก้วแตกดังก้อง",
+      "hookLineTh": "เสียงปืนดังตอนห้าทุ่มเป๊ะ... แต่พอพังประตูเหล็กเข้าไป ในห้องสีเหลืองกลับไม่มีฆาตกรสักคน!"
+    },
+    "dramaticIrony": "คนดูเห็นเลือดเย็นตัวและตัวตั้งเวลาในโคมไฟครบก่อนเข้าฉากจับพิรุธนาฬิกาของปกรณ์ ทำให้ 0.85s Hard Silence Drop กดดันสุดขีดเมื่อภาคินหันไปชี้ตัวคนร้ายที่ยืนอยู่ข้างหลังตัวเอง",
+    "moralDilemma": "อุปกรณ์ตั้งเวลากำลังลบข้อมูลต้นทางในนาฬิกาของปกรณ์ภายในไม่กี่วินาที ภาคินต้องกล้าดักต้อนปกรณ์กลางโถงกระจกชั้น 33 เพื่อชิงหลักฐานเชื่อมถึงสถาปนิกก่อนถูกล้างทิ้ง",
+    "spatialOrVisualMetaphor": "ภูมิศาสตร์แนวตั้งชั้น 33: องก์ 1 ปกรณ์ยืนคุมประตูนิรภัยเหนือเส้นสายตาและอ้างระบบรักษาความปลอดภัยไร้ช่องโหว่ ก่อนพลิกกลับในองก์ 3 เมื่อภาคินดักสกัดและกดปกรณ์ลงกับพื้นโถงกระจก",
+    "setupPayoffs": [
+      {
+        "id": "chekhov_cold_blood_timer",
+        "setupBeatId": "b06_thermal_blood_scan",
+        "setupCue": "เลือดที่พื้นเย็นตัวอยู่ที่ 24 องศา + แคปซูลตั้งเวลาเสียงปืนซ่อนในซากโคมไฟสีเหลือง",
+        "payoffBeatId": "b10_deduction_yellow_axis",
+        "payoffTwist": "การโจมตีไม่ได้เกิดตอน 23:00 น. แต่เกิดขึ้นตั้งแต่สามทุ่มเพื่อสร้างหลักฐานที่อยู่ปลอมให้คนร้าย"
+      },
+      {
+        "id": "chekhov_yellow_glass_cuff",
+        "setupBeatId": "b04_pakorn_guard_smug",
+        "setupCue": "ปกรณ์อ้างว่าเพิ่งวิ่งนำทีมพังประตูตอน 23:00 น. แต่แขนเสื้อเปื้อนเศษแก้วอำพันและนาฬิกาซิงก์กับตัวตั้งเวลา",
+        "payoffBeatId": "b13_phakin_takedown_33f",
+        "payoffTwist": "แสง UV เผยเศษแก้วและรอยตราขี้ผึ้งแดงบนข้อมือปกรณ์จนดิ้นไม่หลุด"
+      }
+    ]
+  },
+  "viralFandomKit": {
+    "socialCaptionTh": "เสียงปืนดังตอน 5 ทุ่มในห้องนิรภัยชั้น 33 ที่ล็อกตายจากข้างใน... พังประตูเข้าไปกลับไม่มีฆาตกร?! 🟡🏙️ แฟ้มคดีห้องปิดตาย EP.2: ห้องสีเหลืองชั้น 33 (ดัดแปลงจาก The Mystery of the Yellow Room 1907)",
+    "hashtags": [
+      "#รู้บ้างอินบ้าง",
+      "#แฟ้มคดีห้องปิดตาย",
+      "#ห้องสีเหลืองชั้น33",
+      "#อนิเมะสืบสวน",
+      "#ละครสั้นแนวตั้ง",
+      "#หนังสั้นอนิเมะ"
+    ],
+    "pinnedCommentBaitTh": "คุณจับผิด 'อุณหภูมิเลือด 24 องศา' กับ 'โคมไฟเพดาน' ได้ก่อนสารวัตรภาคินไหมครับ? 🔍👇 คิดว่า EP.3 'หุ่นเงาในหอศิลป์ปิดตาย' ฆาตกรเดินผ่านหน้าพยาน 4 คนไปได้ยังไง มาเดากัน!",
+    "quotableAudioHookTh": "ฆาตกรไม่ได้หายตัวผ่านกำแพง... แต่เขาขโมยเวลาไปสองชั่วโมงเต็มๆ",
+    "hiddenLoreEasterEgg": "ตราขี้ผึ้งแดงบนหน้าจอนาฬิกาของปกรณ์เปลี่ยนจากรูปงูใน EP.1 เป็นรูปหน้าปัดนาฬิกาชี้เวลา 23:00 น. ยืนยันว่าสถาปนิกออกแบบรหัสเฉพาะให้ลูกค้าแต่ละราย",
+    "thumbnailPsychology": "โปสเตอร์แนวตั้ง IMAX 9:16 สารวัตรภาคินและหมวดรินหน้าห้องแล็บสีเหลืองทองกลางฟ้าสาทรชั้น 33 พร้อมเงาประตูนิรภัยที่ถูกพังและเลข 23:00 สีแดงเลือด จุดชนวนความอยากรู้ทันทีใน 1 วินาที"
+  },
+  "thumbnail": {
+    "posterStyle": "blockbuster_imax",
+    "headline": "ห้องสีเหลืองชั้น 33",
+    "badge": "แฟ้มคดีห้องปิดตาย • EP.02",
+    "kickerText": "ดัดแปลงอิสระจากวรรณกรรมคลาสสิก THE MYSTERY OF THE YELLOW ROOM (1907)",
+    "tagline": "เสียงปืนดังตอนห้าทุ่ม... แต่ฆาตกรไม่ได้อยู่ในห้องนั้นตั้งแต่แรก",
+    "billingLine": "SAKUGAFORGE VERTICAL IMAX ORIGINAL  •  รู้บ้าง อินบ้าง (@roobanginbang)",
+    "colorGradePreset": "cyber_teal_orange",
+    "heroActorId": "phakin",
+    "setting": "high_tech_lab",
+    "still9x16": "cinema/locked-room-yellow-room-ep2/frames/poster_imax_9x16.png"
+  },
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 18,
+    "forensicStrength": 3.0
+  },
+  "actors": [
+    {
+      "id": "phakin",
+      "name": "สารวัตรภาคิน",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "detective",
+      "voiceProfile": "doc_narrator",
+      "customVoiceId": "onwK4e9ZLuTAKqWW03F9",
+      "voiceEmotionDefault": "calm",
+      "signatureVisual": "ชายไทยวัยต้น 30 ผมดำปัดเฉียง โค้ตเทรนช์สีดำคอตั้ง ไฟฉายยุทธวิธีแสงสีอำพัน",
+      "primaryColor": "#0B1628",
+      "accentColor": "#F59E0B",
+      "hairColor": "#0B1120",
+      "skinTone": "#E8B996"
+    },
+    {
+      "id": "rin",
+      "name": "หมวดริน",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cyber_agent",
+      "voiceProfile": "pro_female_expert",
+      "customVoiceId": "EXAVITQu4vr4xnSDxMaL",
+      "voiceEmotionDefault": "tense",
+      "signatureVisual": "หญิงไทยวัยกลาง 20 ผมบ๊อบดำ เบลเซอร์เทาสเลต แท็บเล็ตนิติวิทยาและไฟฉาย UV สีไซอัน",
+      "primaryColor": "#162438",
+      "accentColor": "#38BDF8",
+      "hairColor": "#111827",
+      "skinTone": "#F0C7A8"
+    },
+    {
+      "id": "pakorn",
+      "name": "หัวหน้า รปภ. ปกรณ์",
+      "gender": "male",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "young_male_tech",
+      "customVoiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "ชายไทยวัยปลาย 30 ร่างกำยำ ผมตัดสั้นเกรียนมีรอยแผลเป็นเล็กที่คิ้ว สูท รปภ. สีกรมท่าเข้มผูกไทดำ สวมสมาร์ตวอตช์กรอบไทเทเนียม",
+      "primaryColor": "#0F172A",
+      "accentColor": "#F59E0B",
+      "hairColor": "#1E293B",
+      "skinTone": "#D9A782"
+    },
+    {
+      "id": "lalin",
+      "name": "ดร.ลลิน",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cafe_girl",
+      "voiceProfile": "playful_ai",
+      "customVoiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "voiceEmotionDefault": "whisper",
+      "signatureVisual": "หญิงไทยนักวิทยาศาสตร์วัย 30 รวบผมมวยสีน้ำตาลเข้ม เสื้อกาวน์แล็บสีงาช้างเปื้อนรอยเลือดจาง ดวงตาอ่อนแรงตื่นตระหนก",
+      "primaryColor": "#1E293B",
+      "accentColor": "#FCD34D",
+      "hairColor": "#271C19",
+      "skinTone": "#F3CCB0"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01_cold_open_gunshot",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 8.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "lalin",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.15,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "เสียงปืนดังตอนห้าทุ่มเป๊ะ... แต่พอพังประตูเหล็กเข้าไป ในห้องสีเหลืองกลับไม่มีฆาตกรสักคน!",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "hudNote": "23:00 น. — เพนต์เฮาส์ชั้น 33 สาทร",
+      "visualBeats": [
+        {
+          "beatId": "b01_skyline_yellow_flash",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b01_skyline_yellow_flash_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "rain_mist",
+          "impactShake": 0.55,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b02_lalin_shaken",
+          "atRatio": 0.32,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b02_lalin_shaken_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.1,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "High altitude 33rd floor Bangkok skyscraper night wind and light rain tapping against thick luxury penthouse glass windows, moody indoor penthouse ambience, stereo depth, no speech, no music",
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.32,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "pro_sub_drop/low",
+        "stingerVolume": 0.78,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "yellow_gunshot_open",
+            "prompt": "Muffled sharp gunshot bang followed by shattering amber glass ceiling lamp inside a sealed luxury concrete room, realistic thriller film foley, no music, no speech",
+            "atRatio": 0.08,
+            "volume": 0.84,
+            "maxDurationSec": 1.5
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "แสงวาบสีเหลืองอำพันระเบิดบนชั้น 33 ตึกหรูสาทรกลางฝนพรำ ตัดเข้าใบหน้าอ่อนแรงของ ดร.ลลินหลังถูกช่วยออกมา",
+        "cutOn": "ฟาดเข้าไตเติ้ล EP.02 ห้องสีเหลืองชั้น 33",
+        "carryForward": "เสียงปืนดังตอน 23:00 น. ในห้องที่ล็อกตายจากด้านใน"
+      }
+    },
+    {
+      "shotId": "s02_title_drop",
+      "actNumber": 1,
+      "shotType": "action_silent",
+      "emotionalTension": 8.2,
+      "silentDurationSec": 3.3,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "titleCard": {
+        "style": "blockbuster_opening",
+        "eyebrow": "SAKUGAFORGE ORIGINAL  •  แฟ้มคดีห้องปิดตาย",
+        "headline": "ห้องสีเหลืองชั้น 33",
+        "subline": "THE YELLOW ROOM 33F  ·  EP.02",
+        "creditLine": "ดัดแปลงอิสระจากวรรณกรรมคลาสสิก THE MYSTERY OF THE YELLOW ROOM (1907)"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b03_yellow_vault_door",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b03_yellow_vault_door_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.48],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "anamorphic_flare",
+          "impactShake": 0.35,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.28,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.84,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "maglock_engage",
+            "prompt": "Heavy electromagnetic steel safe-room deadbolt snapping locked with deep metallic thud, crisp cinema foley, no electronic beep, no music",
+            "soundId": "lock/latch",
+            "atRatio": 0.06,
+            "volume": 0.80,
+            "maxDurationSec": 0.9
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ประตูเหล็กกล้าห้องนิรภัยสีเหลืองที่มีรอยงัดพังและสลักแม่เหล็กพร้อมไตเติ้ลบล็อกบัสเตอร์",
+        "cutOn": "ตัดเข้าสู่หัวหน้า รปภ. ปกรณ์ยืนขวางโถงหน้าห้องสีเหลือง",
+        "carryForward": "ห้องสีเหลืองชั้น 33 ถูกล็อกจากด้านในอย่างแน่นหนา"
+      }
+    },
+    {
+      "shotId": "s03_pakorn_alibi",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 7.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.72,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "pakorn",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.28,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "บานเกล็ดเหล็กล็อกจากด้านใน สูงตั้งสามสิบสามชั้น... ผมพาทีมพังประตูเข้าไปในสิบวิ ไม่มีทางที่ใครจะหนีออกไปได้ครับสารวัตร",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "hudNote": "โถงหน้าห้องแล็บสีเหลือง — 23:25 น.",
+      "visualBeats": [
+        {
+          "beatId": "b04_pakorn_guard_smug",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b04_pakorn_guard_smug_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "hard_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "truck_right",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "marble_footsteps",
+            "prompt": "Firm leather dress shoes stepping slowly across polished stone penthouse hallway floor, subtle cinema foley, no music, no speech",
+            "atRatio": 0.14,
+            "volume": 0.44,
+            "maxDurationSec": 1.1
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "หัวหน้า รปภ. ปกรณ์ยืนขวางหน้าประตูห้องสีเหลืองอย่างมั่นใจ เชื่อว่าระบบล็อกสมบูรณ์แบบไร้ช่องโหว่",
+        "cutOn": "J-Cut เสียงตอบกลับนิ่งเย็นของสารวัตรภาคิน",
+        "carryForward": "ปกรณ์อ้างว่าเพิ่งพังประตูเข้าไปใน 10 วินาทีหลังเสียงปืน"
+      }
+    },
+    {
+      "shotId": "s04_phakin_counter",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 7.4,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.72,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "pakorn",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ถ้าไม่มีใครหนีออกจากห้องนี้หลังห้าทุ่มได้... ก็แปลว่าคนร้ายไม่ได้อยู่ในห้องนี้ตอนห้าทุ่มครับ",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.24 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "visualBeats": [
+        {
+          "beatId": "b05_phakin_yellow_glare",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b05_phakin_yellow_glare_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "flashlight_beam",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_fg_to_bg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "reverse_swell/dark",
+        "stingerVolume": 0.52,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "flashlight_click_ep2",
+            "prompt": "mechanical brass flashlight switch click",
+            "soundId": "switch/lamp",
+            "atRatio": 0.08,
+            "volume": 0.62,
+            "maxDurationSec": 0.45
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินส่องไฟฉายเข้าสู่ห้องแล็บสีเหลืองและตั้งสมมติฐานพลิกไทม์ไลน์ทันที",
+        "cutOn": "ตัดเข้าสู่การสแกนนิติวิทยาของหมวดริน",
+        "carryForward": "สมมติฐานใหม่: การฆาตกรรมไม่ได้เกิดตอน 23:00 น."
+      }
+    },
+    {
+      "shotId": "s05_clue_cold_blood",
+      "actNumber": 2,
+      "shotType": "insert_evidence",
+      "emotionalTension": 8.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.74,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "สารวัตรคะ! ผลสแกนความร้อนยืนยันแล้ว รอยเลือดบนพื้นเย็นตัวอยู่ที่ยี่สิบสี่องศา... เธอถูกทำร้ายตั้งแต่สามทุ่มแล้วค่ะ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "hudNote": "เบาะแส 01 — ผลสแกนความร้อนรอยเลือด",
+      "visualBeats": [
+        {
+          "beatId": "b06_thermal_blood_scan",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b06_thermal_blood_scan_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.56],
+          "cutStyle": "whip_cut",
+          "fxOverlay": "hologram_scan",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b07_rin_tablet_alert",
+          "atRatio": 0.48,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b07_rin_tablet_alert_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "dust_motes",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "boom/deep",
+        "stingerVolume": 0.64,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "thermal_camera_shutter",
+            "prompt": "Subtle soft mechanical camera lens shutter click of a handheld thermal forensics scanner, crisp realistic foley, no electronic beep, no music",
+            "atRatio": 0.12,
+            "volume": 0.52,
+            "maxDurationSec": 0.5
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาพสแกนความร้อนเผยเลือดเย็นตัวที่ 24 องศา ตัดเข้าหมวดรินเงยหน้ามองภาคินอย่างตื่นตระหนก",
+        "cutOn": "ตัดเงยขึ้นสู่โคมไฟแก้วสีเหลืองที่แตกร้าวบนเพดาน",
+        "carryForward": "การทำร้ายเกิดตั้งแต่ 21:00 น. ไม่ใช่ 23:00 น."
+      }
+    },
+    {
+      "shotId": "s06_clue_timer_lamp",
+      "actNumber": 2,
+      "shotType": "insert_evidence",
+      "emotionalTension": 8.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "tilt_up",
+        "dutchAngleDeg": 1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "pakorn",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "และเสียงปืนตอนห้าทุ่ม... คือแคปซูลอัดแรงดันตั้งเวลาที่ซ่อนไว้ในโคมไฟเพดาน เพื่อลวงให้ทุกคนคิดว่าเหตุเพิ่งเกิด!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.22 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "hudNote": "เบาะแส 02 & 03 — แคปซูลตั้งเวลาในโคมไฟ",
+      "visualBeats": [
+        {
+          "beatId": "b08_timer_lamp_capsule",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b08_timer_lamp_capsule_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.46],
+          "cutStyle": "whip_cut",
+          "fxOverlay": "flashlight_beam",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 7.0,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b09_pakorn_sweat_glint",
+          "atRatio": 0.56,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b09_pakorn_sweat_glint_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "shutter_slam",
+          "aliveSpeakerFaceIndex": -1,
+          "aliveActingIntensity": 0.9,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.2
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.2,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "riser/dark",
+        "stingerVolume": 0.62,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "amber_glass_crunch",
+            "prompt": "Delicate tiny crunch of broken amber lamp glass shards shifting under gloved detective tweezers, crisp close-up film foley, no music",
+            "atRatio": 0.16,
+            "volume": 0.50,
+            "maxDurationSec": 0.8
+          },
+          {
+            "id": "pakorn_suspect_timpani",
+            "prompt": "ominous deep orchestral timpani thud on suspect nervous stare",
+            "soundId": "timpani/hit",
+            "atRatio": 0.56,
+            "volume": 0.72,
+            "maxDurationSec": 1.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "มือสวมถุงมือคีบซากแคปซูลตั้งเวลาและขดลวดความร้อนจากโคมไฟแก้วแตก ตัดเข้าแววตาตึงเครียดของปกรณ์ที่เริ่มเหงื่อตก",
+        "cutOn": "เข้าสู่ผังจำลองกลไกไทม์ไลน์สองช่วงเวลา",
+        "carryForward": "เสียงปืน 23:00 น. เป็นของปลอมเพื่อสร้างพยานที่อยู่ให้คนร้าย"
+      }
+    },
+    {
+      "shotId": "s07_deduction_timeline",
+      "actNumber": 2,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ฆาตกรลงมือตอนสามทุ่ม ตั้งเวลาโคมไฟให้ระเบิดตอนห้าทุ่ม แล้วแกล้งนำทีมพังประตูเข้าไปเก็บฮาร์ดไดรฟ์ต่อหน้าพยาน!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "hudNote": "จำลองกลลวงไทม์ไลน์ห้องสีเหลือง",
+      "visualBeats": [
+        {
+          "beatId": "b10_deduction_yellow_axis",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b10_deduction_yellow_axis_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.48],
+          "cutStyle": "match_cut_zoom",
+          "fxOverlay": "deduction_web",
+          "deductionNodes": [
+            { "x": 0.5, "y": 0.18, "label": "01 โคมไฟตั้งเวลา 23:00", "atRatio": 0.08 },
+            { "x": 0.36, "y": 0.44, "label": "02 กลอนล็อกตั้งแต่ 21:00", "atRatio": 0.30 },
+            { "x": 0.54, "y": 0.66, "label": "03 เลือดเย็น 24°C", "atRatio": 0.52 },
+            { "x": 0.62, "y": 0.32, "label": "04 ปะปนทีมพังประตู", "atRatio": 0.72 }
+          ],
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.35,
+            "apertureBlurPx": 5.0,
+            "dollyZoomStrength": 1.25
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/swell",
+        "stingerVolume": 0.72,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "ep2_shepard_riser",
+            "prompt": "christopher nolan shepard tone rising tension",
+            "soundId": "riser/shepard",
+            "atRatio": 0.08,
+            "volume": 0.50,
+            "maxDurationSec": 3.8
+          },
+          {
+            "id": "ep2_truth_impact",
+            "prompt": "deep cinematic bass impact when deduction locks in",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.72,
+            "volume": 0.76,
+            "maxDurationSec": 1.5
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาพมุมตั้งห้องสีเหลืองทั้งห้องพร้อมเส้นสายเชื่อมเบาะแสทั้ง 4 จุดเปิดโปงกลลวงสองช่วงเวลา",
+        "cutOn": "ตัดเงียบสนิทเข้าสู่จังหวะเปิดไฟ UV ใส่ข้อมือปกรณ์",
+        "carryForward": "มีเพียงคนเดียวที่เข้าไปแตะตัวเหยื่อเป็นคนแรกตอนพังประตู"
+      }
+    },
+    {
+      "shotId": "s08_silence_uv_trap",
+      "actNumber": 3,
+      "shotType": "dialogue",
+      "emotionalTension": 9.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "handheld_stalk",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.85,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "pakorn",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.05,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "คุณปกรณ์... ช่วยอธิบายเศษแก้วสีเหลืองบนแขนเสื้อ กับสัญญาณนาฬิกาที่เพิ่งซิงก์กับโคมไฟหน่อยครับ",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "silence_drop",
+        "hardSilenceDropSec": 0.85
+      },
+      "setting": "high_tech_lab",
+      "hudNote": "ตรวจแสง UV — จับผิดข้อมือคนร้าย",
+      "visualBeats": [
+        {
+          "beatId": "b11_uv_cuff_reveal",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b11_uv_cuff_reveal_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.52],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "hologram_scan",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b12_phakin_accuse_front",
+          "atRatio": 0.45,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b12_phakin_accuse_front_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "hard_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "flashlight_beam",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "orbit_subtle",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "uv_switch_silence",
+            "prompt": "mechanical brass flashlight switch click",
+            "soundId": "switch/lamp",
+            "atRatio": 0.14,
+            "volume": 0.68,
+            "maxDurationSec": 0.45
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ความเงียบสนิท 0.85 วินาทีก่อนไฟฉาย UV ส่องเผยเศษแก้วสีเหลืองและรอยเลือดเรืองแสงบนแขนเสื้อสูทของปกรณ์",
+        "cutOn": "ปกรณ์ตวัดมือคว้าฮาร์ดไดรฟ์พุ่งหนีทันที",
+        "carryForward": "ปกรณ์จนมุมและพยายามทำลายหลักฐาน"
+      }
+    },
+    {
+      "shotId": "s09_pakorn_snap",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": 3,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.98,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "pakorn",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "dialogueTh": "อย่ามายุ่ง! พวกคุณไม่มีวันจับตัวสถาปนิกได้หรอก!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "visualBeats": [
+        {
+          "beatId": "b09_pakorn_sweat_glint",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b09_pakorn_sweat_glint_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.05,
+          "fxOverlay": "red_alarm_strobe",
+          "impactShake": 0.5,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.35,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.4
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "riser/tension",
+        "stingerVolume": 0.72,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "jacket_lunge_rustle",
+            "prompt": "Sudden violent heavy coat fabric rustle and foot stomp lunging forward in a luxury glass hall, intense action thriller foley, no music",
+            "atRatio": 0.14,
+            "volume": 0.70,
+            "maxDurationSec": 0.8
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ปกรณ์ตะโกนกร้าวหลุดปากเอ่ยถึง 'สถาปนิก' ก่อนพุ่งสวนเข้าหาภาคิน",
+        "cutOn": "เข้าฉากไคลแมกซ์ SakugaHybrid สกัดจับกลางโถงกระจกชั้น 33",
+        "carryForward": "ปกรณ์ยอมรับอ้อมๆ ว่ารับงานมาจากสถาปนิก"
+      }
+    },
+    {
+      "shotId": "s10_climax_takedown",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 10,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -3.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 1.0,
+        "vignetteStrength": 0.8,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.55,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "หยุดอยู่ตรงนั้น... นาฬิกานั่นเป็นของกลางแล้ว!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "visualBeats": [
+        {
+          "beatId": "b13_phakin_takedown_33f",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b13_phakin_takedown_33f_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.42],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "golden_flare",
+          "impactShake": 0.9,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.4,
+            "apertureBlurPx": 4.5,
+            "dollyZoomStrength": 1.2
+          },
+          "sakugaBurst": {
+            "enabled": true,
+            "provider": "local_sakuga",
+            "burstStyle": "impact_flash",
+            "durationSec": 2.0,
+            "startRatio": 0.1,
+            "crossfadeFrames": 4,
+            "motionPrompt": "ufotable anime climax intercept: detective slams suspect wrist down onto glowing amber glass laboratory floor amid golden sparks and rain-lit Bangkok 33rd floor skyline",
+            "colorMatch": true
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.28,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/hit",
+        "stingerVolume": 0.82,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "intercept_whoosh",
+            "prompt": "fast wooden cane slicing upward through air",
+            "soundId": "whip/swish",
+            "atRatio": 0.06,
+            "volume": 0.70,
+            "maxDurationSec": 0.5
+          },
+          {
+            "id": "takedown_slam",
+            "prompt": "deep theatrical climax strike impact",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.15,
+            "volume": 0.84,
+            "maxDurationSec": 1.3
+          },
+          {
+            "id": "handcuff_lock",
+            "prompt": "Crisp cold steel police handcuffs ratcheting and clicking shut firmly, close realistic cinema foley, no music, no speech",
+            "atRatio": 0.34,
+            "volume": 0.68,
+            "maxDurationSec": 0.7
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินพุ่งตวัดแขนสกัดปกรณ์ลงกับพื้นโถงกระจกชั้น 33 พร้อมสวมกุญแจมือยึดสมาร์ตวอตช์ของกลาง",
+        "cutOn": "ตัดเข้าสู่การยืนสรุปคดีของภาคินเหนือร่างปกรณ์",
+        "carryForward": "อุปกรณ์ของกลางตกอยู่ในมือตำรวจก่อนข้อมูลถูกลบ"
+      }
+    },
+    {
+      "shotId": "s11_verdict_and_watch",
+      "actNumber": 3,
+      "shotType": "dialogue",
+      "emotionalTension": 8.6,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.8,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.45,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "ฆาตกรไม่ได้หายตัวผ่านกำแพง... แต่เขาขโมยเวลาไปสองชั่วโมงเต็มๆ",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "visualBeats": [
+        {
+          "beatId": "b14_phakin_skyline_verdict",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b14_phakin_skyline_verdict_9x16.png",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "luma_fade",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "rain_mist",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "truck_left",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.28,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "downlifter/sub_sink",
+        "stingerVolume": 0.64,
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      },
+      "storyBeat": {
+        "action": "ภาคินยืนมองออกไปนอกกระจกสูงชั้น 33 ขณะที่ปกรณ์ถูกคุมตัวอยู่เบื้องล่าง (Bong Spatial Reversal)",
+        "cutOn": "J-Cut เสียงหมวดรินเรียกเมื่อหน้าจอนาฬิกาปลดล็อกพิกัดคดีต่อไป",
+        "carryForward": "คดีห้องสีเหลืองปิดลง แต่สถาปนิกกำลังเดินหมากคดีที่ 3"
+      }
+    },
+    {
+      "shotId": "s12_cliffhanger_gallery",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.4,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.82,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "สารวัตรคะ! หน้าจอนาฬิกาเด้งตราขี้ผึ้งแดงรูปหน้าปัดนาฬิกาแล้ว... คดีที่สามคืนพรุ่งนี้ อยู่ที่หอศิลป์กระจกสีขาวกลางสยาม!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.2 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "hudNote": "พิกัดลับ — ใบเสร็จตราขี้ผึ้งแดง",
+      "visualBeats": [
+        {
+          "beatId": "b15_watch_wax_seal",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b15_watch_wax_seal_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "flash_cut",
+          "fxOverlay": "hologram_scan",
+          "impactShake": 0.35,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b16_rin_cliffhanger_face",
+          "atRatio": 0.52,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b16_rin_cliffhanger_face_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.3
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.60,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "cliffhanger_swell_ep2",
+            "prompt": "dark dramatic reverse tension swell into detective cliffhanger",
+            "soundId": "reverse_swell/dark",
+            "atRatio": 0.52,
+            "volume": 0.72,
+            "maxDurationSec": 2.0
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "หน้าจอสมาร์ตวอตช์เผยตราขี้ผึ้งแดงรูปหน้าปัดนาฬิกาและแผนผังหอศิลป์กระจกสยาม ตัดเข้าสีหน้าจริงจังของหมวดริน",
+        "cutOn": "ฟาดเข้า End Title Card ทีเซอร์ EP.03 ทันที",
+        "carryForward": "เปิดทางสู่ EP.03 หุ่นเงาในหอศิลป์ปิดตาย"
+      }
+    },
+    {
+      "shotId": "s13_end_title_card",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 9.0,
+      "silentDurationSec": 3.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.88,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "high_tech_lab",
+      "titleCard": {
+        "style": "blockbuster_cliffhanger",
+        "eyebrow": "แฟ้มคดีห้องปิดตาย  •  จบตอนที่ 2",
+        "headline": "เวลาไม่ใช่สิ่งเดียวที่ถูกลวง",
+        "subline": "พยาน 4 คนสาบานว่าไม่มีใครเข้า-ออกหอศิลป์... แล้วฆาตกรเดินผ่านตาทุกคนไปได้ยังไง?",
+        "creditLine": "ติดตามตอนต่อไปได้ที่ @roobanginbang",
+        "nextEpisodeTeaser": "ตอนต่อไป EP.03 : หุ่นเงาในหอศิลป์ปิดตาย"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b17_skyline_outro",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-yellow-room-ep2/frames/b01_skyline_yellow_flash_9x16.png",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.5, 0.42],
+          "cutStyle": "luma_fade",
+          "fxOverlay": "rain_mist",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.1,
+            "apertureBlurPx": 8.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.34,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "boom/heavy",
+        "stingerVolume": 0.84,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "ep2_outro_sub",
+            "prompt": "deep sub-bass fade out",
+            "soundId": "pro_sub_drop/low",
+            "atRatio": 0.14,
+            "volume": 0.72,
+            "maxDurationSec": 2.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "กล้องถอยออกจากตึกสูงย่านสาทรกลางฝนพร้อม End Card ทีเซอร์ EP.03",
+        "cutOn": "จบตอนที่ 2",
+        "carryForward": "คนดูรอติดตาม EP.03 หุ่นเงาในหอศิลป์ปิดตาย"
+      }
+    }
+  ]
+}

@@ -1,0 +1,765 @@
+{
+  "engine": "2d-cinema-v3",
+  "presentationMode": "blockbuster_vertical",
+  "title": "แฟ้มคดีห้องปิดตาย EP.6 · กับดักห้องเก็บหลักฐาน",
+  "subtitle": "THE EVIDENCE VAULT TRAP — นับถอยหลัง 60 วินาทีเปิดโปงสถาปนิก",
+  "slug": "locked-room-evidence-vault-ep6",
+  "seriesId": "locked-room-bangkok",
+  "episodeNumber": 6,
+  "genre": "thriller",
+  "directorStyle": "blockbuster_noir_detective",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cinema_thriller",
+  "voice": "onwK4e9ZLuTAKqWW03F9",
+  "visualStyle": {
+    "artDirection": "Vertical 9:16 IMAX Theatrical Painted Anime Blockbuster (ufotable x Makoto Shinkai x Arcane). Underground high-security Bangkok police forensics steel evidence vault: sterile icy cyan steel glass walls (#06B6D4) clashing violently with flashing emergency crimson alarm strobes (#EF4444), thick reinforced biometric vault window, illuminated evidence lockers holding 5 red wax seals, razor-sharp chiaroscuro anime drama, ZERO speech bubbles, ZERO embedded text or watermarks, ZERO borders.",
+    "negativePrompt": "text, typography, watermarks, subtitles, comic panels, split frames, borders, flat cartoon vector, chibi, open shouting mouth, wide gasping mouth, side profile face, blurry face, extra fingers",
+    "referenceImagePath": "cinema/locked-room-whistle-3am-ep1/refs/cast_master_sheet.png",
+    "imageModel": "gemini-nano-banana-2.1",
+    "imageSize": "2K"
+  },
+  "episodeSummary": "ในห้องนิรภัยเก็บหลักฐานใต้ดินของสำนักงานตำรวจ สถาปนิกสั่งล็อกประตูเหล็กขังหมวดรินไว้ด้านในพร้อมเปิดระบบดูดออกซิเจนนับถอยหลัง 60 วินาทีและล้างรหัสปลดล็อกออกจากเซิร์ฟเวอร์ทั้งหมด สารวัตรภาคินวิ่งฝ่าสัญญาณเตือนภัยสีแดงมาหน้ากระจกกันกระสุนก่อนนึกถึงหลัก 'ซ่อนไว้ในที่แจ้ง' (The Purloined Letter)—รหัสปลดล็อกไม่ได้อยู่ในคอมพิวเตอร์ แต่สลักกลับด้านซ่อนบนตราขี้ผึ้งแดงทั้ง 5 ชิ้นจากคดี EP.1 ถึง EP.5 เมื่อเรียงซ้อนใต้แสง UV! ภาคินปลดล็อกประตูช่วยรินออกมาได้ใน 2 วินาทีสุดท้าย ก่อนที่หน้าจอมอนิเตอร์จะสว่างวาบเผยตัวจริงของ 'สถาปนิก' — รองผู้กำกับวิชัย อดีตคู่หูของอาจารย์ภาคินเอง!",
+  "cliffhanger": "รองผู้กำกับวิชัยเผยตัวเป็น 'สถาปนิกห้องปิดตาย' ผ่านจอมอนิเตอร์และท้าภาคินให้ไปเจอกันที่ยอดหอนาฬิกาเก่า—สถานที่ที่อาจารย์ของภาคินสิ้นใจเมื่อ 5 ปีก่อน—ก่อนเที่ยงคืน!",
+  "openPlotThreads": [
+    "รองผู้กำกับวิชัย (สถาปนิก) วางกับดักห้องปิดตายห้องสุดท้ายไว้ที่ยอดหอนาฬิกาเก่าเพื่ออะไร?",
+    "ความจริงทั้งหมดเบื้องหลังการตายของอาจารย์ภาคินเมื่อ 5 ปีก่อนคืออะไร?"
+  ],
+  "resolvedPlotThreads": [
+    "ไขปริศนารหัสห้องนิรภัยเก็บหลักฐาน (ซ่อนไว้ในที่แจ้ง: เรียงตราขี้ผึ้งแดงจาก EP.1-EP.5 ใต้แสง UV ได้รหัสฉุกเฉินช่วยชีวิตริน)",
+    "เปิดเผยตัวจริงของ 'สถาปนิกห้องปิดตาย' — รองผู้กำกับวิชัย อดีตคู่หูของอาจารย์ภาคิน!"
+  ],
+  "storyArchitecture": {
+    "directorStyle": "blockbuster_noir_detective",
+    "secondaryStyle": "satoshi_kon_mindbender",
+    "logline": "หมวดรินถูกขังในห้องนิรภัยดูดออกซิเจนที่ถูกลบรหัสทั้งหมด สารวัตรภาคินมีเวลา 60 วินาทีเพื่อไขปริศนา 'ซ่อนไว้ในที่แจ้ง' จากตราขี้ผึ้งแดงทั้ง 5 คดีและเผชิญหน้าตัวจริงของสถาปนิก!",
+    "themeQuestion": "ความลับที่คนร้ายซ่อนไว้ดีที่สุด... มักวางอยู่ตรงหน้าสายตาเรามาตลอดตั้งแต่คดีแรก",
+    "openingHook": {
+      "type": "in_media_res",
+      "first2SecVisual": "ไฟฉุกเฉินสีแดงกะพริบในห้องนิรภัยใต้ดิน ประตูเหล็กหนาปิดตาย หมวดรินทาบมือบนกระจกกันกระสุนขณะที่ระบบดูดอากาศทำงาน",
+      "hookLineTh": "ระบบดูดออกซิเจนทำงานแล้วค่ะสารวัตร! รหัสในเซิร์ฟเวอร์ถูกลบเกลี้ยง... เหลือเวลาแค่หกสิบวินาที!"
+    },
+    "dramaticIrony": "ตราขี้ผึ้งแดง 5 ชิ้นจาก EP.1–EP.5 ที่คนดูเห็นมาตลอดซีซั่นคือตัวกุญแจรวมรหัสปลดล็อก!",
+    "moralDilemma": "ภาคินต้องตัดสินใจสละแฟ้มหลักฐานทั้งหมดหรือเชื่อสัญชาตญาณตัวเองเรียงตราขี้ผึ้งแดง 5 ชิ้นแข่งกับลมหายใจสุดท้ายของริน",
+    "spatialOrVisualMetaphor": "กระจกกันกระสุนกั้นระหว่างภาคินกับรินท่ามกลางไฟแดงไซอัน เหมือนห้องปิดตายที่ใกล้ตัวที่สุดในชีวิต",
+    "setupPayoffs": [
+      {
+        "id": "chekhov_five_wax_seals",
+        "setupBeatId": "b04_five_wax_seals_uv",
+        "setupCue": "ตราขี้ผึ้งแดงทั้ง 5 ชิ้นจากคดี EP.1–EP.5 วางเรียงในตู้หลักฐานตรงหน้าปุ่มกด",
+        "payoffBeatId": "b06_vault_door_blast_open",
+        "payoffTwist": "ส่องแสง UV ผ่านตราทั้ง 5 ชิ้นซ้อนกันเผยรหัสปลดล็อกฉุกเฉินช่วยชีวิตรินทันใน 2 วิสุดท้าย!"
+      },
+      {
+        "id": "chekhov_wichai_reveal",
+        "setupBeatId": "b07_wichai_screen_reveal",
+        "setupCue": "เสียงเคาะนาฬิกาพกในสายโทรศัพท๋ EP.4 ดังขึ้นพร้อมภาพใบหน้าบนจอมอนิเตอร์",
+        "payoffBeatId": "b08_phakin_betrayal_face",
+        "payoffTwist": "สถาปนิกคือรองผู้กำกับวิชัย อดีตคู่หูของอาจารย์ภาคินเอง!"
+      }
+    ]
+  },
+  "viralFandomKit": {
+    "socialCaptionTh": "เหลืออากาศแค่ 60 วินาที!! หมวดรินติดอยู่ในห้องนิรภัยดูดออกซิเจน... และตัวจริงของ 'สถาปนิกห้องปิดตาย' ถูกเปิดเผยแล้ว!! 🚨🔐 แฟ้มคดีห้องปิดตาย EP.6: กับดักห้องเก็บหลักฐาน",
+    "hashtags": [
+      "#รู้บ้างอินบ้าง",
+      "#แฟ้มคดีห้องปิดตาย",
+      "#กับดักห้องเก็บหลักฐาน",
+      "#อนิเมะสืบสวน",
+      "#ละครสั้นแนวตั้ง",
+      "#หนังสั้นอนิเมะ"
+    ],
+    "pinnedCommentBaitTh": "ช็อกไหมครับที่ตัวจริงของสถาปนิกคือ 'รองผู้กำกับวิชัย'?! 😱🚨 ตอนหน้า EP.7 ตอนจบ Season 1 ดวลตัดสินบนหอนาฬิกาเก่า ใครพร้อมดูแล้วคอมเมนต์ 7 เลย!",
+    "quotableAudioHookTh": "รหัสไม่ได้ถูกลบ... แต่มันถูกซ่อนไว้ในที่แจ้ง บนตราขี้ผึ้งแดงทั้งห้าคดีตั้งแต่วันแรก!",
+    "hiddenLoreEasterEgg": "ตัวเลขทั้ง 5 หลักจากตราขี้ผึ้งแดง EP.1–EP.5 คือรหัสวันเดือนปีที่อาจารย์ของสารวัตรภาคินเสียชีวิตเมื่อ 5 ปีก่อน",
+    "thumbnailPsychology": "โปสเตอร์แนวตั้ง IMAX ไฟเตือนภัยสีแดงฉานปะทะเหล็กสีไซอัน หมวดรินหลังกระจกนิรภัยกับสารวัตรภาคินส่องแสง UV ใส่ตราขี้ผึ้งแดง 5 ชิ้น"
+  },
+  "thumbnail": {
+    "posterStyle": "blockbuster_imax",
+    "headline": "กับดักห้องเก็บหลักฐาน",
+    "badge": "แฟ้มคดีห้องปิดตาย • EP.06",
+    "kickerText": "นับถอยหลังสู่ตอนจบ SEASON 1 — เปิดเผยตัวจริงสถาปนิก!",
+    "tagline": "เหลืออากาศ 60 วินาที... และศัตรูตัวจริงสวมเครื่องแบบเดียวกับเรา",
+    "billingLine": "SAKUGAFORGE VERTICAL IMAX ORIGINAL  •  รู้บ้าง อินบ้าง (@roobanginbang)",
+    "colorGradePreset": "crimson_alert",
+    "heroActorId": "phakin",
+    "setting": "server_vault",
+    "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/poster_imax_9x16.png"
+  },
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 18,
+    "forensicStrength": 3.0
+  },
+  "actors": [
+    {
+      "id": "phakin",
+      "name": "สารวัตรภาคิน",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "detective",
+      "voiceProfile": "doc_narrator",
+      "customVoiceId": "onwK4e9ZLuTAKqWW03F9",
+      "voiceEmotionDefault": "tense",
+      "signatureVisual": "ชายไทยวัยต้น 30 ผมดำปัดเฉียง โค้ตเทรนช์สีดำคอตั้ง ไฟฉายยุทธวิธีแสงสีอำพัน",
+      "primaryColor": "#0B1628",
+      "accentColor": "#F59E0B",
+      "hairColor": "#0B1120",
+      "skinTone": "#E8B996"
+    },
+    {
+      "id": "rin",
+      "name": "หมวดริน",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cyber_agent",
+      "voiceProfile": "pro_female_expert",
+      "customVoiceId": "EXAVITQu4vr4xnSDxMaL",
+      "voiceEmotionDefault": "panicked",
+      "signatureVisual": "หญิงไทยวัยกลาง 20 ผมบ๊อบดำ เบลเซอร์เทาสเลต",
+      "primaryColor": "#162438",
+      "accentColor": "#38BDF8",
+      "hairColor": "#111827",
+      "skinTone": "#F0C7A8"
+    },
+    {
+      "id": "wichai",
+      "name": "รองผู้กำกับวิชัย",
+      "gender": "male",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "young_male_tech",
+      "customVoiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "voiceEmotionDefault": "calm",
+      "signatureVisual": "ชายไทยวัย 50 กลาง สง่างามเยือกเย็น ผมสีดอกเลาหวีเรียบ สวมเสื้อโค้ตสีกากีเข้มทับสูทตำรวจระดับสูง ถือนาฬิกาพกทองเหลืองโบราณ แววตาคมลึกน่าเกรงขาม",
+      "primaryColor": "#1F2937",
+      "accentColor": "#EF4444",
+      "hairColor": "#475569",
+      "skinTone": "#DFB28E"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01_cold_open_vault",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 9.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.82,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.95,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ระบบดูดออกซิเจนทำงานแล้วค่ะสารวัตร! รหัสในเซิร์ฟเวอร์ถูกลบเกลี้ยง... เหลือเวลาแค่หกสิบวินาที!",
+        "voiceEmotionTag": "panicked",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "hudNote": "ห้องเก็บหลักฐานใต้ดิน — ออกซิเจนลดระดับ",
+      "visualBeats": [
+        {
+          "beatId": "b01_vault_red_lockdown",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/b01_vault_red_lockdown_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.45],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "red_alarm_strobe",
+          "impactShake": 0.55,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b02_rin_trapped_glass",
+          "atRatio": 0.32,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/b02_rin_trapped_glass_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "red_alarm_strobe",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep low industrial vacuum ventilation hum inside a sealed underground steel forensics vault with subtle pressurized air suction hiss, tense thriller ambience, stereo depth, no alarm beep, no music, no speech",
+        "ambienceVolume": 0.34,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "pro_sub_drop/low",
+        "stingerVolume": 0.80,
+        "acousticSpace": "phone_speaker",
+        "foleyEvents": [
+          {
+            "id": "vault_blast_door_seal",
+            "prompt": "Massive armored steel underground vault door slamming shut with pressurized pneumatic air hiss locking tight, theatrical thriller foley, no music",
+            "atRatio": 0.06,
+            "volume": 0.86,
+            "maxDurationSec": 1.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ประตูเหล็กห้องเก็บหลักฐานปิดตาย หมวดรินติดอยู่หลังกระจกกันกระสุนขณะที่อากาศเริ่มลดลง",
+        "cutOn": "ฟาดเข้าไตเติ้ล EP.06 กับดักห้องเก็บหลักฐาน",
+        "carryForward": "เหลือ 60 วินาทีและรหัสในคอมพิวเตอร์ถูกลบหมด"
+      }
+    },
+    {
+      "shotId": "s02_title_drop",
+      "actNumber": 1,
+      "shotType": "action_silent",
+      "emotionalTension": 8.6,
+      "silentDurationSec": 3.2,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "titleCard": {
+        "style": "blockbuster_opening",
+        "eyebrow": "SAKUGAFORGE ORIGINAL  •  แฟ้มคดีห้องปิดตาย",
+        "headline": "กับดักห้องเก็บหลักฐาน",
+        "subline": "THE EVIDENCE VAULT  ·  EP.06",
+        "creditLine": "นับถอยหลังสู่ตอนจบ SEASON 1"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b03_keypad_steel_lock",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/b03_keypad_steel_lock_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "red_alarm_strobe",
+          "impactShake": 0.35,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep low industrial vacuum ventilation hum inside a sealed underground steel forensics vault with subtle pressurized air suction hiss, tense thriller ambience, stereo depth, no alarm beep, no music, no speech",
+        "ambienceVolume": 0.30,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.84,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "steel_deadbolt_ep6",
+            "prompt": "Heavy reinforced bank vault steel locking pins engaging with deep mechanical thud, realistic cinema foley, no music",
+            "soundId": "lock/latch",
+            "atRatio": 0.06,
+            "volume": 0.80,
+            "maxDurationSec": 0.9
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "แผงเหล็กนิรภัยและกลอนไบโอเมตริกที่ถูกล็อกตายพร้อมไตเติ้ล",
+        "cutOn": "ตัดเข้าสู่ภาคินกวาดตาเห็นตู้หลักฐานตราขี้ผึ้งแดง 5 คดี",
+        "carryForward": "ต้องหารหัสปลดล็อกให้ทันก่อนรินหมดอากาศ"
+      }
+    },
+    {
+      "shotId": "s03_phakin_purloined_deduction",
+      "actNumber": 2,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "rin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ริน! รหัสไม่ได้ถูกลบ... แต่มันถูกซ่อนไว้ในที่แจ้ง บนตราขี้ผึ้งแดงทั้งห้าคดีตั้งแต่วันแรก!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "hudNote": "ซ่อนไว้ในที่แจ้ง — ตราขี้ผึ้งแดง 5 คดี",
+      "visualBeats": [
+        {
+          "beatId": "b04_phakin_uv_epiphany",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/b04_phakin_uv_epiphany_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "hard_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "flashlight_beam",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_fg_to_bg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b05_five_wax_seals_uv",
+          "atRatio": 0.48,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/b05_five_wax_seals_uv_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "match_cut_zoom",
+          "fxOverlay": "deduction_web",
+          "deductionNodes": [
+            { "x": 0.26, "y": 0.32, "label": "EP.1 ตราขี้ผึ้งงู", "atRatio": 0.05 },
+            { "x": 0.72, "y": 0.36, "label": "EP.2 ตรานาฬิกา", "atRatio": 0.20 },
+            { "x": 0.34, "y": 0.54, "label": "EP.3 ตราเยาวราช", "atRatio": 0.38 },
+            { "x": 0.66, "y": 0.62, "label": "EP.4-5 รหัสวันตายอาจารย์!", "atRatio": 0.58 }
+          ],
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.35,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.25
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep low industrial vacuum ventilation hum inside a sealed underground steel forensics vault with subtle pressurized air suction hiss, tense thriller ambience, stereo depth, no alarm beep, no music, no speech",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/swell",
+        "stingerVolume": 0.74,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "uv_lamp_click_ep6",
+            "prompt": "mechanical brass flashlight switch click",
+            "soundId": "switch/lamp",
+            "atRatio": 0.46,
+            "volume": 0.66,
+            "maxDurationSec": 0.45
+          },
+          {
+            "id": "ep6_shepard_riser",
+            "prompt": "christopher nolan shepard tone rising tension",
+            "soundId": "riser/shepard",
+            "atRatio": 0.12,
+            "volume": 0.52,
+            "maxDurationSec": 3.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินหยิบตราขี้ผึ้งแดงทั้ง 5 คดีมาซ้อนใต้แสง UV เผยรหัสตัวเลขเรืองแสง—วันเสียชีวิตของอาจารย์เมื่อ 5 ปีก่อน!",
+        "cutOn": "ตัดเงียบสนิท 0.85 วิ ก่อนภาคินกดปุ่มรหัสและประตูนิรภัยระเบิดเปิดออก",
+        "carryForward": "ปลดล็อกประตูช่วยชีวิตรินในวินาทีสุดท้าย"
+      }
+    },
+    {
+      "shotId": "s04_climax_vault_rescue",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 10,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -2.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 1.0,
+        "vignetteStrength": 0.8,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.05,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "ออกมาได้แล้วริน... ไม่มีใครพรากคู่หูฉันไปได้อีกเป็นครั้งที่สอง!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "silence_drop",
+        "hardSilenceDropSec": 0.85
+      },
+      "setting": "server_vault",
+      "visualBeats": [
+        {
+          "beatId": "b06_vault_door_blast_open",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/b06_vault_door_blast_open_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "golden_flare",
+          "impactShake": 0.88,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.4,
+            "apertureBlurPx": 4.5,
+            "dollyZoomStrength": 1.2
+          },
+          "sakugaBurst": {
+            "enabled": true,
+            "provider": "local_sakuga",
+            "burstStyle": "impact_flash",
+            "durationSec": 2.0,
+            "startRatio": 0.2,
+            "crossfadeFrames": 4,
+            "motionPrompt": "ufotable anime rescue climax: heavy steel forensics vault door bursts open with rushing cold white air mist and blinding cyan-gold backlighting as detective pulls partner safely out",
+            "colorMatch": true
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep low industrial vacuum ventilation hum inside a sealed underground steel forensics vault with subtle pressurized air suction hiss, tense thriller ambience, stereo depth, no alarm beep, no music, no speech",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/hit",
+        "stingerVolume": 0.82,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "vault_decompression_open",
+            "prompt": "Heavy pressurized steel vault door unlocking and bursting open with rushing decompression air whoosh, dramatic Hollywood film foley, no music",
+            "atRatio": 0.20,
+            "volume": 0.86,
+            "maxDurationSec": 1.6
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ความเงียบ 0.85 วิ ก่อนประตูเหล็กคลายแรงดันเปิดผาง ภาคินดึงหมวดรินออกจากห้องนิรภัยได้ทันเวลา",
+        "cutOn": "จอมอนิเตอร์ห้องหลักฐานทุกจอสว่างวาบ เผยใบหน้าของ 'สถาปนิก' ตัวจริง!",
+        "carryForward": "รินปลอดภัย แต่การเปิดเผยตัวตนที่ช็อกที่สุดกำลังมาถึง"
+      }
+    },
+    {
+      "shotId": "s05_wichai_architect_reveal",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.86,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "wichai",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.35,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "เก่งมากภาคิน... ไม่เสียแรงที่เป็นศิษย์รัก ถ้าอยากปิดบัญชีเมื่อห้าปีก่อน มาเจอกันบนยอดหอนาฬิกาเก่าก่อนเที่ยงคืน!",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "hudNote": "เปิดโปงตัวจริง — รองผู้กำกับวิชัย = สถาปนิก!",
+      "visualBeats": [
+        {
+          "beatId": "b07_wichai_screen_reveal",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/b07_wichai_screen_reveal_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "shutter_slam",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.35
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep low industrial vacuum ventilation hum inside a sealed underground steel forensics vault with subtle pressurized air suction hiss, tense thriller ambience, stereo depth, no alarm beep, no music, no speech",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.68,
+        "acousticSpace": "phone_speaker",
+        "foleyEvents": [
+          {
+            "id": "wichai_reveal_timpani",
+            "prompt": "ominous deep orchestral timpani thud on villain mastermind identity reveal",
+            "soundId": "timpani/hit",
+            "atRatio": 0.08,
+            "volume": 0.78,
+            "maxDurationSec": 1.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ใบหน้าสุขุมเยือกเย็นของรองผู้กำกับวิชัยปรากฏบนหน้าจอพร้อมนาฬิกาพกทองเหลือง ท้าดวลตัดสินบนยอดหอนาฬิกาเก่า",
+        "cutOn": "ตัดเข้าแววตาโกรธแค้นเยือกเย็นของภาคินก่อนเข้า End Card ตอนจบซีซั่น",
+        "carryForward": "ทุกอย่างมุ่งตรงสู่ EP.07 ตอนจบ Season 1!"
+      }
+    },
+    {
+      "shotId": "s06_phakin_vow",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.45
+      },
+      "audio": {
+        "dialogueTh": "รองวิชัย... คืนนี้ห้องปิดตายห้องสุดท้าย จะเป็นห้องที่ขังคุณเอง!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.2 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "visualBeats": [
+        {
+          "beatId": "b08_phakin_betrayal_face",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/b08_phakin_betrayal_face_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "red_alarm_strobe",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.25
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep low industrial vacuum ventilation hum inside a sealed underground steel forensics vault with subtle pressurized air suction hiss, tense thriller ambience, stereo depth, no alarm beep, no music, no speech",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "reverse_swell/dark",
+        "stingerVolume": 0.72,
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      },
+      "storyBeat": {
+        "action": "ภาคินประกาศลั่นต่อหน้ารองวิชัยก่อนมุ่งหน้าสู่ยอดหอนาฬิกาเก่า",
+        "cutOn": "ฟาดเข้า End Title Card ทีเซอร์ EP.07 ตอนจบ Season 1",
+        "carryForward": "สู่บทสรุป Season 1 Finale!"
+      }
+    },
+    {
+      "shotId": "s07_end_title_card",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 9.4,
+      "silentDurationSec": 3.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.88,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "server_vault",
+      "titleCard": {
+        "style": "blockbuster_cliffhanger",
+        "eyebrow": "แฟ้มคดีห้องปิดตาย  •  จบตอนที่ 6",
+        "headline": "ตัวจริงสถาปนิกคือคนในกรมตำรวจ!",
+        "subline": "บทสรุปครั้งสุดท้ายบนยอดหอนาฬิกาเก่า... ห้องปิดตายที่พรากอาจารย์ไปเมื่อ 5 ปีก่อน",
+        "creditLine": "ติดตามตอนอวสานได้ที่ @roobanginbang",
+        "nextEpisodeTeaser": "ตอนจบ SEASON 1 · EP.07 : ห้องปิดตายของสถาปนิก"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b09_vault_outro",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-evidence-vault-ep6/frames/b01_vault_red_lockdown_9x16.png",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.5, 0.45],
+          "cutStyle": "luma_fade",
+          "fxOverlay": "red_alarm_strobe",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.1,
+            "apertureBlurPx": 8.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep low industrial vacuum ventilation hum inside a sealed underground steel forensics vault with subtle pressurized air suction hiss, tense thriller ambience, stereo depth, no alarm beep, no music, no speech",
+        "ambienceVolume": 0.30,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "boom/heavy",
+        "stingerVolume": 0.86,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "ep6_outro_sub",
+            "prompt": "deep sub-bass fade out",
+            "soundId": "pro_sub_drop/low",
+            "atRatio": 0.14,
+            "volume": 0.74,
+            "maxDurationSec": 2.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "กล้องถอยออกจากห้องนิรภัยสีแดงฉานพร้อม End Card ทีเซอร์ตอนอวสาน EP.07",
+        "cutOn": "จบตอนที่ 6",
+        "carryForward": "ปูเต็มพิกัดสู่ EP.07 ห้องปิดตายของสถาปนิก"
+      }
+    }
+  ]
+}

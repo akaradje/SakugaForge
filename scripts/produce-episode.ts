@@ -131,7 +131,7 @@ function writeTiktokUploadPack(project: CinemaProject, outputDir: string, primar
     `================================================================`,
     `TIKTOK UPLOAD KIT — ${channel} (${handle})`,
     `Title   : ${project.title}`,
-    `Engine  : SakugaForge v18.0 (SakugaAlive™ Neural 3D LivePortrait 24fps + SakugaDepth™ + SakugaLight™)`,
+    `Engine  : SakugaForge v19.1 (ElevenLabs v3 Cinema Audio + SakugaAlive™ v19.1 Natural-Lip 24fps + SakugaDepth™)`,
     `Video   : ${primaryVideoPath}`,
     `Cover   : ${primaryThumbPath}`,
     `================================================================`,
@@ -242,7 +242,7 @@ Options:
   const rawJson = JSON.parse(fs.readFileSync(scriptAbs, 'utf-8'));
   const project = CinemaProjectSchema.parse(rawJson);
 
-  console.log(`\n🎬 SakugaForge v18.0 Blockbuster Series Producer`);
+  console.log(`\n🎬 SakugaForge v19.1 Blockbuster Series Producer`);
   console.log(`   Episode  : ${project.title} (${project.slug})`);
   console.log(`   Series   : ${project.seriesId || 'standalone'} | EP.${project.episodeNumber || 1} | Mode: ${project.presentationMode}`);
   console.log(`   Formats  : ${formats.join(' + ')} | FPS: ${project.fps || 24}\n`);

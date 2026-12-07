@@ -46,7 +46,7 @@ REQUIRED_MODELS = [
     "live_portrait_eye_retargeter.onnx",
     "live_portrait_lip_retargeter.onnx",
 ]
-ENGINE_REV = "sakuga-alive-v18.1-silky-24fps"
+ENGINE_REV = "sakuga-alive-v19.1-natural-lips-24fps"
 
 
 def resolve_ffmpeg() -> str:
@@ -388,7 +388,7 @@ class LivePortraitEngine:
         self.sess_lip = ort.InferenceSession(str(MODEL_DIR / "live_portrait_lip_retargeter.onnx"), providers=provs)
         self.mask_512 = make_soft_crop_mask(512)
         self.provider_name = self.sess_gen.get_providers()[0]
-        print(f"[SakugaLivePortrait v18.1] Silky 24fps Engine ready on {self.provider_name}", file=sys.stderr)
+        print(f"[SakugaLivePortrait v19.1] Natural-Lip 24fps Engine ready on {self.provider_name}", file=sys.stderr)
 
     def prepare_face(self, img_rgb: np.ndarray, face_rig: dict[str, Any]) -> dict[str, Any]:
         h, w = img_rgb.shape[:2]
@@ -596,6 +596,11 @@ def animate_beat_clip(engine: LivePortraitEngine, job: dict[str, Any], force: bo
         raise RuntimeError(f"Failed to read plate: {plate_path}")
     img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
     h, w = img_rgb.shape[:2]
+    # Guard against odd pixel dimensions (e.g. 768x1365) which crash libx264 yuv420p!
+    if (h % 2) != 0 or (w % 2) != 0:
+        h = h - (h % 2)
+        w = w - (w % 2)
+        img_rgb = img_rgb[:h, :w].copy()
 
     preps = [engine.prepare_face(img_rgb, f) for f in faces[:2]]
 
@@ -608,15 +613,16 @@ def animate_beat_clip(engine: LivePortraitEngine, job: dict[str, Any], force: bo
         beat_span_frames=beat_span_frames,
     )
 
+    # v19.1 Natural Anatomical Lip Ceiling (prevents uncanny over-stretch on anime faces!)
     max_lip_open = {
-        "whisper": 0.28,
-        "deadpan": 0.34,
-        "calm": 0.42,
-        "sarcastic": 0.42,
-        "tense": 0.48,
-        "panicked": 0.54,
-        "shouting": 0.60,
-    }.get(emotion, 0.42) * min(1.12, acting_intensity)
+        "whisper": 0.24,
+        "deadpan": 0.28,
+        "calm": 0.34,
+        "sarcastic": 0.35,
+        "tense": 0.38,
+        "panicked": 0.42,
+        "shouting": 0.45,
+    }.get(emotion, 0.34) * min(1.06, acting_intensity)
 
     # Pass 1 (Fast ~0.3s): Build full native-24fps smooth 3D keypoint trajectories per face
     # and apply zero-phase temporal Gaussian smoothing directly on stitched 3D keypoints!
@@ -675,19 +681,29 @@ def animate_beat_clip(engine: LivePortraitEngine, job: dict[str, Any], force: bo
             sigma=max(2.5, fps * 0.14),
         )
 
+        # Yaw-angle safety clamp: prevents lateral lip smear when a face is turned >25 deg!
+        abs_yaw = abs(float(prep["yaw"]))
+        yaw_lip_guard = max(0.45, min(1.0, 1.0 - max(0.0, abs_yaw - 22.0) / 48.0))
+        # Adaptive base closure: if painted plate already has slightly parted lips, allow gentle seal on silence
+        rest_lip_val = 0.0 if prep["src_lip"] > 0.055 else 0.012
+        # Soft 3-frame syllabic transition envelope so lips glide cleanly between closed & vowels
+        e_track = speech["energy"]
+
         seq = np.zeros((beat_span_frames, 21, 3), dtype=np.float32)
         for lf in range(beat_span_frames):
-            e_amp = float(speech["energy"][lf])
+            e_amp = float(e_track[lf])
             f2_v = float(speech["f2_bright"][lf])
             f1_v = float(speech["f1_round"][lf])
 
             if is_speaker:
-                if e_amp > 0.03:
-                    lip_val = 0.035 + (e_amp ** 0.84) * max_lip_open
-                    eee_val = f2_v * e_amp * 8.2
-                    woo_val = f1_v * e_amp * 9.5
+                if e_amp > 0.028:
+                    # Smooth anatomical jaw/lip curve with natural consonant closure dips
+                    shaped_e = float(e_amp ** 0.88)
+                    lip_val = min(0.48, rest_lip_val + shaped_e * max_lip_open * yaw_lip_guard)
+                    eee_val = f2_v * shaped_e * 5.6 * yaw_lip_guard
+                    woo_val = f1_v * shaped_e * 6.4 * yaw_lip_guard
                 else:
-                    lip_val = 0.02
+                    lip_val = rest_lip_val
                     eee_val = 0.0
                     woo_val = 0.0
             else:
@@ -709,9 +725,9 @@ def animate_beat_clip(engine: LivePortraitEngine, job: dict[str, Any], force: bo
                 dr=float(dr_track[lf]),
             )
 
-        # Silky 3D keypoint temporal filter (removes neural MLP micro-tremor -> cinema butter 24fps!)
+        # Silky 3D keypoint temporal filter (sigma=0.95 removes neural MLP jitter -> butter-smooth lips & eyes!)
         if beat_span_frames >= 6:
-            seq = gaussian_filter1d(seq, sigma=0.88, axis=0, mode="nearest")
+            seq = gaussian_filter1d(seq, sigma=0.95, axis=0, mode="nearest")
         stitched_tracks.append(seq)
 
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -770,10 +786,93 @@ def animate_beat_clip(engine: LivePortraitEngine, job: dict[str, Any], force: bo
     }
     meta_json.write_text(json.dumps(meta_out, indent=2), encoding="utf-8")
     print(
-        f"[SakugaLivePortrait v18.1] {out_mp4.name:44s} | {len(preps)} face(s) | FULL {fps}fps ({beat_span_frames}f in {elapsed:.1f}s)",
+        f"[SakugaLivePortrait v19.1] {out_mp4.name:44s} | {len(preps)} face(s) | FULL {fps}fps ({beat_span_frames}f in {elapsed:.1f}s)",
         file=sys.stderr,
     )
     return {"generated": True, "outMp4": str(out_mp4), "frames": beat_span_frames, "elapsedSec": round(elapsed, 2)}
+
+
+def build_episode_mouth_qa_grid(jobs: list[dict[str, Any]], out_jpg: Path) -> str | None:
+    """
+    Generates a zoomed 256x256 per-clip facial & lip-sync QA inspection sheet
+    (6 frames per speaking clip: rest/closed -> low -> mid -> peak-open -> mid -> late)
+    so every speaking character's mouth naturalness is visually verified before delivery.
+    """
+    rows: list[np.ndarray] = []
+    cols = 6
+    tile_sz = 224
+
+    for job in jobs:
+        if not job.get("hasDialogue"):
+            continue
+        spk_idx = int(job.get("aliveSpeakerFaceIndex", 0))
+        if spk_idx < 0:
+            continue
+        mp4_path = Path(job["outMp4Path"])
+        rig_path = Path(job["rigPath"])
+        if not mp4_path.exists() or not rig_path.exists():
+            continue
+
+        try:
+            rig = json.loads(rig_path.read_text(encoding="utf-8"))
+            faces = rig.get("faces") or []
+            if not faces:
+                continue
+            face = faces[min(spk_idx, len(faces) - 1)]
+            hd = face["head"]
+
+            cap = cv2.VideoCapture(str(mp4_path))
+            n_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+            w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+            h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+            if n_frames < 4 or w <= 0 or h <= 0:
+                cap.release()
+                continue
+
+            cx = int(hd["cx"] * w)
+            cy = int((hd["cy"] + hd["ry"] * 0.12) * h)
+            half = int(max(hd["rx"] * w, hd["ry"] * h) * 1.45)
+            x0, y0 = max(0, cx - half), max(0, cy - half)
+            x1, y1 = min(w, cx + half), min(h, cy + half)
+            if x1 - x0 < 24 or y1 - y0 < 24:
+                cap.release()
+                continue
+
+            idxs = np.linspace(max(1, int(n_frames * 0.05)), max(2, int(n_frames * 0.92)), cols, dtype=int)
+            tiles: list[np.ndarray] = []
+            short_lbl = f"{job.get('shotId', '')[:9]}:{job.get('beatId', '')[:10]}"
+            for fi in idxs:
+                cap.set(cv2.CAP_PROP_POS_FRAMES, int(fi))
+                ok, frame = cap.read()
+                if not ok:
+                    continue
+                crop = cv2.resize(frame[y0:y1, x0:x1], (tile_sz, tile_sz), interpolation=cv2.INTER_AREA)
+                cv2.rectangle(crop, (0, 0), (tile_sz, 22), (10, 14, 22), -1)
+                cv2.putText(
+                    crop,
+                    f"{short_lbl} f{fi}",
+                    (6, 15),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.42,
+                    (120, 240, 255),
+                    1,
+                    cv2.LINE_AA,
+                )
+                tiles.append(crop)
+            cap.release()
+            while len(tiles) < cols and tiles:
+                tiles.append(tiles[-1].copy())
+            if len(tiles) == cols:
+                rows.append(np.hstack(tiles))
+        except Exception:
+            continue
+
+    if not rows:
+        return None
+    out_jpg.parent.mkdir(parents=True, exist_ok=True)
+    grid = np.vstack(rows)
+    cv2.imwrite(str(out_jpg), grid, [int(cv2.IMWRITE_JPEG_QUALITY), 92])
+    return str(out_jpg)
 
 
 def build_jobs_from_episode(ep_path: Path, only_shot: str | None = None) -> list[dict[str, Any]]:
@@ -845,6 +944,7 @@ def main():
     parser.add_argument("--batch", type=str, help="JSON array of animation job dicts")
     parser.add_argument("--shot", type=str, help="Optional single shotId filter for rapid testing")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--qa-grid", type=str, help="Optional output path for zoomed speaking-mouth QA grid JPG")
     args = parser.parse_args()
 
     if args.batch:
@@ -868,7 +968,14 @@ def main():
         res["relMp4Path"] = job.get("relMp4Path")
         results.append(res)
 
-    print(json.dumps({"ok": True, "count": len(results), "results": results}, ensure_ascii=False))
+    qa_grid_path = None
+    if args.qa_grid:
+        qa_grid_path = build_episode_mouth_qa_grid(jobs, Path(args.qa_grid))
+    elif args.episode:
+        ep_slug = Path(args.episode).parent.name
+        qa_grid_path = build_episode_mouth_qa_grid(jobs, ROOT / "output" / ep_slug / "qa" / "mouth_qa_grid.jpg")
+
+    print(json.dumps({"ok": True, "count": len(results), "qaGrid": qa_grid_path, "results": results}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

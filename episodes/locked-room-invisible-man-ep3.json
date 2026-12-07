@@ -1,0 +1,1076 @@
+{
+  "engine": "2d-cinema-v3",
+  "presentationMode": "blockbuster_vertical",
+  "title": "แฟ้มคดีห้องปิดตาย EP.3 · หุ่นเงาในหอศิลป์ปิดตาย",
+  "subtitle": "THE INVISIBLE MAN — คดีฆาตกรรมหอศิลป์กระจกกลางสยาม",
+  "slug": "locked-room-invisible-man-ep3",
+  "seriesId": "locked-room-bangkok",
+  "episodeNumber": 3,
+  "genre": "thriller",
+  "directorStyle": "blockbuster_noir_detective",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cinema_thriller",
+  "voice": "onwK4e9ZLuTAKqWW03F9",
+  "visualStyle": {
+    "artDirection": "Vertical 9:16 IMAX Theatrical Painted Anime Blockbuster (ufotable x Makoto Shinkai x Arcane). Ultra-modern snow-white marble and towering glass Bangkok Siam art gallery at night in heavy rain, stark alabaster gallery walls sliced by vivid crimson security laser beams (#EF4444) and icy sapphire rain neon reflections (#38BDF8), crisp gallery spotlights, expressive detailed anime faces, ZERO speech bubbles, ZERO embedded text or watermarks, ZERO borders.",
+    "negativePrompt": "text, typography, watermarks, subtitles, comic panels, split frames, borders, flat cartoon vector, chibi, open shouting mouth, wide gasping mouth, side profile face, blurry face, extra fingers",
+    "referenceImagePath": "cinema/locked-room-whistle-3am-ep1/refs/cast_master_sheet.png",
+    "imageModel": "gemini-nano-banana-2.1",
+    "imageSize": "2K"
+  },
+  "episodeSummary": "กลางคืนฝนตกหนักในหอศิลป์กระจกสีขาวกลางสยาม เศรษฐีนักสะสมงานศิลปะถูกสังหารในห้องโถงจัดแสดงที่มีทางเข้าออกเพียงบานเดียว โดยมีพยาน 4 คนยืนเฝ้าหน้ากระจกตลอดเวลาและยืนยันตรงกันว่าไม่มีใครเข้าออก สารวัตรภาคินและหมวดรินแกะรอยรอยรองเท้าเปียกฝน กล่องลังประติมากรรมที่หนักผิดปกติ 65 กิโลกรัม และกล้องวงจรปิดที่เผยจุดบอดทางจิตวิทยา—ทุกคนมองข้าม 'พนักงานส่งพัสดุในชุดยูนิฟอร์ม' ที่เดินถือลังผ่านหน้าพยานไปอย่างเปิดเผย—พร้อมจับกุมแทนได้คาห้องเก็บงาน และพบเศษตราขี้ผึ้งแดงเคมีเฉพาะที่ชี้ตรงไปยังช่างนาฬิกาเยาวราชบนรถไฟนอนคืนนี้",
+  "cliffhanger": "ผลตรวจสเปกโตรมิเตอร์จากตราขี้ผึ้งแดงในลังประติมากรรมชี้ว่าขี้ผึ้งสูตรนี้ผลิตจากร้านช่างนาฬิกาเก่าในเยาวราชเพียงแห่งเดียว และพยานคนสุดท้ายกำลังหนีขึ้นขบวนรถไฟนอนสายเหนือในคืนนี้",
+  "openPlotThreads": [
+    "ช่างนาฬิกาเยาวราชที่ผลิตตราขี้ผึ้งแดงให้สถาปนิกกำลังหนีขึ้นรถไฟนอนสายเหนือ — ภาคินและรินจะไปคุ้มกันพยานทันก่อนถูกฆ่าปิดปากหรือไม่?",
+    "ใครคือ 'สถาปนิกห้องปิดตาย' ที่สั่งฆ่าปิดปากพยานทุกจุดที่ตำรวจตามถึง?"
+  ],
+  "resolvedPlotThreads": [
+    "ไขปริศนาหุ่นเงาในหอศิลป์ปิดตาย (จุดบอดเครื่องแบบ: พยาน 4 คนมองข้ามคนส่งของในชุดยูนิฟอร์มที่เดินเข็นลังประติมากรรมผ่านหน้าประตูเดียวไปดื้อๆ)"
+  ],
+  "storyArchitecture": {
+    "directorStyle": "blockbuster_noir_detective",
+    "secondaryStyle": "satoshi_kon_mindbender",
+    "logline": "มหาเศรษฐีถูกสังหารในหอศิลป์กระจกที่มีประตูเดียวและพยานยืนจ้อง 4 คนโดยสาบานว่าไม่มีใครผ่านเข้าไป — สารวัตรภาคินต้องไขปริศนา 'มนุษย์ล่องหน' ที่เดินผ่านสายตาทุกคนไปแบบเปิดเผย",
+    "themeQuestion": "คนที่อันตรายที่สุดในห้องปิดตาย ไม่ใช่คนที่ซ่อนในเงามืด... แต่คือคนที่เดินผ่านหน้าเราโดยที่สมองเราเลือกจะไม่เห็น",
+    "openingHook": {
+      "type": "in_media_res",
+      "first2SecVisual": "หอศิลป์กระจกสีขาวกลางสยามยามฝนตกหนัก แสงเลเซอร์สีแดงตัดผ่านหุ่นประติมากรรมสีขาวที่เปื้อนเลือดสด",
+      "hookLineTh": "มีพยานยืนเฝ้าหน้าประตูกระจกตั้งสี่คน... แต่ทุกคนสาบานตรงกันว่าไม่มีใครเดินเข้าไปในหอศิลป์เลย!"
+    },
+    "dramaticIrony": "คนดูเห็นรอยรองเท้าเปียกฝนและชุดกั๊กสะท้อนแสงในห้องเก็บลังก่อนภาคินจะเอ่ยชื่ออาชีพของฆาตกร ทำให้จังหวะเงียบสนิทก่อนเปิดลังกระแทกใจสูงสุด",
+    "moralDilemma": "แทนกำลังจะเข็นลังขนส่งพร้อมหลักฐานตราขี้ผึ้งแดงขึ้นรถบรรทุกหนีออกจากหอศิลป์ในอีกไม่กี่วินาที ภาคินต้องกล้าเปิดโปงต่อหน้าพยานทั้งหมดเพื่อขวางทางออก",
+    "spatialOrVisualMetaphor": "กระจกใสและสีขาวบริสุทธิ์ของหอศิลป์ที่ดูเหมือนไม่มีที่ซ่อน กลับซ่อนจุดบอดทางสายตาใหญ่ที่สุดไว้กลางแสงสว่าง",
+    "setupPayoffs": [
+      {
+        "id": "chekhov_wet_bootprints",
+        "setupBeatId": "b06_wet_marble_tracks",
+        "setupCue": "รอยรองเท้าบู๊ตยางเปียกฝนเดินตรงผ่านโถงกระจกทั้งขาเข้าและขาออกทั้งที่พยานยืนยันว่าไม่มีคนแปลกหน้า",
+        "payoffBeatId": "b10_deduction_gallery_blindspot",
+        "payoffTwist": "คนร้ายไม่ได้ล่องหน แต่ใส่ชุดยูนิฟอร์มพนักงานส่งของที่สมองพยานมองข้ามเหมือนเครื่องเรือน"
+      },
+      {
+        "id": "chekhov_heavy_crate",
+        "setupBeatId": "b08_sculpt_crate_wax",
+        "setupCue": "ลังไม้จัดแสดงข้างลิฟต์ขนของมีคราบขี้ผึ้งแดงและน้ำหนักเกินรายการเอกสาร",
+        "payoffBeatId": "b13_phakin_crate_intercept",
+        "payoffTwist": "เปิดลังพบเครื่องมือสังหาร งานศิลปะที่ถูกขโมย และเบาะแสเคมีตราขี้ผึ้งแดงเยาวราช"
+      }
+    ]
+  },
+  "viralFandomKit": {
+    "socialCaptionTh": "ประตูเดียว พยานยืนจ้อง 4 คน ทุกคนสาบานว่าไม่มีใครเดินเข้า-ออก... แล้วฆาตกรเข้าไปฆ่าได้ยังไง?! 🏛️🔴 แฟ้มคดีห้องปิดตาย EP.3: หุ่นเงาในหอศิลป์ปิดตาย (ดัดแปลงจาก The Invisible Man 1911)",
+    "hashtags": [
+      "#รู้บ้างอินบ้าง",
+      "#แฟ้มคดีห้องปิดตาย",
+      "#หุ่นเงาในหอศิลป์ปิดตาย",
+      "#อนิเมะสืบสวน",
+      "#ละครสั้นแนวตั้ง",
+      "#หนังสั้นอนิเมะ"
+    ],
+    "pinnedCommentBaitTh": "คุณนึกถึง 'อาชีพที่คนมักมองข้ามในชีวิตจริง' ออกตั้งแต่ก่อนสารวัตรภาคินเฉลยไหมครับ? 🔍👇 ส่วน EP.4 บนขบวนรถไฟนอนสายเหนือ คิดว่าใครเป็นฆาตกร มาทายกัน!",
+    "quotableAudioHookTh": "มนุษย์ล่องหนไม่มีอยู่จริง... มีแต่คนที่สวมเครื่องแบบจนสายตาทุกคนมองผ่านไป",
+    "hiddenLoreEasterEgg": "ขี้ผึ้งสีแดงที่รินวิเคราะห์มีส่วนผสมของน้ำมันชักเงาสูตรนาฬิกาโบราณเยาวราช เชื่อมตรงไปยังพยานช่างนาฬิกาใน EP.4",
+    "thumbnailPsychology": "โปสเตอร์แนวตั้ง IMAX หอศิลป์สีขาวบริสุทธิ์ถูกตัดด้วยแสงเลเซอร์สีแดงฉาน เงาร่างปริศนาในชุดส่งของถือลังไม้เดินผ่านด้านหลังสารวัตรภาคิน"
+  },
+  "thumbnail": {
+    "posterStyle": "blockbuster_imax",
+    "headline": "หุ่นเงาในหอศิลป์ปิดตาย",
+    "badge": "แฟ้มคดีห้องปิดตาย • EP.03",
+    "kickerText": "ดัดแปลงอิสระจากวรรณกรรมคลาสสิก THE INVISIBLE MAN (1911)",
+    "tagline": "พยาน 4 คนยืนจ้องประตูเดียว... แต่ไม่มีใครเห็นฆาตกรเดินผ่านหน้า",
+    "billingLine": "SAKUGAFORGE VERTICAL IMAX ORIGINAL  •  รู้บ้าง อินบ้าง (@roobanginbang)",
+    "colorGradePreset": "cold_thriller",
+    "heroActorId": "phakin",
+    "setting": "daylight_studio",
+    "still9x16": "cinema/locked-room-invisible-man-ep3/frames/poster_imax_9x16.png"
+  },
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 18,
+    "forensicStrength": 3.0
+  },
+  "actors": [
+    {
+      "id": "phakin",
+      "name": "สารวัตรภาคิน",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "detective",
+      "voiceProfile": "doc_narrator",
+      "customVoiceId": "onwK4e9ZLuTAKqWW03F9",
+      "voiceEmotionDefault": "calm",
+      "signatureVisual": "ชายไทยวัยต้น 30 ผมดำปัดเฉียง โค้ตเทรนช์สีดำคอตั้ง ไฟฉายยุทธวิธีแสงสีอำพัน",
+      "primaryColor": "#0B1628",
+      "accentColor": "#F59E0B",
+      "hairColor": "#0B1120",
+      "skinTone": "#E8B996"
+    },
+    {
+      "id": "rin",
+      "name": "หมวดริน",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cyber_agent",
+      "voiceProfile": "pro_female_expert",
+      "customVoiceId": "EXAVITQu4vr4xnSDxMaL",
+      "voiceEmotionDefault": "tense",
+      "signatureVisual": "หญิงไทยวัยกลาง 20 ผมบ๊อบดำ เบลเซอร์เทาสเลต แท็บเล็ตนิติวิทยาแสงไซอัน",
+      "primaryColor": "#162438",
+      "accentColor": "#38BDF8",
+      "hairColor": "#111827",
+      "skinTone": "#F0C7A8"
+    },
+    {
+      "id": "weera",
+      "name": "ภัณฑารักษ์วีระ",
+      "gender": "male",
+      "role": "ally",
+      "archetype": "boss_exec",
+      "voiceProfile": "mature_narrator",
+      "customVoiceId": "pqHfZKP75CvOlQylNhV4",
+      "voiceEmotionDefault": "tense",
+      "signatureVisual": "ชายไทยวัย 50 ใส่แว่นกรอบกลมสีเงิน ผมหวีเรียบ สูทผ้าวูลสีเทาอ่อนผูกผ้าพันคอไหมสีดำ ท่าทางตื่นตระหนก",
+      "primaryColor": "#1E293B",
+      "accentColor": "#94A3B8",
+      "hairColor": "#334155",
+      "skinTone": "#E3B896"
+    },
+    {
+      "id": "thaen",
+      "name": "แทน",
+      "gender": "male",
+      "role": "antagonist",
+      "archetype": "street_youth",
+      "voiceProfile": "energetic_teen",
+      "customVoiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "ชายหนุ่มวัย 20 ปลาย ผมดำใต้หมวกแก๊ปหอศิลป์ ใส่เสื้อกั๊กสะท้อนแสงยูนิฟอร์มส่งพัสดุทับเสื้อแขนยาวสีเข้ม แววตาเย็นชาเจ้าเล่ห์",
+      "primaryColor": "#1F2937",
+      "accentColor": "#EF4444",
+      "hairColor": "#0F172A",
+      "skinTone": "#E0B38E"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01_cold_open_gallery",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 8.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "weera",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.05,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "มีพยานยืนเฝ้าหน้าประตูกระจกตั้งสี่คน... แต่ทุกคนสาบานตรงกันว่าไม่มีใครเดินเข้าไปในหอศิลป์เลย!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "hudNote": "21:40 น. — หอศิลป์กระจกสีขาว สยาม",
+      "visualBeats": [
+        {
+          "beatId": "b01_white_gallery_laser",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b01_white_gallery_laser_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.45],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "rain_mist",
+          "impactShake": 0.45,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b02_weera_curator_shock",
+          "atRatio": 0.34,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b02_weera_curator_shock_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Steady Bangkok night rain hitting massive glass museum skylight windows inside a quiet reverberant white marble art gallery, atmospheric thriller ambience, stereo depth, no speech, no music",
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.30,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "pro_sub_drop/low",
+        "stingerVolume": 0.78,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "marble_sculpture_crash",
+            "prompt": "Heavy white marble statue crashing onto polished gallery stone floor with crisp reverberating thud, theatrical thriller film foley, no music, no speech",
+            "atRatio": 0.08,
+            "volume": 0.80,
+            "maxDurationSec": 1.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "โถงหอศิลป์กระจกสีขาวกลางสายฝน ตัดเข้าใบหน้าตื่นตระหนกของภัณฑารักษ์วีระ",
+        "cutOn": "ฟาดเข้าไตเติ้ล EP.03 หุ่นเงาในหอศิลป์ปิดตาย",
+        "carryForward": "พยาน 4 คนยืนยันว่าไม่มีใครเดินผ่านประตูเดียวของหอศิลป์"
+      }
+    },
+    {
+      "shotId": "s02_title_drop",
+      "actNumber": 1,
+      "shotType": "action_silent",
+      "emotionalTension": 8.2,
+      "silentDurationSec": 3.3,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "titleCard": {
+        "style": "blockbuster_opening",
+        "eyebrow": "SAKUGAFORGE ORIGINAL  •  แฟ้มคดีห้องปิดตาย",
+        "headline": "หุ่นเงาในหอศิลป์ปิดตาย",
+        "subline": "THE INVISIBLE MAN  ·  EP.03",
+        "creditLine": "ดัดแปลงอิสระจากวรรณกรรมคลาสสิก THE INVISIBLE MAN (1911)"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b03_glass_entrance_rain",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b03_glass_entrance_rain_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "rain_mist",
+          "impactShake": 0.3,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.28,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.84,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "glass_door_latch",
+            "prompt": "Heavy glass gallery double door magnetic lock clicking shut cleanly in a stone lobby, crisp film foley, no chime, no music",
+            "soundId": "lock/latch",
+            "atRatio": 0.06,
+            "volume": 0.74,
+            "maxDurationSec": 0.9
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "บานประตูกระจกทางเข้าออกเดียวของหอศิลป์ท่ามกลางเม็ดฝนและแสงเลเซอร์แดงพร้อมไตเติ้ล",
+        "cutOn": "ตัดเข้าสู่ภาคินและรินตรวจโถงหอศิลป์สีขาว",
+        "carryForward": "หอศิลป์กระจกมีทางเข้าออกเดียวจริงและกระจกไร้รอยแตก"
+      }
+    },
+    {
+      "shotId": "s03_phakin_question",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 7.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.72,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "weera",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.24,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ผมไม่ได้ถามว่ามีคนแปลกหน้าเข้ามามั้ยครับคุณวีระ... ผมถามว่ามี 'คน' เดินผ่านประตูนี้กี่คนกันแน่?",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "hudNote": "โถงจัดแสดงกลาง — ตรวจสอบพยาน",
+      "visualBeats": [
+        {
+          "beatId": "b04_phakin_gallery_white",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b04_phakin_gallery_white_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "hard_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "truck_right",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "gallery_steps_echo",
+            "prompt": "Measured leather shoe footsteps echoing softly on polished white marble museum floor, realistic cinema foley, no music, no speech",
+            "atRatio": 0.14,
+            "volume": 0.44,
+            "maxDurationSec": 1.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินยืนกลางหอศิลป์สีขาวตั้งคำถามแทงใจดำเรื่องความทรงจำของพยาน",
+        "cutOn": "J-Cut เสียงหมวดรินชี้รอยรองเท้าเปียกฝนบนพื้นหินอ่อน",
+        "carryForward": "พยานมักนับเฉพาะ 'คนแปลกหน้า' ไม่นับคนในเครื่องแบบ"
+      }
+    },
+    {
+      "shotId": "s04_clue_wet_tracks",
+      "actNumber": 2,
+      "shotType": "insert_evidence",
+      "emotionalTension": 7.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.74,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "สารวัตรคะ! พื้นหินอ่อนมีรอยรองเท้าบู๊ตเปียกฝนเดินเข้าออกชัดเจน... แถมรอยล้อรถเข็นยังมุ่งตรงไปที่ลิฟต์ขนส่งด้วย!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.22 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "hudNote": "เบาะแส 01 — รอยรองเท้าเปียกและล้อรถเข็น",
+      "visualBeats": [
+        {
+          "beatId": "b06_wet_marble_tracks",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b06_wet_marble_tracks_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.56],
+          "cutStyle": "whip_cut",
+          "fxOverlay": "hologram_scan",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b05_rin_gallery_scan",
+          "atRatio": 0.48,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b05_rin_gallery_scan_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "dust_motes",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "boom/deep",
+        "stingerVolume": 0.64,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "flashlight_click_ep3",
+            "prompt": "mechanical brass flashlight switch click",
+            "soundId": "switch/lamp",
+            "atRatio": 0.1,
+            "volume": 0.60,
+            "maxDurationSec": 0.45
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ไฟฉายไซอันส่องพบรอยรองเท้าเปียกและรางล้อรถเข็นบนพื้นหินอ่อนสีขาว ตัดเข้าหมวดรินรายงานทันที",
+        "cutOn": "ตัดเข้าสู่พนักงานส่งของในชุดยูนิฟอร์มที่กำลังเข็นลังไม้ข้างลิฟต์",
+        "carryForward": "มีคนเข็นรถขนของเดินเข้าออกผ่านหน้าพยานจริงๆ"
+      }
+    },
+    {
+      "shotId": "s05_clue_crate_wax",
+      "actNumber": 2,
+      "shotType": "insert_evidence",
+      "emotionalTension": 8.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "thaen",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ผมแค่พนักงานส่งลังประติมากรรมตามรอบครับสารวัตร... ในเอกสารเซ็นรับครบทุกอย่างแล้ว จะกักรถผมไว้ทำไม?",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "hudNote": "เบาะแส 02 & 03 — ลังขนส่งและรอยขี้ผึ้งแดง",
+      "visualBeats": [
+        {
+          "beatId": "b07_thaen_courier_smug",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b07_thaen_courier_smug_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "hard_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "truck_left",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b08_sculpt_crate_wax",
+          "atRatio": 0.56,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b08_sculpt_crate_wax_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "flashlight_beam",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 7.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "riser/dark",
+        "stingerVolume": 0.62,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "cart_wheels_roll",
+            "prompt": "Heavy rubber trolley cart wheels creaking to a sudden stop on polished museum marble floor, realistic film foley, no music",
+            "atRatio": 0.14,
+            "volume": 0.52,
+            "maxDurationSec": 1.0
+          },
+          {
+            "id": "wax_reveal_timpani",
+            "prompt": "ominous deep orchestral timpani thud on crimson wax stain discovery",
+            "soundId": "timpani/hit",
+            "atRatio": 0.56,
+            "volume": 0.72,
+            "maxDurationSec": 1.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "แทนในชุดพนักงานส่งพัสดุยิ้มเย็นอ้างเอกสารส่งของ ตัดเข้าบานพับลังไม้ที่มีหยดขี้ผึ้งแดงและสีเลือดเปื้อนอยู่",
+        "cutOn": "เข้าสู่ผังจำลองจุดบอดเครื่องแบบในหอศิลป์กระจก",
+        "carryForward": "ทุกคนเห็นพนักงานส่งของแต่ไม่มีใครจดจำใบหน้า"
+      }
+    },
+    {
+      "shotId": "s06_deduction_blindspot",
+      "actNumber": 2,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "พยานสี่คนไม่ได้โกหก... แต่สมองคนเรามองผ่าน 'พนักงานส่งของในชุดยูนิฟอร์ม' ไปเหมือนอากาศ คุณเดินผ่านหน้าทุกคนเข้าไปลงมือแล้วเข็นหลักฐานออกมาดื้อๆ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "hudNote": "จำลองกลลวงหุ่นเงาในหอศิลป์",
+      "visualBeats": [
+        {
+          "beatId": "b09_deduction_gallery_blindspot",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b09_deduction_gallery_blindspot_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.48],
+          "cutStyle": "match_cut_zoom",
+          "fxOverlay": "deduction_web",
+          "deductionNodes": [
+            { "x": 0.5, "y": 0.2, "label": "01 ประตูกระจกเดียว", "atRatio": 0.08 },
+            { "x": 0.32, "y": 0.42, "label": "02 จุดบอดชุดยูนิฟอร์ม", "atRatio": 0.30 },
+            { "x": 0.62, "y": 0.58, "label": "03 รอยรองเท้าและรถเข็น", "atRatio": 0.52 },
+            { "x": 0.48, "y": 0.72, "label": "04 ลังไม้หนักเกิน 65 กก.", "atRatio": 0.72 }
+          ],
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.35,
+            "apertureBlurPx": 5.0,
+            "dollyZoomStrength": 1.25
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/swell",
+        "stingerVolume": 0.72,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "ep3_shepard_riser",
+            "prompt": "christopher nolan shepard tone rising tension",
+            "soundId": "riser/shepard",
+            "atRatio": 0.08,
+            "volume": 0.50,
+            "maxDurationSec": 3.8
+          },
+          {
+            "id": "ep3_truth_impact",
+            "prompt": "deep cinematic bass impact when deduction locks in",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.72,
+            "volume": 0.76,
+            "maxDurationSec": 1.5
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาพมุมสูงโถงหอศิลป์กระจกเผยเส้นสายเชื่อม 4 จุดหลักฐานกลลวงมนุษย์ล่องหน",
+        "cutOn": "ตัดเงียบสนิทเข้าสู่จังหวะงัดสลักลังไม้ข้างลิฟต์",
+        "carryForward": "ความจริงอยู่ในลังไม้ที่แทนกำลังจะเข็นขึ้นรถ"
+      }
+    },
+    {
+      "shotId": "s07_silence_crate_open",
+      "actNumber": 3,
+      "shotType": "dialogue",
+      "emotionalTension": 9.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "handheld_stalk",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.85,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "thaen",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.05,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ถ้าข้างในมีแค่โฟมเปล่า... งั้นลองเปิดลังที่หนักเกินหกสิบห้ากิโลนี่ดูหน่อยมั้ยครับ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "silence_drop",
+        "hardSilenceDropSec": 0.85
+      },
+      "setting": "daylight_studio",
+      "hudNote": "ห้องโหลดสินค้า — จับคาหนังคาเขา",
+      "visualBeats": [
+        {
+          "beatId": "b10_phakin_laser_confront",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b10_phakin_laser_confront_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "shutter_slam",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "red_alarm_strobe",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "orbit_subtle",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "crate_latch_snap",
+            "prompt": "Heavy metal shipping crate clasp snapping unlocked crisply in dead silence, dry studio cinema foley, no music",
+            "soundId": "lock/latch",
+            "atRatio": 0.14,
+            "volume": 0.72,
+            "maxDurationSec": 0.7
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ความเงียบสนิท 0.85 วินาทีก่อนสลักเหล็กข้างลังไม้ดีดเปิด ภาคินจ้องตากดดันแทนเต็มเฟรม",
+        "cutOn": "แทนผลักรถเข็นพุ่งชนเข้าหาภาคินเพื่อหนีออกประตูหลัง",
+        "carryForward": "แทนจนมุมและพยายามชิงหนี"
+      }
+    },
+    {
+      "shotId": "s08_climax_intercept",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 10,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -3.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 1.0,
+        "vignetteStrength": 0.8,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.55,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "มนุษย์ล่องหนไม่มีอยู่จริง... มีแต่คนที่สวมเครื่องแบบจนสายตาทุกคนมองผ่านไป!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "visualBeats": [
+        {
+          "beatId": "b11_phakin_crate_intercept",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b11_phakin_crate_intercept_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "red_alarm_strobe",
+          "impactShake": 0.9,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.4,
+            "apertureBlurPx": 4.5,
+            "dollyZoomStrength": 1.2
+          },
+          "sakugaBurst": {
+            "enabled": true,
+            "provider": "local_sakuga",
+            "burstStyle": "impact_flash",
+            "durationSec": 2.0,
+            "startRatio": 0.1,
+            "crossfadeFrames": 4,
+            "motionPrompt": "ufotable anime climax action: detective intercepts wooden art crate smashing open on white marble floor amid crimson laser beams and flying glass rain reflections",
+            "colorMatch": true
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.28,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/hit",
+        "stingerVolume": 0.82,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "crate_smash_open",
+            "prompt": "Heavy wooden art shipping crate slamming open onto stone gallery floor with wood splinters scattering, realistic action film foley, no music",
+            "atRatio": 0.12,
+            "volume": 0.84,
+            "maxDurationSec": 1.2
+          },
+          {
+            "id": "ep3_strike_impact",
+            "prompt": "deep theatrical climax strike impact",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.16,
+            "volume": 0.80,
+            "maxDurationSec": 1.3
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินฟาดไม้เท้าหัวทองเหลืองขวางรถเข็นจนลังไม้พลิกเปิด เผยอาวุธและซองตราขี้ผึ้งแดงต่อหน้าพยานทั้งหมด",
+        "cutOn": "ตัดเข้าสู่หมวดรินวิเคราะห์ตราขี้ผึ้งแดงบนแท็บเล็ตนิติวิทยา",
+        "carryForward": "จับแทนได้พร้อมหลักฐานเคมีที่สาวตรงไปยังคนผลิตตราขี้ผึ้งแดง"
+      }
+    },
+    {
+      "shotId": "s09_cliffhanger_yaowarat",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.4,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.82,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "สารวัตรคะ! ผลเคมีตราขี้ผึ้งแดงตรงกับร้านช่างนาฬิกาเยาวราชแห่งเดียว... และเจ้าของร้านเพิ่งตีตั๋วหนีขึ้นรถไฟนอนสายเหนือคืนนี้!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.2 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "hudNote": "เบาะแสเคมี — ช่างนาฬิกาเยาวราช",
+      "visualBeats": [
+        {
+          "beatId": "b12_wax_spectrometer_clue",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b12_wax_spectrometer_clue_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "flash_cut",
+          "fxOverlay": "hologram_scan",
+          "impactShake": 0.35,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b13_rin_train_alert",
+          "atRatio": 0.52,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b13_rin_train_alert_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.3
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.60,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "distant_train_horn_foreshadow",
+            "prompt": "Distant ominous vintage night train horn echoing low through rainy Bangkok fog, cinematic thriller foreshadowing foley, no music",
+            "atRatio": 0.60,
+            "volume": 0.56,
+            "maxDurationSec": 2.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ตราขี้ผึ้งแดงถูกสแกนเผยส่วนผสมน้ำมันนาฬิกาเยาวราช ตัดเข้าหมวดรินแจ้งเตือนว่าพยานคนสำคัญขึ้นรถไฟนอนไปแล้ว",
+        "cutOn": "ฟาดเข้า End Title Card ทีเซอร์ EP.04 เสียงปืนในตู้รถไฟปิดผนึก",
+        "carryForward": "เปิดทางสู่ EP.04 เสียงปืนในตู้รถไฟปิดผนึก"
+      }
+    },
+    {
+      "shotId": "s10_end_title_card",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 9.0,
+      "silentDurationSec": 3.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.88,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "daylight_studio",
+      "titleCard": {
+        "style": "blockbuster_cliffhanger",
+        "eyebrow": "แฟ้มคดีห้องปิดตาย  •  จบตอนที่ 3",
+        "headline": "พยานคนสุดท้ายกำลังถูกปิดปาก",
+        "subline": "ตู้รถไฟนอนคล้องโซ่จากข้างในกลางอุโมงค์มืด... เสียงปืนดังขึ้นแล้วใครคือคนลงมือ?",
+        "creditLine": "ติดตามตอนต่อไปได้ที่ @roobanginbang",
+        "nextEpisodeTeaser": "ตอนต่อไป EP.04 : เสียงปืนในตู้รถไฟปิดผนึก"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b14_gallery_outro",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-invisible-man-ep3/frames/b01_white_gallery_laser_9x16.png",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.5, 0.45],
+          "cutStyle": "luma_fade",
+          "fxOverlay": "rain_mist",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.1,
+            "apertureBlurPx": 8.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambienceSoundId": "rain/window",
+        "ambienceVolume": 0.34,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "boom/heavy",
+        "stingerVolume": 0.84,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "ep3_outro_sub",
+            "prompt": "deep sub-bass fade out",
+            "soundId": "pro_sub_drop/low",
+            "atRatio": 0.14,
+            "volume": 0.72,
+            "maxDurationSec": 2.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "กล้องถอยออกจากหอศิลป์กระจกสีขาวกลางสายฝนพร้อม End Card ทีเซอร์ EP.04",
+        "cutOn": "จบตอนที่ 3",
+        "carryForward": "คนดูรอติดตาม EP.04 เสียงปืนในตู้รถไฟปิดผนึก"
+      }
+    }
+  ]
+}

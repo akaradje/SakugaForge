@@ -252,11 +252,11 @@
           },
           {
             "id": "whistle_cold",
-            "prompt": "low quiet eerie human whistle echoing from ceiling",
+            "prompt": "low quiet eerie human whistle echoing through dark ceiling air vent",
             "soundId": "whistle/person",
-            "atRatio": 0.34,
-            "volume": 0.42,
-            "maxDurationSec": 1.2
+            "atRatio": 0.14,
+            "volume": 0.56,
+            "maxDurationSec": 1.3
           }
         ]
       },
@@ -446,7 +446,7 @@
             "prompt": "slow antique wooden pendulum grandfather clock ticktock",
             "soundId": "clock/ticktock",
             "atRatio": 0.16,
-            "volume": 0.32,
+            "volume": 0.22,
             "maxDurationSec": 3.4
           },
           {
@@ -922,11 +922,11 @@
           },
           {
             "id": "whistle_three_am",
-            "prompt": "eerie low human whistle coming from ceiling air vent",
+            "prompt": "eerie low two-note human whistle echoing through dark hollow ceiling air vent at 3 am",
             "soundId": "whistle/person",
-            "atRatio": 0.54,
-            "volume": 0.48,
-            "maxDurationSec": 1.2
+            "atRatio": 0.15,
+            "volume": 0.58,
+            "maxDurationSec": 1.3
           },
           {
             "id": "bed_tension_creak",
@@ -1052,7 +1052,7 @@
         "actorId": "phakin",
         "rigState": "speaking_urgent",
         "eyeDartTarget": "up_threat",
-        "prePauseSec": 0.35,
+        "prePauseSec": 0.55,
         "postHoldSec": 0.45
       },
       "audio": {
@@ -1330,7 +1330,7 @@
         "ambienceVolume": 0.26,
         "bgmSoundId": "pad/strings",
         "stingerSoundId": "braam/brass",
-        "stingerVolume": 0.78,
+        "stingerVolume": 0.62,
         "acousticSpace": "mansion_hall",
         "foleyEvents": [
           {

@@ -87,11 +87,25 @@ export const THAI_VOICE_OPTIONS: TTSVoiceOption[] = [
     recommendedFor: 'ฟรี สำเนียงไทยแท้ 100% พร้อมจับคู่เสียงเปรมวดีให้ตัวละครหญิงอัตโนมัติ',
   },
   {
-    id: 'elevenlabs-default',
-    label: 'ElevenLabs Multilingual v2/v3 (อารมณ์สมจริง / Voice Clone)',
+    id: 'onwK4e9ZLuTAKqWW03F9',
+    label: 'ElevenLabs v3 Cinema : Daniel (ชายสืบสวน คมเข้ม ระดับภาพยนตร์ แยกเสียงอัตโนมัติ)',
     gender: 'male',
     provider: 'elevenlabs',
-    recommendedFor: 'ใส่ ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID ใน .env',
+    recommendedFor: 'เสียงพากย์ภาพยนตร์ระดับโรงหนัง รองรับ Audio Tags อารมณ์สมจริงและจับเวลาคำระดับมิลลิวินาที',
+  },
+  {
+    id: 'EXAVITQu4vr4xnSDxMaL',
+    label: 'ElevenLabs v3 Cinema : Sarah (หญิงคมชัด ฉลาด มั่นใจ ระดับภาพยนตร์)',
+    gender: 'female',
+    provider: 'elevenlabs',
+    recommendedFor: 'เหมาะกับตัวละครหญิงสายสืบสวน นักวิเคราะห์ และนางเอกดราม่า',
+  },
+  {
+    id: 'elevenlabs-default',
+    label: 'ElevenLabs v3 / Multilingual v2 (Auto Cast อารมณ์สมจริง)',
+    gender: 'male',
+    provider: 'elevenlabs',
+    recommendedFor: 'ใช้ ELEVENLABS_API_KEY ใน .env แยกเสียงตัวละครชาย/หญิงอัตโนมัติ',
   },
   {
     id: 'onyx',
@@ -175,6 +189,17 @@ export interface TTSJobItem {
   isDocumentary?: boolean;
   humanizePauses?: boolean;
   ffmpegPath?: string;
+  /** Optional cinema emotion tag (e.g. 'whisper' | 'calm' | 'tense' | 'shouting' | 'sarcastic' | 'panicked' | 'deadpan') */
+  emotionTag?: string;
+  /** Optional dramatic intensity 0–10 for dynamic acting calibration */
+  tension?: number;
+  /** Optional character narrative role (e.g. 'protagonist' | 'antagonist' | 'ally' | 'ai_entity') */
+  characterRole?: string;
+  /** Optional ISO 639-1 language code (e.g. 'th', 'en', 'ja') */
+  languageCode?: string;
+  /** Optional neighboring dialogue for cross-shot prosody continuity */
+  previousText?: string;
+  nextText?: string;
 }
 
 export interface TTSResultItem {
@@ -1200,22 +1225,307 @@ export class GeminiTTSProvider implements ITTSProvider {
   }
 }
 
+interface ElevenLabsAlignmentPayload {
+  characters?: string[];
+  character_start_times_seconds?: number[];
+  character_end_times_seconds?: number[];
+}
+
+interface ElevenLabsTimestampsResponse {
+  audio_base64: string;
+  alignment?: ElevenLabsAlignmentPayload | null;
+  normalized_alignment?: ElevenLabsAlignmentPayload | null;
+}
+
+const ELEVENLABS_VOICE_ID_RE = /^[a-zA-Z0-9]{18,24}$/;
+
+export function isElevenLabsVoiceId(voiceId?: string): boolean {
+  return Boolean(voiceId && ELEVENLABS_VOICE_ID_RE.test(voiceId.trim()));
+}
+
 /**
- * 3. ElevenLabs Multilingual v2 / v3 (Expressive Emotion & Voice Cloning)
+ * Builds an expressive ElevenLabs v3 cinema acting script using native Audio Tags
+ * (`[whispers]`, `[shouting]`, `[sarcastic]`, `[tense]`, etc.) without altering clean
+ * fallback text for `eleven_multilingual_v2`.
+ */
+function buildElevenLabsExpressiveScript(
+  item: TTSJobItem,
+  useV3Tags: boolean
+): {
+  text: string;
+  v3Stability: 0.0 | 0.5 | 1.0;
+  v2Settings: {
+    stability: number;
+    similarity_boost: number;
+    style: number;
+    use_speaker_boost: boolean;
+  };
+} {
+  const cleanText = item.text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const emo = (item.emotionTag || '').toLowerCase();
+  const tension = item.tension ?? 5;
+  const role = (item.characterRole || '').toLowerCase();
+
+  let tag = '';
+  let v3Stability: 0.0 | 0.5 | 1.0 = 0.5;
+  let v2Stability = 0.48;
+  let v2Style = 0.35;
+
+  if (emo === 'whisper' || item.delivery === 'curious_whisper') {
+    if (tension >= 7 && (role === 'ally' || item.voiceProfile === 'playful_ai')) {
+      tag = tension >= 9 ? '[whispers, tense]' : '[whispers, trembling]';
+    } else {
+      tag = '[whispers]';
+    }
+    v3Stability = 0.0;
+    v2Stability = 0.34;
+    v2Style = 0.45;
+  } else if (emo === 'shouting' || item.delivery === 'excited_reveal') {
+    tag = '[shouting, intense]';
+    v3Stability = 0.0;
+    v2Stability = 0.30;
+    v2Style = 0.65;
+  } else if (emo === 'panicked') {
+    tag = '[panicked, breathless]';
+    v3Stability = 0.0;
+    v2Stability = 0.32;
+    v2Style = 0.58;
+  } else if (emo === 'tense' || item.delivery === 'hook_intense') {
+    tag = tension >= 9 ? '[urgently, tense]' : '[tense]';
+    v3Stability = tension >= 9 ? 0.0 : 0.5;
+    v2Stability = 0.38;
+    v2Style = 0.52;
+  } else if (emo === 'sarcastic' || item.delivery === 'playful_quip') {
+    tag = role === 'antagonist' ? '[sarcastic, smug]' : '[sarcastic]';
+    v3Stability = 0.0;
+    v2Stability = 0.42;
+    v2Style = 0.48;
+  } else if (emo === 'deadpan') {
+    tag = '[flatly, tired]';
+    v3Stability = 1.0;
+    v2Stability = 0.72;
+    v2Style = 0.15;
+  } else if (emo === 'calm' || item.delivery === 'serious_dramatic') {
+    tag = tension >= 7 ? '[calmly, serious]' : '[calmly]';
+    v3Stability = 0.5;
+    v2Stability = 0.54;
+    v2Style = 0.30;
+  }
+
+  const alreadyTagged = /^\[[^\]]+\]/.test(cleanText);
+  const text = useV3Tags && tag && !alreadyTagged ? `${tag} ${cleanText}` : cleanText;
+
+  return {
+    text,
+    v3Stability,
+    v2Settings: {
+      stability: v2Stability,
+      similarity_boost: 0.80,
+      style: v2Style,
+      use_speaker_boost: true,
+    },
+  };
+}
+
+/**
+ * Converts ElevenLabs `/with-timestamps` character-level alignment into clean word-level
+ * `RawWordTiming[]` while stripping `[audio tag]` metadata so Thai/English subtitles stay
+ * 100% pure and locked to the exact spoken millisecond.
+ */
+function alignElevenLabsCharsToWords(
+  alignment: ElevenLabsAlignmentPayload | null | undefined,
+  languageCode: string = 'th'
+): RawWordTiming[] {
+  if (!alignment?.characters?.length) return [];
+  const chars = alignment.characters;
+  const starts = alignment.character_start_times_seconds || [];
+  const ends = alignment.character_end_times_seconds || [];
+  const n = Math.min(chars.length, starts.length, ends.length);
+  if (n < 2) return [];
+
+  // 1) Strip bracketed v3 audio tags `[whispers, trembling]` and immediate leading space
+  const spokenChars: Array<{ ch: string; start: number; end: number }> = [];
+  let inBracket = false;
+  let justClosedBracket = false;
+  for (let i = 0; i < n; i++) {
+    const ch = chars[i];
+    if (ch === '[') {
+      inBracket = true;
+      continue;
+    }
+    if (inBracket) {
+      if (ch === ']') {
+        inBracket = false;
+        justClosedBracket = true;
+      }
+      continue;
+    }
+    if (justClosedBracket && /\s/.test(ch)) {
+      justClosedBracket = false;
+      continue;
+    }
+    justClosedBracket = false;
+    spokenChars.push({
+      ch,
+      start: Number(starts[i] ?? 0),
+      end: Number(ends[i] ?? starts[i] ?? 0),
+    });
+  }
+
+  if (spokenChars.length < 2) return [];
+  const fullText = spokenChars.map((c) => c.ch).join('');
+  const bcp47 =
+    languageCode === 'th'
+      ? 'th-TH'
+      : languageCode === 'ja'
+        ? 'ja-JP'
+        : languageCode === 'zh'
+          ? 'zh-CN'
+          : languageCode === 'ko'
+            ? 'ko-KR'
+            : 'en-US';
+
+  const timings: RawWordTiming[] = [];
+  try {
+    const segmenter = new Intl.Segmenter(bcp47, { granularity: 'word' });
+    for (const seg of segmenter.segment(fullText)) {
+      const token = seg.segment.trim();
+      if (!token) continue;
+      // Ignore pure standalone punctuation/ellipsis — rehydrateTimingsFromSource attaches punctuation cleanly
+      if (/^[\s.,!?…:;'"()\[\]\-–—]+$/.test(token)) continue;
+
+      const idxStart = seg.index;
+      const idxEnd = Math.min(spokenChars.length - 1, seg.index + seg.segment.length - 1);
+      // Trim leading/trailing whitespace indices inside segment
+      let lo = idxStart;
+      let hi = idxEnd;
+      while (lo < hi && /\s/.test(spokenChars[lo].ch)) lo++;
+      while (hi > lo && /\s/.test(spokenChars[hi].ch)) hi--;
+
+      const startSec = Number(Math.max(0, spokenChars[lo].start).toFixed(3));
+      const endSec = Number(Math.max(startSec + 0.03, spokenChars[hi].end).toFixed(3));
+      timings.push({ text: token, startSec, endSec });
+    }
+  } catch {
+    // Fallback whitespace tokenizer if Intl.Segmenter unavailable
+    let pos = 0;
+    for (const part of fullText.split(/(\s+)/)) {
+      const trimmed = part.trim();
+      if (trimmed && !/^[\s.,!?…:;'"()\[\]\-–—]+$/.test(trimmed)) {
+        const lo = pos;
+        const hi = Math.min(spokenChars.length - 1, pos + part.length - 1);
+        const startSec = Number(Math.max(0, spokenChars[lo].start).toFixed(3));
+        const endSec = Number(Math.max(startSec + 0.03, spokenChars[hi].end).toFixed(3));
+        timings.push({ text: trimmed, startSec, endSec });
+      }
+      pos += part.length;
+    }
+  }
+
+  return timings;
+}
+
+/**
+ * 3. ElevenLabs v3 / Multilingual v2 Cinema Voice Engine
+ *    - Expressive inline v3 Audio Tags (`[whispers]`, `[shouting]`, `[sarcastic]`, `[tense]`)
+ *    - Millisecond-accurate `/with-timestamps` Thai/Multilingual word alignment (0ms drift!)
+ *    - Automatic output_format & model_id graceful fallback (v3 -> multilingual_v2, 192k -> 128k)
+ *    - Studio vocal mastering preserving exact timing alignment (`tightTrim: false` when aligned)
  */
 export class ElevenLabsTTSProvider implements ITTSProvider {
   readonly name: TTSProviderName = 'elevenlabs';
   private apiKey: string;
   private defaultVoiceId: string;
   private modelId: string;
+  private outputFormat: string;
 
   constructor(apiKey?: string, defaultVoiceId?: string) {
     this.apiKey = apiKey || process.env.ELEVENLABS_API_KEY || '';
+    const envVoice = process.env.ELEVENLABS_VOICE_ID;
     this.defaultVoiceId =
-      defaultVoiceId ||
-      process.env.ELEVENLABS_VOICE_ID ||
-      'pNInz6obpgDQGcFmaJgB';
-    this.modelId = process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2';
+      (isElevenLabsVoiceId(defaultVoiceId) ? defaultVoiceId : undefined) ||
+      (isElevenLabsVoiceId(envVoice) ? envVoice : undefined) ||
+      'onwK4e9ZLuTAKqWW03F9'; // Daniel (verified premade dramatic male)
+    this.modelId = process.env.ELEVENLABS_MODEL || 'eleven_v3';
+    this.outputFormat = process.env.ELEVENLABS_OUTPUT_FORMAT || 'mp3_44100_128';
+  }
+
+  private async requestWithTimestamps(
+    voiceId: string,
+    item: TTSJobItem,
+    modelId: string,
+    outputFormat: string
+  ): Promise<{ audio: Buffer; timings: RawWordTiming[] }> {
+    const isV3 = modelId === 'eleven_v3';
+    const script = buildElevenLabsExpressiveScript(item, isV3);
+
+    const payload: Record<string, unknown> = {
+      text: script.text,
+      model_id: modelId,
+      voice_settings: isV3
+        ? { stability: script.v3Stability }
+        : script.v2Settings,
+    };
+
+    if (!isV3) {
+      if (item.previousText?.trim()) {
+        payload.previous_text = item.previousText.trim().slice(-240);
+      }
+      if (item.nextText?.trim()) {
+        payload.next_text = item.nextText.trim().slice(0, 240);
+      }
+    }
+
+    const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(
+      voiceId
+    )}/with-timestamps?output_format=${encodeURIComponent(outputFormat)}`;
+
+    let lastErr = '';
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'xi-api-key': this.apiKey,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.ok) {
+        const parsed = (await res.json()) as ElevenLabsTimestampsResponse;
+        if (!parsed.audio_base64) {
+          throw new Error('ElevenLabs /with-timestamps returned empty audio_base64');
+        }
+        const audio = Buffer.from(parsed.audio_base64, 'base64');
+        const timings = alignElevenLabsCharsToWords(
+          parsed.alignment || parsed.normalized_alignment,
+          item.languageCode || 'th'
+        );
+        return { audio, timings };
+      }
+
+      lastErr = await res.text().catch(() => '');
+      // Handle plan-restricted bitrate downgrade immediately without burning retries
+      if (
+        res.status === 403 &&
+        lastErr.includes('output_format_not_allowed') &&
+        outputFormat !== 'mp3_44100_128'
+      ) {
+        this.outputFormat = 'mp3_44100_128';
+        return this.requestWithTimestamps(voiceId, item, modelId, 'mp3_44100_128');
+      }
+
+      // Retry transient 429 / 5xx with polite exponential backoff
+      if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+        await new Promise((r) => setTimeout(r, 900 * (attempt + 1)));
+        continue;
+      }
+
+      throw new Error(`ElevenLabs TTS (${modelId}) HTTP ${res.status}: ${lastErr.slice(0, 320)}`);
+    }
+
+    throw new Error(`ElevenLabs TTS failed after retries: ${lastErr.slice(0, 320)}`);
   }
 
   async synthesizeBatch(items: TTSJobItem[]): Promise<TTSResultItem[]> {
@@ -1226,61 +1536,61 @@ export class ElevenLabsTTSProvider implements ITTSProvider {
     }
 
     const results: TTSResultItem[] = [];
-    for (const item of items) {
-      const voiceId =
-        item.voice &&
-        !item.voice.includes('Neural') &&
-        item.voice !== 'elevenlabs-default'
-          ? item.voice
-          : this.defaultVoiceId;
-
-      // Dynamic expressive tuning based on delivery mood
-      const isHighEnergy =
-        item.delivery === 'hook_intense' ||
-        item.delivery === 'excited_reveal' ||
-        item.delivery === 'energetic_fast';
+    for (let idx = 0; idx < items.length; idx++) {
+      const item = items[idx];
+      const voiceId = isElevenLabsVoiceId(item.voice)
+        ? item.voice.trim()
+        : this.defaultVoiceId;
 
       fs.mkdirSync(path.dirname(item.output), { recursive: true });
-      const res = await fetch(
-        `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
-        {
-          method: 'POST',
-          headers: {
-            'xi-api-key': this.apiKey,
-            'Content-Type': 'application/json',
-            Accept: 'audio/mpeg',
-          },
-          body: JSON.stringify({
-            text: item.text.replace(/<[^>]+>/g, ' '),
-            model_id: this.modelId,
-            voice_settings: {
-              stability: isHighEnergy ? 0.38 : 0.52,
-              similarity_boost: 0.78,
-              style: isHighEnergy ? 0.55 : 0.3,
-              use_speaker_boost: true,
-            },
-          }),
-        }
-      );
 
-      if (!res.ok) {
-        const err = await res.text().catch(() => '');
-        throw new Error(`ElevenLabs TTS error (${res.status}): ${err}`);
+      let synth: { audio: Buffer; timings: RawWordTiming[] };
+      try {
+        synth = await this.requestWithTimestamps(
+          voiceId,
+          item,
+          this.modelId,
+          this.outputFormat
+        );
+      } catch (err) {
+        // Automatic graceful fallback: eleven_v3 -> eleven_multilingual_v2 if model rejected
+        if (this.modelId !== 'eleven_multilingual_v2') {
+          console.warn(
+            `[ElevenLabs] ${this.modelId} fallback -> eleven_multilingual_v2 on ${item.sceneId}: ${
+              err instanceof Error ? err.message : String(err)
+            }`
+          );
+          synth = await this.requestWithTimestamps(
+            voiceId,
+            item,
+            'eleven_multilingual_v2',
+            this.outputFormat
+          );
+        } else {
+          throw err;
+        }
       }
 
-      fs.writeFileSync(item.output, Buffer.from(await res.arrayBuffer()));
-      // Gemini 3.8 TTS prefers pure clean text with natural pauses; speech_metadata carries style
+      fs.writeFileSync(item.output, synth.audio);
+      const hasAlignment = synth.timings.length >= 2;
+      // Preserve exact sample-locked alignment timestamps (`tightTrim: false` whenever aligned!)
       const duration = await masterVoiceAudio(item.output, {
         isBotVoice: item.isBotVoice,
         isDocumentary: item.isDocumentary,
         isStudioNeural: true,
-        tightTrim: !item.isDocumentary,
+        tightTrim: !hasAlignment && !item.isDocumentary,
       });
+
       results.push({
         sceneId: item.sceneId,
         output: item.output,
-        duration: Math.max(1.0, duration),
+        duration: Math.max(0.6, duration),
+        timings: hasAlignment ? synth.timings : undefined,
       });
+
+      if (idx < items.length - 1) {
+        await new Promise((r) => setTimeout(r, 220));
+      }
     }
 
     return results;
@@ -1371,6 +1681,9 @@ export function resolveTTSProviderFromVoice(
   if (explicitProvider) return explicitProvider;
   const opt = THAI_VOICE_OPTIONS.find((v) => v.id === voiceId);
   if (opt) return opt.provider;
+  if (isElevenLabsVoiceId(voiceId)) {
+    return 'elevenlabs';
+  }
   if (voiceId && (voiceId.startsWith('voice_') || GEMINI_PREBUILT_VOICES.has(voiceId))) {
     return 'gemini-tts';
   }

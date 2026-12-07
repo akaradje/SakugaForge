@@ -2,11 +2,11 @@
 
 # ⚡ SakugaForge — Studio-Grade 2D Anime Short Drama Engine
 
-**Blockbuster Vertical IMAX & Neural-Deterministic Cinema Engine (v18.0) • SakugaAlive™ Neural 3D LivePortrait (24fps Lip-Sync, Realistic Blinks & 3D Neck Physics) • SakugaDepth 2.5D Parallax & Bokeh • SakugaLight Normal-Map Cel Relighting • Hollywood 5-Stem Audio • Continuous Series Producer**
+**Blockbuster Vertical IMAX & Hollywood ElevenLabs v3 Cinema Engine (v19.1) • SakugaAlive™ v19.1 Natural-Lip 24fps Neural 3D LivePortrait + Zoomed Mouth QA • ElevenLabs SFX v2 + Wide-Stereo 5-Stem Spatial IMAX Audio • OpenRouter Multimodal Cast-Lock Painting • Continuous Series Producer**
 
 สร้างละครสั้นแนวตั้งระดับภาพยนตร์บล็อกบัสเตอร์ (`9:16 Vertical IMAX`) และคลิปข่าวอนิเมะ 2.5D ระดับสตูดิโอด้วยเอนจินลูกผสม **SakugaAlive™ Neural 3D LivePortrait + Neural-Deterministic Cinema Engine** ขับเคลื่อนการพูดตามสระ กะพริบตาและขยับศีรษะ-ลำคอ 3 มิติจริงบน GPU ในเครื่อง (ฟรี 0 บาท/ตอน) พร้อมกล้อง 3 มิติ แสงเงา Normal Map เอฟเฟกต์พายุ-ไฟฉาย-ใยเบาะแส และมาสเตอร์เสียง 5-Stem `-14 LUFS` ส่งออกพร้อมกันทั้ง **TikTok / Reels (`9:16`)** และ **YouTube / Cinema (`16:9`)**
 
-[![Version](https://img.shields.io/badge/Release-v18.0.0_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v18.0.0)
+[![Version](https://img.shields.io/badge/Release-v19.1.0_SakugaForge-C93B14?style=for-the-badge)](https://github.com/akaradje/SakugaForge/releases/tag/v19.1.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Remotion](https://img.shields.io/badge/Remotion-4.0_24fps-0B84F3?style=for-the-badge)](https://www.remotion.dev/)
 [![Earshot](https://img.shields.io/badge/Audio-Leonxlnx%2Fearshot_5--Stem-10B981?style=for-the-badge)](https://github.com/Leonxlnx/earshot)
@@ -46,6 +46,19 @@
 | **4. Dynamic Mid-Shot Cut-Ins (`subBeats[]`) & Real Painted Eye Cut-In** | `remotion/drama/DramaLivingStage.tsx` + `DramaPropInserts.tsx` + `shared/cinema-schema.ts` | ตัดสลับมุมกล้อง/รีแอคชัน **กลางประโยคพูดภายในช็อตเดียว** (`camera_punch`, `reaction_cutaway`, `prop_flash`, `split_clash`) โดยเสียงพากย์ไหลต่อเนื่อง + คัตอิน **แถบตาภาพวาดจริงสไตล์ Persona 5 / JJK** + อินเสิร์ตแชทไทย/จอ Offer พิมพ์สด (`localFrame`) |
 | **5. Leonxlnx/earshot 5-Stem Audio + Studio Acoustic Auto-Critique** | `connectors/earshot.ts` + `scripts/earshot_worker.py` + `pipeline/cinema-audio.ts` + `.mcp.earshot.example.json` | สังเคราะห์เสียงกายภาพบน CPU ล้วนไม่ต้องใช้ GPU ครบ 5 แทร็ก: **Dialogue + Room Acoustics**, **Earshot Adaptive BGM** (`earshot_adaptive`), **Continuous Ambience Bed**, **Frame-Synced Foley**, **Stingers** พร้อม J-Cut/L-Cut, Hard Silence Drop `0.8s`, Dual Sidechain Ducking `-14 LUFS` และตรวจคุณภาพเสียงอัตโนมัติลง `earshot_audit.json` + รองรับ **Earshot MCP** |
 | **6. Multi-Agent Director, Series Bible & SHA-256 Shot Cache** | `pipeline/cinema-agents.ts` + `series-manager.ts` + `cinema-renderer.ts` | กองถ่าย 3 เอเจนต์ล็อกสเปกด้วย Zod + ระบบ **Series Bible JSON** ล็อกตัวละคร/สไปรต์/เสียง/ปมเรื่องข้ามตอน (`EP.1 → EP.2 → EP.3`) + แคชระดับช็อตและเสียงด้วย SHA-256 (**แก้เฉพาะจุดเรนเดอร์ซ้ำไวขึ้น 4x–10x**) |
+
+---
+
+## 🎬 ใหม่ใน SakugaForge v19.1.0 : Hollywood ElevenLabs v3 + SFX v2, `SakugaAlive™ v19.1` Natural-Lip QA & Complete 7-Episode Season 1
+
+ยกระดับระบบเสียงและปากพูดสู่มาตรฐานภาพยนตร์โรงเต็มรูปแบบ พร้อมผลิตซีรีส์แนวตั้ง 9:16 ครบทั้ง **Season 1 (EP.1 – EP.7)** (*"แฟ้มคดีห้องปิดตาย — THE LOCKED ROOM FILES"*) ที่ผ่านการตรวจเฟรมปากพูดและมาสเตอร์เสียงทุกตอน 100%:
+
+| โมดูลใหม่ใน v19.0 → v19.1 | ไฟล์สถาปัตยกรรม | ความสามารถระดับภาพยนตร์ที่เพิ่มเข้ามา |
+| :--- | :--- | :--- |
+| **ElevenLabs `eleven_v3` Expressive Audio + 0ms Thai Word Sync** | `connectors/tts.ts`, `pipeline/cinema-audio.ts` | รองรับ inline cinema performance tags (`[whispers, trembling]`, `[shouting, intense]`, `[sarcastic, smug]`, `[tense]`, `[calmly, serious]`), สกัดเวลาคำไทยระดับมิลลิวินาทีผ่าน `/with-timestamps` + `Intl.Segmenter` (`tightTrim: false` ไร้ดีเลย์), ล็อกคู่เสียงพากย์แยกชาย/หญิงถาวร (`Daniel`, `Sarah`, `George`, `Rachel`, `Chris`) และปรับ `EMOTION_VOCAL_FILTERS` ไม่ให้ใช้ฟิลเตอร์หุ่นยนต์กับตัวละครมนุษย์ |
+| **ElevenLabs Sound Effects v2 + Wide-Stereo 5-Stem Spatial IMAX** | `connectors/elevenlabs-sfx.ts`, `pipeline/cinema-audio.ts` | สังเคราะห์ Foley, Ambience, Stingers และ Score ระดับฮอลลีวูดแบบ Batch ผ่าน `POST /v1/sound-generation` พร้อมแคช WAV 48kHz Stereo ถาวรด้วย SHA-256 (`public/assets/elevenlabs_sfx_cache/`), Cross-Shot Deduplication, Acoustic Onset Probing, Earshot Fallback และมาสเตอร์ Wide-Stereo 5-Stem (`stereotools`, Vocal-Pocket EQ, Dual Sidechain Ducking, Hard Silence Drop, `loudnorm=I=-14:TP=-2.0:LRA=10`, `alimiter=limit=0.83`, `0 clipped samples`) |
+| **`SakugaAlive™ v19.1` Natural-Lip 24fps + Automated Mouth QA Grid** | `scripts/live_portrait_animator.py`, `pipeline/cinema-visuals.ts` | คุมเพดานสรีรศาสตร์ริมฝีปาก (`max_lip_open <= 0.45`), เพิ่ม **Yaw-Angle Safety Clamp** (`|yaw| > 22°`), ล็อกปิดปากธรรมชาติช่วงเงียบ (`rest_lip_val`), กรองความเนียน 3D Keypoints (`sigma=0.95`), การ์ดขนาดพิกเซลคู่สำหรับ `libx264` อัตโนมัติ และสร้างภาพตรวจซูมใบหน้า-ปากพูด `output/<slug>/qa/mouth_qa_grid.jpg` อัตโนมัติทุกตอน |
+| **OpenRouter `microsoft/mai-image-2.7-flash` Multimodal Cast-Lock & Complete Season 1** | `connectors/image-gen.ts`, `scripts/paint-season-muse.ts`, `episodes/locked-room-*-ep1..ep7.json`, `series/locked-room-bangkok.bible.json` | รองรับการวาดภาพผ่าน OpenRouter (`microsoft/mai-image-2.7-flash`) และ Meta (`muse-image-1.0`) พร้อมส่ง `referenceImages` แบบ Multimodal ล็อกหน้าตาตัวละครข้ามตอนจาก `cast_master_sheet.png` และครบชุดบทละคร+Series Bible ซีรีส์ *"แฟ้มคดีห้องปิดตาย"* EP.1–EP.7 |
 
 ---
 

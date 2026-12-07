@@ -1,7 +1,7 @@
 {
   "name": "sakugaforge",
-  "version": "18.0.0",
-  "description": "SakugaForge v18.0 : Blockbuster Vertical IMAX & Neural-Deterministic Cinema Engine — SakugaAlive Neural 3D LivePortrait (Silky 24fps Lip-Sync, Realistic Blinks & Rigid 3D Head/Neck Physics), SakugaDepth 2.5D Parallax & Bokeh, SakugaLight Normal-Map Relighting, Blockbuster Vertical FX & Continuous Series Producer",
+  "version": "19.1.0",
+  "description": "SakugaForge v19.1 : Hollywood ElevenLabs v3 + SFX v2 Cinema Audio, SakugaAlive v19.1 Natural-Lip 24fps Neural 3D LivePortrait with Automated Mouth QA, OpenRouter Multimodal Cast-Lock Painting & Blockbuster Vertical IMAX Series Engine",
   "private": true,
   "scripts": {
     "studio": "tsx dashboard/server.ts",

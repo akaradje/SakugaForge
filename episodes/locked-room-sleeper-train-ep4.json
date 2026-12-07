@@ -1,0 +1,956 @@
+{
+  "engine": "2d-cinema-v3",
+  "presentationMode": "blockbuster_vertical",
+  "title": "แฟ้มคดีห้องปิดตาย EP.4 · เสียงปืนในตู้รถไฟปิดผนึก",
+  "subtitle": "THE SEALED SLEEPER TRAIN — ปริศนาฆ่าปิดปากกลางอุโมงค์",
+  "slug": "locked-room-sleeper-train-ep4",
+  "seriesId": "locked-room-bangkok",
+  "episodeNumber": 4,
+  "genre": "thriller",
+  "directorStyle": "blockbuster_noir_detective",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cinema_thriller",
+  "voice": "onwK4e9ZLuTAKqWW03F9",
+  "visualStyle": {
+    "artDirection": "Vertical 9:16 IMAX Theatrical Painted Anime Blockbuster (ufotable x Makoto Shinkai x Arcane). Vintage Royal Heritage overnight sleeper train cutting through misty northern mountain tunnels at night: rich emerald-green velvet cabins (#064E3B) glowing with warm amber tungsten brass wall lamps (#F59E0B), swirling white steam and night mist against mahogany wood paneling, dramatic chiaroscuro cinema lighting, expressive anime faces, ZERO speech bubbles, ZERO embedded text or watermarks, ZERO borders.",
+    "negativePrompt": "text, typography, watermarks, subtitles, comic panels, split frames, borders, flat cartoon vector, chibi, open shouting mouth, wide gasping mouth, side profile face, blurry face, extra fingers",
+    "referenceImagePath": "cinema/locked-room-whistle-3am-ep1/refs/cast_master_sheet.png",
+    "imageModel": "gemini-nano-banana-2.1",
+    "imageSize": "2K"
+  },
+  "episodeSummary": "บนขบวนรถไฟนอนสายเหนือกลางสายหมอก ช่างนาฬิกาเยาวราชพยานปากสำคัญถูกพบสิ้นใจในตู้นอนหมายเลข 4 ที่คล้องโซ่ทองเหลืองจากด้านในขณะรถไฟวิ่งลอดอุโมงค์มืด 3 นาที พนักงานตรวจตั๋วสมชายอ้างว่าได้ยินเสียงปืนจึงพาลูกเรือและพยานสาวแพรพังประตูเข้าไปในความมืด สารวัตรภาคินและหมวดรินพบว่าไม่มีรอยกระสุนในตู้ แต่พบรอยเข็มพิษสดๆ และคีมหนีบตั๋วทองเหลืองของสมชาย—เปิดโปงกลไก 'ฆ่าหลังพังประตู' ที่สมชายลงมือสังหารเหยื่อที่ถูกวางยานอนหลับในเสี้ยววินาทีที่ไฟดับหลังตัวเองถีบประตูเข้าไป! และเมื่อโทรศัพท์มือถือของสมชายดังขึ้น เสียงของ 'สถาปนิก' ที่พูดออกลำโพงกลับเป็นน้ำเสียงที่ภาคินจำได้แม่นจากบันทึกสุดท้ายของอาจารย์เมื่อ 5 ปีก่อน",
+  "cliffhanger": "เสียงของ 'สถาปนิก' ดังจากโทรศัพท์ของสมชายจนภาคินชะงักเพราะจำน้ำเสียงได้จากคดีอาจารย์เมื่อ 5 ปีก่อน และหมวดรินจับสัญญาณเสาส่งสัญญาณของสายเรียกเข้าได้จาก 'หอสมุดกระจกเงา' กลางกรุงเทพฯ",
+  "openPlotThreads": [
+    "เจ้าของเสียง 'สถาปนิก' ที่ภาคินจำได้จากคดีอาจารย์เมื่อ 5 ปีก่อนคือใคร?",
+    "หอสมุดกระจกเงาที่ส่งสัญญาณโทรหามือสังหารซ่อนแผนฆาตกรรมคดีที่ 5 ไว้อย่างไร?"
+  ],
+  "resolvedPlotThreads": [
+    "ไขปริศนาตู้รถไฟปิดผนึก (กลไกฆ่าหลังพังประตู: วางยานอนหลับก่อน -> จุดประทัดเสียงปืนนอกหน้าต่าง -> ถีบประตูเข้าไปตอนไฟดับแล้วลงมือฉีดพิษต่อหน้าพยานในความมืด)"
+  ],
+  "storyArchitecture": {
+    "directorStyle": "blockbuster_noir_detective",
+    "secondaryStyle": "satoshi_kon_mindbender",
+    "logline": "พยานปากเอกสิ้นใจในตู้นอนรถไฟที่คล้องโซ่จากด้านในกลางอุโมงค์มืด — สารวัตรภาคินต้องพิสูจน์ว่าฆาตกรไม่ได้อยู่ในห้องปิดตาย แต่ลงมือ 'หลังจาก' พังประตูเข้าไปแล้ว!",
+    "themeQuestion": "ถ้าประตูถูกคล้องโซ่จากด้านในอย่างสมบูรณ์... แล้วถ้าตอนที่ทุกคนพังประตูเข้าไป เหยื่อยังไม่ตายล่ะ?",
+    "openingHook": {
+      "type": "in_media_res",
+      "first2SecVisual": "ขบวนรถไฟนอนวินเทจพุ่งเข้าสู่อุโมงค์ภูเขามืดมิดกลางหมอกไอน้ำ พร้อมเสียงปืนดังลั่นและไฟในตู้สีเขียวมรกตดับวูบ",
+      "hookLineTh": "ประตูตู้นอนคล้องโซ่เหล็กจากข้างในกลางอุโมงค์มืด... พอพังเข้าไปได้สองวิ ไฟดับวูบ แล้วเขาก็ไม่หายใจแล้ว!"
+    },
+    "dramaticIrony": "คนดูเห็นเข็มพิษไร้รอยกระสุนและคีมเจาะตั๋วทองเหลืองบนเตียงก่อนภาคินเปิดโปงสมชาย ทำให้การดวลกลางโถงรถไฟมืดที่ไฟกะพริบตึงเครียดสุดขีด",
+    "moralDilemma": "สมชายกำลังจะโยนโทรศัพท์สื่อสารกับสถาปนิกทิ้งออกนอกหน้าต่างรถไฟที่กำลังแล่นเร็ว ภาคินต้องคว้าตัวและแย่งมือถือให้ได้ก่อนสัญญาณสายหลุด",
+    "spatialOrVisualMetaphor": "ทางเดินตู้นอนแคบยาวแนวตั้งที่มืดสลับไฟทังสเตน บีบอารมณ์เหมือนกับดักเหล็กที่หนีไปไหนไม่ได้",
+    "setupPayoffs": [
+      {
+        "id": "chekhov_no_bullet_needle",
+        "setupBeatId": "b06_needle_no_bullet",
+        "setupCue": "ไม่มีหัวกระสุนหรือเขม่าปืนในตู้นอน มีเพียงรอยเข็มพิษสดๆ และเศษประทัดนอกหน้าต่าง",
+        "payoffBeatId": "b09_deduction_train_blackout",
+        "payoffTwist": "เสียงปืนคือประทัดลวงให้พยานวิ่งมาเป็นเกราะ ส่วนการฆ่าจริงเกิดขึ้นหลังถีบประตูตอนไฟดับ 2 วินาที"
+      },
+      {
+        "id": "chekhov_burner_phone_voice",
+        "setupBeatId": "b11_architect_phone_call",
+        "setupCue": "โทรศัพท์ของสมชายดังขึ้นทันทีหลังถูกจับ พร้อมเสียงสถาปนิก",
+        "payoffBeatId": "b12_phakin_voice_shock",
+        "payoffTwist": "ภาคินจำน้ำเสียงสถาปนิกได้จากแฟ้มคดีอาจารย์เมื่อ 5 ปีก่อน"
+      }
+    ]
+  },
+  "viralFandomKit": {
+    "socialCaptionTh": "ตู้นอนคล้องโซ่เหล็กจากด้านในกลางอุโมงค์มืด... พังประตูเข้าไปไม่มีฆาตกร ไม่มีแม้แต่หัวกระสุน?! 🚂🌫️ แฟ้มคดีห้องปิดตาย EP.4: เสียงปืนในตู้รถไฟปิดผนึก (ดัดแปลงจาก The Big Bow Mystery 1891)",
+    "hashtags": [
+      "#รู้บ้างอินบ้าง",
+      "#แฟ้มคดีห้องปิดตาย",
+      "#ตู้รถไฟปิดผนึก",
+      "#อนิเมะสืบสวน",
+      "#ละครสั้นแนวตั้ง",
+      "#หนังสั้นอนิเมะ"
+    ],
+    "pinnedCommentBaitTh": "ใครเดาออกตั้งแต่เห็น 'ไม่มีหัวกระสุน' บ้างครับว่าฆาตกรลงมือตอนไหน?! 🔍🚂 และคิดว่าเจ้าของเสียง 'สถาปนิก' ที่ภาคินจำได้คือใครในชีวิตเขา มาเดากัน!",
+    "quotableAudioHookTh": "คุณไม่ได้พังประตูเข้าไปเจอศพ... แต่คุณพังประตูเข้าไปเพื่อลงมือฆ่าเขาในความมืด!",
+    "hiddenLoreEasterEgg": "เสียงปลายสายของสถาปนิกมีจังหวะเคาะนาฬิกาพกในฉากหลัง ซึ่งตรงกับเสียงในไฟล์สุดท้ายของอาจารย์สารวัตรภาคินเมื่อ 5 ปีก่อน",
+    "thumbnailPsychology": "โปสเตอร์แนวตั้ง IMAX ตู้รถไฟนอนสีเขียวมรกตและไฟทองเหลืองท่ามกลางไอน้ำสีขาว สารวัตรภาคินจ้องผ่านโซ่ประตูที่ขาดสะบั้น"
+  },
+  "thumbnail": {
+    "posterStyle": "blockbuster_imax",
+    "headline": "เสียงปืนในตู้รถไฟปิดผนึก",
+    "badge": "แฟ้มคดีห้องปิดตาย • EP.04",
+    "kickerText": "ดัดแปลงอิสระจากวรรณกรรมคลาสสิก THE BIG BOW MYSTERY (1891)",
+    "tagline": "โซ่เหล็กคล้องจากข้างใน... แต่ฆาตกรลงมือหลังพังประตูเข้าไป!",
+    "billingLine": "SAKUGAFORGE VERTICAL IMAX ORIGINAL  •  รู้บ้าง อินบ้าง (@roobanginbang)",
+    "colorGradePreset": "warm_cafe",
+    "heroActorId": "phakin",
+    "setting": "skytrain_interior",
+    "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/poster_imax_9x16.png"
+  },
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 18,
+    "forensicStrength": 3.0
+  },
+  "actors": [
+    {
+      "id": "phakin",
+      "name": "สารวัตรภาคิน",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "detective",
+      "voiceProfile": "doc_narrator",
+      "customVoiceId": "onwK4e9ZLuTAKqWW03F9",
+      "voiceEmotionDefault": "calm",
+      "signatureVisual": "ชายไทยวัยต้น 30 ผมดำปัดเฉียง โค้ตเทรนช์สีดำคอตั้ง ไฟฉายยุทธวิธีแสงสีอำพัน",
+      "primaryColor": "#0B1628",
+      "accentColor": "#F59E0B",
+      "hairColor": "#0B1120",
+      "skinTone": "#E8B996"
+    },
+    {
+      "id": "rin",
+      "name": "หมวดริน",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cyber_agent",
+      "voiceProfile": "pro_female_expert",
+      "customVoiceId": "EXAVITQu4vr4xnSDxMaL",
+      "voiceEmotionDefault": "tense",
+      "signatureVisual": "หญิงไทยวัยกลาง 20 ผมบ๊อบดำ เบลเซอร์เทาสเลต แท็บเล็ตนิติวิทยาแสงไซอัน",
+      "primaryColor": "#162438",
+      "accentColor": "#38BDF8",
+      "hairColor": "#111827",
+      "skinTone": "#F0C7A8"
+    },
+    {
+      "id": "prae",
+      "name": "แพร",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cafe_girl",
+      "voiceProfile": "playful_ai",
+      "customVoiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "voiceEmotionDefault": "whisper",
+      "signatureVisual": "หญิงไทยวัยกลาง 20 ผมยาวดัดลอนสีน้ำตาลเข้ม คลุมผ้าคลุมไหล่สีครีมทับชุดเดินทางสีเขียวมะกอก ดวงตาตื่นกลัว",
+      "primaryColor": "#1E293B",
+      "accentColor": "#FDE68A",
+      "hairColor": "#271C19",
+      "skinTone": "#F2CBB0"
+    },
+    {
+      "id": "somchai",
+      "name": "สมชาย",
+      "gender": "male",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "mature_narrator",
+      "customVoiceId": "pNInz6obpgDQGcFmaJgB",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "ชายไทยวัย 45 หนวดเคราเรียบร้อย สวมเครื่องแบบพนักงานตรวจตั๋วรถไฟสีกรมท่า-ทองเหลือง หมวกกัปตันวางข้างตัว แววตานิ่งลึกน่าขนลุก",
+      "primaryColor": "#064E3B",
+      "accentColor": "#F59E0B",
+      "hairColor": "#1E293B",
+      "skinTone": "#DCAD88"
+    },
+    {
+      "id": "architect_voice",
+      "name": "เสียงสถาปนิก",
+      "gender": "male",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "young_male_tech",
+      "customVoiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "voiceEmotionDefault": "calm",
+      "signatureVisual": "เงาโทรศัพท์มือถือเรืองแสงสีแดงในความมืด",
+      "primaryColor": "#111827",
+      "accentColor": "#EF4444",
+      "hairColor": "#0F172A",
+      "skinTone": "#E0B38E"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01_cold_open_tunnel",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 8.6,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.8,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "prae",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.1,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ประตูตู้นอนคล้องโซ่เหล็กจากข้างในกลางอุโมงค์มืด... พอพังเข้าไปได้สองวิ ไฟดับวูบ แล้วเขาก็ไม่หายใจแล้ว!",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "skytrain_interior",
+      "hudNote": "01:15 น. — รถไฟนอนสายเหนือ (อุโมงค์ขุนตาน)",
+      "visualBeats": [
+        {
+          "beatId": "b01_train_mist_tunnel",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b01_train_mist_tunnel_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.45],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "rain_mist",
+          "impactShake": 0.5,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b02_prae_witness_cabin",
+          "atRatio": 0.34,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b02_prae_witness_cabin_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Rhythmic low rumbling wheels of a vintage overnight sleeper train gliding through a dark mountain tunnel at night, warm enclosed wooden cabin acoustics, subtle metallic rail clatter, stereo depth, no speech, no music",
+        "ambienceVolume": 0.34,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "pro_sub_drop/low",
+        "stingerVolume": 0.78,
+        "acousticSpace": "tunnel_echo",
+        "foleyEvents": [
+          {
+            "id": "tunnel_bang_open",
+            "prompt": "Loud sharp gunshot-like firecracker blast echoing inside a stone railway tunnel with rattling sleeper train windows, cinema thriller foley, no music",
+            "atRatio": 0.08,
+            "volume": 0.84,
+            "maxDurationSec": 1.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "รถไฟนอนพุ่งเข้าอุโมงค์หมอกพร้อมเสียงปืน ตัดเข้าแพรพยานห้องข้างๆ เล่าเหตุการณ์ด้วยน้ำเสียงสั่นเครือ",
+        "cutOn": "ฟาดเข้าไตเติ้ล EP.04 เสียงปืนในตู้รถไฟปิดผนึก",
+        "carryForward": "พยานช่างนาฬิกาเยาวราชเสียชีวิตในตู้นอนที่คล้องโซ่จากด้านใน"
+      }
+    },
+    {
+      "shotId": "s02_title_drop",
+      "actNumber": 1,
+      "shotType": "action_silent",
+      "emotionalTension": 8.2,
+      "silentDurationSec": 3.3,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "skytrain_interior",
+      "titleCard": {
+        "style": "blockbuster_opening",
+        "eyebrow": "SAKUGAFORGE ORIGINAL  •  แฟ้มคดีห้องปิดตาย",
+        "headline": "เสียงปืนในตู้รถไฟปิดผนึก",
+        "subline": "THE SEALED SLEEPER TRAIN  ·  EP.04",
+        "creditLine": "ดัดแปลงอิสระจากวรรณกรรมคลาสสิก THE BIG BOW MYSTERY (1891)"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b03_broken_brass_chain",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b03_broken_brass_chain_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "anamorphic_flare",
+          "impactShake": 0.35,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Rhythmic low rumbling wheels of a vintage overnight sleeper train gliding through a dark mountain tunnel at night, warm enclosed wooden cabin acoustics, subtle metallic rail clatter, stereo depth, no speech, no music",
+        "ambienceVolume": 0.30,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.84,
+        "acousticSpace": "tunnel_echo",
+        "foleyEvents": [
+          {
+            "id": "chain_snap_title",
+            "prompt": "Heavy brass door security chain snapping violently under a kicked wooden train cabin door, sharp theatrical foley, no music",
+            "soundId": "lock/latch",
+            "atRatio": 0.06,
+            "volume": 0.82,
+            "maxDurationSec": 0.9
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "โซ่ทองเหลืองประตูตู้นอนที่ขาดสะบั้นแกว่งกลางแสงโคมไฟอุ่นและไอน้ำพร้อมไตเติ้ล",
+        "cutOn": "ตัดเข้าสู่พนักงานตรวจตั๋วสมชายยืนหน้าตู้นอนหมายเลข 4",
+        "carryForward": "โซ่คล้องจากด้านในถูกถีบจนขาดตอนเกิดเหตุ"
+      }
+    },
+    {
+      "shotId": "s03_somchai_alibi",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 7.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.88,
+        "vignetteStrength": 0.74,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "somchai",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ผมได้ยินเสียงปืนเลยพาคุณแพรมาเป็นพยานแล้วช่วยกันถีบประตูเข้าไป... ข้างในไม่มีใครเลยจริงๆ ครับสารวัตร",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "skytrain_interior",
+      "hudNote": "ทางเดินตู้นอนชั้นหนึ่ง — สอบปากคำ",
+      "visualBeats": [
+        {
+          "beatId": "b04_somchai_conductor_smug",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b04_somchai_conductor_smug_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "hard_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "truck_right",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Rhythmic low rumbling wheels of a vintage overnight sleeper train gliding through a dark mountain tunnel at night, warm enclosed wooden cabin acoustics, subtle metallic rail clatter, stereo depth, no speech, no music",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "drone/dark",
+        "acousticSpace": "office_room",
+        "foleyEvents": []
+      },
+      "storyBeat": {
+        "action": "สมชายในชุดพนักงานตรวจตั๋วอ้างพยานอย่างแนบเนียน",
+        "cutOn": "J-Cut เสียงหมวดรินตรวจสภาพศพในตู้นอนเขียวมรกต",
+        "carryForward": "สมชายเป็นคนแรกที่ก้าวเข้าตู้นอนตอนไฟดับ"
+      }
+    },
+    {
+      "shotId": "s04_clue_no_bullet",
+      "actNumber": 2,
+      "shotType": "insert_evidence",
+      "emotionalTension": 8.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.74,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "สารวัตรคะ! ในห้องนี้ไม่มีทั้งหัวกระสุนและเขม่าดินปืน... แต่ที่ลำคอเหยื่อมีรอยเข็มพิษสดๆ กับคีมหนีบตั๋วตกอยู่ใต้หมอนค่ะ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.22 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "skytrain_interior",
+      "hudNote": "เบาะแส 01 & 02 — รอยเข็มพิษและคีมหนีบตั๋ว",
+      "visualBeats": [
+        {
+          "beatId": "b06_needle_no_bullet",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b06_needle_no_bullet_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.54],
+          "cutStyle": "whip_cut",
+          "fxOverlay": "flashlight_beam",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b05_rin_train_forensics",
+          "atRatio": 0.48,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b05_rin_train_forensics_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "dust_motes",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Rhythmic low rumbling wheels of a vintage overnight sleeper train gliding through a dark mountain tunnel at night, warm enclosed wooden cabin acoustics, subtle metallic rail clatter, stereo depth, no speech, no music",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "boom/deep",
+        "stingerVolume": 0.64,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "ticket_punch_clink",
+            "prompt": "Small heavy brass conductor ticket punch metallic clink lifted off dark velvet train pillow, crisp close cinema foley, no chime, no music",
+            "atRatio": 0.14,
+            "volume": 0.52,
+            "maxDurationSec": 0.7
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ไฟฉายส่องพบคีมหนีบตั๋วทองเหลืองและปลอกเข็มจิ๋วใต้หมอนเขียวมรกต ตัดเข้าหมวดรินรายงานด่วน",
+        "cutOn": "เข้าสู่ผังจำลองกลไกฆ่าหลังพังประตู",
+        "carryForward": "เสียงปืนเป็นของปลอมและอาวุธจริงคือเข็มพิษ"
+      }
+    },
+    {
+      "shotId": "s05_deduction_post_entry",
+      "actNumber": 2,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ตอนที่คุณถีบประตูเข้าไป... ช่างนาฬิกายังไม่ตาย แค่หลับเพราะยานอนหลับในน้ำชา! คุณตั้งใจสับคัตเอาต์ไฟให้ดับสองวิ แล้วลงมือฉีดพิษต่อหน้าพยานในความมืด!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "skytrain_interior",
+      "hudNote": "จำลองกลไกฆ่าหลังพังประตู",
+      "visualBeats": [
+        {
+          "beatId": "b07_deduction_train_blackout",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b07_deduction_train_blackout_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.48],
+          "cutStyle": "match_cut_zoom",
+          "fxOverlay": "deduction_web",
+          "deductionNodes": [
+            { "x": 0.46, "y": 0.20, "label": "01 สับคัตเอาต์ไฟดับ 2 วิ", "atRatio": 0.08 },
+            { "x": 0.62, "y": 0.42, "label": "02 ประทัดลวงนอกหน้าต่าง", "atRatio": 0.30 },
+            { "x": 0.38, "y": 0.58, "label": "03 วางยานอนหลับในชา", "atRatio": 0.52 },
+            { "x": 0.54, "y": 0.72, "label": "04 ฉีดพิษหลังพังประตู!", "atRatio": 0.72 }
+          ],
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.35,
+            "apertureBlurPx": 5.0,
+            "dollyZoomStrength": 1.25
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Rhythmic low rumbling wheels of a vintage overnight sleeper train gliding through a dark mountain tunnel at night, warm enclosed wooden cabin acoustics, subtle metallic rail clatter, stereo depth, no speech, no music",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/swell",
+        "stingerVolume": 0.72,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "ep4_shepard_riser",
+            "prompt": "christopher nolan shepard tone rising tension",
+            "soundId": "riser/shepard",
+            "atRatio": 0.08,
+            "volume": 0.50,
+            "maxDurationSec": 3.8
+          },
+          {
+            "id": "ep4_truth_impact",
+            "prompt": "deep cinematic bass impact when deduction locks in",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.72,
+            "volume": 0.76,
+            "maxDurationSec": 1.5
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาพผังตู้นอนแนวตั้งเชื่อม 4 จุดหลักฐานกลลวงฆ่าหลังพังประตู",
+        "cutOn": "ตัดเงียบสนิทเข้าสู่การเผชิญหน้าระหว่างภาคินกับสมชายกลางทางเดินรถไฟ",
+        "carryForward": "สมชายจนมุมพร้อมโทรศัพท์เชื่อมตรงถึงสถาปนิก"
+      }
+    },
+    {
+      "shotId": "s06_silence_confront",
+      "actNumber": 3,
+      "shotType": "dialogue",
+      "emotionalTension": 9.5,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "handheld_stalk",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.85,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "somchai",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.05,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "คุณไม่ได้พังประตูเข้าไปเจอศพ... แต่คุณพังประตูเข้าไปเพื่อลงมือฆ่าเขาในความมืด!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "silence_drop",
+        "hardSilenceDropSec": 0.85
+      },
+      "setting": "skytrain_interior",
+      "visualBeats": [
+        {
+          "beatId": "b08_phakin_corridor_strike",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b08_phakin_corridor_strike_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.05,
+          "fxOverlay": "golden_flare",
+          "impactShake": 0.85,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.4,
+            "apertureBlurPx": 4.5,
+            "dollyZoomStrength": 1.2
+          },
+          "sakugaBurst": {
+            "enabled": true,
+            "provider": "local_sakuga",
+            "burstStyle": "impact_flash",
+            "durationSec": 2.0,
+            "startRatio": 0.18,
+            "crossfadeFrames": 4,
+            "motionPrompt": "ufotable anime climax action: detective pins train conductor wrist in narrow emerald-and-brass vintage sleeper train corridor catching a glowing red burner phone amid flying steam sparks",
+            "colorMatch": true
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Rhythmic low rumbling wheels of a vintage overnight sleeper train gliding through a dark mountain tunnel at night, warm enclosed wooden cabin acoustics, subtle metallic rail clatter, stereo depth, no speech, no music",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/hit",
+        "stingerVolume": 0.82,
+        "acousticSpace": "tunnel_echo",
+        "foleyEvents": [
+          {
+            "id": "train_brakes_screech",
+            "prompt": "Sharp iron sleeper train emergency air brake hiss and metal coupling clank in a dark corridor, realistic cinema foley, no music",
+            "atRatio": 0.14,
+            "volume": 0.72,
+            "maxDurationSec": 1.0
+          },
+          {
+            "id": "corridor_slam",
+            "prompt": "deep theatrical climax strike impact",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.26,
+            "volume": 0.82,
+            "maxDurationSec": 1.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ความเงียบสนิท 0.85 วิ ก่อนภาคินพุ่งรวบแขนสมชายชิงโทรศัพท์มือถือกลางทางเดินรถไฟที่เต็มไปด้วยไอน้ำ",
+        "cutOn": "มือถือในมือภาคินสั่นและมีสายเรียกเข้าจาก 'สถาปนิก'",
+        "carryForward": "สถาปนิกโทรเข้ามาหาสมชายสดๆ"
+      }
+    },
+    {
+      "shotId": "s07_architect_phone_call",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.95,
+        "vignetteStrength": 0.86,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "architect_voice",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.45,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ตามมาไวดีนี่... สารวัตรภาคิน เจอกันที่ห้องสมุดกระจกเงาคืนพรุ่งนี้ ก่อนอาจารย์แกจะได้เพื่อนใหม่เพิ่มอีกคน",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "skytrain_interior",
+      "hudNote": "สายเรียกเข้าไม่ระบุหมายเลข — สถาปนิก",
+      "visualBeats": [
+        {
+          "beatId": "b09_architect_phone_glow",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b09_architect_phone_glow_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "pulse_radar",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Rhythmic low rumbling wheels of a vintage overnight sleeper train gliding through a dark mountain tunnel at night, warm enclosed wooden cabin acoustics, subtle metallic rail clatter, stereo depth, no speech, no music",
+        "ambienceVolume": 0.22,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "reverse_swell/dark",
+        "stingerVolume": 0.65,
+        "acousticSpace": "phone_speaker",
+        "foleyEvents": [
+          {
+            "id": "phone_vibrate_table",
+            "prompt": "Low tense smartphone buzzing twice on a dark wooden train table before speakerphone click, realistic film foley, no chime, no music",
+            "atRatio": 0.04,
+            "volume": 0.66,
+            "maxDurationSec": 0.7
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "เสียงเยือกเย็นของ 'สถาปนิก' ดังจากลำโพงโทรศัพท์ท้าทายภาคินตรงๆ โดยพาดพิงถึงอาจารย์ของเขาเมื่อ 5 ปีก่อน",
+        "cutOn": "ตัดเข้าใบหน้าช็อกเยือกเย็นของภาคินที่จำน้ำเสียงนั้นได้!",
+        "carryForward": "สถาปนิกคือคนที่เกี่ยวข้องกับคดีอาจารย์ของภาคินและท้าเจอที่หอสมุดกระจกเงา"
+      }
+    },
+    {
+      "shotId": "s08_phakin_voice_shock",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "น้ำเสียงแบบนั้น... ฉันจำได้ไม่มีวันลืม! มันคือเสียงเดียวกับคืนที่อาจารย์ตายเมื่อห้าปีก่อน!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "skytrain_interior",
+      "visualBeats": [
+        {
+          "beatId": "b10_phakin_shock_reveal",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b10_phakin_shock_reveal_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.35
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Rhythmic low rumbling wheels of a vintage overnight sleeper train gliding through a dark mountain tunnel at night, warm enclosed wooden cabin acoustics, subtle metallic rail clatter, stereo depth, no speech, no music",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.64,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "ep4_cliff_swell",
+            "prompt": "dark dramatic reverse tension swell into detective stare",
+            "soundId": "reverse_swell/dark",
+            "atRatio": 0.52,
+            "volume": 0.72,
+            "maxDurationSec": 2.0
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินหน้าซีดเย็นเฉียบเมื่อจำเสียงสถาปนิกได้จากแฟ้มคดีอาจารย์",
+        "cutOn": "ฟาดเข้า End Title Card ทีเซอร์ EP.05 ห้องสมุดกระจกเงา",
+        "carryForward": "ความแค้นส่วนตัว 5 ปีจุดปะทุเต็มขั้นก่อนเข้า EP.05"
+      }
+    },
+    {
+      "shotId": "s09_end_title_card",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 9.0,
+      "silentDurationSec": 3.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_cafe",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.88,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "skytrain_interior",
+      "titleCard": {
+        "style": "blockbuster_cliffhanger",
+        "eyebrow": "แฟ้มคดีห้องปิดตาย  •  จบตอนที่ 4",
+        "headline": "เสียงที่หายไปเมื่อ 5 ปีก่อนกลับมาแล้ว",
+        "subline": "หอสมุดโดมแก้วที่มีกล้องวงจรปิด 360 องศา... สถาปนิกจะซ่อนความตายไว้ตรงไหน?",
+        "creditLine": "ติดตามตอนต่อไปได้ที่ @roobanginbang",
+        "nextEpisodeTeaser": "ตอนต่อไป EP.05 : ห้องสมุดกระจกเงา"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b11_train_outro",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-sleeper-train-ep4/frames/b01_train_mist_tunnel_9x16.png",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.5, 0.45],
+          "cutStyle": "luma_fade",
+          "fxOverlay": "rain_mist",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.1,
+            "apertureBlurPx": 8.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Rhythmic low rumbling wheels of a vintage overnight sleeper train gliding through a dark mountain tunnel at night, warm enclosed wooden cabin acoustics, subtle metallic rail clatter, stereo depth, no speech, no music",
+        "ambienceVolume": 0.34,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "boom/heavy",
+        "stingerVolume": 0.84,
+        "acousticSpace": "tunnel_echo",
+        "foleyEvents": [
+          {
+            "id": "ep4_outro_sub",
+            "prompt": "deep sub-bass fade out",
+            "soundId": "pro_sub_drop/low",
+            "atRatio": 0.14,
+            "volume": 0.72,
+            "maxDurationSec": 2.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ขบวนรถไฟนอนพุ่งฝ่าหมอกราตรีพร้อม End Card ทีเซอร์ EP.05 ห้องสมุดกระจกเงา",
+        "cutOn": "จบตอนที่ 4",
+        "carryForward": "คนดูรอติดตาม EP.05 ห้องสมุดกระจกเงา"
+      }
+    }
+  ]
+}

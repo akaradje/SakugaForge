@@ -1,0 +1,765 @@
+{
+  "engine": "2d-cinema-v3",
+  "presentationMode": "blockbuster_vertical",
+  "title": "แฟ้มคดีห้องปิดตาย EP.7 · ห้องปิดตายของสถาปนิก (ตอนจบ SS1)",
+  "subtitle": "THE ARCHITECT'S FINAL ROOM — บทสรุปหอนาฬิการิมเจ้าพระยา",
+  "slug": "locked-room-final-architect-ep7",
+  "seriesId": "locked-room-bangkok",
+  "episodeNumber": 7,
+  "genre": "thriller",
+  "directorStyle": "blockbuster_noir_detective",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cinema_thriller",
+  "voice": "onwK4e9ZLuTAKqWW03F9",
+  "visualStyle": {
+    "artDirection": "Vertical 9:16 IMAX Theatrical Painted Anime Blockbuster (ufotable x Makoto Shinkai x Arcane). Monumental antique heritage Bangkok riverside clocktower summit in an epic midnight storm transitioning to golden dawn over Chao Phraya river: giant turning bronze clock gears (#D97706), deep obsidian rainstorm shadows (#090D16), massive glowing stained-glass clockface backlit by lightning and warm molten gold shafts, expressive anime faces, ZERO speech bubbles, ZERO embedded text or watermarks, ZERO borders.",
+    "negativePrompt": "text, typography, watermarks, subtitles, comic panels, split frames, borders, flat cartoon vector, chibi, open shouting mouth, wide gasping mouth, side profile face, blurry face, extra fingers",
+    "referenceImagePath": "cinema/locked-room-whistle-3am-ep1/refs/cast_master_sheet.png",
+    "imageModel": "gemini-nano-banana-2.1",
+    "imageSize": "2K"
+  },
+  "episodeSummary": "ตอนจบ Season 1: บนยอดหอนาฬิกาเก่าแก่ริมเจ้าพระยา—ห้องปิดตายที่พรากชีวิตอาจารย์ของสารวัตรภาคินเมื่อ 5 ปีก่อน—รองผู้กำกับวิชัยสารภาพว่าเขาวางกลไกตุ้มถ่วงล็อกประตู 3 ชั้นเพื่อจัดฉากให้ภาคินตายในห้องปิดตายเหมือนอาจารย์และอ้างบันทึกเสียงปลอมสร้างหลักฐานที่อยู่ แต่ภาคินและหมวดรินซ้อนกลกลับด้าน! ขณะที่ภาคินดึงเวลาจนวิชัยเผลอสารภาพคำให้การทั้งหมดต่อกล้องติดเสื้อที่ถ่ายทอดสดถึงกองบัญชาการ หมวดรินที่ปีนขึ้นห้องระฆังด้านบนก็ตัดโซ่ตุ้มถ่วงทองเหลืองลงมาพลิกแกนล็อกขังวิชัยไว้ในหอนาฬิกาแทน! ปิดคดีอาจารย์ 5 ปีอย่างสมศักดิ์ศรีท่ามกลางแสงรุ่งอรุณริมเจ้าพระยา ก่อนทิ้งท้ายซองตราประทับสีทองปริศนาสำหรับ Season 2",
+  "cliffhanger": "ปิดแฟ้มคดีห้องปิดตาย Season 1 สมบูรณ์ — รุ่งเช้าวันใหม่บนโต๊ะทำงานของสารวัตรภาคิน กลับมีซองจดหมายสีดำประทับ 'ตราขี้ผึ้งสีทอง' วางอยู่เงียบๆ พร้อมคำเชิญสู่ Season 2",
+  "openPlotThreads": [
+    "ใครคือเจ้าของ 'ตราขี้ผึ้งสีทอง' ปริศนาที่ส่งจดหมายมาวางบนโต๊ะสารวัตรภาคินในรุ่งเช้าหลังปิดคดี Season 1? (ปูสู่ Season 2)"
+  ],
+  "resolvedPlotThreads": [
+    "เปิดโปงและจับกุมรองผู้กำกับวิชัย ('สถาปนิกห้องปิดตาย') พร้อมคำรับสารภาพถ่ายทอดสด",
+    "คลี่คลายและทวงความยุติธรรมให้คดีฆาตกรรมห้องปิดตายของอาจารย์สารวัตรภาคินเมื่อ 5 ปีก่อนครบ 100%"
+  ],
+  "storyArchitecture": {
+    "directorStyle": "blockbuster_noir_detective",
+    "secondaryStyle": "satoshi_kon_mindbender",
+    "logline": "บนยอดหอนาฬิการิมเจ้าพระยาที่อาจารย์สิ้นใจเมื่อ 5 ปีก่อน สารวัตรภาคินและหมวดรินต้องพลิกกลไกตุ้มถ่วง 3 ชั้นของรองผู้กำกับวิชัยกลับไปขังตัวสถาปนิกเองก่อนเที่ยงคืน!",
+    "themeQuestion": "ความสมบูรณ์แบบของอาชญากรรมมีจุดอ่อนเดียวเสมอ... คือความหลงตัวเองของคนที่คิดว่าอยู่เหนือความยุติธรรม",
+    "openingHook": {
+      "type": "in_media_res",
+      "first2SecVisual": "ฟ้าผ่าหลังหน้าปัดหอนาฬิกายักษ์ริมเจ้าพระยาเวลา 23:58 น. ฟันเฟืองทองเหลืองยักษ์หมุนดังสนั่นเหนือร่างของภาคินและวิชัย",
+      "hookLineTh": "ห้าปีก่อน... อาจารย์แกก็ยืนอยู่ตรงนี้ กลางฟันเฟืองหอนาฬิกาที่ไม่มีใครเปิดประตูเข้ามาช่วยทัน!"
+    },
+    "dramaticIrony": "คนดูเห็นหมวดรินซุ่มอยู่บนโครงเหล็กเหนือฟันเฟืองพร้อมไฟสัญญาณกล้องถ่ายทอดสดสีเขียวบนปกเสื้อภาคิน ก่อนวิชัยหลุดสารภาพทุกอย่าง!",
+    "moralDilemma": "ภาคินต้องเก็บความแค้นส่วนตัวไว้ข้างหลังและเลือกจับเป็นวิชัยด้วยหลักฐานถ่ายทอดสดตามหลักกฎหมาย แทนที่จะปล่อยให้เขาตกจากหอนาฬิกา",
+    "spatialOrVisualMetaphor": "Bong Joon-ho × Villeneuve Ultimate Vertical Reversal: ตลอดทั้ง 6 ตอนสถาปนิกอยู่เหนือทุกคน แต่ในตอนจบ รินอยู่สูงสุดเหนือยอดฟันเฟืองตัดตุ้มถ่วงพลิกกลไกขังวิชัยไว้เบื้องล่าง ท่ามกลางแสงรุ่งอรุณสาดส่อง",
+    "setupPayoffs": [
+      {
+        "id": "chekhov_pendulum_counterweight",
+        "setupBeatId": "b04_clock_gears_trap",
+        "setupCue": "โซ่ตุ้มถ่วงทองเหลืองยักษ์ที่วิชัยใช้ล็อกประตูหอนาฬิกาทั้งชั้น",
+        "payoffBeatId": "b07_rin_cut_pendulum_climax",
+        "payoffTwist": "หมวดรินตัดโซ่ตุ้มถ่วงจากชั้นบน พลิกคานล็อกเหล็กกลับมาขังวิชัยเองและปลดล็อกทางออกให้ภาคิน!"
+      },
+      {
+        "id": "chekhov_live_bodycam_confession",
+        "setupBeatId": "b03_wichai_clockface_monologue",
+        "setupCue": "วิชัยคุยโวสารภาพคดีอาจารย์เมื่อ 5 ปีก่อนและทั้ง 6 คดีเพราะคิดว่าไม่มีสัญญาณ",
+        "payoffBeatId": "b08_phakin_dawn_justice",
+        "payoffTwist": "กล้องติดเสื้อของภาคินเชื่อมต่อเสาสัญญาณมือถือของรินด้านบน ถ่ายทอดคำรับสารภาพตรงถึงกองบัญชาการตำรวจ!"
+      }
+    ]
+  },
+  "viralFandomKit": {
+    "socialCaptionTh": "ตอนจบ SEASON 1!! ดวลตัดสินบนยอดหอนาฬิกาเก่า 23:59 น. ปิดบัญชี 5 ปีคดีอาจารย์กับ 'สถาปนิกห้องปิดตาย'!! 🕰️⚡ แฟ้มคดีห้องปิดตาย EP.7 (ตอนจบ): ห้องปิดตายของสถาปนิก",
+    "hashtags": [
+      "#รู้บ้างอินบ้าง",
+      "#แฟ้มคดีห้องปิดตาย",
+      "#ตอนจบซีซั่น1",
+      "#อนิเมะสืบสวน",
+      "#ละครสั้นแนวตั้ง",
+      "#หนังสั้นอนิเมะ"
+    ],
+    "pinnedCommentBaitTh": "จบครบ 7 ตอนแล้ว ชอบคดีห้องปิดตาย EP ไหนที่สุดครับ?! 🕰️🔥 แล้วซอง 'ตราขี้ผึ้งสีทอง' ท้ายตอน... อยากให้ทำ Season 2 ต่อไหม คอมเมนต์บอกกันเลย!",
+    "quotableAudioHookTh": "ห้องปิดตายที่สมบูรณ์แบบที่สุด... สุดท้ายก็ขังสถาปนิกของมันไว้เอง",
+    "hiddenLoreEasterEgg": "ซองจดหมายสีดำประทับตราขี้ผึ้งสีทองในรุ่งอรุณคือคำเชิญเข้าสู่ Season 2 — องค์กรระดับนานาชาติที่อยู่เหนือกว่าวิชัย!",
+    "thumbnailPsychology": "โปสเตอร์แนวตั้ง IMAX Finale หน้าปัดหอนาฬิกาทองเหลืองยักษ์กลางพายุและแสงรุ่งอรุณ สารวัตรภาคินและหมวดรินเผชิญหน้าสถาปนิกกลางฟันเฟืองยักษ์"
+  },
+  "thumbnail": {
+    "posterStyle": "blockbuster_imax",
+    "headline": "ห้องปิดตายของสถาปนิก",
+    "badge": "แฟ้มคดีห้องปิดตาย • EP.07 FINALE",
+    "kickerText": "บทสรุป SEASON 1 — ปิดบัญชีห้องปิดตาย 5 ปี!",
+    "tagline": "23:59 น. บนยอดหอนาฬิกาเก่า... ความจริงทุกห้องปิดตายจะถูกเปิดโปงคืนนี้",
+    "billingLine": "SAKUGAFORGE VERTICAL IMAX FINALE  •  รู้บ้าง อินบ้าง (@roobanginbang)",
+    "colorGradePreset": "noir_mansion_gold",
+    "heroActorId": "phakin",
+    "setting": "heritage_mansion",
+    "still9x16": "cinema/locked-room-final-architect-ep7/frames/poster_imax_9x16.png"
+  },
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 18,
+    "forensicStrength": 3.0
+  },
+  "actors": [
+    {
+      "id": "phakin",
+      "name": "สารวัตรภาคิน",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "detective",
+      "voiceProfile": "doc_narrator",
+      "customVoiceId": "onwK4e9ZLuTAKqWW03F9",
+      "voiceEmotionDefault": "calm",
+      "signatureVisual": "ชายไทยวัยต้น 30 ผมดำเปียกฝน โค้ตเทรนช์สีดำคอตั้ง ถือไม้เท้าหัวทองเหลือง",
+      "primaryColor": "#0B1628",
+      "accentColor": "#F59E0B",
+      "hairColor": "#0B1120",
+      "skinTone": "#E8B996"
+    },
+    {
+      "id": "rin",
+      "name": "หมวดริน",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cyber_agent",
+      "voiceProfile": "pro_female_expert",
+      "customVoiceId": "EXAVITQu4vr4xnSDxMaL",
+      "voiceEmotionDefault": "tense",
+      "signatureVisual": "หญิงไทยวัยกลาง 20 ผมบ๊อบดำ เบลเซอร์เทาสเลต",
+      "primaryColor": "#162438",
+      "accentColor": "#38BDF8",
+      "hairColor": "#111827",
+      "skinTone": "#F0C7A8"
+    },
+    {
+      "id": "wichai",
+      "name": "รองผู้กำกับวิชัย",
+      "gender": "male",
+      "role": "antagonist",
+      "archetype": "boss_exec",
+      "voiceProfile": "young_male_tech",
+      "customVoiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "ชายไทยวัย 50 กลาง ผมดอกเลาหวีเรียบ สวมเสื้อโค้ตสีกากีเข้มทับสูทตำรวจ ถือนาฬิกาพกทองเหลืองโบราณ แววตาเยือกเย็นหยิ่งผยอง",
+      "primaryColor": "#1F2937",
+      "accentColor": "#F59E0B",
+      "hairColor": "#475569",
+      "skinTone": "#DFB28E"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01_cold_open_clocktower",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 9.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.82,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "wichai",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.1,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "ห้าปีก่อน... อาจารย์แกก็ยืนอยู่ตรงนี้ กลางฟันเฟืองหอนาฬิกาที่ไม่มีใครเปิดประตูเข้ามาช่วยทัน!",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "23:58 น. — ยอดหอนาฬิกาเก่าริมเจ้าพระยา",
+      "visualBeats": [
+        {
+          "beatId": "b01_clocktower_storm_summit",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-final-architect-ep7/frames/b01_clocktower_storm_summit_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.42],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "lightning_storm",
+          "impactShake": 0.5,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.3,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b02_wichai_clockface_smug",
+          "atRatio": 0.34,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-final-architect-ep7/frames/b02_wichai_clockface_smug_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Massive antique brass clocktower gears grinding slowly and rhythmically inside a towering stone belfry lashed by midnight tropical thunderstorm wind and rain, monumental theatrical ambience, stereo depth, no speech, no music",
+        "ambienceVolume": 0.34,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "pro_sub_drop/low",
+        "stingerVolume": 0.80,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "clocktower_thunder_open",
+            "prompt": "deep rolling storm thunder crack",
+            "soundId": "thunder/crack",
+            "atRatio": 0.08,
+            "volume": 0.82,
+            "maxDurationSec": 2.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ฟ้าผ่าเหนือยอดหอนาฬิการิมเจ้าพระยา ตัดเข้าวิชัยยืนหน้าหน้าปัดนาฬิกายักษ์เอ่ยถึงคืนที่อาจารย์ภาคินตาย",
+        "cutOn": "ฟาดเข้าไตเติ้ลตอนอวสาน EP.07 ห้องปิดตายของสถาปนิก",
+        "carryForward": "การเผชิญหน้าครั้งสุดท้ายเริ่มต้นขึ้นแล้ว"
+      }
+    },
+    {
+      "shotId": "s02_title_drop",
+      "actNumber": 1,
+      "shotType": "action_silent",
+      "emotionalTension": 8.8,
+      "silentDurationSec": 3.4,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.85,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "titleCard": {
+        "style": "blockbuster_opening",
+        "eyebrow": "SAKUGAFORGE ORIGINAL  •  SEASON 1 FINALE",
+        "headline": "ห้องปิดตายของสถาปนิก",
+        "subline": "THE ARCHITECT'S FINAL ROOM  ·  EP.07",
+        "creditLine": "บทสรุปแฟ้มคดีห้องปิดตายทั้ง 7 คดี"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b03_giant_gears_pendulum",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-final-architect-ep7/frames/b03_giant_gears_pendulum_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "golden_flare",
+          "impactShake": 0.35,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Massive antique brass clocktower gears grinding slowly and rhythmically inside a towering stone belfry lashed by midnight tropical thunderstorm wind and rain, monumental theatrical ambience, stereo depth, no speech, no music",
+        "ambienceVolume": 0.30,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.86,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "tower_gear_lock",
+            "prompt": "Colossal antique bronze clocktower iron gear latching with heavy resounding metallic slam, monumental cinema foley, no music",
+            "atRatio": 0.06,
+            "volume": 0.84,
+            "maxDurationSec": 1.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ฟันเฟืองทองเหลืองยักษ์และโซ่ตุ้มถ่วงล็อกประตูหอนาฬิกาพร้อมไตเติ้ลตอนอวสาน",
+        "cutOn": "ตัดเข้าสู่วิชัยสารภาพความจริงเรื่องกลไกห้องปิดตายทั้งหมด",
+        "carryForward": "ประตูหอนาฬิกาถูกล็อกด้วยตุ้มถ่วงยักษ์"
+      }
+    },
+    {
+      "shotId": "s03_wichai_confession",
+      "actNumber": 2,
+      "shotType": "dialogue",
+      "emotionalTension": 9.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "wichai",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ใช่! ฉันขายแบบแปลนฆาตกรรมให้พวกเศรษฐี และฉันเองที่ล็อกอาจารย์แกไว้ในหอนี้เมื่อห้าปีก่อน... พอเที่ยงคืนตุ้มถ่วงตก ประตูนี้จะขังแกตายไร้พยาน!",
+        "voiceEmotionTag": "sarcastic",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "คำรับสารภาพของสถาปนิก",
+      "visualBeats": [
+        {
+          "beatId": "b04_wichai_gear_monologue",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-final-architect-ep7/frames/b04_wichai_gear_monologue_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "hard_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "lightning_storm",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "truck_right",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Massive antique brass clocktower gears grinding slowly and rhythmically inside a towering stone belfry lashed by midnight tropical thunderstorm wind and rain, monumental theatrical ambience, stereo depth, no speech, no music",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "riser/dark",
+        "stingerVolume": 0.65,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "ep7_shepard_tension",
+            "prompt": "christopher nolan shepard tone rising tension",
+            "soundId": "riser/shepard",
+            "atRatio": 0.14,
+            "volume": 0.50,
+            "maxDurationSec": 4.0
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "วิชัยเผยธาตุแท้และสารภาพความจริงทั้งหมดอย่างหยิ่งผยองเพราะเชื่อว่าห้องนี้ตัดขาดจากโลกภายนอก",
+        "cutOn": "J-Cut รอยยิ้มเย็นเยียบและคำตอบของสารวัตรภาคิน",
+        "carryForward": "วิชัยติดกับคำสารภาพของตัวเองเต็มๆ"
+      }
+    },
+    {
+      "shotId": "s04_phakin_counter_trap",
+      "actNumber": 2,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "over_the_shoulder",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cyber_teal_orange",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "secondaryActorId": "wichai",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "up_threat",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "ขอบคุณสำหรับคำรับสารภาพครับรอง... กล้องติดเสื้อผมเพิ่งถ่ายทอดสดทุกคำถึงกองบัญชาการแล้ว! หมวดริน... ตัดโซ่เดี๋ยวนี้!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.22 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "ซ้อนแผนตลบหลัง — ถ่ายทอดสดคำสารภาพ",
+      "visualBeats": [
+        {
+          "beatId": "b05_phakin_bodycam_counter",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-final-architect-ep7/frames/b05_phakin_bodycam_counter_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "golden_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_fg_to_bg",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b06_deduction_clocktower_axis",
+          "atRatio": 0.50,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-final-architect-ep7/frames/b06_deduction_clocktower_axis_9x16.png",
+          "cameraMove": "tilt_up",
+          "focalPoint": [0.5, 0.35],
+          "cutStyle": "whip_cut",
+          "fxOverlay": "deduction_web",
+          "deductionNodes": [
+            { "x": 0.5, "y": 0.18, "label": "01 รินบนหอระฆัง", "atRatio": 0.08 },
+            { "x": 0.56, "y": 0.42, "label": "02 ตัดโซ่ตุ้มถ่วงยักษ์", "atRatio": 0.30 },
+            { "x": 0.42, "y": 0.64, "label": "03 สัญญาณถ่ายทอดสด", "atRatio": 0.54 }
+          ],
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.35,
+            "apertureBlurPx": 5.0,
+            "dollyZoomStrength": 1.25
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Massive antique brass clocktower gears grinding slowly and rhythmically inside a towering stone belfry lashed by midnight tropical thunderstorm wind and rain, monumental theatrical ambience, stereo depth, no speech, no music",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/swell",
+        "stingerVolume": 0.76,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "bodycam_switch",
+            "prompt": "mechanical brass flashlight switch click",
+            "soundId": "switch/lamp",
+            "atRatio": 0.12,
+            "volume": 0.62,
+            "maxDurationSec": 0.45
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ภาคินเปิดโปงกล้องถ่ายทอดสดและส่งสัญญาณให้หมวดรินที่ซุ่มเหนือฟันเฟืองยักษ์ด้านบนสุด",
+        "cutOn": "ตัดเงียบสนิท 0.85 วิ ก่อนหมวดรินตัดโซ่ตุ้มถ่วงยักษ์พลิกกลไกทั้งหอนาฬิกา!",
+        "carryForward": "Bong Joon-ho Vertical Reversal ขั้นสูงสุด"
+      }
+    },
+    {
+      "shotId": "s05_climax_rin_pendulum",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 10,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -3.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 1.0,
+        "vignetteStrength": 0.8,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.05,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "จบเกมแล้วค่ะรองวิชัย... ถึงเวลาชดใช้ให้ทุกคดี!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "silence_drop",
+        "hardSilenceDropSec": 0.85
+      },
+      "setting": "heritage_mansion",
+      "visualBeats": [
+        {
+          "beatId": "b07_rin_cut_pendulum_climax",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-final-architect-ep7/frames/b07_rin_cut_pendulum_climax_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.05,
+          "fxOverlay": "lightning_storm",
+          "impactShake": 0.95,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.45,
+            "apertureBlurPx": 4.5,
+            "dollyZoomStrength": 1.25
+          },
+          "sakugaBurst": {
+            "enabled": true,
+            "provider": "local_sakuga",
+            "burstStyle": "impact_flash",
+            "durationSec": 2.2,
+            "startRatio": 0.2,
+            "crossfadeFrames": 4,
+            "motionPrompt": "ufotable epic anime finale climax: giant golden bronze clocktower counterweight chain snaps in blinding lightning sparks reversing colossal gears and slamming iron gate down over villain below",
+            "colorMatch": true
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Massive antique brass clocktower gears grinding slowly and rhythmically inside a towering stone belfry lashed by midnight tropical thunderstorm wind and rain, monumental theatrical ambience, stereo depth, no speech, no music",
+        "ambienceVolume": 0.28,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/hit",
+        "stingerVolume": 0.86,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "chain_snap_finale",
+            "prompt": "Colossal heavy iron clocktower chain snapping violently with explosive metallic thunder and grinding brass gears reversing, epic Hollywood finale foley, no music",
+            "atRatio": 0.20,
+            "volume": 0.88,
+            "maxDurationSec": 1.8
+          },
+          {
+            "id": "finale_thunder_clap",
+            "prompt": "massive thunderbolt clap rattling mansion windows",
+            "soundId": "thunder/clap",
+            "atRatio": 0.28,
+            "volume": 0.85,
+            "maxDurationSec": 2.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ความเงียบ 0.85 วิ ก่อนหมวดรินตัดโซ่ตุ้มถ่วงจากด้านบน ฟันเฟืองตีกลับขังวิชัยไว้หลังกรงเหล็กและเปิดประตูช่วยภาคินท่ามกลางสายฟ้า!",
+        "cutOn": "ตัดละลายแสงรุ่งอรุณสาดส่องเหนือแม่น้ำเจ้าพระยา",
+        "carryForward": "วิชัยถูกจับกุม ปิดคดีอาจารย์ 5 ปีอย่างสมบูรณ์!"
+      }
+    },
+    {
+      "shotId": "s06_dawn_verdict",
+      "actNumber": 3,
+      "shotType": "dialogue",
+      "emotionalTension": 7.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "warm_hope",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.7,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.45,
+        "postHoldSec": 0.55
+      },
+      "audio": {
+        "dialogueTh": "ห้องปิดตายที่สมบูรณ์แบบที่สุด... สุดท้ายก็ขังสถาปนิกของมันไว้เอง พักผ่อนให้สบายนะครับอาจารย์",
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "sunset_bridge",
+      "hudNote": "06:05 น. — รุ่งอรุณริมเจ้าพระยา (ปิดแฟ้มคดี)",
+      "visualBeats": [
+        {
+          "beatId": "b08_phakin_dawn_justice",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-final-architect-ep7/frames/b08_phakin_dawn_justice_9x16.png",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "luma_fade",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 0.95,
+          "fxOverlay": "golden_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "truck_left",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Peaceful golden sunrise breeze over the Chao Phraya river after an overnight storm with distant calm morning city air, serene hopeful cinema aftermath ambience, stereo depth, no speech, no music",
+        "ambienceVolume": 0.30,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "downlifter/sub_sink",
+        "stingerVolume": 0.62,
+        "acousticSpace": "street_outdoor",
+        "foleyEvents": []
+      },
+      "storyBeat": {
+        "action": "แสงรุ่งอรุณสีทองสาดเหนือแม่น้ำเจ้าพระยา สารวัตรภาคินและหมวดรินยืนเคียงข้างกันปิดแฟ้มคดี 5 ปีอย่างสง่างาม",
+        "cutOn": "ตัดเข้าช็อต Post-Credits ซองจดหมายสีดำประทับตราขี้ผึ้งสีทอง!",
+        "carryForward": "ปิดซีซั่น 1 สมบูรณ์พร้อมเชื้อไฟ Season 2"
+      }
+    },
+    {
+      "shotId": "s07_season2_golden_seal_outro",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 8.6,
+      "silentDurationSec": 4.2,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "noir_mansion_gold",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.86,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "office_night",
+      "titleCard": {
+        "style": "blockbuster_cliffhanger",
+        "eyebrow": "แฟ้มคดีห้องปิดตาย  •  จบ SEASON 1 บริบูรณ์",
+        "headline": "ทุกประตูถูกเปิดออกแล้ว",
+        "subline": "แต่ซองจดหมาย 'ตราขี้ผึ้งสีทอง' บนโต๊ะสารวัตรภาคิน... มาจากใคร?",
+        "creditLine": "ขอบคุณที่ติดตามครบทั้ง 7 ตอน — @roobanginbang",
+        "nextEpisodeTeaser": "พบกันใหม่ใน SEASON 2 : องค์กรตราขี้ผึ้งสีทอง"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b09_golden_seal_season2",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-final-architect-ep7/frames/b09_golden_seal_season2_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "luma_fade",
+          "fxOverlay": "golden_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Peaceful golden sunrise breeze over the Chao Phraya river after an overnight storm with distant calm morning city air, serene hopeful cinema aftermath ambience, stereo depth, no speech, no music",
+        "ambienceVolume": 0.30,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "boom/heavy",
+        "stingerVolume": 0.86,
+        "acousticSpace": "office_room",
+        "foleyEvents": [
+          {
+            "id": "ep7_outro_sub",
+            "prompt": "deep sub-bass fade out",
+            "soundId": "pro_sub_drop/low",
+            "atRatio": 0.14,
+            "volume": 0.74,
+            "maxDurationSec": 2.6
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ซองจดหมายสีดำประทับตราขี้ผึ้งสีทองวางกลางแสงแดดยามเช้าบนโต๊ะสารวัตรภาคินพร้อม End Card ปิด Season 1",
+        "cutOn": "จบ Season 1 บริบูรณ์",
+        "carryForward": "เปิดประตูสู่ Season 2 เต็มรูปแบบ"
+      }
+    }
+  ]
+}

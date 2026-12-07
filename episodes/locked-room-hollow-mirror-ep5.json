@@ -1,0 +1,807 @@
+{
+  "engine": "2d-cinema-v3",
+  "presentationMode": "blockbuster_vertical",
+  "title": "แฟ้มคดีห้องปิดตาย EP.5 · ห้องสมุดกระจกเงา",
+  "subtitle": "THE HOLLOW MIRROR LIBRARY — ปริศนากล้อง 360 องศาไร้จุดบอด",
+  "slug": "locked-room-hollow-mirror-ep5",
+  "seriesId": "locked-room-bangkok",
+  "episodeNumber": 5,
+  "genre": "thriller",
+  "directorStyle": "blockbuster_noir_detective",
+  "fps": 24,
+  "bgmMode": "earshot_adaptive",
+  "bgmTrack": "cinema_thriller",
+  "voice": "onwK4e9ZLuTAKqWW03F9",
+  "visualStyle": {
+    "artDirection": "Vertical 9:16 IMAX Theatrical Painted Anime Blockbuster (ufotable x Makoto Shinkai x Arcane). Grand circular glass-domed antique rare-book library in Bangkok at violet twilight storm: towering dark mahogany bookshelves (#3B1D14), surreal violet-indigo skylight shadows (#312E81), gleaming silvered mirror glass reflections (#E2E8F0) and warm library desk lamps, crisp chiaroscuro lighting, expressive anime faces, ZERO speech bubbles, ZERO embedded text or watermarks, ZERO borders.",
+    "negativePrompt": "text, typography, watermarks, subtitles, comic panels, split frames, borders, flat cartoon vector, chibi, open shouting mouth, wide gasping mouth, side profile face, blurry face, extra fingers",
+    "referenceImagePath": "cinema/locked-room-whistle-3am-ep1/refs/cast_master_sheet.png",
+    "imageModel": "gemini-nano-banana-2.1",
+    "imageSize": "2K"
+  },
+  "episodeSummary": "ในหอสมุดโดมแก้วแปดเหลี่ยมที่มีกล้องวงจรปิด 360 องศาจับภาพไร้จุดบอดและประตูนิรภัยล็อกสนิท ผู้พิพากษาเกรียงไกรเสียชีวิตอย่างปริศนาจากพิษร้ายโดยไร้ร่องรอยอาวุธ สารวัตรภาคินและหมวดรินพบเบาะแส 3 ชิ้น—หยดน้ำใสบริสุทธิ์บนโต๊ะหนังสือ องศาแสงสะท้อนซ้ำของชั้นหนังสือที่บิดเบี้ยว และบานกระจกครึ่งเงาแบบ Pepper's Ghost ที่บรรณารักษ์นิศาใช้พรางช่องลับให้กล้องวงจรปิดเห็นภาพลวงตา พร้อมเข็มน้ำแข็งที่ละลายหายไป—แต่หลังเปิดช่องกระจกปลอม หมวดรินกลับพบแบบแปลนต้นฉบับของ 'สถาปนิก' ที่ระบุชื่อเป้าหมายคดีที่ 6 คือ 'หมวดริน' เอง!",
+  "cliffhanger": "หลังเปิดแผงกระจกปลอม หมวดรินพบแบบแปลนห้องเก็บหลักฐานของสำนักงานตำรวจและรูปถ่ายของตัวเองถูกประทับตราขี้ผึ้งแดงเป็นเป้าหมายคดีที่ 6!",
+  "openPlotThreads": [
+    "สถาปนิกวางแผนฆ่าหมวดรินในห้องเก็บหลักฐานตำรวจเป็นคดีที่ 6 ได้อย่างไร? แสดงว่าเขาเป็นคนในวงการตำรวจ!",
+    "ภาคินจะปกป้องหมวดรินจากกับดักห้องปิดตายในสถานีตำรวจเองได้หรือไม่?"
+  ],
+  "resolvedPlotThreads": [
+    "ไขปริศนาห้องสมุดกระจกเงา (ภาพลวงตากระจกครึ่งเงา Pepper's Ghost หลอกกล้องวงจรปิด 360° + เข็มน้ำแข็งพิษที่ละลายเป็นหยดน้ำไร้ร่องรอยอาวุธ)"
+  ],
+  "storyArchitecture": {
+    "directorStyle": "blockbuster_noir_detective",
+    "secondaryStyle": "satoshi_kon_mindbender",
+    "logline": "ผู้พิพากษาเสียชีวิตกลางหอสมุดโดมแก้วที่มีกล้อง 360 องศาจับตาไร้จุดบอดและไร้ร่องรอยอาวุธ — สารวัตรภาคินต้องทำลายภาพลวงตากระจกก่อนรู้ว่าเหยื่อรายต่อไปคือหมวดริน!",
+    "themeQuestion": "เมื่อกล้องวงจรปิด 360 องศายังถูกหลอกได้ด้วยกระจกเงาบานเดียว... ใครกันที่ยืนซ่อนอยู่ในเงาของพวกเรา?",
+    "openingHook": {
+      "type": "in_media_res",
+      "first2SecVisual": "หอสมุดโดมแก้วแปดเหลี่ยมยามสนธยาฟ้าผ่า กล้อง 360 องศาหมุนจับภาพผู้พิพากษาทรุดลงกลางโต๊ะหนังสือที่ไม่มีใครอยู่ใกล้",
+      "hookLineTh": "กล้องวงจรปิดจับภาพครบสามร้อยหกสิบองศา... แต่ท่านผู้พิพากษาล้มลงตายกลางห้องสมุดโดยไม่มีอาวุธสักชิ้น!"
+    },
+    "dramaticIrony": "คนดูเห็นหยดน้ำละลายและภาพสะท้อนสันหนังสือกลับด้านบนกระจกก่อนภาคินทุบแผงกระจกลวงตาแตกกระจาย",
+    "moralDilemma": "นิศาใช้ห้องสมุดเป็นกับดักเบี่ยงเบนความสนใจของภาคินเพื่อให้สถาปนิกเข้าถึงห้องเก็บหลักฐานตำรวจในเวลาเดียวกัน",
+    "spatialOrVisualMetaphor": "หอสมุดทรงแปดเหลี่ยมสะท้อนซ้ำไม่รู้จบ (Satoshi Kon mirror maze) สะท้อนว่าศัตรูแท้จริงอยู่ในกระจกของฝ่ายตำรวจเอง",
+    "setupPayoffs": [
+      {
+        "id": "chekhov_water_drop_mirror",
+        "setupBeatId": "b06_water_drop_book",
+        "setupCue": "หยดน้ำบริสุทธิ์ข้างคอผู้ตาย + แนวสันหนังสือที่สะท้อนกลับด้านในกระจกมุม 45 องศา",
+        "payoffBeatId": "b08_mirror_shatter_strike",
+        "payoffTwist": "กระจกครึ่งเงา Pepper's Ghost พรางช่องลับหน้ากล้อง 360° และเข็มพิษทำจากน้ำแข็งละลายไร้ร่องรอย"
+      },
+      {
+        "id": "chekhov_rin_target_blueprint",
+        "setupBeatId": "b09_rin_target_blueprint",
+        "setupCue": "ซองตราขี้ผึ้งแดงหลังบานกระจกปลอมระบุเป้าหมายที่ 6",
+        "payoffBeatId": "b10_rin_shock_target",
+        "payoffTwist": "เป้าหมายคดีที่ 6 คือหมวดรินในห้องเก็บหลักฐานตำรวจ!"
+      }
+    ]
+  },
+  "viralFandomKit": {
+    "socialCaptionTh": "กล้อง 360 องศาไร้จุดบอด ประตูล็อกสนิท ไม่มีอาวุธในที่เกิดเหตุ... แต่ผู้พิพากษาถูกฆ่าตายกลางหอสมุด?! 🪞📚 แฟ้มคดีห้องปิดตาย EP.5: ห้องสมุดกระจกเงา",
+    "hashtags": [
+      "#รู้บ้างอินบ้าง",
+      "#แฟ้มคดีห้องปิดตาย",
+      "#ห้องสมุดกระจกเงา",
+      "#อนิเมะสืบสวน",
+      "#ละครสั้นแนวตั้ง",
+      "#หนังสั้นอนิเมะ"
+    ],
+    "pinnedCommentBaitTh": "ใครคุ้นทริกกระจก 'Pepper's Ghost' กับ 'อาวุธน้ำแข็ง' บ้างครับ?! 🪞🔍 แล้วตอนจบเห็นรูปเป้าหมาย EP.6 หรือยัง ช็อกมาก คิดว่าสถาปนิกเป็นใครในกรมตำรวจ?!",
+    "quotableAudioHookTh": "กล้องไม่ได้โกหก... แต่มันเห็นแค่ภาพสะท้อนที่คุณจัดฉากไว้ในกระจก!",
+    "hiddenLoreEasterEgg": "แบบแปลนห้องเก็บหลักฐานหลังกระจกประทับตราอนุมัติระดับผู้บังคับบัญชาตำรวจ ทำให้รู้ทันทีว่าสถาปนิกอยู่ในกรมตำรวจ!",
+    "thumbnailPsychology": "โปสเตอร์แนวตั้ง IMAX หอสมุดโดมแก้วสีม่วงอัสดงและชั้นไม้มะฮอกกานี กระจกเงาแตกร้าวสะท้อนเงาภาคินกับตราขี้ผึ้งแดง"
+  },
+  "thumbnail": {
+    "posterStyle": "blockbuster_imax",
+    "headline": "ห้องสมุดกระจกเงา",
+    "badge": "แฟ้มคดีห้องปิดตาย • EP.05",
+    "kickerText": "ดัดแปลงอิสระจากปริศนากระจกลวงตาและคดีห้องปิดตายคลาสสิก",
+    "tagline": "กล้อง 360 องศาจับภาพทุกมุม... แต่กลับมองไม่เห็นฆาตกรที่ยืนอยู่ตรงหน้า",
+    "billingLine": "SAKUGAFORGE VERTICAL IMAX ORIGINAL  •  รู้บ้าง อินบ้าง (@roobanginbang)",
+    "colorGradePreset": "sunset_nostalgia",
+    "heroActorId": "phakin",
+    "setting": "heritage_mansion",
+    "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/poster_imax_9x16.png"
+  },
+  "channelWatermark": {
+    "enabled": true,
+    "channelName": "รู้บ้าง อินบ้าง",
+    "handle": "@roobanginbang",
+    "visibleBug": true,
+    "forensicInvisible": true,
+    "orbitSeconds": 18,
+    "forensicStrength": 3.0
+  },
+  "actors": [
+    {
+      "id": "phakin",
+      "name": "สารวัตรภาคิน",
+      "gender": "male",
+      "role": "protagonist",
+      "archetype": "detective",
+      "voiceProfile": "doc_narrator",
+      "customVoiceId": "onwK4e9ZLuTAKqWW03F9",
+      "voiceEmotionDefault": "calm",
+      "signatureVisual": "ชายไทยวัยต้น 30 ผมดำปัดเฉียง โค้ตเทรนช์สีดำคอตั้ง ไฟฉายยุทธวิธีแสงสีอำพัน",
+      "primaryColor": "#0B1628",
+      "accentColor": "#F59E0B",
+      "hairColor": "#0B1120",
+      "skinTone": "#E8B996"
+    },
+    {
+      "id": "rin",
+      "name": "หมวดริน",
+      "gender": "female",
+      "role": "ally",
+      "archetype": "cyber_agent",
+      "voiceProfile": "pro_female_expert",
+      "customVoiceId": "EXAVITQu4vr4xnSDxMaL",
+      "voiceEmotionDefault": "tense",
+      "signatureVisual": "หญิงไทยวัยกลาง 20 ผมบ๊อบดำ เบลเซอร์เทาสเลต แท็บเล็ตนิติวิทยาแสงไซอัน",
+      "primaryColor": "#162438",
+      "accentColor": "#38BDF8",
+      "hairColor": "#111827",
+      "skinTone": "#F0C7A8"
+    },
+    {
+      "id": "nisa",
+      "name": "บรรณารักษ์นิศา",
+      "gender": "female",
+      "role": "antagonist",
+      "archetype": "cafe_girl",
+      "voiceProfile": "playful_ai",
+      "customVoiceId": "cgSgspJ2msm6clMCkdW9",
+      "voiceEmotionDefault": "sarcastic",
+      "signatureVisual": "หญิงไทยวัยปลาย 20 ผมดำเกล้ามวยเรียบร้อย แว่นกรอบทองบาง เสื้อคอเต่าสีม่วงพลัมเข้มทับด้วยเสื้อคลุมผ้าวูล แววตาเยือกเย็นสุขุม",
+      "primaryColor": "#312E81",
+      "accentColor": "#C084FC",
+      "hairColor": "#0F172A",
+      "skinTone": "#F1C9AE"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01_cold_open_dome",
+      "actNumber": 1,
+      "shotType": "dialogue",
+      "emotionalTension": 8.4,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": -1.5,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.8,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "nisa",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.05,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "กล้องวงจรปิดจับภาพครบสามร้อยหกสิบองศา... แต่ท่านผู้พิพากษาล้มลงตายกลางห้องสมุดโดยไม่มีอาวุธสักชิ้น!",
+        "voiceEmotionTag": "whisper",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "19:20 น. — หอสมุดโดมแก้วโบราณ",
+      "visualBeats": [
+        {
+          "beatId": "b01_mirror_library_dome",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b01_mirror_library_dome_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.44],
+          "cutStyle": "hard_cut",
+          "fxOverlay": "dust_motes",
+          "impactShake": 0.4,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b02_nisa_librarian_calm",
+          "atRatio": 0.34,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b02_nisa_librarian_calm_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.36],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep quiet echoing interior of an antique domed glass library during a distant violet twilight thunderstorm, subtle wind brushing overhead skylight, eerie silence, stereo depth, no speech, no music",
+        "ambienceVolume": 0.30,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "pro_sub_drop/low",
+        "stingerVolume": 0.78,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "book_thud_fall",
+            "prompt": "Heavy leather-bound law book dropping flat onto polished dark mahogany library table echoing softly, crisp film foley, no music",
+            "atRatio": 0.08,
+            "volume": 0.78,
+            "maxDurationSec": 1.1
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "โถงหอสมุดโดมแก้วสีม่วงสนธยา ตัดเข้าบรรณารักษ์นิศาที่แสร้งตกใจกับคดีไร้ร่องรอย",
+        "cutOn": "ฟาดเข้าไตเติ้ล EP.05 ห้องสมุดกระจกเงา",
+        "carryForward": "ห้องสมุดมีกล้อง 360° ไร้จุดบอดและไม่มีอาวุธ"
+      }
+    },
+    {
+      "shotId": "s02_title_drop",
+      "actNumber": 1,
+      "shotType": "action_silent",
+      "emotionalTension": 8.2,
+      "silentDurationSec": 3.3,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.92,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act1",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "titleCard": {
+        "style": "blockbuster_opening",
+        "eyebrow": "SAKUGAFORGE ORIGINAL  •  แฟ้มคดีห้องปิดตาย",
+        "headline": "ห้องสมุดกระจกเงา",
+        "subline": "THE HOLLOW MIRROR  ·  EP.05",
+        "creditLine": "แฟ้มคดีห้องปิดตาย SEASON 1"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b03_mirror_bookcase_angle",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b03_mirror_bookcase_angle_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "shutter_slam",
+          "fxOverlay": "anamorphic_flare",
+          "impactShake": 0.3,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 6.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep quiet echoing interior of an antique domed glass library during a distant violet twilight thunderstorm, subtle wind brushing overhead skylight, eerie silence, stereo depth, no speech, no music",
+        "ambienceVolume": 0.28,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.84,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "airlock_glass_seal",
+            "prompt": "Heavy antique glass library double door locking smoothly with deep brass latch clunk, cinema foley, no music",
+            "soundId": "lock/latch",
+            "atRatio": 0.06,
+            "volume": 0.76,
+            "maxDurationSec": 0.9
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "บานกระจกเงาสูงจรดเพดานสะท้อนชั้นหนังสือซ้ำซ้อนพร้อมไตเติ้ล",
+        "cutOn": "ตัดเข้าสู่ภาคินและรินตรวจโต๊ะหนังสือที่เกิดเหตุ",
+        "carryForward": "เงาสะท้อนในหอสมุดคือเบาะแสแรก"
+      }
+    },
+    {
+      "shotId": "s03_clue_water_mirror",
+      "actNumber": 2,
+      "shotType": "insert_evidence",
+      "emotionalTension": 8.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "cold_thriller",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.74,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "สารวัตรคะ! ข้างลำคอมีแค่หยดน้ำบริสุทธิ์ไม่มีปลอกเข็ม... แถมสันหนังสือในภาพกล้องมุมสี่สิบห้าองศามันกลับซ้ายเป็นขวาค่ะ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "เบาะแส 01 & 02 — หยดน้ำและภาพสะท้อนกลับด้าน",
+      "visualBeats": [
+        {
+          "beatId": "b04_water_drop_book",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b04_water_drop_book_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.54],
+          "cutStyle": "whip_cut",
+          "fxOverlay": "hologram_scan",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b05_rin_mirror_alert",
+          "atRatio": 0.48,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b05_rin_mirror_alert_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "dust_motes",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "rack_focus_bg_to_fg",
+            "parallaxStrength": 1.15,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep quiet echoing interior of an antique domed glass library during a distant violet twilight thunderstorm, subtle wind brushing overhead skylight, eerie silence, stereo depth, no speech, no music",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "boom/deep",
+        "stingerVolume": 0.64,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "flashlight_click_ep5",
+            "prompt": "mechanical brass flashlight switch click",
+            "soundId": "switch/lamp",
+            "atRatio": 0.1,
+            "volume": 0.60,
+            "maxDurationSec": 0.45
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ไฟฉายส่องหยดน้ำที่ละลายจากเข็มน้ำแข็งพิษ ตัดเข้าหมวดรินชี้ภาพสะท้อนกลับด้านในกล้อง",
+        "cutOn": "เข้าสู่ผังจำลองกระจกครึ่งเงา Pepper's Ghost",
+        "carryForward": "กล้อง 360° ถูกหลอกด้วยกระจกครึ่งเงามุม 45 องศา"
+      }
+    },
+    {
+      "shotId": "s04_deduction_peppers_ghost",
+      "actNumber": 2,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.0,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "slow_push_in",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "sunset_nostalgia",
+        "rimLightIntensity": 0.94,
+        "vignetteStrength": 0.78,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.22,
+        "postHoldSec": 0.35
+      },
+      "audio": {
+        "dialogueTh": "กระจกครึ่งเงามุมสี่สิบห้าองศาสะท้อนชั้นหนังสือปลอมบังช่องลับหน้ากล้องไว้! ส่วนอาวุธที่หายไป... คือเข็มพิษที่หล่อจากน้ำแข็งแล้วละลายเป็นหยดน้ำ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act2",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "จำลองกลลวงกระจกเงา 45 องศา",
+      "visualBeats": [
+        {
+          "beatId": "b06_deduction_mirror_web",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b06_deduction_mirror_web_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.48],
+          "cutStyle": "match_cut_zoom",
+          "fxOverlay": "deduction_web",
+          "deductionNodes": [
+            { "x": 0.5, "y": 0.18, "label": "01 กล้อง 360° ถูกหลอก", "atRatio": 0.08 },
+            { "x": 0.36, "y": 0.44, "label": "02 กระจกครึ่งเงา 45°", "atRatio": 0.30 },
+            { "x": 0.62, "y": 0.56, "label": "03 ซอกตู้หนังสือลับ", "atRatio": 0.52 },
+            { "x": 0.48, "y": 0.74, "label": "04 เข็มพิษน้ำแข็งละลาย", "atRatio": 0.72 }
+          ],
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.35,
+            "apertureBlurPx": 5.0,
+            "dollyZoomStrength": 1.25
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep quiet echoing interior of an antique domed glass library during a distant violet twilight thunderstorm, subtle wind brushing overhead skylight, eerie silence, stereo depth, no speech, no music",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/swell",
+        "stingerVolume": 0.72,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "ep5_shepard_riser",
+            "prompt": "christopher nolan shepard tone rising tension",
+            "soundId": "riser/shepard",
+            "atRatio": 0.08,
+            "volume": 0.50,
+            "maxDurationSec": 3.8
+          },
+          {
+            "id": "ep5_truth_impact",
+            "prompt": "deep cinematic bass impact when deduction locks in",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.72,
+            "volume": 0.76,
+            "maxDurationSec": 1.5
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ผังจำลองแนวตั้งเชื่อมกล้อง-กระจก-ซอกลับ-เข็มน้ำแข็งครบ 4 จุด",
+        "cutOn": "ตัดเงียบสนิทเข้าสู่จังหวะภาคินฟาดทำลายบานกระจกครึ่งเงาแตกกระจาย",
+        "carryForward": "เตรียมเปิดโปงช่องลับหลังกระจก"
+      }
+    },
+    {
+      "shotId": "s05_climax_mirror_shatter",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 10,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -3,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 1.0,
+        "vignetteStrength": 0.82,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "speaking_urgent",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 1.05,
+        "postHoldSec": 0.4
+      },
+      "audio": {
+        "dialogueTh": "กล้องไม่ได้โกหก... แต่มันเห็นแค่ภาพสะท้อนที่คุณจัดฉากไว้ในกระจก!",
+        "voiceEmotionTag": "shouting",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "silence_drop",
+        "hardSilenceDropSec": 0.85
+      },
+      "setting": "heritage_mansion",
+      "visualBeats": [
+        {
+          "beatId": "b07_phakin_mirror_shatter",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b07_phakin_mirror_shatter_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "flash_cut",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.05,
+          "fxOverlay": "anamorphic_flare",
+          "impactShake": 0.92,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.45,
+            "apertureBlurPx": 4.5,
+            "dollyZoomStrength": 1.25
+          },
+          "sakugaBurst": {
+            "enabled": true,
+            "provider": "local_sakuga",
+            "burstStyle": "hologram_shatter",
+            "durationSec": 2.0,
+            "startRatio": 0.2,
+            "crossfadeFrames": 4,
+            "motionPrompt": "ufotable anime climax glass shatter: detective shatters towering half-silvered library mirror with brass cane unleashing dazzling silver glass shards amid violet twilight storm light",
+            "colorMatch": true
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep quiet echoing interior of an antique domed glass library during a distant violet twilight thunderstorm, subtle wind brushing overhead skylight, eerie silence, stereo depth, no speech, no music",
+        "ambienceVolume": 0.26,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "braam/hit",
+        "stingerVolume": 0.82,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "giant_mirror_shatter",
+            "prompt": "Massive tall half-silvered glass mirror shattering explosively into thousands of crystalline shards raining onto wooden library floor, dramatic blockbuster cinema foley, no music",
+            "atRatio": 0.22,
+            "volume": 0.86,
+            "maxDurationSec": 1.8
+          },
+          {
+            "id": "ep5_shatter_impact",
+            "prompt": "deep theatrical climax strike impact",
+            "soundId": "pro_impact/deep",
+            "atRatio": 0.24,
+            "volume": 0.82,
+            "maxDurationSec": 1.2
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "ความเงียบ 0.85 วิ ก่อนภาคินฟาดไม้เท้าทุบกระจกครึ่งเงาแตกกระจายเผยซอกตู้ลับและนิศาที่หลบอยู่ข้างหลัง",
+        "cutOn": "ตัดเข้าซองเอกสารตราขี้ผึ้งแดงบนโต๊ะลับด้านหลังกระจก",
+        "carryForward": "จับนิศาได้ แต่สถาปนิกทิ้งจดหมายท้าทายช็อกโลกไว้ข้างหลังกระจก"
+      }
+    },
+    {
+      "shotId": "s06_cliffhanger_rin_target",
+      "actNumber": 3,
+      "shotType": "reveal_climax",
+      "emotionalTension": 9.8,
+      "framing": {
+        "layout9x16": "extreme_closeup",
+        "layout16x9": "extreme_closeup",
+        "cameraMove": "crash_zoom",
+        "dutchAngleDeg": -2,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.96,
+        "vignetteStrength": 0.84,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "rin",
+        "secondaryActorId": "phakin",
+        "rigState": "shock_recoil",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.25,
+        "postHoldSec": 0.5
+      },
+      "audio": {
+        "dialogueTh": "สารวัตรคะ! ในซองตราขี้ผึ้งแดงหลังกระจก... แบบแปลนห้องปิดตายคดีที่หกคือห้องเก็บหลักฐานของเรา และเป้าหมายคือ... หนูเองค่ะ!",
+        "voiceEmotionTag": "tense",
+        "sfxStinger": "none",
+        "transition": { "type": "j_cut", "overlapSec": 0.2 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "hudNote": "อันตรายสูงสุด — เหยื่อรายที่ 6 คือหมวดริน!",
+      "visualBeats": [
+        {
+          "beatId": "b08_rin_target_blueprint",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b08_rin_target_blueprint_9x16.png",
+          "cameraMove": "slow_push_in",
+          "focalPoint": [0.5, 0.5],
+          "cutStyle": "flash_cut",
+          "fxOverlay": "red_alarm_strobe",
+          "impactShake": 0.4,
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.25,
+            "apertureBlurPx": 6.5,
+            "dollyZoomStrength": 1.0
+          }
+        },
+        {
+          "beatId": "b09_rin_shock_target",
+          "atRatio": 0.50,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b09_rin_shock_target_9x16.png",
+          "cameraMove": "crash_zoom",
+          "focalPoint": [0.5, 0.38],
+          "cutStyle": "match_cut_zoom",
+          "aliveSpeakerFaceIndex": 0,
+          "aliveActingIntensity": 1.0,
+          "fxOverlay": "anamorphic_flare",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "vertigo_dolly_zoom",
+            "parallaxStrength": 1.2,
+            "apertureBlurPx": 5.5,
+            "dollyZoomStrength": 1.35
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep quiet echoing interior of an antique domed glass library during a distant violet twilight thunderstorm, subtle wind brushing overhead skylight, eerie silence, stereo depth, no speech, no music",
+        "ambienceVolume": 0.24,
+        "bgmSoundId": "pad/strings",
+        "stingerSoundId": "braam/brass",
+        "stingerVolume": 0.64,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "blueprint_paper_flip",
+            "prompt": "crisp heavy parchment ledger pages flipping rapidly",
+            "soundId": "page/turn",
+            "atRatio": 0.10,
+            "volume": 0.66,
+            "maxDurationSec": 0.8
+          },
+          {
+            "id": "ep5_cliff_swell",
+            "prompt": "dark dramatic reverse tension swell into detective shock",
+            "soundId": "reverse_swell/dark",
+            "atRatio": 0.50,
+            "volume": 0.72,
+            "maxDurationSec": 2.0
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "หมวดรินเปิดซองตราขี้ผึ้งแดงพบแปลนห้องเก็บหลักฐานตำรวจและรูปถ่ายตัวเอง",
+        "cutOn": "ฟาดเข้า End Title Card ทีเซอร์ EP.06 กับดักห้องเก็บหลักฐาน",
+        "carryForward": "เดิมพันสูงสุดของซีซั่น — ชีวิตของหมวดรินใน EP.06!"
+      }
+    },
+    {
+      "shotId": "s07_end_title_card",
+      "actNumber": 3,
+      "shotType": "action_silent",
+      "emotionalTension": 9.2,
+      "silentDurationSec": 3.8,
+      "framing": {
+        "layout9x16": "full_vertical_scale",
+        "layout16x9": "wide_establishing",
+        "cameraMove": "pull_back_reveal",
+        "dutchAngleDeg": 0,
+        "motionBlurSamples": 0
+      },
+      "lighting": {
+        "colorGradePreset": "crimson_alert",
+        "rimLightIntensity": 0.9,
+        "vignetteStrength": 0.88,
+        "sakugaLightEnabled": true
+      },
+      "performance": {
+        "actorId": "phakin",
+        "rigState": "idle_tense",
+        "eyeDartTarget": "camera",
+        "prePauseSec": 0.2,
+        "postHoldSec": 0.2
+      },
+      "audio": {
+        "voiceEmotionTag": "calm",
+        "sfxStinger": "none",
+        "transition": { "type": "hard_cut", "overlapSec": 0 },
+        "bgmIntensity": "act3",
+        "hardSilenceDropSec": 0
+      },
+      "setting": "heritage_mansion",
+      "titleCard": {
+        "style": "blockbuster_cliffhanger",
+        "eyebrow": "แฟ้มคดีห้องปิดตาย  •  จบตอนที่ 5",
+        "headline": "เป้าหมายต่อไปคือหมวดริน!",
+        "subline": "สถาปนิกแฝงตัวอยู่ในกรมตำรวจ... และนับถอยหลัง 60 วินาทีในห้องนิรภัยกำลังจะเริ่มขึ้น",
+        "creditLine": "ติดตามตอนต่อไปได้ที่ @roobanginbang",
+        "nextEpisodeTeaser": "ตอนต่อไป EP.06 : กับดักห้องเก็บหลักฐาน"
+      },
+      "visualBeats": [
+        {
+          "beatId": "b10_library_outro",
+          "atRatio": 0,
+          "kind": "illustrated",
+          "still9x16": "cinema/locked-room-hollow-mirror-ep5/frames/b01_mirror_library_dome_9x16.png",
+          "cameraMove": "pull_back_reveal",
+          "focalPoint": [0.5, 0.45],
+          "cutStyle": "luma_fade",
+          "fxOverlay": "dust_motes",
+          "depthCamera": {
+            "enabled": true,
+            "motionPreset": "dolly_push_3d",
+            "parallaxStrength": 1.1,
+            "apertureBlurPx": 8.0,
+            "dollyZoomStrength": 1.0
+          }
+        }
+      ],
+      "soundDesign": {
+        "ambiencePrompt": "Deep quiet echoing interior of an antique domed glass library during a distant violet twilight thunderstorm, subtle wind brushing overhead skylight, eerie silence, stereo depth, no speech, no music",
+        "ambienceVolume": 0.32,
+        "bgmSoundId": "drone/dark",
+        "stingerSoundId": "boom/heavy",
+        "stingerVolume": 0.84,
+        "acousticSpace": "mansion_hall",
+        "foleyEvents": [
+          {
+            "id": "ep5_outro_sub",
+            "prompt": "deep sub-bass fade out",
+            "soundId": "pro_sub_drop/low",
+            "atRatio": 0.14,
+            "volume": 0.72,
+            "maxDurationSec": 2.4
+          }
+        ]
+      },
+      "storyBeat": {
+        "action": "กล้องถอยออกจากโดมแก้วหอสมุดพร้อม End Card ทีเซอร์ EP.06",
+        "cutOn": "จบตอนที่ 5",
+        "carryForward": "คนดูรอติดตาม EP.06 กับดักห้องเก็บหลักฐาน"
+      }
+    }
+  ]
+}

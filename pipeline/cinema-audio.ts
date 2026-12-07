@@ -12,9 +12,14 @@ import {
   type EarshotSoundJob,
 } from '../connectors/earshot';
 import {
+  synthesizeElevenLabsSfxBatch,
+  type ElevenLabsSfxJob,
+} from '../connectors/elevenlabs-sfx';
+import {
   buildKineticCaptions,
   createTTSProvider,
   EdgeTTSProvider,
+  isElevenLabsVoiceId,
   normalizeThaiSpeechForTTS,
   probeAudioDuration,
   type TTSJobItem,
@@ -147,13 +152,30 @@ const EMOTION_SPEECH_CONFIG: Record<
 
 const ACOUSTIC_SPACE_FILTERS: Record<AcousticSpace, string> = {
   studio_clean: '',
-  office_room: ',aecho=0.85:0.75:16:0.10',
-  cafe_warm: ',equalizer=f=240:t=q:w=1.2:g=1.8,aecho=0.85:0.78:24:0.13',
+  office_room: ',aecho=0.86:0.78:18:0.09',
+  cafe_warm: ',equalizer=f=240:t=q:w=1.2:g=1.6,aecho=0.86:0.78:24:0.12',
   street_outdoor: ',highpass=f=115',
-  tunnel_echo: ',highpass=f=120,aecho=0.8:0.86:72|136:0.30|0.16',
+  tunnel_echo: ',highpass=f=120,aecho=0.80:0.86:72|136:0.28|0.15',
   phone_speaker: ',highpass=f=320,lowpass=f=3400,acompressor=threshold=-20dB:ratio=4',
   inner_monologue: ',highpass=f=90,lowpass=f=6800,aecho=0.82:0.88:52|104:0.22|0.12',
-  mansion_hall: ',equalizer=f=180:t=q:w=1.1:g=1.4,aecho=0.84:0.80:34|74:0.16|0.08',
+  mansion_hall:
+    ',equalizer=f=185:t=q:w=1.1:g=1.3,aecho=0.86:0.80:26|62|115:0.14|0.09|0.04',
+};
+
+/**
+ * Per-emotion Hollywood vocal proximity & dynamic sculpture applied before room reflections.
+ * Gives whispers close-mic intimacy, shouts theatrical hall projection, and tense dialogue razor clarity.
+ */
+const EMOTION_VOCAL_FILTERS: Record<VoiceEmotionTag, string> = {
+  whisper:
+    ',equalizer=f=210:t=q:w=1.2:g=2.2,equalizer=f=4800:t=q:w=1.4:g=1.8,acompressor=threshold=-22dB:ratio=2.4:attack=6:release=90:makeup=2.4',
+  calm: ',equalizer=f=180:t=q:w=1.1:g=1.2,equalizer=f=2800:t=q:w=1.3:g=1.1',
+  tense: ',equalizer=f=3200:t=q:w=1.4:g=1.5,acompressor=threshold=-17dB:ratio=2.6:attack=5:release=75',
+  shouting:
+    ',equalizer=f=2600:t=q:w=1.3:g=1.4,acompressor=threshold=-14dB:ratio=4.0:attack=2:release=70,aecho=0.84:0.78:44|96:0.16|0.09',
+  sarcastic: ',equalizer=f=200:t=q:w=1.1:g=1.3,equalizer=f=2900:t=q:w=1.3:g=1.2',
+  panicked: ',highpass=f=105,equalizer=f=3300:t=q:w=1.4:g=1.5',
+  deadpan: ',equalizer=f=170:t=q:w=1.1:g=1.4',
 };
 
 const ACTOR_VOICE_MAP: Record<
@@ -164,6 +186,7 @@ const ACTOR_VOICE_MAP: Record<
     edgePitchBase: number;
     edgeRateBase: number;
     geminiVoice: string;
+    elevenlabsVoice: string;
     openaiVoice: string;
     persona: string;
   }
@@ -174,6 +197,7 @@ const ACTOR_VOICE_MAP: Record<
     edgePitchBase: 2,
     edgeRateBase: 6,
     geminiVoice: 'Puck',
+    elevenlabsVoice: 'JBFqnCBsd6RMkjVDRZzb', // George — warm expressive male
     openaiVoice: 'ash',
     persona:
       '23-year-old native Bangkok Thai male young developer, lively expressive natural spoken Thai, reacting genuinely like talking to a friend, zero stiff news-anchor tone',
@@ -184,6 +208,7 @@ const ACTOR_VOICE_MAP: Record<
     edgePitchBase: 0,
     edgeRateBase: 4,
     geminiVoice: 'Kore',
+    elevenlabsVoice: 'EXAVITQu4vr4xnSDxMaL', // Sarah — crisp sharp intelligent female
     openaiVoice: 'nova',
     persona:
       '27-year-old native Bangkok Thai female quantum cybersecurity specialist, bright confident warm voice, effortless natural Thai storytelling cadence, crisp and charismatic',
@@ -194,6 +219,7 @@ const ACTOR_VOICE_MAP: Record<
     edgePitchBase: 2,
     edgeRateBase: 8,
     geminiVoice: 'Leda',
+    elevenlabsVoice: 'cgSgspJ2msm6clMCkdW9', // Jessica — youthful expressive emotional female
     openaiVoice: 'shimmer',
     persona:
       'bright witty youthful native Bangkok Thai female voice, brisk energetic playful curiosity',
@@ -204,6 +230,7 @@ const ACTOR_VOICE_MAP: Record<
     edgePitchBase: -3,
     edgeRateBase: -2,
     geminiVoice: 'Charon',
+    elevenlabsVoice: 'nPczCjzI2devNBz1zQrb', // Brian — deep resonant commanding baritone
     openaiVoice: 'onyx',
     persona:
       '35-year-old native Bangkok Thai male mastermind/antagonist, deep smooth charismatic baritone, cool unhurried confidence with subtle dramatic tension',
@@ -214,6 +241,7 @@ const ACTOR_VOICE_MAP: Record<
     edgePitchBase: 3,
     edgeRateBase: 9,
     geminiVoice: 'Fenrir',
+    elevenlabsVoice: 'N2lVS1w4EtoT3dr4eOWO', // Callum — sharp energetic dramatic male
     openaiVoice: 'ballad',
     persona:
       '20-year-old native Bangkok Thai male tech creator, snappy energetic conversational timing',
@@ -224,6 +252,7 @@ const ACTOR_VOICE_MAP: Record<
     edgePitchBase: -2,
     edgeRateBase: -1,
     geminiVoice: 'Orus',
+    elevenlabsVoice: 'onwK4e9ZLuTAKqWW03F9', // Daniel — sharp authoritative male detective
     openaiVoice: 'onyx',
     persona:
       'grounded native Bangkok Thai male cinema narrator in his early 30s, rich warm chest voice, natural human phrasing',
@@ -232,6 +261,21 @@ const ACTOR_VOICE_MAP: Record<
 
 const GEMINI_FEMALE_POOL = ['Kore', 'Aoede', 'Leda', 'Zephyr'];
 const GEMINI_MALE_POOL = ['Puck', 'Charon', 'Fenrir', 'Orus'];
+// Verified premade ElevenLabs cinema cast pools (accessible without voices_read scope!)
+const ELEVENLABS_MALE_POOL = [
+  'onwK4e9ZLuTAKqWW03F9', // Daniel (detective lead)
+  'nPczCjzI2devNBz1zQrb', // Brian (commanding antagonist)
+  'JBFqnCBsd6RMkjVDRZzb', // George (warm storytelling male)
+  'pqHfZKP75CvOlQylNhV4', // Bill (grounded mature male)
+  'N2lVS1w4EtoT3dr4eOWO', // Callum (sharp dramatic male)
+  'pNInz6obpgDQGcFmaJgB', // Adam (classic deep baritone)
+];
+const ELEVENLABS_FEMALE_POOL = [
+  'EXAVITQu4vr4xnSDxMaL', // Sarah (crisp intelligent female investigator)
+  'cgSgspJ2msm6clMCkdW9', // Jessica (youthful emotional female)
+  'pFZP5JQG7iQjIQuC4Bku', // Lily (velvet dramatic female)
+  'Xb7hH8MSUJpSbSDYk0k2', // Alice (confident clear expert female)
+];
 
 function inferActorGender(actor: CinemaActor | undefined, presetGender: 'male' | 'female'): 'male' | 'female' {
   if (actor?.gender) return actor.gender;
@@ -282,6 +326,7 @@ function buildActorVoiceDirectory(
     }
   >();
   const usedGemini = new Set<string>();
+  const usedElevenLabs = new Set<string>();
   const maleCount = { n: 0 };
   const femaleCount = { n: 0 };
 
@@ -296,12 +341,34 @@ function buildActorVoiceDirectory(
 
     if (
       actor.customVoiceId &&
-      (providerName === 'gemini-tts' ||
+      ((providerName === 'gemini-tts' && !isElevenLabsVoiceId(actor.customVoiceId)) ||
+        (providerName === 'elevenlabs' && isElevenLabsVoiceId(actor.customVoiceId)) ||
         (providerName === 'edge-tts' && /Neural$/i.test(actor.customVoiceId)) ||
-        (providerName === 'openai-tts' && !/Neural$/i.test(actor.customVoiceId)))
+        (providerName === 'openai-tts' &&
+          !/Neural$/i.test(actor.customVoiceId) &&
+          !isElevenLabsVoiceId(actor.customVoiceId)))
     ) {
       voice = actor.customVoiceId;
       if (providerName === 'gemini-tts') usedGemini.add(voice);
+      if (providerName === 'elevenlabs') usedElevenLabs.add(voice);
+    } else if (providerName === 'elevenlabs') {
+      const pool = gender === 'female' ? ELEVENLABS_FEMALE_POOL : ELEVENLABS_MALE_POOL;
+      const preferred =
+        gender === 'female'
+          ? ELEVENLABS_FEMALE_POOL.includes(preset.elevenlabsVoice)
+            ? preset.elevenlabsVoice
+            : ELEVENLABS_FEMALE_POOL[0]
+          : actor.role === 'antagonist'
+            ? 'nPczCjzI2devNBz1zQrb' // Brian (deep commanding antagonist)
+            : ELEVENLABS_MALE_POOL.includes(preset.elevenlabsVoice)
+              ? preset.elevenlabsVoice
+              : ELEVENLABS_MALE_POOL[0];
+      if (!usedElevenLabs.has(preferred)) {
+        voice = preferred;
+      } else {
+        voice = pool.find((v) => !usedElevenLabs.has(v)) || preferred;
+      }
+      usedElevenLabs.add(voice);
     } else if (providerName === 'gemini-tts') {
       const preferred =
         gender === 'female'
@@ -578,11 +645,14 @@ export async function buildCinemaAudioMaster(
       .createHash('sha256')
       .update(
         JSON.stringify({
-          v: 'tts-v3-polyglot',
+          v: tts.name === 'elevenlabs' ? 'tts-v4-elevenlabs-v3-cinema' : 'tts-v3-polyglot',
           language: langProfile.code,
           provider: tts.name,
+          model: tts.name === 'elevenlabs' ? process.env.ELEVENLABS_MODEL || 'eleven_v3' : undefined,
           voice,
           voiceEmotionTag: shot.audio.voiceEmotionTag,
+          tension: tts.name === 'elevenlabs' ? Math.round(shot.emotionalTension) : undefined,
+          role: tts.name === 'elevenlabs' ? actor?.role : undefined,
           spokenText,
         })
       )
@@ -604,6 +674,24 @@ export async function buildCinemaAudioMaster(
     const rateVal = Math.max(-8, Math.min(14, castVoice.edgeRateBase + Math.round(emo.rateDelta * 0.6)));
     const pitchVal = Math.max(-4, Math.min(4, castVoice.edgePitchBase + Math.round(emo.pitchDelta * 0.5)));
 
+    // Neighboring dialogue lines for smooth cross-shot conversational prosody
+    let previousText: string | undefined;
+    for (let p = i - 1; p >= 0; p--) {
+      const t = cloned.shots[p].audio.dialogueTh?.trim();
+      if (t) {
+        previousText = t;
+        break;
+      }
+    }
+    let nextText: string | undefined;
+    for (let nx = i + 1; nx < cloned.shots.length; nx++) {
+      const t = cloned.shots[nx].audio.dialogueTh?.trim();
+      if (t) {
+        nextText = t;
+        break;
+      }
+    }
+
     pendingJobs.push({
       sceneId: shot.shotId,
       text: spokenText,
@@ -615,9 +703,16 @@ export async function buildCinemaAudioMaster(
       rate: formatSigned(rateVal, '%'),
       pitch: formatSigned(pitchVal, 'Hz'),
       volume: '+0%',
-      isBotVoice: actor?.role === 'ai_entity' || voiceProfile === 'playful_ai',
+      // Only apply robot/AI vocal filter to genuine AI entities, NEVER human characters!
+      isBotVoice: actor?.role === 'ai_entity',
       isDocumentary: shot.audio.voiceEmotionTag === 'whisper',
       humanizePauses: shot.audio.voiceEmotionTag === 'whisper',
+      emotionTag: shot.audio.voiceEmotionTag,
+      tension: shot.emotionalTension,
+      characterRole: actor?.role,
+      languageCode: langProfile.code,
+      previousText,
+      nextText,
       ffmpegPath,
     });
   }
@@ -877,18 +972,51 @@ export async function buildCinemaAudioMaster(
   const masterAudioPath = path.join(outputAudioDir, 'episode_audio_master.m4a');
   const masterHashPath = path.join(outputAudioDir, 'audio_master_hash.txt');
 
-  // ==================== EARSHOT BATCH SOUND DESIGN SYNTHESIS (BGM + AMBIENCE + FOLEY + STINGERS) ====================
-  const earshotJobs: EarshotSoundJob[] = [];
+  // ==================== HOLLYWOOD SOUND DESIGN ENGINE (ELEVENLABS SFX v2 + EARSHOT FALLBACK) ====================
+  const useElevenLabsSfx =
+    Boolean(process.env.ELEVENLABS_API_KEY) &&
+    process.env.SFX_PROVIDER !== 'earshot' &&
+    (tts.name === 'elevenlabs' || process.env.SFX_PROVIDER === 'elevenlabs');
+
+  // Share the richest ambience & BGM prompt per catalog soundId so contiguous shots merge into ONE seamless stereo loop!
+  const sharedAmbiencePromptById = new Map<string, string>();
+  const sharedBgmPromptById = new Map<string, string>();
+  for (const shot of cloned.shots) {
+    const sd = shot.soundDesign;
+    if (!sd) continue;
+    if (sd.ambienceSoundId?.trim() && sd.ambiencePrompt?.trim()) {
+      const id = sd.ambienceSoundId.trim();
+      const prev = sharedAmbiencePromptById.get(id) || '';
+      if (sd.ambiencePrompt.trim().length > prev.length) {
+        sharedAmbiencePromptById.set(id, sd.ambiencePrompt.trim());
+      }
+    }
+    if (sd.bgmSoundId?.trim() && sd.bgmPrompt?.trim()) {
+      const id = sd.bgmSoundId.trim();
+      const prev = sharedBgmPromptById.get(id) || '';
+      if (sd.bgmPrompt.trim().length > prev.length) {
+        sharedBgmPromptById.set(id, sd.bgmPrompt.trim());
+      }
+    }
+  }
+
+  const sfxJobs: ElevenLabsSfxJob[] = [];
   for (let i = 0; i < cloned.shots.length; i++) {
     const shot = cloned.shots[i];
     const sd = shot.soundDesign;
     if (!sd) continue;
 
     if (sd.ambiencePrompt?.trim() || sd.ambienceSoundId?.trim()) {
-      earshotJobs.push({
+      const sid = sd.ambienceSoundId?.trim();
+      const resolvedWant =
+        sd.ambiencePrompt?.trim() ||
+        (sid ? sharedAmbiencePromptById.get(sid) : undefined) ||
+        sid!;
+      sfxJobs.push({
         id: `amb_${shot.shotId}`,
-        want: sd.ambiencePrompt?.trim() || sd.ambienceSoundId!.trim(),
-        sound: sd.ambienceSoundId?.trim() || undefined,
+        category: 'ambience',
+        want: resolvedWant,
+        sound: sid || undefined,
         dur: 10.0,
         loop: true,
         lufs: -20,
@@ -896,10 +1024,16 @@ export async function buildCinemaAudioMaster(
       });
     }
     if (sd.bgmPrompt?.trim() || sd.bgmSoundId?.trim()) {
-      earshotJobs.push({
+      const sid = sd.bgmSoundId?.trim();
+      const resolvedWant =
+        sd.bgmPrompt?.trim() ||
+        (sid ? sharedBgmPromptById.get(sid) : undefined) ||
+        sid!;
+      sfxJobs.push({
         id: `bgm_${shot.shotId}`,
-        want: sd.bgmPrompt?.trim() || sd.bgmSoundId!.trim(),
-        sound: sd.bgmSoundId?.trim() || undefined,
+        category: 'bgm',
+        want: resolvedWant,
+        sound: sid || undefined,
         dur: 16.0,
         loop: true,
         lufs: -18,
@@ -907,8 +1041,9 @@ export async function buildCinemaAudioMaster(
       });
     }
     if (sd.stingerPrompt?.trim() || sd.stingerSoundId?.trim()) {
-      earshotJobs.push({
+      sfxJobs.push({
         id: `stinger_${shot.shotId}`,
+        category: 'stinger',
         want: sd.stingerPrompt?.trim() || sd.stingerSoundId!.trim(),
         sound: sd.stingerSoundId?.trim() || undefined,
         lufs: -14,
@@ -917,8 +1052,9 @@ export async function buildCinemaAudioMaster(
     }
     for (let fIdx = 0; fIdx < (sd.foleyEvents || []).length; fIdx++) {
       const ev = sd.foleyEvents[fIdx];
-      earshotJobs.push({
+      sfxJobs.push({
         id: `foley_${shot.shotId}_${ev.id}_${fIdx}`,
+        category: 'foley',
         want: ev.prompt.trim(),
         sound: ev.soundId?.trim() || undefined,
         dur: ev.maxDurationSec,
@@ -928,19 +1064,25 @@ export async function buildCinemaAudioMaster(
     }
   }
 
+  const earshotJobs: EarshotSoundJob[] = sfxJobs;
   const earshotBatch =
-    earshotJobs.length > 0
-      ? await synthesizeEarshotBatch(earshotJobs, {
-          onProgress: (msg) => options.onProgress?.('stems', msg),
-        })
+    sfxJobs.length > 0
+      ? useElevenLabsSfx
+        ? await synthesizeElevenLabsSfxBatch(sfxJobs, {
+            onProgress: (msg) => options.onProgress?.('stems', msg),
+          })
+        : await synthesizeEarshotBatch(earshotJobs, {
+            onProgress: (msg) => options.onProgress?.('stems', msg),
+          })
       : { available: true, generatedCount: 0, cachedCount: 0, results: new Map() };
 
-  // Content hash of all audio inputs + J-Cut/L-Cut offsets + 3-Act stems + Earshot Foley/Ambience + Silence Drops
+  // Content hash of all audio inputs + J-Cut/L-Cut offsets + 5-Stem Hollywood SFX/Ambience/Score + Silence Drops
   const masterSignature = crypto
     .createHash('sha256')
     .update(
       JSON.stringify({
-        v: '5.1-blockbuster-cinematic-mix',
+        v: '6.0-elevenlabs-hollywood-imax-mix',
+        sfxEngine: useElevenLabsSfx ? 'elevenlabs-sfx-v2' : 'earshot',
         bgmMode: cloned.bgmMode || 'dynamic_3act',
         bgmTrack: cloned.bgmTrack,
         totalDurationSec,
@@ -950,6 +1092,7 @@ export async function buildCinemaAudioMaster(
           act: s.actNumber,
           startSec: shotTimings[idx].startSec,
           voiceStartSec: shotTimings[idx].voiceStartSec,
+          voiceEmotionTag: s.audio.voiceEmotionTag,
           bgmIntensity: s.audio.bgmIntensity,
           silenceDrop: shotTimings[idx].silenceDropWindow,
           sfxStinger: s.audio.sfxStinger,
@@ -997,13 +1140,19 @@ export async function buildCinemaAudioMaster(
     };
   }
 
-  // ==================== STEM 1: voice_master.wav (J-Cut/L-Cut + Spatial Room Acoustics!) ====================
+  // ==================== STEM 1: voice_master.wav (J-Cut/L-Cut + Emotion Sculpture + Spatial Room Acoustics!) ====================
+  const sfxEngineLabel = useElevenLabsSfx ? 'ElevenLabs SFX v2' : 'Earshot';
   options.onProgress?.(
     'stems',
-    `กำลังประกอบ 5 แทร็กภาพยนตร์ (Dialogue + Earshot Ambience + Earshot Foley + Stingers + BGM)...`
+    `กำลังประกอบ 5 แทร็กภาพยนตร์ (Dialogue + ${sfxEngineLabel} Ambience + Foley + Stingers + Score)...`
   );
 
-  const voiceInputs: Array<{ file: string; delayMs: number; acousticSpace: AcousticSpace }> = [];
+  const voiceInputs: Array<{
+    file: string;
+    delayMs: number;
+    acousticSpace: AcousticSpace;
+    emotionTag: VoiceEmotionTag;
+  }> = [];
   for (let i = 0; i < cloned.shots.length; i++) {
     const shot = cloned.shots[i];
     if (!shot.audioPath) continue;
@@ -1013,6 +1162,7 @@ export async function buildCinemaAudioMaster(
         file: absVoice,
         delayMs: Math.max(0, Math.round(shotTimings[i].voiceStartSec * 1000)),
         acousticSpace: shot.soundDesign?.acousticSpace || 'studio_clean',
+        emotionTag: shot.audio.voiceEmotionTag || 'calm',
       });
     }
   }
@@ -1042,9 +1192,10 @@ export async function buildCinemaAudioMaster(
     voiceInputs.forEach((v, idx) => {
       const inIdx = idx + 1;
       args.push('-i', v.file);
+      const emoFx = EMOTION_VOCAL_FILTERS[v.emotionTag] || '';
       const roomFx = ACOUSTIC_SPACE_FILTERS[v.acousticSpace] || '';
       filters.push(
-        `[${inIdx}:a]aresample=48000,aformat=channel_layouts=stereo${roomFx},adelay=${v.delayMs}|${v.delayMs}[v${inIdx}]`
+        `[${inIdx}:a]aresample=48000,aformat=channel_layouts=stereo${emoFx}${roomFx},adelay=${v.delayMs}|${v.delayMs}[v${inIdx}]`
       );
       mixInputs.push(`[v${inIdx}]`);
     });
@@ -1503,21 +1654,37 @@ export async function buildCinemaAudioMaster(
     await execFileAsync(ffmpegPath, args, { maxBuffer: 20 * 1024 * 1024 });
   }
 
-  // ==================== ENGINE 4 v4 MASTERING: 5-STEM SIDECHAIN DUCKING + -14 LUFS ====================
+  // ==================== ENGINE 4 v6 HOLLYWOOD IMAX MASTERING: 5-STEM SPATIAL STEREO + SIDECHAIN + -14 LUFS ====================
   options.onProgress?.(
     'mastering',
-    `FFmpeg 5-Stem Cinema Mastering: Voice + Earshot Ambience + Earshot Foley + BGM Sidechain + -14 LUFS...`
+    `FFmpeg Hollywood 5-Stem Mastering (${sfxEngineLabel}): Center Dialogue + Wide Stereo Storm/Score + Sidechain + -14 LUFS...`
   );
 
+  // Subtle -9dB atmospheric dip on rain bed during Hitchcock Hard Silence Drop so the eerie whistle cuts cleanly
+  const ambSilenceDip = shotTimings
+    .filter((t) => Boolean(t.silenceDropWindow))
+    .map((t) => {
+      const w = t.silenceDropWindow!;
+      return `,volume=enable='between(t,${w.startSec.toFixed(3)},${w.endSec.toFixed(3)})':volume=0.35`;
+    })
+    .join('');
+
   const masteringFilterComplex = [
-    `[0:a]highpass=f=85,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,asplit=3[vo_clean][vo_key_bgm][vo_key_amb]`,
-    `[1:a]lowpass=f=8500[bgm_warm]`,
-    `[bgm_warm][vo_key_bgm]sidechaincompress=threshold=0.03:ratio=6:attack=25:release=600[bgm_ducked]`,
-    `[2:a][vo_key_amb]sidechaincompress=threshold=0.04:ratio=2.5:attack=35:release=500[amb_ducked]`,
-    `[3:a]lowpass=f=10500[foley_warm]`,
-    `[4:a]lowpass=f=9500[sfx_warm]`,
-    `[vo_clean][bgm_ducked][amb_ducked][foley_warm][sfx_warm]amix=inputs=5:weights='1.0 0.36 0.52 0.74 0.72':normalize=0[raw_mix]`,
-    `[raw_mix]loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.88:attack=3:release=50[final_cinema_audio]`,
+    // Stem 1: Razor-clean center-anchored cinema dialogue (de-mud + presence + smooth dynamics)
+    `[0:a]highpass=f=80,equalizer=f=320:t=q:w=1.2:g=-1.2,equalizer=f=3100:t=q:w=1.4:g=1.4,acompressor=threshold=-18dB:ratio=2.8:attack=5:release=85,asplit=3[vo_clean][vo_key_bgm][vo_key_amb]`,
+    // Stem 2: Wide theatrical dark score bed with mid-pocket carve so dialogue NEVER competes with strings
+    `[1:a]stereotools=mlev=0.92:slev=1.24,lowpass=f=9000,equalizer=f=2600:t=q:w=1.0:g=-2.2[bgm_warm]`,
+    `[bgm_warm][vo_key_bgm]sidechaincompress=threshold=0.025:ratio=5.5:attack=22:release=550[bgm_ducked]`,
+    // Stem 3: Wide stereo monsoon storm ambience bed + stillness dip during Hard Silence Drops
+    `[2:a]highpass=f=90,lowpass=f=11000,stereotools=mlev=0.88:slev=1.32${ambSilenceDip}[amb_wide]`,
+    `[amb_wide][vo_key_amb]sidechaincompress=threshold=0.035:ratio=2.4:attack=30:release=480[amb_ducked]`,
+    // Stem 4: Full-detail crisp Hollywood diegetic Foley (no dull 9.5kHz cutoff!)
+    `[3:a]highpass=f=32,lowpass=f=14000[foley_crisp]`,
+    // Stem 5: Theatrical IMAX sub-bass & brass braam Stingers
+    `[4:a]highpass=f=28,equalizer=f=58:t=q:w=1.1:g=2.0,lowpass=f=13000[sfx_imax]`,
+    // Balanced Hollywood 5-stem bus -> EBU R128 -14 LUFS broadcast loudness + transparent brickwall ceiling
+    `[vo_clean][bgm_ducked][amb_ducked][foley_crisp][sfx_imax]amix=inputs=5:weights='1.05 0.34 0.48 0.80 0.78':normalize=0[raw_mix]`,
+    `[raw_mix]loudnorm=I=-14:TP=-2.0:LRA=10,alimiter=limit=0.83:attack=3:release=50[final_cinema_audio]`,
   ].join(';');
 
   await execFileAsync(
@@ -1541,7 +1708,7 @@ export async function buildCinemaAudioMaster(
       '-c:a',
       'aac',
       '-b:a',
-      '192k',
+      '256k',
       '-ar',
       '48000',
       '-ac',
@@ -1650,12 +1817,18 @@ export async function auditionCinemaLine(options: {
   const spokenText = normalizeThaiSpeechForTTS(cleanedText);
 
   const chosenVoice =
-    options.customVoiceId ||
-    (provider.name === 'edge-tts'
-      ? preset.edgeVoice
-      : provider.name === 'gemini-tts'
-        ? preset.geminiVoice
-        : preset.openaiVoice);
+    (provider.name === 'elevenlabs' && isElevenLabsVoiceId(options.customVoiceId)
+      ? options.customVoiceId
+      : provider.name !== 'elevenlabs' && options.customVoiceId
+        ? options.customVoiceId
+        : undefined) ||
+    (provider.name === 'elevenlabs'
+      ? preset.elevenlabsVoice
+      : provider.name === 'edge-tts'
+        ? preset.edgeVoice
+        : provider.name === 'gemini-tts'
+          ? preset.geminiVoice
+          : preset.openaiVoice);
 
   const auditionDir = path.resolve(process.cwd(), 'output', '_auditions');
   fs.mkdirSync(auditionDir, { recursive: true });
@@ -1698,20 +1871,23 @@ export async function auditionCinemaLine(options: {
     rate: formatSigned(preset.edgeRateBase + Math.round(emotion.rateDelta * 0.5), '%'),
     pitch: formatSigned(preset.edgePitchBase + Math.round(emotion.pitchDelta * 0.5), 'Hz'),
     humanizePauses: emotionTag === 'whisper',
+    emotionTag,
+    languageCode: 'th',
     ffmpegPath,
   };
 
   await provider.synthesizeBatch([item]);
 
+  const emoFilter = EMOTION_VOCAL_FILTERS[emotionTag] || '';
   const spaceFilter = ACOUSTIC_SPACE_FILTERS[space] || '';
-  if (spaceFilter) {
+  if (emoFilter || spaceFilter) {
     try {
       await execFileAsync(ffmpegPath, [
         '-y',
         '-i',
         rawPath,
         '-af',
-        `loudnorm=I=-16:TP=-1.5:LRA=11${spaceFilter}`,
+        `loudnorm=I=-16:TP=-1.5:LRA=11${emoFilter}${spaceFilter}`,
         '-c:a',
         'libmp3lame',
         '-b:a',
